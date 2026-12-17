@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.11  
+**Версия:** 1.0.12  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -236,7 +236,18 @@
 - [x] ER registry 0.3.0 and lifecycle reconciliation 0.4.0 updated with 14 additional structures; expected total 104 candidate tables.
 - [x] ER coverage 0.4.0 updated to 22/104 overview nodes; compact-view choice retained.
 - [x] Typed-reference and event contract documents updated to apply accepted principles; TR-OPEN-001..008 and EVT-OPEN-001..008 remain open.
-- [ ] Run exact 104 schema.table ID and field-list equality checks across PDM, ER registry and lifecycle reconciliation; reconcile any discrepancies.
+- [x] Run exact 104 schema.table ID and field-list equality checks across PDM, ER registry and lifecycle reconciliation; result 104/104 IDs and field lists, missing/extra/duplicate/mismatch = 0.
 - [ ] Complete per-aggregate state machine/transition permissions and provenance required/optional matrix.
 - [ ] Close typed-reference allowlists and event payload/producer-consumer contracts; repeat PM-AUD-005 and full physical audit.
 - [ ] Physical model owner acceptance and DDL remain blocked until audit Passed and separate explicit acceptance.
+
+
+## Exact 104-table reconciliation — 2026-12-17
+
+- [x] PDM 0.7.0, ER registry 0.4.0 and lifecycle matrix 0.5.0 contain identical 104 schema.table IDs; missing=0, extra=0, duplicate=0.
+- [x] PDM↔ER registry field lists match 104/104 (90 prior + 14 corrective); mismatch=0.
+- [ ] Complete per-aggregate state machines, allowed transitions and permissions.
+- [ ] Complete provenance required/optional/N/A matrix by aggregate/record family and verify snapshot/version references.
+- [ ] Validate Knowledge Core same-type resolver, cycle safety, merge preconditions and per-consumer idempotent reconciliation contract.
+- [ ] Close TR-OPEN-001..008 and EVT-OPEN-001..008 against module contracts and exact fields.
+- [ ] Re-run PM-AUD-005 and full physical audit; no DDL until Passed and explicit physical model acceptance.
