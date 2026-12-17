@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.1.1  
+**Версия:** 1.1.2  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -45,12 +45,12 @@
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
 - `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.3.0 Draft; three compact overview diagrams, owner-approved approach.
 - `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.3.0 Draft; 22/90 intentional overview nodes; full registry coverage 90/90.
-- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.1.0 Draft; first pass across 12 modules, not yet aggregate-row complete.
+- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.2.0 Draft; 90/90 ER registry rows have table-level provenance/lifecycle/version/alias-merge disposition; corrective model gaps remain.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.1.0 Draft; candidate allowlists, TR-OPEN-001..008.
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.1.0 Draft; candidate event inventory, EVT-OPEN-001..008.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.2.0 Draft; 90 tables, 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.8.0 Draft, **NOT PASSED**; owner acceptance not requested.
-- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.3.0, NOT PASSED.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.9.0 Draft, **NOT PASSED**; PM-AUD-005 table-level coverage 90/90, underlying design gaps remain; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.4.0, NOT PASSED.
 - `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.1; 60/60 distinct child columns reconciled, 0 missing/extra.
 
 ## Архитектурные документы
@@ -198,3 +198,13 @@ Next: reconcile FK relationship rows to physical FK columns and composite member
 - PM-AUD-006 addressed at static/documentary reconciliation level; engine-specific FK semantics, DDL compilation and DB/runtime tests remain open.
 - PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0; PHYSICAL_MODEL_AUDIT.md 0.8.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.3.0.
 - Overall audit remains NOT PASSED; Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+
+
+## 2026-12-17 — Седьмой цикл: aggregate/table-level lifecycle and provenance reconciliation
+
+- PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0 expands the 0.1.0 module-first pass to 90/90 PHYSICAL_ER_REGISTRY rows: 87 domain tables + 3 ops-owned tables.
+- Each row has a role and provenance, lifecycle, versioning, alias/merge disposition. Conditional producer-local outbox and consumer-local inbox patterns are assessed separately; they are not fixed ops tables.
+- LPR-001..008 retained. Table-level coverage is complete, but missing provenance envelopes, transition ledgers, version snapshot contracts, alias resolver history and merge consumer reconciliation remain.
+- PM-AUD-005 remains Partially Addressed; PHYSICAL_MODEL_AUDIT.md 0.9.0 and PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0 remain NOT PASSED.
+- ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; Stage 3 In Progress. No SQL/DDL/migrations or owner acceptance.
+- Next: define shared logical operation/history envelope; Knowledge Core alias/merge completion semantics; per-consumer merge commands against typed-ref registry; normalize Science/Content/Editorial/AI provenance/version; align state machines with event contracts.
