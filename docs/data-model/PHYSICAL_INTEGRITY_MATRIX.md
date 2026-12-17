@@ -1,7 +1,7 @@
 # AZH — матрица ссылочной целостности и FK behavior
 
 **Документ:** AZH-PHYSICAL-INTEGRITY-MATRIX  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate relational policy; not executable DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.2.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
@@ -52,6 +52,7 @@
 | science | evidence_assessment(component_id,evidence_id) | evidence_component(id,evidence_id) | component conditional | RESTRICT | NO ACTION | IMMEDIATE | prevents cross-Evidence component reference |
 | science | source_locator.citation_id | citation.id | NO | RESTRICT | NO ACTION | IMMEDIATE | locator belongs to citation |
 | graph | relation_type.group_id | relation_group.id | NO | RESTRICT | NO ACTION | IMMEDIATE | group codes are controlled taxonomy |
+| graph | relation.relation_type_id | relation_type.id | NO | RESTRICT | NO ACTION | IMMEDIATE | canonical relation type |
 | graph | relation_version.relation_id | relation.id | NO | RESTRICT | NO ACTION | IMMEDIATE | immutable relation history |
 | graph | relation_version.type_id | relation_type.id | NO | RESTRICT | NO ACTION | IMMEDIATE | exact historical type retained |
 | graph | relation_rationale.relation_version_id | relation_version.id | NO | RESTRICT | NO ACTION | IMMEDIATE | rationale tied to exact version |
@@ -76,11 +77,7 @@
 | ingest | reconciliation_result.import_job_id | import_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | reconciliation history |
 | ingest | import_report.import_job_id | import_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | immutable report version |
 | learning | learning_step.path_id | learning_path.id | NO | RESTRICT | NO ACTION | IMMEDIATE | ordered path aggregate |
-| learning | sequence_rule.path_id | learning_path.id | NO | RESTRICT | NO ACTION | IMMEDIATE | rule belongs to path |
-| learning | learner_progress.path_id | learning_path.id | NO | RESTRICT | NO ACTION | IMMEDIATE | progress scoped to path |
-| learning | learning_activity_result.path_id | learning_path.id | NO | RESTRICT | NO ACTION | IMMEDIATE | activity history retained |
-| learning | curated_binding.path_id | learning_path.id | NO | RESTRICT | NO ACTION | IMMEDIATE | binding belongs to path |
-| ai | tool_invocation.job_id | ai_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | invocation history retained |
+| ai | ai_tool_invocation.job_id | ai_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | invocation history retained |
 | ai | ai_suggestion.job_id | ai_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | suggestion tied to job |
 | ai | ai_review_outcome.suggestion_id | ai_suggestion.id | NO | RESTRICT | NO ACTION | IMMEDIATE | human decision retained |
 | admin | governance_request (local target refs) | owner registry resolver | n/a | no FK | n/a | n/a | typed reference, owner contract |
@@ -141,9 +138,9 @@ Resolver failure/timeout/unknown kind fails closed for writes. Reconciliation ma
 ### 8.1 FK matrix reconciliation notes
 
 A full table inventory comparison found the matrix's initial row set was not exhaustive and contained stale logical names from an earlier draft. In particular:
-- The physical inventory uses learning_step, learning_progress and learning_progress_event; references to sequence_rule, learning_activity_result and curated_binding in the first matrix draft are not current physical inventory names and must not be treated as tables.
-- The physical inventory uses ai_tool_invocation, not tool_invocation.
-- relation.relation_type_id is a local FK and must be included in the row-level FK matrix.
+- The physical inventory uses learning_step, learning_progress and learning_progress_event. Stale sequence_rule, learning_activity_result and curated_binding rows have been removed; learning_progress and learning_progress_event use typed path references, not local path FKs.
+- The physical inventory uses ai_tool_invocation; the FK row now uses this exact table name.
+- relation.relation_type_id is a local FK and is now included in the row-level FK matrix.
 - The matrix must classify all inventory tables, including tables with no local FK (because their references are external typed refs, roots, or independent registries). A table absent from FK rows is not implicitly forgotten.
 
 ### 8.2 Additional current-inventory FK rows
@@ -173,7 +170,7 @@ The current PHYSICAL_DATA_MODEL inventory is authoritative for candidate table n
 3. root/registry/independent table — no parent FK;
 4. operational table — infrastructure or module-local event policy.
 
-This addendum corrects identified stale names and omissions but does not claim every FK has been exhaustively machine-verified. A further row-by-row reconciliation remains required before audit closure.
+This addendum corrects identified stale names and omissions but does not claim every FK has been exhaustively machine-verified. A further column-by-column reconciliation remains required before audit closure. Current candidate inventory includes 59 explicitly marked FK columns; self-FK columns are represented by composite rows; optional staging_record_id FKs are present. Typed refs are deliberately excluded from local-FK count.
 
 ### 8.4 XOR and target registry decision
 
