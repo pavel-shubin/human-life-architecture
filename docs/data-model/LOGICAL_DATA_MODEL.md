@@ -4,7 +4,7 @@
 **Версия:** 0.1.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — первая логическая модель, требует проверки aggregate boundaries, cardinalities и ссылочной целостности  
-**Основание:** ENTITY_CATALOG.md 1.0.0; DATA_MODEL_AUDIT.md 0.2.0; MODULE_CONTRACTS.md 1.0.0; DOMAIN_MODEL.md 1.0.0; REQUIREMENTS.md 1.0.0; принятые DEC-01..DEC-12.
+**Основание:** ENTITY_CATALOG.md 1.0.0; DATA_MODEL_AUDIT.md 0.2.0; MODULE_CONTRACTS.md 1.0.1; DOMAIN_MODEL.md 1.0.0; REQUIREMENTS.md 1.0.0; принятые DEC-01..DEC-12.
 
 ## 1. Назначение и границы
 
