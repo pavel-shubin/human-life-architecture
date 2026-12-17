@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.0.3  
+**Версия:** 1.0.4  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -122,3 +122,8 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 ## 2026-12-17 — Приёмка логической модели и запуск физического проектирования
 
 Владелец явно принял LOGICAL_DATA_MODEL 0.3.0 («Принимаю. Создавай физическую модель»). LOGICAL_MODEL_ACCEPTANCE обновлён до 0.4.0; LMA-ACC-13 Accepted. Созданы PHYSICAL_DATA_MODEL.md 0.1.0 и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. PostgreSQL остаётся кандидатом, ADR-009 Open. Начальный аудит выявил PM-AUD-001..012. Следующая работа — физический словарь, mapping 101 catalog entries, exact keys/FK/check/delete semantics, typed target registry, ER views, index-query map, row-level FR/NFR traceability. LDM-OPEN-011 privacy/legal gate сохраняется. SQL/DDL/миграции не создавались.
+
+
+## 2026-12-17 — Физический словарь и mapping каталога
+
+Создан `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` 0.1.0 Draft: типовой профиль физических типов, 101/101 mapping каталожных записей, critical field contracts, typed target registry families, delete/update/version policy. В исходном inventory обнаружен пропуск M-10 Import Report; кандидат `ingest.import_report` добавлен в PHYSICAL_DATA_MODEL.md 0.2.0. PHYSICAL_MODEL_AUDIT.md обновлён до 0.2.0: PM-AUD-004 закрыт на уровне mapping; PM-AUD-001/002/003/005 частично адресованы; остальные findings остаются open/deferred. AZH-DM-019 In Progress; DM-020 done at mapping level; DM-021/022 In Progress; DM-023 Open; DM-024 blocked. Следующий шаг — complete FK behavior/deferrability matrix, row-level FR/NFR physical traceability, ER views, index-to-query map и дальнейшая детализация critical constraints. SQL/DDL/миграции не создавать до Passed audit и отдельной приёмки физической модели.
