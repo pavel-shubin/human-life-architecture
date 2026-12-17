@@ -39,14 +39,14 @@
 | PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines field-specific finite allowlists, owner resolvers, snapshot checks and fail-closed rules; final kind sets/contracts/tests remain |
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
-| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need complete aggregate reconciliation and corrective model design | Partially addressed — owner accepted CD-OPEN-001..010; PDM 0.7.0 now adds 12 owner-local transition ledgers and 2 Knowledge Core merge-support tables; dictionary 0.3.0 defines their field contracts; ER registry 0.3.0 and lifecycle reconciliation 0.4.0 add the 14 structures (candidate total 104). Exact full 104-row/field-list/source-to-registry reconciliation and aggregate-specific state-machine/typed-event validation remain pending; privacy treatment remains gated |
+| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need complete aggregate reconciliation and corrective model design | Partially addressed — owner accepted CD-OPEN-001..010; PDM 0.7.0, dictionary 0.3.0 and registry/lifecycle artifacts now materialize 14 corrective structures. Exact 104/104 table ID and field-list reconciliation passes statically; aggregate-specific state-machine/provenance requirements, typed/event contracts, runtime enforcement and privacy/legal gates remain. |
 | PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Addressed at static/documentary reconciliation level — PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact equality of 60 inventory child columns and 60 expanded matrix columns (60 constraint rows: 57 simple + 3 composite; 63 memberships); engine-specific execution/validation remains |
 | PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
 | PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines producer-local outbox and consumer-local inbox atomicity; event contracts and module-specific table placement remain to be enumerated |
 | PM-AUD-010 | Medium | Partitioning, retention and privacy erasure not numerically specified | Deferred privacy/legal + workload gate |
 | PM-AUD-011 | Medium | Content body representation unresolved | Preserve ADR-005 options and round-trip comparison |
-| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — owner approved compact thematic views plus PHYSICAL_ER_REGISTRY.md 0.1.0 (104/104 tables, 60 local-FK rows, 40 typed-reference contracts, 9 matrix crosswalk rows); Mermaid rendering and DB/column-level validation remain unrun |
+| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — owner approved compact thematic views plus PHYSICAL_ER_REGISTRY.md 0.4.0 (104/104 tables, 60 local-FK rows, 40 typed-reference contracts, 9 matrix crosswalk rows); Mermaid rendering and DB/column-level validation remain unrun |
 
 ## 4. Required constraints
 
@@ -143,7 +143,7 @@ Updated:
 Static comparison:
 - 90 candidate tables in physical inventory.
 - 59 columns explicitly marked FK/PK-FK/self-FK in physical inventory; corresponding simple/composite rows are represented in integrity matrix. Nullable staging_record_id references are included.
-- 22/104 tables are explicit nodes in the three ER overview diagrams; 68 are not represented as separate nodes. Therefore PM-AUD-012 remains partially addressed and the diagrams must not be described as exhaustive.
+- 22/104 tables are explicit nodes in the three ER overview diagrams; 82 are not represented as separate nodes. Therefore PM-AUD-012 remains partially addressed and the diagrams must not be described as exhaustive.
 - No Mermaid renderer, DDL, DB, EXPLAIN, concurrency, security or performance tests were run.
 
 Updated dispositions: PM-AUD-001/002/003/005 remain Partially addressed; PM-AUD-006 addressed at static/documentary column-to-matrix reconciliation level; PM-AUD-007 addressed at documentary mapping level; PM-AUD-008 Partially addressed; PM-AUD-009 Partially addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-012 Partially addressed. Overall audit remains Draft / review required; no owner acceptance requested.
@@ -164,10 +164,10 @@ Added three review artifacts:
 - PHYSICAL_EVENT_CONTRACTS.md 0.1.0 — candidate event envelope, producer/consumer inventory and module-local outbox/inbox placement. Exact event schemas and producer/consumer edges remain unapproved; PM-AUD-009 remains Partially Addressed.
 
 Updated review notes:
-- PM-AUD-005: table-level coverage is now 90/90, but provenance envelopes, lifecycle transition ledgers, immutable version scopes and merge consumer reconciliation remain incomplete in the authoritative physical model/dictionary. Privacy/legal retention stays deferred.
+- PM-AUD-005: table-level coverage is now 104/104, but provenance envelopes, lifecycle transition ledgers, immutable version scopes and merge consumer reconciliation remain incomplete in the authoritative physical model/dictionary. Privacy/legal retention stays deferred.
 - PM-AUD-002: finite per-field candidate sets are now explicit; TR-OPEN-001..008, exact permissions/visibility rules and contract tests remain.
 - PM-AUD-009: candidate event producers/consumers are enumerated; exact command-to-event mapping, payload schemas, sync/async edge decisions, audit durability and retry/replay policy remain open.
-- PM-AUD-012: existing evidence remains 22/90 table nodes in three overview diagrams; no complete machine-readable relationship inventory or renderer validation has yet been established.
+- PM-AUD-012: existing evidence remains 22/104 table nodes in three overview diagrams; no complete machine-readable relationship inventory or renderer validation has yet been established.
 
 No changes to ADR-009, ADR-005 or LDM-OPEN-011. No SQL/DDL/migrations, database, Mermaid renderer, event transport, contract tests or runtime tests were run. Overall verdict remains **NOT PASSED**. No physical-model acceptance package is issued and no owner approval is requested.
 
