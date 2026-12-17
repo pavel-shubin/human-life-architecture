@@ -1,9 +1,9 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.6.0  
+**Версия:** 0.7.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — fourth-cycle static review; NOT PASSED; owner acceptance not requested  
+**Статус:** Draft — fifth-cycle static review; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.1.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
@@ -40,13 +40,13 @@
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
 | PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need row-level reconciliation | Partially addressed — PHYSICAL_DATA_DICTIONARY.md 0.1.0 maps 101 entries; PHYSICAL_TRACEABILITY.md 0.1.0 maps FR/NFR; aggregate-level lifecycle/provenance reconciliation and privacy treatment remain |
-| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 reconciled against all 59 FK-marked inventory columns (including composite self-FKs); engine-specific execution/validation remains |
+| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 has 60 unique local-FK relationship rows; column/member reconciliation against historical 59 FK-marked columns remains unresolved; engine-specific execution/validation remains |
 | PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
 | PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines producer-local outbox and consumer-local inbox atomicity; event contracts and module-specific table placement remain to be enumerated |
 | PM-AUD-010 | Medium | Partitioning, retention and privacy erasure not numerically specified | Deferred privacy/legal + workload gate |
 | PM-AUD-011 | Medium | Content body representation unresolved | Preserve ADR-005 options and round-trip comparison |
-| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 plus PHYSICAL_ER_COVERAGE.md 0.1.0: only 22/90 tables represented as nodes; 68 omitted from overview views; renderer and complete relationship validation not run |
+| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — owner approved compact thematic views plus PHYSICAL_ER_REGISTRY.md 0.1.0 (90/90 tables, 60 local-FK rows, 40 typed-reference contracts, 9 matrix crosswalk rows); Mermaid rendering and DB/column-level validation remain unrun |
 
 ## 4. Required constraints
 
@@ -179,3 +179,21 @@ PHYSICAL_INTEGRITY_MATRIX.md обновлён до 0.4.0. Повторная с�
 Обнаружено расхождение с ранее заявленными 59 FK-marked columns в PHYSICAL_DATA_MODEL.md. Счётчики относятся к разным единицам (relationship rows, columns, composite FK members), но их точное соответствие ещё не доказано. PM-AUD-006 остаётся Partially Addressed; требуется column-level reconciliation между physical inventory, integrity matrix и composite FK definitions. Предыдущее утверждение о полном соответствии всех 59 колонок не считать окончательно подтверждённым до этой проверки.
 
 Никаких FK/DDL/database tests не выполнялось. ADR-009 Open. Overall audit remains **NOT PASSED**; owner acceptance не запрашивается.
+
+
+## 12. Fifth-cycle ER registry review — 2026-12-17
+
+Owner decision recorded: retain three compact thematic ER views and maintain an exhaustive static registry instead of expanding overview diagrams into a single unreadable diagram.
+
+New/updated artifacts:
+- PHYSICAL_ER_REGISTRY.md 0.1.0 — 90/90 candidate tables; 60 unique local-FK relationship rows; 40 field-specific typed-reference contracts; 9 typed/no-direct-FK matrix crosswalk rows.
+- PHYSICAL_ER_COVERAGE.md 0.2.0 — records the owner decision and distinguishes overview node coverage (22/90) from full static registry coverage (90/90).
+- PHYSICAL_ER_VIEWS.md 0.2.0 — links overview diagrams to the exhaustive registry.
+
+Static checks on the generated registry:
+- 90 unique schema.table IDs, no duplicate IDs.
+- 60 local-FK relationship rows, no duplicate row IDs.
+- 40 typed-reference contract rows, no duplicate row IDs.
+- Table classification totals: 41 local-FK-bearing, 17 typed-ref-only, 9 both, 23 root/registry/projection/independent (sum 90).
+
+PM-AUD-012 is Partially Addressed at documentary inventory level, not Passed: Mermaid renderer validation, owner contract review and database-level validation remain open. PM-AUD-006 remains Partially Addressed because 60 relationship rows have not yet been reconciled column-by-column against the historical 59 FK-marked column count. PM-AUD-002 remains Partially Addressed pending TR-OPEN-001..008. Overall verdict remains **NOT PASSED**. No SQL/DDL/migrations or runtime tests.
