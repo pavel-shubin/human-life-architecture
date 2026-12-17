@@ -312,3 +312,14 @@ GitLab create-file API вернул успешные ответы для трё�
 - PHYSICAL_MODEL_AUDIT.md 0.8.0: PM-AUD-006 addressed at static/documentary level; overall NOT PASSED. PHYSICAL_MODEL_REVIEW_REPORT.md 0.3.0.
 - Все изменённые документы прочитаны обратно из GitLab main. Никакие SQL/DDL/migrations, DB tests, concurrency tests или Mermaid rendering не выполнялись.
 - Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred.
+
+
+## 2026-12-17 — Седьмой цикл: построчная provenance/lifecycle сверка
+
+- Прочитаны HANDOFF.md, PROJECT_STATE.md и относящиеся физические/логические спецификации, module contracts, requirements, workflows, typed-reference registry и event contracts.
+- PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md обновлён с 0.1.0 до 0.2.0: table-level disposition для 90/90 PHYSICAL_ER_REGISTRY rows (87 domain + 3 ops-owned).
+- Все 90 строк получили aggregate role и provenance/lifecycle/versioning/alias-merge disposition; conditional module-local outbox/inbox patterns рассмотрены отдельно.
+- LPR-001..008 сохранены. Row coverage завершена, но corrective gaps остаются: operation/provenance envelope, transition histories, version snapshots, alias resolver history, merge consumer commands.
+- PM-AUD-005 остаётся Partially Addressed; PHYSICAL_MODEL_AUDIT.md 0.9.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0; overall NOT PASSED.
+- Документ записан и прочитан обратно из GitLab main. DB/DDL/runtime tests не выполнялись; SQL/DDL/migrations не создавались.
+- Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; owner acceptance не запрашивалась.
