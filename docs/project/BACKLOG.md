@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.7  
+**Версия:** 1.0.8  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -203,3 +203,11 @@
 - Physical inventory correction: `science.evidence_assessment.component_id` explicitly marked nullable composite FK; previous `component_ref` naming was inconsistent with dictionary/matrix.
 - PM-AUD-006 addressed at static/documentary level. DB-engine syntax, FK action/deferrability execution, DDL compile and runtime tests remain deferred until ADR-009 and implementation.
 - PM-AUD-006 does not make overall audit Passed. Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+
+
+## Седьмой цикл — lifecycle/provenance row coverage, 2026-12-17
+
+- AZH-DM-025: Table-level provenance/lifecycle/versioning/alias-merge reconciliation coverage complete for 90/90 PHYSICAL_ER_REGISTRY entries; artifact PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0.
+- This does not close PM-AUD-005. Remaining corrective design: shared owner-local operation/history envelope; complete state-transition ledgers; immutable version/snapshot scope; canonical alias/external identifier/public route resolver history; idempotent merge reconciliation commands per consumer.
+- PM-AUD-005 remains Partially Addressed; PHYSICAL_MODEL_AUDIT.md 0.9.0 and review report 0.4.0 remain NOT PASSED.
+- ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; no SQL/DDL/migrations.
