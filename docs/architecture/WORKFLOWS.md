@@ -204,3 +204,14 @@ sequenceDiagram
 ## 6. Проекции и согласованность
 
 Каноническая запись фиксируется owning module. Public read model, HTML rendering, graph projection и search index являются перестраиваемыми. Проекции содержат source revision/version и timestamp; отставание наблюдаемо. Ошибка проекции не отменяет каноническую транзакцию, но должна быть видима и повторяема. Public Experience использует только опубликованные проекции.
+
+
+## 1.5 Appeal, conflict of interest and reviewer confidentiality
+
+- Rejected submissions may have one appeal route where policy permits. Appeal is a separate record with appellant, grounds, timestamp and evidence; it is reviewed by a person not responsible for the original decision where practicable.
+- Appeal outcomes are Uphold, Reopen Review or Remand. An appeal does not itself publish content.
+- Conflict-of-interest declarations are required from assigned reviewers and decision-makers before access/decision. A declared conflict blocks assignment or requires an explicitly audited exception by an authorized editor.
+- Reviewer identity and confidential comments are visible only to roles allowed by the configured review model. Public Experience never exposes them.
+- Review model (single-blind/double-blind/open) remains a policy parameter to be chosen before Editorial Workflow implementation; this document does not silently select one.
+- Publication snapshot records exact content revision, linked scientific records/relations versions, editorial decision, publication timestamp and visibility policy. A later correction creates a new snapshot; it does not rewrite the historical publication.
+- Retraction preserves a public notice and historical traceability subject to legal/privacy constraints. Emergency unpublish may immediately suppress public projection, but requires reason, actor, timestamp and subsequent editorial review.
