@@ -412,25 +412,28 @@ No distributed transaction or direct cross-module database write is assumed. Par
 - Media assets are deleted only when no retained revision/citation/reference requires them and rights/policy permit.
 - Audit events remain append-only at application level; access and retention are separately governed.
 
-## 11. Open decisions for next logical review
+## 11. Disposition открытых вопросов логической модели
 
-| ID | Question | Proposed handling |
-|---|---|---|
-| LDM-OPEN-001 | Can one K-04 have both Claim and Hypothesis profiles? | Validate semantics; do not assume mutual exclusion from class model. |
-| LDM-OPEN-002 | Can one K-08 have multiple Argument/Evidence profiles? | Determine cardinality and whether subtype discriminator is required. |
-| LDM-OPEN-003 | Argument premise/conclusion and Evidence-to-Claim associations | Define explicit association records and n:m constraints after scientific domain review. |
-| LDM-OPEN-004 | Can a Citation target multiple sources or citing objects? | Baseline is one source + one citing target; test against bibliographic requirements. |
-| LDM-OPEN-005 | Temporal validity / bitemporal model for claims and relations | Define based on historical and scientific use cases. |
-| LDM-OPEN-006 | Content hierarchy: Knowledge Entity vs Content structural node | Keep separate; define canonical mapping and allowed hierarchy node types. |
-| LDM-OPEN-007 | Submission target polymorphism and exact snapshot model | Define target contract for content revision and non-content entities. |
-| LDM-OPEN-008 | User identity uniqueness, membership and organization scope | ADR-010 / product confirmation; membership remains optional. |
-| LDM-OPEN-009 | Progress history vs current-state record | Choose event history vs current state after learning workflow review. |
-| LDM-OPEN-010 | Citation, route, username and grant uniqueness scopes | Resolve in identity/content/search policy review. |
-| LDM-OPEN-011 | Exact audit/provenance retention and privacy erasure | Resolve with privacy/legal policy on assigned stage. |
-| LDM-OPEN-012 | Aggregate boundary for Media Asset and localization | Validate round-trip/editor workflow and asset reuse. |
-| LDM-OPEN-013 | Whether evidence is a single observation or composite evidence package | Define domain semantics before physical schema. |
+Ниже приведён актуальный статус после аудита. Нормативные уточнения раздела 14 имеют приоритет над исходными формулировками этого документа версии 0.1.0.
+
+| ID | Вопрос | Disposition | Статус |
+|---|---|---|---|
+| LDM-OPEN-001 | Claim и Hypothesis на одном K-04 | Рекомендуется один primary subtype (Claim XOR Hypothesis); версия профиля сохраняет историю классификации. | Требуется подтверждение владельца |
+| LDM-OPEN-002 | Несколько Argument/Evidence profiles на K-08 | Один primary subtype (Argument XOR Evidence); независимые научные записи без graph node допустимы. | Resolved baseline |
+| LDM-OPEN-003 | Premise/Conclusion и Evidence–Claim | Ordered Argument Components; Evidence–Claim Association с supports/challenges/qualifies, rationale и provenance. | Требуется подтверждение владельца |
+| LDM-OPEN-004 | Несколько источников/цитируемых объектов в Citation | Одна Citation = один K-07 Source + один citing target; множественность представляется несколькими Citation. | Resolved |
+| LDM-OPEN-005 | Bitemporal model | Recorded/transaction time сохраняется; valid time optional для Claim/Relation; глобальная bitemporal модель не вводится. | Resolved baseline; granularity later |
+| LDM-OPEN-006 | Иерархия контента и Knowledge Entity | Раздельные модели; structural node → один Content Item; Knowledge Entity mapping только explicit binding. | Resolved |
+| LDM-OPEN-007 | Полиморфная цель Submission и snapshot | Один typed target и один immutable snapshot token; разрешены только target kinds с owner snapshot contract. | Resolved logical contract |
+| LDM-OPEN-008 | User identity и Membership | ExternalIdentity unique по issuer+subject; email не identity; Membership optional; username optional/scoped. | Resolved baseline; ADR-010 details later |
+| LDM-OPEN-009 | История Progress | Current state unique по user/path/step плюс append-only Progress Events. | Resolved |
+| LDM-OPEN-010 | Citation/route/username/grant uniqueness | Citation не globally unique; route unique site+locale+path; username scoped if enabled; equivalent active grants deduplicated. | Resolved baseline; exact deployment scope later |
+| LDM-OPEN-011 | Retention и privacy erasure | Retention class/policy ref; сроки, legal basis и erasure exceptions требуют privacy/legal policy. | Deferred with mandatory gate |
+| LDM-OPEN-012 | Media Asset и Localization | Reusable Media Asset aggregate в Content Management; locale-specific revision lineage под Content Item. | Resolved |
+| LDM-OPEN-013 | Atomic или composite Evidence | Рекомендуется одна assessable unit; composite Evidence содержит ordered components; assessment scope явный. | Требуется подтверждение владельца |
 
 ## 12. Validation checklist
+
 
 - [ ] All 25 FR have logical entity/process mapping.
 - [ ] All 20 NFR have model or cross-cutting enforcement mapping.
@@ -448,12 +451,11 @@ No distributed transaction or direct cross-module database write is assumed. Par
 
 ## 13. Next steps
 
-1. Review this logical model against the 12 module contracts and 25 FR/20 NFR.
-2. Resolve or explicitly disposition LDM-OPEN-001..013.
-3. Add ER diagrams and data dictionary for each aggregate and relationship.
-4. Conduct logical model audit for normalization, cardinality, identity, privacy and cross-module integrity.
-5. Only after logical review, prepare the PostgreSQL physical model candidate and migration/test design.
-6. Do not create SQL DDL or production migrations in this document revision.
+1. Получить подтверждение владельца по LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013.
+2. Внести подтверждённые решения в модель и словарь; повторить consistency/read-back.
+3. Закрыть логический audit и получить явную приёмку владельца.
+4. Только после приёмки подготовить физическую модель-кандидат и migration/test design.
+5. Не создавать SQL DDL и production migrations до соответствующего gate.
 
 
 ## 14. Нормативные уточнения после аудита 0.2.0
