@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.10  
+**Версия:** 1.0.11  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -221,9 +221,22 @@
 - [x] Создать интегрированный Draft `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 по envelope, owner-local history, Knowledge Core merge, cross-module references, domain versioning и event contracts.
 - [x] Связать corrective proposal с PDM, physical dictionary, lifecycle reconciliation, typed-reference registry и event contracts.
 - [x] Обновить audit/review reports; сохранить PM-AUD-005 Partially Addressed и overall NOT PASSED.
-- [ ] Получить owner review CD-OPEN-001..010; зафиксировать каждое принятое/изменённое решение.
-- [ ] Внести принятые owner-local transition/provenance/merge поля и структуры в authoritative PHYSICAL_DATA_MODEL и PHYSICAL_DATA_DICTIONARY.
-- [ ] Синхронизировать PHYSICAL_ER_REGISTRY, ER coverage, lifecycle matrix и catalog mapping после изменений inventory.
+- [x] Получить owner approval CD-OPEN-001..010; все десять принципов Accepted 2026-12-17.
+- [x] Материализовать 12 owner-local state_transition ledgers и 2 Knowledge Core merge structures в PDM 0.7.0 и dictionary 0.3.0.
+- [x] Добавить 14 corrective structures в ER registry 0.3.0, lifecycle reconciliation 0.4.0 и обновить ER coverage до 104 таблиц; точная полная сверка ещё ожидается.
 - [ ] Уточнить per-field merge policies и permissions/publishability/citeability allowlists; закрыть соответствующие TR-OPEN items.
 - [ ] Уточнить event payload schemas, producer/consumer edges, audit integration and recovery; закрыть соответствующие EVT-OPEN items.
 - [ ] Повторить PM-AUD-005 и полный physical audit; acceptance/DDL остаются заблокированы до Passed + explicit owner acceptance.
+
+## Owner approval and corrective inventory checkpoint — 2026-12-17
+
+- [x] CD-OPEN-001..010 Accepted by owner; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0.
+- [x] 12 module-local state_transition ledgers + knowledge.entity_resolution + knowledge.merge_consumer_status added to PDM 0.7.0.
+- [x] Dictionary 0.3.0 documents common transition fields, merge tables and version/snapshot/provenance overlays.
+- [x] ER registry 0.3.0 and lifecycle reconciliation 0.4.0 updated with 14 additional structures; expected total 104 candidate tables.
+- [x] ER coverage 0.4.0 updated to 22/104 overview nodes; compact-view choice retained.
+- [x] Typed-reference and event contract documents updated to apply accepted principles; TR-OPEN-001..008 and EVT-OPEN-001..008 remain open.
+- [ ] Run exact 104 schema.table ID and field-list equality checks across PDM, ER registry and lifecycle reconciliation; reconcile any discrepancies.
+- [ ] Complete per-aggregate state machine/transition permissions and provenance required/optional matrix.
+- [ ] Close typed-reference allowlists and event payload/producer-consumer contracts; repeat PM-AUD-005 and full physical audit.
+- [ ] Physical model owner acceptance and DDL remain blocked until audit Passed and separate explicit acceptance.
