@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.1.0  
+**Версия:** 1.1.1  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -38,19 +38,20 @@
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
 - `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
-- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.4.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.5.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
 - `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.1.0 Draft; 101/101 catalog mappings.
-- `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.4.0 Draft; seven duplicate rows removed; 69 unique relationship/reference rows, column-count reconciliation still open.
+- `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns; seven duplicate rows removed; 69 unique relationship/reference rows, column-count reconciliation still open.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
-- `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.2.0 Draft; three compact overview diagrams, owner-approved approach.
-- `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.2.0 Draft; 22/90 intentional overview nodes; full registry coverage 90/90.
+- `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.3.0 Draft; three compact overview diagrams, owner-approved approach.
+- `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.3.0 Draft; 22/90 intentional overview nodes; full registry coverage 90/90.
 - `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.1.0 Draft; first pass across 12 modules, not yet aggregate-row complete.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.1.0 Draft; candidate allowlists, TR-OPEN-001..008.
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.1.0 Draft; candidate event inventory, EVT-OPEN-001..008.
-- `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.1.0 Draft; 90 tables, 60 local-FK rows, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.7.0 Draft, **NOT PASSED**; owner acceptance not requested.
-- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.2.0, NOT PASSED.
+- `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.2.0 Draft; 90 tables, 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.8.0 Draft, **NOT PASSED**; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.3.0, NOT PASSED.
+- `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.0; 60/60 distinct child columns reconciled, 0 missing/extra.
 
 ## Архитектурные документы
 
@@ -186,3 +187,14 @@ PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 was deduplicated after a machine scan found s
 - Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred. No SQL/DDL/migrations.
 
 Next: reconcile FK relationship rows to physical FK columns and composite members; complete aggregate/table-level provenance/lifecycle/merge/version reconciliation; resolve typed-reference and event contract open items; obtain/execute Mermaid validation; repeat PM-AUD-001..012 audit. No DDL before Passed audit and explicit owner acceptance.
+
+
+## 2026-12-17 — Шестой цикл: FK column-level reconciliation
+
+- PHYSICAL_DATA_MODEL.md 0.5.0: evidence_assessment component field standardized as nullable `component_id composite FK`, consistent with dictionary and matrix.
+- PHYSICAL_INTEGRITY_MATRIX.md 0.5.0: 60 local FK constraint rows (57 simple + 3 composite), 63 column memberships, 60 distinct child columns.
+- PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0: static crosswalk; model/matrix sets match exactly, 0 missing, 0 extra, 0 duplicate declarations.
+- Special cases included: 3 PK/FK, 2 self-FK columns, 3 nullable/conditional local FK columns, shared composite-member columns.
+- PM-AUD-006 addressed at static/documentary reconciliation level; engine-specific FK semantics, DDL compilation and DB/runtime tests remain open.
+- PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0; PHYSICAL_MODEL_AUDIT.md 0.8.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.3.0.
+- Overall audit remains NOT PASSED; Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
