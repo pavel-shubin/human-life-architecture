@@ -93,6 +93,7 @@
 1. `docs/architecture/ARCHITECTURE_SPECIFICATION.md` — границы, акторы, модульный монолит, предлагаемые доменные модули, граф, редакционный контур, импорт, поиск, AI guardrails, security, UX, deployment, data flows, Mermaid-диаграммы, риски и критерии приёмки.
 2. `docs/architecture/REQUIREMENTS.md` — FR/NFR каталог с ID и критериями проверки.
 3. `docs/architecture/ADR/README.md` — реестр ADR-001..015; Accepted / Proposed / Open разграничены.
+4. `docs/architecture/TRACEABILITY.md` — матрица FR/NFR → модули, AZH-DEF/AZH-SCOPE → этапы, риски и открытые решения.
 
 Сохранять утверждённые девять типов узлов и восемь групп отношений; не вводить отдельную graph DB; отношения хранятся в единой модели PostgreSQL; графовые режимы — проекции; ИИ не публикует автономно. Технологический стек остаётся кандидатом, не окончательным решением.
 
