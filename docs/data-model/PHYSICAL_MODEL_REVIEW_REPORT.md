@@ -34,14 +34,14 @@
 | PM-AUD-002 | High | Partially addressed | Final per-field target-kind allowlists reconciled with FRs, MODULE_CONTRACTS, workflows and IAM permissions; contract test matrix |
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
-| PM-AUD-005 | High | Partially addressed | PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.5.0 retains 104 candidate tables; 14 corrective structures added, exact full reconciliation pending; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 proposes the integrated envelope, owner-local transition ledgers, merge protocol, typed-reference impact and version contracts. Source physical inventory/dictionary mapping and owner approval remain incomplete; retention/erasure remains privacy/legal gate |
+| PM-AUD-005 | High | Partially addressed | PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 records CD-OPEN-001..010 Accepted; PDM 0.7.0 and dictionary 0.3.0 materialize 14 corrective structures; registry 0.4.0 and lifecycle matrix 0.5.0 statically reconcile 104/104 IDs and field lists. Aggregate-specific state machines, provenance applicability, typed/event contracts and privacy/retention gates remain. |
 | PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
 | PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
 | PM-AUD-009 | Medium | Partially addressed | Enumerate real event contracts and exact producer/consumer modules; specify retries, replay, poison-message handling and event schema evolution |
 | PM-AUD-010 | Medium | Deferred gate | Privacy/legal policy and workload baseline before retention, erasure, partitioning and TTL decisions |
 | PM-AUD-011 | Medium | Open | Complete ADR-005 content format comparison and round-trip/editor/migration evidence |
-| PM-AUD-012 | Medium | Partially addressed | Decide whether to expand ER views to 90/90 or accept compact views plus authoritative inventory; run Mermaid renderer and validate all edges/cardinalities |
+| PM-AUD-012 | Medium | Partially addressed | Compact views remain 22/104 by approved approach; run Mermaid renderer and validate all edges/cardinalities |
 
 ## 4. Blocking findings
 
@@ -49,7 +49,7 @@ The model cannot pass while high-severity findings PM-AUD-001, PM-AUD-002, PM-AU
 
 ## 5. Owner decisions required (only if design work cannot resolve)
 
-No new owner decision is requested in this report. In particular, the 22/90 diagram coverage is reported as a gap, not converted into an assumed preference for compact diagrams. If the team cannot produce complete ER views without obscuring readability, present the explicit alternative (full ER set vs compact domain views plus canonical machine-readable inventory) for owner decision.
+No new owner decision is requested in this report. In particular, the 22/104 diagram coverage is reported as a gap, not converted into an assumed preference for compact diagrams. If the team cannot produce complete ER views without obscuring readability, present the explicit alternative (full ER set vs compact domain views plus canonical machine-readable inventory) for owner decision.
 
 ## 6. Acceptance and implementation gate
 
@@ -75,14 +75,14 @@ No SQL compilation, database installation, migration, Mermaid rendering, EXPLAIN
 The owner approved compact thematic ER views plus an exhaustive static table/relationship registry. `PHYSICAL_ER_REGISTRY.md` 0.1.0 was created and read back from GitLab main.
 
 Verified registry counts:
-- 90 unique candidate schema.table entries (90/90 physical inventory coverage);
+- 104 unique candidate schema.table entries (104/104 physical inventory coverage);
 - 60 unique local-FK candidate relationship rows;
 - 40 field-specific typed-reference contracts;
 - 9 typed/no-direct-FK rows retained as a separate integrity-matrix crosswalk;
 - no duplicate table IDs or relationship row IDs;
 - table classes total 90: 41 local-FK-bearing, 17 typed-ref-only, 9 both, 23 root/registry/projection/independent.
 
-The three overview diagrams still show 22/90 nodes by design. This is not a claim that 68 tables are absent from the model: they are enumerated in the exhaustive registry. Mermaid rendering, database catalog comparison, SQL compilation and FK-column/member reconciliation were not performed. In particular, 60 relationship rows are not directly comparable to the historical 59 FK-marked columns until composite FK members and PK/FK semantics are expanded.
+The three overview diagrams still show 22/104 nodes by design. This is not a claim that 82 tables are absent from the model: they are enumerated in the exhaustive registry. Mermaid rendering, database catalog comparison, SQL compilation and FK-column/member reconciliation were not performed. In particular, 60 relationship rows are not directly comparable to the historical 59 FK-marked columns until composite FK members and PK/FK semantics are expanded.
 
 PM-AUD-012 is Partially Addressed at documentary level. PM-AUD-006 remains Partially Addressed. Overall verdict remains **NOT PASSED**; no owner acceptance package is issued.
 
