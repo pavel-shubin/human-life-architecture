@@ -1,7 +1,7 @@
 # AZH — аудит логической модели данных
 
 **Документ:** AZH-LOGICAL-MODEL-AUDIT  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Conditional Pass — corrective updates внесены в LOGICAL_DATA_MODEL.md 0.2.0; три предметных решения ожидают подтверждения владельца.  
 **Объект:** `docs/data-model/LOGICAL_DATA_MODEL.md` 0.1.0, `ENTITY_CATALOG.md` 1.0.0, `DATA_MODEL_AUDIT.md` 0.2.0, `MODULE_CONTRACTS.md` 1.0.1, `REQUIREMENTS.md` 1.0.0, `TRACEABILITY.md` 1.0.0.
@@ -209,3 +209,50 @@ Read-back логической модели 0.2.0 подтверждает на�
 **Ограничение:** Mermaid views проверены на согласованность с текстом статически; фактический рендерер Mermaid в этой проверке не запускался. Это не runtime/DB validation.
 
 **Итог:** Conditional Pass до подтверждения LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013. После подтверждения — обновить модель/словарь, повторить read-back и закрыть пакет на Ready for owner acceptance.
+
+
+## 9. Повторный аудит после подтверждения владельца — 2026-12-17
+
+**Проверяемые версии:** LOGICAL_DATA_MODEL 0.3.0; DATA_DICTIONARY 0.2.0; ENTITY_CATALOG 1.0.0; MODULE_CONTRACTS 1.0.1; REQUIREMENTS 1.0.0; TRACEABILITY 1.0.0.
+
+### 9.1 Owner decisions
+
+- LDM-OPEN-001 — Resolved: K-04 имеет один primary subtype Claim XOR Hypothesis; смена subtype версионируется без смены canonical ID.
+- LDM-OPEN-003 — Resolved: Argument Components с ролями Premise/Conclusion, минимум по одному каждого для complete Argument; Evidence–Claim Association с единственным Evidence, единственным K-04 profile и influence kind supports/challenges/qualifies.
+- LDM-OPEN-013 — Resolved: одна Evidence Record — одна assessable unit; составные части моделируются упорядоченными Evidence Components с provenance; assessment scope явный.
+- LDM-OPEN-011 остаётся Deferred с обязательным privacy/legal gate. Это не блокирует логическую модель как концептуальный baseline, но блокирует физическое проектирование retention/erasure для персональных данных и production policy.
+
+### 9.2 Повторные проверки
+
+| Проверка | Результат |
+|---|---|
+| 12 module ownership boundaries | 12/12 согласованы с MODULE_CONTRACTS 1.0.1 |
+| Functional requirements | 25/25 имеют логическое или process/cross-cutting mapping |
+| Non-functional requirements | 20/20 отражены в модели или сквозных механизмах |
+| Graph node types | 9/9 сохранены; новые верхнеуровневые типы не добавлены |
+| Relation groups | 8/8 сохранены; Evidence–Claim Association не подменяет taxonomy Graph & Relations |
+| K-04 profile cardinality | XOR, максимум один subtype |
+| K-08 profile cardinality | Argument XOR Evidence baseline |
+| Argument components | 1..N; unique ordinal; complete requires >=1 Premise and >=1 Conclusion |
+| Evidence components | 0..N; unique ordinal; independent provenance |
+| Evidence assessments | 0..N; scope whole Evidence или один принадлежащий ему component |
+| Evidence–Claim association | exactly 1 Evidence + exactly 1 K-04 profile; 0..N per endpoint |
+| Citation | exactly 1 K-07 source + exactly 1 citing target; 0..N locators |
+| Cross-module ownership | Без прямого доступа к чужим данным/таблицам |
+| Versions/provenance/audit | Границы и обязательные ссылки определены логически |
+| Privacy/retention | Deferred policy gate явно сохранён |
+| Physical schema / SQL / DDL / migrations | Не создавались |
+
+### 9.3 Проверка диаграмм и ограничений
+
+- Три Mermaid ER views и текстовые инварианты сопоставлены статически.
+- XOR и conditional completeness нельзя полностью выразить стандартной ER cardinality notation; они заданы нормативными ограничениями раздела 17 модели и словаря.
+- Evidence–Claim Association показана как отдельная ассоциативная сущность Scientific Apparatus, не как новый graph relation group.
+- Mermaid renderer в этой сессии не запускался; фактический визуальный рендер не заявляется.
+- Проверка документарная: runtime, DB constraint execution, concurrency, security penetration и WCAG certification не выполнялись.
+
+### 9.4 Findings disposition
+
+LMA-001..015: все замечания имеют corrective disposition в модели/словаре/аудите; LMA-014 privacy/legal policy остаётся Deferred с явным gate, а не считается закрытым решением по срокам хранения. Три owner-dependent findings сняты после подтверждения владельца. Остаточных противоречий, блокирующих logical baseline, по выполненной статической проверке не выявлено.
+
+**Итог аудита: PASSED — логическая модель готова к явной приёмке владельцем.** Физическая модель, SQL/DDL, индексы и миграции не создавались.
