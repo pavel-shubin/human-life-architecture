@@ -3,7 +3,7 @@
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
 **Версия:** 0.5.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — static table-level reconciliation; corrective design and owner review remain  
+**Статус:** Draft — 104-row static reconciliation complete; per-aggregate semantics and full audit remain  
 **Источники:** PHYSICAL_ER_REGISTRY.md 0.4.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0.
 
 ## 1. Результат и границы
@@ -223,7 +223,7 @@
 
 ## 8. Disposition PM-AUD-005
 
-**Coverage:** 90/90 registry rows have a table-level disposition. This closes the row-coverage gap in the reconciliation artifact, not the underlying model gaps.
+**Coverage:** 104/104 registry rows have a table-level disposition. This closes the row-coverage gap in the reconciliation artifact, not the underlying model gaps.
 
 **PM-AUD-005 remains Partially Addressed.** Provenance, lifecycle transition, version snapshot and merge resolver gaps remain in the authoritative physical model/dictionary. This finding must not be closed merely because every registry row has a disposition.
 
@@ -261,7 +261,7 @@ Created `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 as a unified Draft proposal addres
 - Knowledge, content, science, editorial and AI version axes/snapshot contracts are distinguished; event schema version is not aggregate version.
 - Event contract is aligned with owner-local transition/provenance append and module-local outbox/inbox; delivery remains at-least-once.
 
-This is design-level progress only. PHYSICAL_DATA_MODEL and PHYSICAL_DATA_DICTIONARY now reference the proposal, but the authoritative inventory does not yet contain the complete accepted field/table mapping. 90/90 registry row coverage from 0.2.1 remains a table-level reconciliation result, not proof that new structures/fields exist. LPR-001..008 remain open pending owner review and source-model amendment. PM-AUD-005 remains Partially Addressed; overall audit NOT PASSED.
+This is design-level progress only. PHYSICAL_DATA_MODEL and PHYSICAL_DATA_DICTIONARY now reference the proposal, but the authoritative inventory does not yet contain the complete accepted field/table mapping. 90/90 registry row coverage from 0.2.1 remains a table-level reconciliation result, not proof that new structures/fields exist. LPR-001..008 remain partially open pending per-aggregate semantics, typed/event contract closure and policy gates. PM-AUD-005 remains Partially Addressed; overall audit NOT PASSED.
 
 ## 10. Corrective structures row-level disposition — 2026-12-17
 
