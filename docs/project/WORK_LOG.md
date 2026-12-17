@@ -167,3 +167,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - Явно разделены канонические сущности, доменные записи, value objects, справочники и производные/операционные записи.
 - Не подтверждённые продуктовые области вынесены в отдельный список; каталог не превращён в преждевременную схему таблиц.
 - Обновлены PROJECT_STATE.md и HANDOFF.md. Следующий шаг — трассировка каталога на требования и контракты, разрешение semantic/ownership ambiguities и подготовка логической модели.
+
+
+## 2026-12-17 — Сверка каталога сущностей с требованиями и контрактами
+
+- Перечитаны актуальные `REQUIREMENTS.md`, `TRACEABILITY.md`, `MODULE_CONTRACTS.md`, `ENTITY_CATALOG.md` и проектные handoff/state документы из GitLab `main`.
+- Проверены все 25 FR и 20 NFR, ownership 12 модулей.
+- FR coverage: 17 Covered, 8 Partial; NFR coverage: 7 Covered, 6 Partial, 7 Cross-cutting (не требуют отдельной доменной сущности).
+- Создан `docs/data-model/DATA_MODEL_AUDIT.md` 0.1.0 Draft; read-back выполнен, размер 18,406 символов, контрольные маркеры FR/NFR и DM-AUD-001..008 подтверждены.
+- Findings: классификация K/D/V/R/P не назначена построчно; G-05 ownership расходится с module contract; P-08/O-03 дублируют audit event; Source identity K-07/S-06 неоднозначна; Claim/Argument/Evidence canonical identity и scientific profiles недостаточно связаны; provenance/lifecycle и справочники нуждаются в ownership boundary; visibility/routes/operational records требуют уточнения.
+- Базовая ER-модель пока не создаётся: сначала требуется исправить каталог и повторить аудит. SQL, migrations и production implementation не создавались.
