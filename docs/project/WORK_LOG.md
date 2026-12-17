@@ -216,3 +216,8 @@ GitLab create-file API вернул успешные ответы для трё�
 - ER views проверены статически; Mermaid renderer не запускался. Не выполнялись runtime/DB/security/WCAG tests.
 - SQL/DDL/индексы/физическая схема/миграции не создавались.
 - Следующий gate: отдельная явная приёмка логической модели владельцем.
+
+
+## 2026-12-17 — Логическая модель принята; создан физический кандидат
+
+Владелец явно принял логическую модель 0.3.0. Обновлён LOGICAL_MODEL_ACCEPTANCE.md 0.4.0 (LMA-ACC-13 Accepted). Созданы PHYSICAL_DATA_MODEL.md 0.1.0 и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. PostgreSQL используется только как кандидат; ADR-009 остаётся Open. Начальные PM-AUD-001..012 описывают XOR enforcement, typed refs, composite ownership/root uniqueness, mapping 101 catalog records, provenance/lifecycle traceability, FK actions, FR/NFR mapping, index workload evidence, outbox/inbox, privacy/retention, content format, ER verification. Следующие задачи AZH-DM-019..024 внесены в backlog. SQL/DDL/миграции не создавались; privacy/legal gate сохранён.
