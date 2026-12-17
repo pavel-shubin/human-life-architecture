@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.1.3  
+**Версия:** 1.1.4  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -213,3 +213,14 @@ Next: reconcile FK relationship rows to physical FK columns and composite member
 ## 2026-12-17 — Дополнительная проверка source-to-registry
 
 PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 фиксирует строгую сверку: 87/87 domain table IDs и field lists совпадают между PHYSICAL_DATA_MODEL.md 0.5.0 и PHYSICAL_ER_REGISTRY.md 0.2.0; плюс 3 ops-owned tables. Матрица содержит 90/90 уникальных registry rows, missing/extra/duplicates = 0. PM-AUD-005 остаётся Partially Addressed из-за неустранённых design gaps; audit NOT PASSED.
+
+
+## 2026-12-17 — Корректирующее проектирование PM-AUD-005
+
+Создан `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 Draft — интегрированная proposal по operation/actor/provenance/correlation envelope, owner-local transition history, Knowledge Core lifecycle/merge, межмодульным typed-reference последствиям, версиям Knowledge/Content/Science/Editorial/AI и event contracts.
+
+Связанные документы обновлены: PHYSICAL_DATA_MODEL 0.6.0; PHYSICAL_DATA_DICTIONARY 0.2.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY 0.2.0; PHYSICAL_EVENT_CONTRACTS 0.2.0; PHYSICAL_MODEL_AUDIT 1.0.0; PHYSICAL_MODEL_REVIEW_REPORT 0.5.0.
+
+Статус: design proposal drafted, owner review pending. PM-AUD-005 remains Partially Addressed; physical audit NOT PASSED; no acceptance package. 90/90 remains table-level coverage only. No SQL/DDL/migrations. ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred.
+
+**Точка продолжения:** owner review CD-OPEN-001..010; затем внесение согласованных структур/полей в physical inventory/dictionary, синхронизация ER registry и повторная проверка PM-AUD-005. Не начинать DDL.
