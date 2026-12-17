@@ -1,9 +1,9 @@
 # AZH — пакет проверки и приёмки логической модели данных
 
 **Документ:** AZH-STAGE-03-LOGICAL-MODEL-ACCEPTANCE  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-17  
-**Статус:** Ready for owner acceptance — не Accepted.
+**Статус:** Accepted — owner confirmed 2026-12-17.
 
 ## 1. Объём пакета
 
@@ -54,7 +54,7 @@
 | LMA-ACC-10 | Privacy/retention unresolved policy has explicit gate | Audit + backlog | Pass with deferred policy |
 | LMA-ACC-11 | ER diagrams agree with text and dictionary | Static/model audit | Pass (static consistency; renderer not run) |
 | LMA-ACC-12 | No physical schema/DDL prematurely created | Repository review | Pass |
-| LMA-ACC-13 | Owner explicitly accepts logical model | Owner statement | Pending — требуется отдельная явная приёмка пакета |
+| LMA-ACC-13 | Owner explicitly accepts logical model | Explicit owner statement, 2026-12-17 | Accepted |
 
 ## 5. Ограничения evidence
 
@@ -90,3 +90,14 @@
 - LMA-ACC-13 — Pending: пакет ожидает отдельной явной приёмки владельцем.
 
 **Итог:** логическая модель прошла повторный документарный аудит и готова к приёмке владельцем. Это не означает, что этап 3 целиком принят. После явной приёмки логической модели можно переходить к физической модели-кандидату с сохранением privacy/legal gate. До приёмки не создавать SQL/DDL/миграции.
+
+
+## 8. Явная приёмка владельца — 2026-12-17
+
+Владелец проекта явно подтвердил: «Принимаю. Создавай физическую модель». Это является явной приёмкой логической модели версии 0.3.0 и разрешением перейти к физическому моделированию.
+
+- LMA-ACC-13 — Accepted.
+- Логическая модель 0.3.0 — Accepted by owner.
+- Этап 3 остаётся In Progress до завершения физической модели, её аудита и приёмки.
+- Следующий артефакт: PHYSICAL_DATA_MODEL.md — PostgreSQL candidate, не утверждение ADR-009.
+- SQL DDL и миграции не входят в текущую работу до отдельного gate после проверки физической модели.
