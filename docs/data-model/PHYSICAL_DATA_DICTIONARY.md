@@ -257,7 +257,7 @@ Static reconciliation only. No DB engine, DDL, migrations, query plans, concurre
 
 ## 11. Corrective design cross-reference
 
-`PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 defines the proposed logical operation context and owner-local provenance/transition patterns. The common envelope is not a catalog entity or shared table. Owner-local immutable history may be represented by constrained module-owned transition records or immutable aggregate snapshots; exact table/field mapping awaits owner review and reconciliation with the 101-entry catalog and 90-table ER registry.
+`PHYSICAL_CORRECTIVE_DESIGN.md` 0.2.0 records CD-OPEN-001..010 Accepted by owner. PDM 0.7.0 and this dictionary now materialize 12 owner-local transition ledgers plus 2 Knowledge Core merge structures. The common envelope is not a catalog entity or shared table. Exact source-to-registry reconciliation passes at 104/104 IDs and field lists; aggregate-specific transition and provenance semantics remain subject to further review.
 
 Version axes remain distinct: aggregate version, domain revision/profile/relation version, snapshot token/checksum, event schema version, content format/schema version, AI execution/context versions and deployment schema version. This section is a design pointer, not a claim that all physical fields are already present.
 
