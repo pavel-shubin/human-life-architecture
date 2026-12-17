@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.3  
+**Версия:** 1.0.4  
 **Дата:** 2026-12-17
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -64,3 +64,8 @@
 ## Контрольная точка этапа 3 — физический словарь, 2026-12-17
 
 Создан PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft; mapping 101/101 catalog IDs подтверждён read-back. PHYSICAL_DATA_MODEL.md обновлён до 0.2.0 (добавлен M-10 import report); PHYSICAL_MODEL_AUDIT.md 0.2.0 фиксирует статусы PM-AUD-001..012. PM-AUD-004 закрыт на уровне mapping; PM-AUD-001/002/003/005 частично адресованы; остальные открыты/deferred. Этап 3 остаётся In Progress. Следующие deliverables: per-FK action/deferrability matrix, row-level FR/NFR physical traceability, ER views, index-query map и повторный аудит. SQL/DDL/миграции не создавались.
+
+
+## Контрольная точка этапа 3 — FK matrix, traceability and ER views, 2026-12-17
+
+Созданы PHYSICAL_TRACEABILITY.md 0.1.0 (25/25 FR, 20/20 NFR), PHYSICAL_INTEGRITY_MATRIX.md 0.1.0 и PHYSICAL_ER_VIEWS.md 0.1.0 с candidate index-to-query map. PM-AUD-007 закрыт документарно; PM-AUD-006/008/012 частично адресованы. Renderer и DB/workload tests не выполнялись. Этап 3 остаётся In Progress; физический аудит Draft. DDL/миграции не создавались.
