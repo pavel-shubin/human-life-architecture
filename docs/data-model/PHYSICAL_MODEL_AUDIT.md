@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.9.0  
+**Версия:** 0.9.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — fifth-cycle static review; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.5.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
@@ -39,7 +39,7 @@
 | PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines field-specific finite allowlists, owner resolvers, snapshot checks and fail-closed rules; final kind sets/contracts/tests remain |
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
-| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need complete aggregate reconciliation and corrective model design | Partially addressed — PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0 provides table-level disposition for 90/90 ER registry rows; provenance/history/version/merge gaps remain unresolved in authoritative inventory/dictionary; privacy treatment remains gated |
+| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need complete aggregate reconciliation and corrective model design | Partially addressed — PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 provides table-level disposition for 90/90 ER registry rows; provenance/history/version/merge gaps remain unresolved in authoritative inventory/dictionary; privacy treatment remains gated |
 | PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Addressed at static/documentary reconciliation level — PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact equality of 60 inventory child columns and 60 expanded matrix columns (60 constraint rows: 57 simple + 3 composite; 63 memberships); engine-specific execution/validation remains |
 | PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
@@ -159,7 +159,7 @@ Updated dispositions: PM-AUD-001/002/003/005 remain Partially addressed; PM-AUD-
 ## 10. Fourth-cycle review — 2026-12-17
 
 Added three review artifacts:
-- PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0 — row-level disposition for all 90 PHYSICAL_ER_REGISTRY entries (87 domain tables + 3 ops-owned tables). It retains LPR-001..008 and identifies unresolved corrective design; PM-AUD-005 remains Partially Addressed.
+- PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 — row-level disposition for all 90 PHYSICAL_ER_REGISTRY entries (87 domain tables + 3 ops-owned tables). It retains LPR-001..008 and identifies unresolved corrective design; PM-AUD-005 remains Partially Addressed.
 - PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 — field-specific candidate target sets and eight unresolved contract decisions TR-OPEN-001..008. The registry is not Approved; PM-AUD-002 remains Partially Addressed.
 - PHYSICAL_EVENT_CONTRACTS.md 0.1.0 — candidate event envelope, producer/consumer inventory and module-local outbox/inbox placement. Exact event schemas and producer/consumer edges remain unapproved; PM-AUD-009 remains Partially Addressed.
 
@@ -229,3 +229,8 @@ PM-AUD-005 remains **Partially Addressed**, not closed. The new artifact complet
 - retention/erasure remains Deferred under LDM-OPEN-011.
 
 No physical inventory/dictionary schema change, SQL/DDL/migration, database or runtime test is claimed by this checkpoint. Overall audit remains **NOT PASSED**; Stage 3 remains In Progress; owner acceptance is not requested.
+
+
+## 15. Exact source-to-registry field reconciliation — 2026-12-17
+
+The 0.2.1 lifecycle/provenance artifact records a separate comparison: 87/87 domain table IDs and field-list texts in PHYSICAL_DATA_MODEL.md 0.5.0 match PHYSICAL_ER_REGISTRY.md 0.2.0 exactly; the registry adds three ops-owned tables. The lifecycle matrix has 90 unique rows matching 90/90 registry IDs, with zero missing, extra or duplicate rows. This strengthens PM-AUD-005 documentary coverage only; it does not resolve the provenance/lifecycle/version/merge design gaps or change the NOT PASSED verdict.
