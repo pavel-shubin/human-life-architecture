@@ -129,3 +129,10 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Запрос аудита логической модели и подготовки приёмки
 
 Пользователь поручил проверить все связи и кардинальности LOGICAL_DATA_MODEL.md, разрешить открытые вопросы, сверить модель с 12 контрактами и требованиями, подготовить словарь данных и пакет приёмки. Выполнена документарная сверка; созданы LOGICAL_MODEL_AUDIT.md 0.2.0, DATA_DICTIONARY.md 0.1.0, LOGICAL_MODEL_ACCEPTANCE.md 0.2.0; LOGICAL_DATA_MODEL.md обновлён до 0.2.0 с корректировками и ER views. Итог Conditional Pass. Три предметных решения вынесены на подтверждение владельца: LDM-OPEN-001/003/013. Физическая модель/DDL/миграции не создавались.
+
+
+## 2026-12-17 — Подтверждение решений и готовность логической модели к приёмке
+
+Пользователь подтвердил все три решения: Claim XOR Hypothesis для K-04; ordered Argument Components с Premise/Conclusion и Evidence–Claim Association; одна Evidence Record как assessable unit с ordered components и явным assessment scope. Решения зафиксированы в GitLab.
+
+Обновлены LOGICAL_DATA_MODEL 0.3.0, DATA_DICTIONARY 0.2.0, LOGICAL_MODEL_AUDIT 0.3.0 и LOGICAL_MODEL_ACCEPTANCE 0.3.0. Повторный документарный аудит Passed: 12/12 module boundaries, 25/25 FR, 20/20 NFR; девять типов узлов и восемь групп отношений сохранены. LDM-OPEN-011 privacy/legal gate остаётся отложенным. Пакет готов к явной приёмке владельцем, но не принят; этап 3 остаётся In Progress. Физическая модель/SQL/DDL/миграции не создавались.
