@@ -1,9 +1,9 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — second static review in progress; owner acceptance not requested  
+**Статус:** Draft — repeat static audit complete; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.1.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
@@ -147,3 +147,10 @@ Static comparison:
 - No Mermaid renderer, DDL, DB, EXPLAIN, concurrency, security or performance tests were run.
 
 Updated dispositions: PM-AUD-001/002/003/005 remain Partially addressed; PM-AUD-006 Partially addressed with static FK-column reconciliation; PM-AUD-007 addressed at documentary mapping level; PM-AUD-008 Partially addressed; PM-AUD-009 Partially addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-012 Partially addressed. Overall audit remains Draft / review required; no owner acceptance requested.
+
+
+## 9. Итог повторного аудита — 2026-12-17
+
+Подготовлен `PHYSICAL_MODEL_REVIEW_REPORT.md` 0.1.0. Итог: **NOT PASSED**. Высокие замечания PM-AUD-001/002/003/005 остаются частично адресованными. PM-AUD-009 и PM-AUD-012 требуют дальнейшей детализации/проверки; PM-AUD-010 deferred, PM-AUD-011 Open. PM-AUD-004 закрыт на уровне mapping 101/101, PM-AUD-007 закрыт на уровне documentary traceability 25 FR/20 NFR.
+
+Физическая модель не готова к owner acceptance. Пакет приёмки не выпускается и у владельца не запрашивается. SQL/DDL/migrations не разрешены. ADR-009 и ADR-005 остаются Open; LDM-OPEN-011 остаётся privacy/legal gate.
