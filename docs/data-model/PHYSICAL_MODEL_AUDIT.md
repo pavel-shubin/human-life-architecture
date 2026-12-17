@@ -4,7 +4,7 @@
 **Версия:** 0.8.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — fifth-cycle static review; NOT PASSED; owner acceptance not requested  
-**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.4.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.5.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
 
@@ -37,7 +37,7 @@
 |---|---|---|---|
 | PM-AUD-001 | High | K-04/K-08 XOR requires cross-table subtype integrity; slot pattern needs exact relational constraint | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 specifies authoritative slot, family/kind CHECK, deferred cross-table validation and concurrency lock; DB-engine-specific enforcement/tests remain |
 | PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines field-specific finite allowlists, owner resolvers, snapshot checks and fail-closed rules; final kind sets/contracts/tests remain |
-| PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
+| PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
 | PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need row-level reconciliation | Partially addressed — PHYSICAL_DATA_DICTIONARY.md 0.1.0 maps 101 entries; PHYSICAL_TRACEABILITY.md 0.1.0 maps FR/NFR; aggregate-level lifecycle/provenance reconciliation and privacy treatment remain |
 | PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Addressed at static/documentary reconciliation level — PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0 proves exact equality of 60 inventory child columns and 60 expanded matrix columns (60 constraint rows: 57 simple + 3 composite; 63 memberships); engine-specific execution/validation remains |
