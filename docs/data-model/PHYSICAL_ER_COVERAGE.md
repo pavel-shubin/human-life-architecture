@@ -148,6 +148,6 @@ PM-AUD-012 частично закрыт на уровне документар�
 
 ## 7. FK column coverage checkpoint — 2026-12-17
 
-The ER registry is now accompanied by `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0. Static check confirms 60 local FK constraints (57 simple + 3 composite), 63 column memberships and 60 distinct child columns. Expanded matrix and physical inventory sets match exactly (0 missing, 0 extra). This resolves the previous 59-vs-60 counting ambiguity by making `science.evidence_assessment.component_id` explicit in the physical inventory.
+The ER registry is now accompanied by `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1. Static check confirms 60 local FK constraints (57 simple + 3 composite), 63 column memberships and 60 distinct child columns. Expanded matrix and physical inventory sets match exactly (0 missing, 0 extra). This resolves the previous 59-vs-60 counting ambiguity by making `science.evidence_assessment.component_id` explicit in the physical inventory.
 
 This is documentary/static evidence only. Mermaid rendering and database/DDL validation remain unrun. PM-AUD-012 remains Partially Addressed; PM-AUD-006 is addressed at static reconciliation level.
