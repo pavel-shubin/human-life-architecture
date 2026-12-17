@@ -55,7 +55,7 @@
 
 ## 2026-12-17 — Прогресс этапа 2
 
-Подготовлен первый архитектурный draft: `docs/architecture/ARCHITECTURE_SPECIFICATION.md`, `docs/architecture/REQUIREMENTS.md`, `docs/architecture/ADR/README.md`.
+Подготовлен первый архитектурный draft: `docs/architecture/ARCHITECTURE_SPECIFICATION.md`, `docs/architecture/REQUIREMENTS.md`, `docs/architecture/ADR/README.md`, `docs/architecture/TRACEABILITY.md`.
 
 - AZH-ARCH-001 — In Progress: доступные утверждённые решения сверены и внесены; подробные исходные документы пяти пакетов не обнаружены в текущем дереве GitLab, требуется контроль полноты.
 - AZH-ARCH-002 — Drafted, review pending: цели, границы, акторы и внешние взаимодействия описаны.
