@@ -60,10 +60,10 @@
 - AZH-ARCH-001 — In Progress: доступные утверждённые решения сверены и внесены; подробные исходные документы пяти пакетов не обнаружены в текущем дереве GitLab, требуется контроль полноты.
 - AZH-ARCH-002 — Drafted, review pending: цели, границы, акторы и внешние взаимодействия описаны.
 - AZH-ARCH-003 — Drafted, review pending: FR/NFR каталог создан; количественные SLO и несколько политик остаются Open.
-- AZH-ARCH-004 — Drafted, review pending: логические слои, модули и потоки описаны; границы модулей предложены, не утверждены.
+- AZH-ARCH-004 — In Progress: логические слои и 12 proposed modules описаны; MODULE_CONTRACTS.md подготовлен, ADR-016 Proposed, решение владельца ожидается.
 - AZH-ARCH-005 — Drafted, review pending: context, modules, publication, import, graph и deployment диаграммы включены; deployment topology предварительная.
-- AZH-ARCH-006 — In Progress: findings этапа 1 учтены как архитектурные риски; требуется формальная трассировка каждого AZH-DEF/AZH-SCOPE.
-- AZH-ARCH-007 — Drafted, review pending: реестр ADR-001..015 создан; открытые ADR требуют решений/исследований.
-- AZH-ARCH-008 — In Progress: первичный аудит выполнен и зарегистрирован в `docs/architecture/ARCHITECTURE_AUDIT.md`; решения владельца и исправления draft ожидаются.
+- AZH-ARCH-006 — In Progress: первичный аудит выполнен; ARCH-FND-001..011 зарегистрированы; требуется устранить findings и повторить аудит.
+- AZH-ARCH-007 — In Progress: ADR-001..015 актуализированы, ADR-016 добавлен как Proposed; требуется решение владельца и полноценные decision records.
+- AZH-ARCH-008 — In Progress: первичный аудит и пакет DEC-01..DEC-12 подготовлены; ожидаются решения владельца, корректировки и повторный аудит.
 
 Ни одна задача этапа 2 не считается Accepted/Done только по факту создания draft. Программная реализация не начиналась.
