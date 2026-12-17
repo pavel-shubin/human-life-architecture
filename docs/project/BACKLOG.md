@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.2  
+**Версия:** 1.0.3  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -136,8 +136,8 @@
 | AZH-DM-019 | Подготовить физический словарь данных (типы, nullability, keys, constraints) | High | In Progress — PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft; critical structures specified, exhaustive per-column detail remains |
 | AZH-DM-020 | Сопоставить 101 каталожную запись с таблицами/value objects/projections/storage ports/deferred | High | Done at mapping level — 101/101 mapped in PHYSICAL_DATA_DICTIONARY.md; detailed audit continues |
 | AZH-DM-021 | Уточнить polymorphic target registries и integrity enforcement | High | In Progress — target families/resolver rules drafted; exact allowlists and tests remain |
-| AZH-DM-022 | Подготовить FK/delete/update/deferrability matrix и composite/root constraints | High | In Progress — policy and composite constraints drafted; complete per-FK matrix remains |
-| AZH-DM-023 | Подготовить row-level FR/NFR traceability, ER views и index-to-query map | High | Open |
+| AZH-DM-022 | Подготовить FK/delete/update/deferrability matrix и composite/root constraints | High | In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.1.0 created; reconcile inventory and validate DB-specific behavior |
+| AZH-DM-023 | Подготовить row-level FR/NFR traceability, ER views и index-to-query map | High | In Progress — PHYSICAL_TRACEABILITY.md 0.1.0, PHYSICAL_ER_VIEWS.md 0.1.0 created; renderer/workload validation pending |
 | AZH-DM-024 | Повторный аудит физической модели и пакет приёмки | High | Blocked by AZH-DM-019..023 |
 
 
@@ -149,3 +149,6 @@
 - PM-AUD-004 закрыт на уровне mapping; PM-AUD-001/002/003/005 частично проработаны, но не закрыты полностью.
 - PM-AUD-006/007/008/009/012 остаются открытыми; PM-AUD-010 и PM-AUD-011 сохраняют deferred/open gates.
 - SQL/DDL/миграции не создавались. Физическая модель не принята.
+
+
+Второй цикл физической модели: создана PHYSICAL_TRACEABILITY.md (25/25 FR, 20/20 NFR), PHYSICAL_INTEGRITY_MATRIX.md (candidate local FK behavior and composite constraints), PHYSICAL_ER_VIEWS.md (Mermaid source + index-to-query map). PM-AUD-007 закрыт на уровне документарного mapping; PM-AUD-006/008/012 частично адресованы. Mermaid renderer, DB и workload tests не выполнялись.
