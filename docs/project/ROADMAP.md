@@ -49,3 +49,8 @@
 ## Контрольная точка этапа 3 — логическая модель, 2026-12-17
 
 Проведён consistency review логической модели против 12 module contracts, 25 FR и 20 NFR. Созданы LOGICAL_MODEL_AUDIT.md 0.2.0 (Conditional Pass), DATA_DICTIONARY.md 0.1.0 и LOGICAL_MODEL_ACCEPTANCE.md 0.2.0. LOGICAL_DATA_MODEL.md обновлён до 0.2.0 с corrective changes и исправленными ER views. Этап 3 остаётся In Progress. Финальная приёмка логической модели ожидает подтверждения LDM-OPEN-001/003/013 и повторного read-back. Физическая модель и DDL заблокированы до этой приёмки.
+
+
+## Контрольная точка этапа 3 — повторный аудит и готовность логической модели, 2026-12-17
+
+Владелец подтвердил LDM-OPEN-001/003/013. LOGICAL_DATA_MODEL 0.3.0 и DATA_DICTIONARY 0.2.0 обновлены; LOGICAL_MODEL_AUDIT 0.3.0 Passed; LOGICAL_MODEL_ACCEPTANCE 0.3.0 Ready for owner acceptance. Проверены 12/12 module boundaries, 25/25 FR, 20/20 NFR; 9 node types и 8 relation groups сохранены. LDM-OPEN-011 остаётся privacy/legal deferred gate. Проверка документарная/статическая; Mermaid renderer и runtime/DB проверки не выполнялись. SQL/DDL/миграции не создавались. Этап 3 остаётся In Progress; требуется явная приёмка логической модели владельцем перед физическим моделированием.
