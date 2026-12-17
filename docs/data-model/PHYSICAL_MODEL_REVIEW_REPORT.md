@@ -35,7 +35,7 @@
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
 | PM-AUD-005 | High | Partially addressed | Row-by-row provenance/lifecycle/version/alias/merge reconciliation across all owning aggregates; retention/erasure remains privacy/legal gate |
-| PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
+| PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
 | PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
 | PM-AUD-009 | Medium | Partially addressed | Enumerate real event contracts and exact producer/consumer modules; specify retries, replay, poison-message handling and event schema evolution |
@@ -91,7 +91,7 @@ PM-AUD-012 is Partially Addressed at documentary level. PM-AUD-006 remains Parti
 
 PM-AUD-006 disposition updated to **Addressed at static/documentary reconciliation level**.
 
-Evidence: `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0, read back from GitLab main:
+Evidence: `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1, read back from GitLab main:
 - 60 local FK constraints (57 simple + 3 composite);
 - 63 column memberships across constraints;
 - 60 distinct physical FK child columns;
