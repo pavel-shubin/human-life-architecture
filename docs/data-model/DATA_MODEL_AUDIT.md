@@ -113,7 +113,7 @@ Infrastructure & Operations остаётся сквозной техническ
 | DM-AUD-007 — Reference data ownership | Domain dictionaries owned by semantic domain modules; Administration & Audit only governance ports | Resolved |
 | DM-AUD-008 — Visibility/routes/operations boundaries | E-06 publication visibility; IAM ACL; Public Experience resolver; O-05 Infrastructure & Operations | Resolved |
 
-## 6. Structural validation of catalog 0.2.0
+## 6. Structural validation of catalog 1.0.0
 
 Проверки после read-back из GitLab `main`:
 
@@ -135,7 +135,7 @@ Infrastructure & Operations остаётся сквозной техническ
 
 **Статус: Ready for logical data model.**
 
-Каталог 0.2.0 прошёл повторную проверку и может быть зафиксирован как baseline версии 1.0.0. Следующий артефакт — `docs/data-model/LOGICAL_DATA_MODEL.md`, который должен определить:
+Каталог 1.0.0 прошёл повторную проверку и может быть зафиксирован как baseline версии 1.0.0. Следующий артефакт — `docs/data-model/LOGICAL_DATA_MODEL.md`, который должен определить:
 
 1. агрегаты и entity boundaries по каждому owning module;
 2. связи, cardinalities, optionality и participation constraints;
