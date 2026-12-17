@@ -11,7 +11,7 @@
 - JavaScript syntax checks: 9/9 passed with `node --check`
 - Browser interaction audit: pending
 - HTTP smoke test in this runtime: not completed; local background server could not be reached
-- Repository transfer: pending; do not treat source files as committed until the `prototype/v0.6.1/` tree is visible in GitLab and files have been read back.
+- Repository archive upload: **Verified** — the original ZIP is present at repository root as `arkhitektura-chelovecheskoy-zhizni-preview-v0.6.1.zip` on `main` (GitLab file metadata reports 104,539 bytes; blob `132d74349f3b0d2e4fcbcf5cd1fcea9d3229a8fa`). The archive has not yet been unpacked into `prototype/v0.6.1/`. The uploaded blob's SHA-256 has not yet been independently recalculated from GitLab content.
 
 ## Version metadata note
 
