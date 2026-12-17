@@ -1,10 +1,10 @@
 # AZH — матрица ссылочной целостности и FK behavior
 
 **Документ:** AZH-PHYSICAL-INTEGRITY-MATRIX  
-**Версия:** 0.4.0  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate relational policy; not executable DDL  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.2.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
 
 ## 1. Общая политика
 
@@ -183,3 +183,35 @@ A repeated-row scan found seven duplicate child-reference rows introduced by the
 After deduplication, the matrix contains 69 unique relationship/reference rows, of which 60 are local-FK candidate rows and 9 are typed/no-direct-FK rows. This count does not yet reconcile cleanly with the previously reported 59 FK-marked columns in the physical inventory: composite references, PK/FK columns and candidate-vs-actual column counting need a strict column-level reconciliation. Do not claim 59/59 or exhaustive FK completeness until that reconciliation is completed.
 
 This is a documentary correction only. No DB schema or FK execution was available; ON DELETE/UPDATE and deferrability remain candidate policy pending ADR-009 and implementation tests.
+
+
+## 8.7 Column-level FK reconciliation — 2026-12-17
+
+Completed a strict static source-to-matrix reconciliation documented in `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0.
+
+| Unit | Count |
+|---|---:|
+| Local FK constraint rows | 60 (57 simple + 3 composite) |
+| FK column memberships across constraints | 63 |
+| Distinct local FK child columns | 60 |
+| Distinct child columns after expanding matrix composite members | 60 |
+| Inventory columns missing from matrix | 0 |
+| Matrix child columns absent from inventory | 0 |
+| Duplicate inventory FK column declarations | 0 |
+
+Composite rows and their members:
+- `content.content_element(parent_element_id,revision_id)` → `content_element(id,revision_id)`;
+- `content.publication_hierarchy_node(parent_node_id,content_id)` → `publication_hierarchy_node(id,content_id)`;
+- `science.evidence_assessment(component_id,evidence_id)` → `evidence_component(id,evidence_id)`.
+
+The three composite constraints add six column memberships but only three distinct additional self/component columns because their scope columns also participate in simple FKs. Across the complete set, 63 memberships map to 60 unique physical child columns.
+
+The prior historical count of 59 FK-marked columns was incomplete: the physical inventory had named the Evidence assessment component field `component_ref`, while the dictionary and composite FK definition used `component_id`; that column was not explicitly marked as a composite-FK member in the inventory. PHYSICAL_DATA_MODEL.md 0.5.0 now consistently names and marks `component_id`. It is nullable for whole-Evidence scope and required for component scope.
+
+Special cases confirmed in the crosswalk:
+- PK/FK: `content_body.revision_id`, `submission_target_snapshot.submission_id`, `import_manifest.import_job_id`;
+- self-FK members: `content_element.parent_element_id`, `publication_hierarchy_node.parent_node_id`;
+- nullable local FK columns: `validation_result.staging_record_id`, `data_quality_issue.staging_record_id`, and conditional `evidence_assessment.component_id`;
+- reused columns participating in more than one constraint: `content_element.revision_id`, `publication_hierarchy_node.content_id`, `evidence_assessment.evidence_id`.
+
+**Disposition:** PM-AUD-006 is addressed at static/documentary column-to-matrix reconciliation level. Engine-specific FK syntax, action/deferrability support, DDL compilation and database execution remain unverified pending ADR-009 and later implementation tests. This does not close the overall physical model audit.
