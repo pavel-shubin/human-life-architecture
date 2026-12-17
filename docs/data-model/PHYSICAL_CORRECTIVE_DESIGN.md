@@ -350,12 +350,12 @@ Remaining gates are not implicitly closed: TR-OPEN-001..008, EVT-OPEN-001..008, 
 ## 9. PM-AUD-005 disposition and implementation sequence
 
 This design addresses the conceptual corrective gaps but does not by itself close PM-AUD-005. Required follow-through:
-1. Owner review of CD-OPEN-001..010 and explicit approval/changes.
-2. Update PHYSICAL_DATA_MODEL and PHYSICAL_DATA_DICTIONARY with accepted owner-local fields/structures.
-3. Reconcile all 90+ registry entries against updated inventory and update lifecycle/provenance matrix.
-4. Reconcile typed-reference field policies and merge dispositions for all registered target fields.
-5. Update event producer/consumer contracts, payload schemas, idempotency, merge acknowledgements and audit integration.
-6. Re-run source-to-registry, row coverage, field coverage, version/snapshot coverage and event/typed-ref crosswalk checks.
-7. Re-run PM-AUD-005 and complete physical audit; no DDL until overall audit Passed and physical model separately accepted.
+1. CD-OPEN-001..010 were explicitly approved by the owner on 2026-12-17 and recorded in §8.
+2. Owner-approved structures and field contracts were materialized in PHYSICAL_DATA_MODEL.md 0.7.0 and PHYSICAL_DATA_DICTIONARY.md 0.3.0.
+3. The ER registry and lifecycle/provenance matrix were extended; exact 104/104 table IDs and field lists were statically reconciled.
+4. Complete per-field typed-reference allowlists and owner commands remain open under TR-OPEN-001..008.
+5. Exact event producer/consumer edges, payload schemas, idempotency, merge acknowledgements and audit/recovery semantics remain open under EVT-OPEN-001..008.
+6. Complete aggregate-specific state machines, allowed transitions/permissions and provenance required/optional applicability must be specified and checked against module contracts.
+7. Re-run PM-AUD-005 and the full physical audit; no DDL until overall audit Passed and physical model separately accepted.
 
-Current result: CD-OPEN-001..010 Accepted by owner; physical inventory/dictionary materialization and registry reconciliation are in progress; static/runtime enforcement not tested; PM-AUD-005 remains Partially Addressed until source-to-registry checks and audit pass; overall physical audit remains NOT PASSED.
+Current result: CD-OPEN-001..010 Accepted by owner; 14 corrective structures materialized; 104/104 table IDs and field lists statically reconciled. PM-AUD-005 remains Partially Addressed due to remaining state-machine, provenance applicability, resolver, typed-reference, event and runtime-enforcement gaps; overall physical audit remains NOT PASSED.
