@@ -264,3 +264,15 @@ GitLab create-file API вернул успешные ответы для трё�
 - PM-AUD-004 и PM-AUD-007 закрыты только на документарном уровне; PM-AUD-001/002/003/005 остаются High/partially addressed; PM-AUD-009/012 не закрыты; PM-AUD-010 deferred; PM-AUD-011 Open.
 - Пакет owner acceptance не создан/не выдан, approval не запрашивался.
 - Этап 3 In Progress. SQL/DDL/migrations не создавались.
+
+
+## 2026-12-17 — Четвёртый цикл: provenance/lifecycle, typed refs, event inventory
+
+- В начале сессии прочитаны HANDOFF.md, PROJECT_STATE.md и ROADMAP.md; затем актуальные физические и архитектурные документы из GitLab main.
+- Создан PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.1.0: первичная сверка по 12 модулям, разграничение canonical entity aliases и public route aliases, восемь findings LPR-001..008. Это ещё не построчная сверка каждого aggregate/table.
+- Создан PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0: field-specific candidate allowlists, owner resolvers, snapshot/version requirements, fail-closed rules; TR-OPEN-001..008 остаются открытыми, финальные allowlists не утверждены.
+- Создан PHYSICAL_EVENT_CONTRACTS.md 0.1.0: candidate event envelope, producer/consumer inventory, module-local outbox/inbox ownership and at-least-once semantics; exact event contracts and delivery edges remain open.
+- Все три документа успешно прочитаны обратно из GitLab main; read-back lengths: 17009, 12037 and 15778 characters respectively.
+- PHYSICAL_MODEL_AUDIT.md обновлён до 0.5.0: overall NOT PASSED; PM-AUD-002/005/009 remain partially addressed; PM-AUD-012 remains partial/open (22/90 diagram coverage, no exhaustive relationship registry or renderer check).
+- Не выполнялись Mermaid rendering, DB/DDL, migration, event bus, contract/runtime/concurrency/security/performance tests.
+- Этап 3 остаётся In Progress. ADR-009 и ADR-005 Open; LDM-OPEN-011 privacy/legal gate remains. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки.
