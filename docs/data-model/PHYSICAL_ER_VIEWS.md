@@ -1,10 +1,10 @@
 # AZH — физические ER views и index-to-query map
 
 **Документ:** AZH-PHYSICAL-ER-VIEWS  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — Mermaid source and candidate query/index mapping; renderer/DB not executed  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.2.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.3.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.4.0; PHYSICAL_ER_REGISTRY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0.
 
 ## 1. Scope and evidence
 
@@ -139,3 +139,16 @@ No index is marked optimal or final. Index count, composite order, partial predi
 ## 7. Change log
 
 - 0.1.0 — initial physical ER views and candidate index-to-query map.
+
+
+## 8. Compact-view decision and exhaustive crosswalk
+
+The owner approved the compact thematic ER-view approach. The three diagrams in this document remain overview views and intentionally show 22 of 90 candidate tables as nodes. The complete static inventory is maintained in `PHYSICAL_ER_REGISTRY.md` 0.1.0:
+- 90/90 candidate tables with schema, module owner and reference classification;
+- 60 local-FK candidate relationship rows from the integrity matrix;
+- 40 field-specific typed-reference contracts;
+- 9 typed/no-direct-FK matrix rows as an enforcement crosswalk.
+
+Do not interpret the 22/90 diagram-node count as missing model coverage. Do not interpret the registry as executable or database-verified. Mermaid rendering remains unrun; FK column-level reconciliation remains open. PM-AUD-012 is Partially Addressed, not Passed.
+
+- 0.2.0 — records owner-approved compact views + exhaustive static ER registry crosswalk.
