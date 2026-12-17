@@ -437,7 +437,7 @@ The reconciled inventory has 60 distinct local-FK child columns. This includes t
 This is a candidate-model/documentation correction only. ADR-009 remains Open; no SQL/DDL/migrations or database execution.
 
 
-## 14. Corrective design — provenance, lifecycle, merge and versioning
+## 20. Corrective design — provenance, lifecycle, merge and versioning
 
 `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 is the integrated design proposal for the common logical operation context, owner-local transition history, Knowledge Core merge protocol, typed-reference reconciliation, immutable version/snapshot contracts and event alignment. It is Draft pending owner review; it does not select the final DB engine or authorize DDL.
 
