@@ -135,7 +135,7 @@
 - 9 typed/no-direct-FK rows из integrity matrix сохранены отдельным crosswalk;
 - классификация таблиц: 41 local-FK-bearing, 17 typed-ref-only, 9 with both local FK and typed refs, 23 root/registry/projection/independent.
 
-Таким образом, 22/104 — это намеренное покрытие узлами трёх обзорных диаграмм, а не покрытие реестра. Реестр покрывает все 90 таблиц на уровне schema.table и все отношения, перечисленные в двух исходных матрицах. Он остаётся статическим candidate inventory, не доказательством полноты физических колонок или DB constraints.
+Таким образом, 22/104 — это намеренное покрытие узлами трёх обзорных диаграмм, а не покрытие реестра. Реестр покрывает все 104 таблицы на уровне schema.table и все отношения, перечисленные в двух исходных матрицах. Он остаётся статическим candidate inventory, не доказательством полноты физических колонок или DB constraints.
 
 Остаются:
 1. column-level expansion of composite FK members и reconciliation 60 relationship rows с историческим счётчиком 59 FK-marked columns;
