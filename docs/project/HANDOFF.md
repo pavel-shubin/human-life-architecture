@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.1.5  
+**Версия:** 1.1.6  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -44,13 +44,13 @@
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
 - `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.3.0 Draft; three compact overview diagrams, owner-approved approach.
-- `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.4.0 Draft; 22/104 intentional overview nodes; full static inventory reconciliation pending.
-- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.4.0 Draft; 90 prior rows + 14 corrective structures; exact 104-row reconciliation pending.
+- `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.4.0 Draft; 22/104 intentional overview nodes; static inventory reconciliation 104/104.
+- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.5.0 Draft; 90 prior rows + 14 corrective structures; exact 104-row reconciliation pending.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.3.0 Draft; owner-approved merge principles applied; TR-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.3.0 Draft; owner-approved transition/merge principles applied; EVT-OPEN-001..008 remain.
-- `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.3.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.1.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
-- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.6.0, NOT PASSED.
+- `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.4.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.2.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.7.0, NOT PASSED.
 - `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` — 0.2.0; CD-OPEN-001..010 Accepted by owner.
 - 
 - 
@@ -76,7 +76,7 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Логическая модель 0.3.0 принята владельцем; этап 3 активен. CD-OPEN-001..010 Accepted by owner 2026-12-17. Текущий baseline: PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PDM 0.7.0; dictionary 0.3.0; ER registry 0.3.0; lifecycle reconciliation 0.4.0. Следующий шаг: точная 104-row/field-list/source-to-registry reconciliation, затем state-machine/provenance/typed/event detail and PM-AUD-005 re-audit. Не создавать SQL/DDL/миграции до Passed audit и отдельной явной приёмки физической модели.
+Логическая модель 0.3.0 принята владельцем; этап 3 активен. CD-OPEN-001..010 Accepted by owner 2026-12-17. Текущий baseline: PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PDM 0.7.0; dictionary 0.3.0; ER registry 0.3.0; lifecycle reconciliation 0.4.0. Следующий шаг: state-machine/provenance/typed/event detail, then PM-AUD-005 and full physical audit re-review. Не создавать SQL/DDL/миграции до Passed audit и отдельной явной приёмки физической модели.
 
 ## Ограничения достоверности
 
@@ -235,3 +235,8 @@ PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 фиксирует стр�
 Проверено наличие 14/14 новых table IDs в PDM/registry/lifecycle addenda и наличие 12 module-local ledgers. Полная 104-row/field-list reconciliation ещё не завершена. PM-AUD-005 remains Partially Addressed; audit NOT PASSED; no owner acceptance package. No SQL/DDL/migrations.
 
 **Точка продолжения:** exact 104-table and field-list reconciliation; aggregate-specific state machine and provenance detail; final typed-reference/event crosswalk; repeat audit. DDL remains prohibited.
+
+
+## 2026-12-17 — Точная сверка 104 таблиц завершена
+
+PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 синхронизированы: 104/104 schema.table IDs, missing=0, extra=0, duplicate=0; PDM↔registry field lists 104/104 exact, mismatches=0. Статическая проверка подтверждена повторным чтением GitLab main. PM-AUD-005 остаётся Partially Addressed по семантическим пробелам; общий audit 1.2.0 NOT PASSED. Следующий шаг — aggregate-specific state machines, provenance applicability, resolver/merge contract tests, TR/EVT closure and repeat audit. DDL не создавать.
