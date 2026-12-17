@@ -19,7 +19,7 @@
 
 ## 2. Полный реестр кандидатных таблиц
 
-Итого: **90/90** таблиц из PHYSICAL_DATA_MODEL.md 0.5.0. Условные module-local outbox/inbox structures не включены в 90, поскольку их создание зависит от утверждённых event contracts; ops migration_history, backup_catalog и health_snapshot включены.
+Итого: **104/104** таблиц из PHYSICAL_DATA_MODEL.md 0.7.0 (90 prior + 14 owner-approved corrective structures). Условные module-local outbox/inbox structures не включены в 90, поскольку их создание зависит от утверждённых event contracts; ops migration_history, backup_catalog и health_snapshot включены.
 
 | Table | Owning module | Reference class | Candidate key/reference summary |
 |---|---|---|---|
