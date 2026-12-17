@@ -323,3 +323,6 @@ GitLab create-file API вернул успешные ответы для трё�
 - PM-AUD-005 остаётся Partially Addressed; PHYSICAL_MODEL_AUDIT.md 0.9.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0; overall NOT PASSED.
 - Документ записан и прочитан обратно из GitLab main. DB/DDL/runtime tests не выполнялись; SQL/DDL/migrations не создавались.
 - Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; owner acceptance не запрашивалась.
+
+
+Дополнительная проверка этого цикла: 87/87 доменных table IDs и field-list text в PHYSICAL_DATA_MODEL.md 0.5.0 точно совпадают с PHYSICAL_ER_REGISTRY.md 0.2.0; плюс 3 ops-owned tables. PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 содержит 90/90 уникальных строк; missing=0, extra=0, duplicate=0. Все связанные audit/project docs прочитаны обратно после записи.
