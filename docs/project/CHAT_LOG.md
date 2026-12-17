@@ -141,3 +141,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Приёмка логической модели и начало физического моделирования
 
 Пользователь явно принял LOGICAL_DATA_MODEL 0.3.0 и разрешил создание физической модели. LOGICAL_MODEL_ACCEPTANCE 0.4.0 фиксирует Accepted. Созданы PHYSICAL_DATA_MODEL 0.1.0 и PHYSICAL_MODEL_AUDIT 0.1.0 Draft. PostgreSQL остаётся кандидатом (ADR-009 Open). Этап 3 продолжается; требуется разрешить PM-AUD-001..012, подготовить физический словарь и mapping 101 catalog entries. SQL/DDL/миграции не создавались.
+
+
+## 2026-12-17 — Продолжение физической модели: словарь и mapping
+
+Пользователь подтвердил продолжение этапа 3 по шести направлениям и запрет на SQL/DDL/миграции до проверки физической модели. Создан PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft с типовым профилем, mapping всех 101 записей каталога, критическими field contracts, typed reference families и delete/update/version policy. В ходе mapping найден пропуск M-10 Import Report; кандидатная ingest.import_report добавлена в PHYSICAL_DATA_MODEL.md 0.2.0. PHYSICAL_MODEL_AUDIT.md обновлён до 0.2.0. PM-AUD-004 закрыт только на уровне наличия mapping; ряд критических замечаний частично проработан, остальные остаются открытыми/deferred. Этап 3 In Progress; DDL и миграции не создавались.
