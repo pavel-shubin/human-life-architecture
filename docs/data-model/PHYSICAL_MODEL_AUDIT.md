@@ -40,13 +40,13 @@
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Define composite unique/FK and null-root strategy |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
 | PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need row-level reconciliation | Add mapping and ownership review |
-| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Specify per relationship before DDL |
-| PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Add mapping matrix |
-| PM-AUD-008 | Medium | Index candidates lack query workload evidence | Keep candidate status; add query/index map and benchmark gate |
+| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.1.0 lists candidate local FK behavior; inventory reconciliation and DB-specific validation remain |
+| PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
+| PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
 | PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Preserve module-local outbox/inbox pending implementation |
 | PM-AUD-010 | Medium | Partitioning, retention and privacy erasure not numerically specified | Deferred privacy/legal + workload gate |
 | PM-AUD-011 | Medium | Content body representation unresolved | Preserve ADR-005 options and round-trip comparison |
-| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Add diagrams and static validation when available |
+| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 adds Mermaid ER source; renderer and full relationship validation not run |
 
 ## 4. Required constraints
 
@@ -110,3 +110,19 @@
 7. Повторить аудит после этих изменений.
 
 Статус аудита остаётся Draft / review required. Отдельная приёмка физической модели не запрашивается.
+
+
+## 7. Дополнительные артефакты второго цикла — 2026-12-17
+
+Созданы:
+- `PHYSICAL_TRACEABILITY.md` 0.1.0 — построчное отображение 25/25 FR и 20/20 NFR на физические candidate structures и будущие evidence.
+- `PHYSICAL_INTEGRITY_MATRIX.md` 0.1.0 — candidate local FK, ON DELETE/UPDATE, nullability, deferrability, typed-reference resolvers и composite constraints.
+- `PHYSICAL_ER_VIEWS.md` 0.1.0 — три Mermaid ER views и candidate index-to-query map.
+
+Уточнённые dispositions:
+- PM-AUD-006 Partially addressed: матрица подготовлена, но остаётся синхронизация с полной инвентаризацией и DB-specific verification.
+- PM-AUD-007 Addressed at documentary mapping level: 25 FR + 20 NFR mapped; runtime tests не выполнены.
+- PM-AUD-008 Partially addressed: query/index map подготовлена, но workload/explain evidence отсутствует.
+- PM-AUD-012 Partially addressed: ER source подготовлен, renderer и полная relationship validation не запускались.
+
+PM-AUD-001/002/003/005 остаются Partially addressed. PM-AUD-009 remains Open. PM-AUD-010 Deferred privacy/legal + workload gate. PM-AUD-011 Open under ADR-005. Audit status remains Draft / review required.
