@@ -276,3 +276,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - PHYSICAL_MODEL_AUDIT.md обновлён до 0.5.0: overall NOT PASSED; PM-AUD-002/005/009 remain partially addressed; PM-AUD-012 remains partial/open (22/90 diagram coverage, no exhaustive relationship registry or renderer check).
 - Не выполнялись Mermaid rendering, DB/DDL, migration, event bus, contract/runtime/concurrency/security/performance tests.
 - Этап 3 остаётся In Progress. ADR-009 и ADR-005 Open; LDM-OPEN-011 privacy/legal gate remains. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки.
+
+
+## 2026-12-17 — Дополнительная проверка FK matrix
+
+- Повторная машинная проверка PHYSICAL_INTEGRITY_MATRIX.md выявила семь повторных relationship rows в addendum.
+- Повторные строки удалены; PHYSICAL_INTEGRITY_MATRIX.md обновлён до 0.4.0 и прочитан обратно.
+- После дедупликации: 69 уникальных relationship/reference rows; 60 local-FK candidate rows и 9 typed/no-direct-FK rows.
+- Эти числа не совпадают напрямую с прежней формулировкой о 59 FK-marked columns; единицы подсчёта (FK columns, composite members, relationship rows) требуют column-level reconciliation. Ранее заявленное 59/59 не считать окончательно доказанным.
+- PHYSICAL_MODEL_AUDIT.md обновлён до 0.6.0; PM-AUD-006 остаётся Partially Addressed, overall NOT PASSED.
+- Никакие DDL/DB/FK tests не выполнялись.
