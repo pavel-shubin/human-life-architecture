@@ -232,3 +232,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - PHYSICAL_MODEL_AUDIT.md обновлён до 0.2.0: PM-AUD-004 addressed at mapping level; PM-AUD-001/002/003/005 partially addressed; PM-AUD-006/007/008/009/012 remain open; PM-AUD-010 deferred; PM-AUD-011 open under ADR-005.
 - Backlog and project state/handoff/roadmap updated. Этап 3 остаётся In Progress.
 - Не создавались SQL/DDL/миграции; runtime DB, concurrency, security, performance и ER renderer tests не выполнялись.
+
+
+## 2026-12-17 — Матрица целостности, трассировка требований и ER views
+
+- Создана PHYSICAL_TRACEABILITY.md 0.1.0: 25/25 FR и 20/20 NFR отображены на физические candidate structures и future evidence.
+- Создана PHYSICAL_INTEGRITY_MATRIX.md 0.1.0: local FK behavior, ON DELETE/UPDATE, deferrability, typed-reference resolvers и composite constraints.
+- Создана PHYSICAL_ER_VIEWS.md 0.1.0: три Mermaid ER views и candidate index-to-query map.
+- PHYSICAL_MODEL_AUDIT.md обновлён: PM-AUD-007 addressed at documentary mapping level; PM-AUD-006/008/012 partially addressed.
+- Не запускались Mermaid renderer, database, DDL compilation, EXPLAIN, concurrency/security/performance tests.
+- Этап 3 остаётся In Progress; SQL/DDL/миграции не создавались.
