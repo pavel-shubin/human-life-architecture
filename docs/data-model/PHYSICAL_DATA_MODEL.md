@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.6.0  
+**Версия:** 0.7.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -444,3 +444,61 @@ This is a candidate-model/documentation correction only. ADR-009 remains Open; n
 The logical envelope is a value object/contract, not a global table. Transition history remains module-local and aggregate-owner controlled; Administration & Audit remains the canonical audit sink, not the owner of domain history. Knowledge Core merge is a durable, idempotent owner command with pinned source/target versions, explicit impact manifest and consumer reconciliation. Historical cross-module references and snapshots are never silently rewritten. Current mutable references may change only through their owning module command and a new version.
 
 The existing table inventory is not yet fully amended to materialize all accepted transition/provenance/merge structures. The corrective design therefore does not close PM-AUD-005. PostgreSQL remains a candidate (ADR-009 Open); ADR-005 and LDM-OPEN-011 remain Open/Deferred. No SQL/DDL/migrations are created.
+
+## 21. Owner-approved corrective structures — inventory addendum (2026-12-17)
+
+Owner-approved design decisions CD-OPEN-001..010 are recorded in PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0. This addendum materializes the corresponding candidate structures in the authoritative physical inventory. It does not authorize DDL and does not select PostgreSQL as the final engine.
+
+### 21.1 Owner-local transition ledgers
+
+Each domain schema that owns stateful aggregates receives its own `<schema>.state_transition` table. These are twelve distinct module-owned structures, not a shared/global table. Each table has a finite CHECK allowlist of aggregate_kind limited to the owning module, opaque stable aggregate_ref, and owner-command validation that resolves the aggregate within that same module. No cross-module FK is introduced. No generic state enum is introduced; from_state/to_state are constrained by the aggregate-specific state machine and transition_code registry.
+
+| Candidate table | Owner | Finite aggregate_kind allowlist | Purpose |
+|---|---|---|---|
+| `iam.state_transition` | Identity & Access | user_account, credential_reference, access_grant, access_policy, policy_assignment, user_session | Owner-local state history for identity, credential, grant, policy and session lifecycle. |
+| `knowledge.state_transition` | Knowledge Core | knowledge_entity, entity_alias, external_identifier, duplicate_candidate, merge_operation, retire_operation, merge_consumer_status | Owner-local canonical identity, alias, duplicate, merge and retirement history. |
+| `content.state_transition` | Content Management | content_item, content_revision, media_asset, content_asset_reference, localization_lineage | Owner-local content, revision, asset, rights/scan and localization transitions. |
+| `science.state_transition` | Epistemic & Scientific Apparatus | claim_profile, hypothesis_profile, argument_record, evidence_record, evidence_claim_association, source_profile, assessment_method | Owner-local scientific record and method lifecycle; assessments/citations remain immutable versioned facts where specified. |
+| `graph.state_transition` | Graph & Relations | relation_group, relation_type, relation | Owner-local relation taxonomy and relation lifecycle. |
+| `editorial.state_transition` | Editorial Workflow | submission, editorial_assignment, appeal, publication_schedule | Owner-local editorial workflow transitions; reviews and publication events remain immutable records. |
+| `ingest.state_transition` | Import & Data Quality | import_job, quarantine_object, staging_record, import_preview, import_approval, data_quality_issue | Owner-local import and validation workflow transitions. |
+| `search.state_transition` | Search & Discovery | indexing_job, search_config_version | Owner-local indexing job and search configuration activation transitions. |
+| `learning.state_transition` | Learning | learning_path, learning_step | Owner-local learning path/step lifecycle; learner activity remains append-oriented. |
+| `ai.state_transition` | AI Assistance | ai_scenario, ai_job, ai_suggestion | Owner-local AI scenario/job/suggestion lifecycle; human decisions remain immutable. |
+| `public_view.state_transition` | Public Experience | public_page_projection, public_route_alias, sitemap_entry | Owner-local public projection and route lifecycle; derived projections remain rebuildable. |
+| `admin.state_transition` | Administration & Audit | governance_request, admin_setting | Owner-local governance request and administrative setting transitions; audit_event remains append-only canonical audit. |
+
+Common candidate columns for each owner-local ledger:
+- `transition_id` PK; `aggregate_kind`, `aggregate_ref`; `from_state` nullable only for initial creation; `to_state`; `transition_code`.
+- `operation_id` required; `correlation_id` required for multi-step workflow; `causation_id` required for causally derived transition.
+- `actor_kind`, `actor_ref` required, including registered system actor for background processing.
+- `occurred_at`, `recorded_at` required UTC timestamps; they are not interchangeable.
+- `reason_code/reason_text` required for privileged, terminal, merge, retire, revoke, retract and exception transitions; `decision_ref` where a formal decision is involved.
+- `aggregate_version_after` required and monotonic per aggregate; optional `context_schema_version`, `context_snapshot_ref` and `context_checksum` only where reproducibility requires them.
+
+Candidate constraints: PK(transition_id); finite module-specific aggregate_kind CHECK; UNIQUE(aggregate_kind, aggregate_ref, aggregate_version_after); append-only privileges; no updated_at. Each owner command commits current-state projection, transition row, aggregate version and producer-local outbox event in one local transaction. State transition records are not a replacement for admin.audit_event; the latter remains central audit.
+
+### 21.2 Knowledge Core merge structures
+
+| Candidate table | Key fields | Constraints / ownership |
+|---|---|---|
+| `knowledge.entity_resolution` | resolution_id, source_entity_id, target_entity_id, merge_operation_id, resolution_version, resolution_state, activated_at, recorded_at, actor_kind/ref | Local FKs to Knowledge Core entities/merge operation; source != target; UNIQUE(source_entity_id,resolution_version); at most one active resolution per source; append-only resolution history. Exact same-node-type check and cycle prevention occur in Knowledge Core command/resolver. Distinct from entity_alias, external_identifier and public_route_alias. |
+| `knowledge.merge_consumer_status` | merge_operation_id, consumer_module, reference_family, registry_version, status, disposition, acknowledgement_operation_id, resulting_aggregate_ref/version, last_error_code, updated_at | PK/unique(merge_operation_id,consumer_module,reference_family); Knowledge Core orchestration metadata only; no consumer-owned fields are mutated. Current status projection; changes are also recorded in knowledge.state_transition. |
+
+Existing `knowledge.merge_operation` is extended with operation_id (unique idempotency key), correlation_id, causation_id, source/target versions before and after, source/target node type, decision_ref/snapshot/checksum, reason_code, actor_kind/ref, state_code, impact_manifest_ref/checksum, registry_version, canonical_resolution_version, created_at, committed_at and completed_at. Source and target node types must match by default. No direct unmerge; repair uses a new compensating operation. Merge eligibility fails closed for published, retracted, protected, legally held or policy-unclear entities.
+
+### 21.3 Version, snapshot and provenance field overlays
+
+The common operation context is a logical contract, not a new shared table. Add/normalize these fields on owner-owned records as applicable:
+- Knowledge: entity_version carries operation/correlation/causation IDs, actor identity, occurred_at, recorded_at and checksum; merge pins source/target version before/after; entity_resolution carries resolution_version.
+- Content: content_revision carries operation_id, actor, recorded_at, revision_no, format_code/format_version, body checksum and freeze state; frozen body/elements/assets/bindings are immutable for that revision. ADR-005 still controls body payload representation.
+- Science: claim/hypothesis/argument/evidence/profile/association records carry monotonic owner version and operation/actor/time context; assessments and citations pin exact method/source/target versions and snapshots; corrections append a new assessment/version.
+- Editorial: submission_target_snapshot is immutable and contains target identity, exact source version tokens, snapshot checksum and capture time; review/decision/appeal/publication records pin that snapshot and their operation/actor/time context.
+- AI: ai_job/ai_suggestion/ai_provenance pin scenario/policy, model/provider, prompt/template, tool, retrieval manifest, source aggregate versions, permission decision watermark, locale/parameters and checksums as applicable. Context manifest is immutable and data-minimized; accepted suggestions re-resolve and reauthorize.
+- Other stateful records use owner-local transition ledger and aggregate_version; no universal bitemporal fields or retention rules are introduced.
+
+### 21.4 Transaction and event constraints
+
+Owner command transaction: authorize → validate → update aggregate/current projection → append immutable version/provenance/transition → insert producer-local outbox → commit. Consumer transaction: unique inbox marker → validate schema/producer/version → apply owner-local effect and reconciliation record → commit. At-least-once delivery; idempotent replay; no distributed transaction or exactly-once guarantee. Merge Completed requires terminal disposition for every mandatory consumer family or explicit owner-approved exception. Historical references/snapshots are never rewritten; current retarget requires owner command and new aggregate version.
+
+**Inventory delta:** 12 owner-local state_transition tables + 2 Knowledge Core merge-support tables = 14 additional candidate tables. The previous 90-table inventory becomes 104 candidate tables. This delta must be reflected in ER registry and lifecycle/provenance reconciliation before claiming source-to-registry completeness. No SQL/DDL/migrations are created.
