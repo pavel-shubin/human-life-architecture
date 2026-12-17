@@ -221,3 +221,14 @@ GitLab create-file API вернул успешные ответы для трё�
 ## 2026-12-17 — Логическая модель принята; создан физический кандидат
 
 Владелец явно принял логическую модель 0.3.0. Обновлён LOGICAL_MODEL_ACCEPTANCE.md 0.4.0 (LMA-ACC-13 Accepted). Созданы PHYSICAL_DATA_MODEL.md 0.1.0 и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. PostgreSQL используется только как кандидат; ADR-009 остаётся Open. Начальные PM-AUD-001..012 описывают XOR enforcement, typed refs, composite ownership/root uniqueness, mapping 101 catalog records, provenance/lifecycle traceability, FK actions, FR/NFR mapping, index workload evidence, outbox/inbox, privacy/retention, content format, ER verification. Следующие задачи AZH-DM-019..024 внесены в backlog. SQL/DDL/миграции не создавались; privacy/legal gate сохранён.
+
+
+## 2026-12-17 — Физический словарь и 101-entry mapping
+
+- Прочитаны HANDOFF.md, PROJECT_STATE.md, ROADMAP.md, physical model/audit, logical dictionary/model, entity catalog и architecture contracts/requirements/traceability.
+- Создан PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft: physical type conventions, nullability/constraint profile, 101/101 catalog mapping, critical subtype/content/evidence structures, typed target resolver families, delete/update/version policy.
+- Read-back подтверждён; 101 mapping rows обнаружены.
+- Обнаружен пропуск M-10 Import Report в исходном physical inventory; добавлен candidate ingest.import_report, PHYSICAL_DATA_MODEL.md обновлён до 0.2.0.
+- PHYSICAL_MODEL_AUDIT.md обновлён до 0.2.0: PM-AUD-004 addressed at mapping level; PM-AUD-001/002/003/005 partially addressed; PM-AUD-006/007/008/009/012 remain open; PM-AUD-010 deferred; PM-AUD-011 open under ADR-005.
+- Backlog and project state/handoff/roadmap updated. Этап 3 остаётся In Progress.
+- Не создавались SQL/DDL/миграции; runtime DB, concurrency, security, performance и ER renderer tests не выполнялись.
