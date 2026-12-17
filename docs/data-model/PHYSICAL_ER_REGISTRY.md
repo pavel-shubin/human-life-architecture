@@ -1,7 +1,7 @@
 # AZH — исчерпывающий реестр ER-объектов и связей
 
 **Документ:** AZH-PHYSICAL-ER-REGISTRY  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — exhaustive static inventory assembled from current candidate model; not DB-verified  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.2.0; MODULE_CONTRACTS.md 1.0.1.
@@ -270,7 +270,7 @@
 
 ## 9. Change log
 
-- 0.1.0 — accepted compact ER-view approach; assembled all 90 candidate tables, 60 local-FK relationship rows, field-specific typed reference contracts and integrity-matrix typed-reference crosswalk.
+- 0.1.0 — accepted compact ER-view approach; assembled all 104 candidate tables, 60 local-FK relationship rows, field-specific typed reference contracts and integrity-matrix typed-reference crosswalk.
 - 0.2.0 — reconciled 60 local-FK constraints / 63 memberships / 60 distinct columns; canonicalized Evidence assessment component field as component_id.
 - 0.3.0 — added 14 owner-approved corrective structures (12 owner-local transition ledgers + 2 Knowledge Core merge support tables); total candidate inventory 104.
 
@@ -303,3 +303,16 @@ Owner-approved CD-OPEN-001..010 are materialized as 14 additional candidate tabl
 | `knowledge.merge_consumer_status` | Knowledge Core | merge_operation_id, consumer_module, reference_family, registry_version, status, disposition, acknowledgement_operation_id, resulting_aggregate_ref, resulting_aggregate_version, last_error_code, updated_at | PK/unique(merge_operation_id,consumer_module,reference_family); Knowledge Core orchestration metadata only; status changes also recorded in knowledge.state_transition. | Current orchestration receipt/status per merge operation, consumer module and typed-reference family; no consumer data writes. |
 
 Each state_transition ledger has the common field contract in PHYSICAL_DATA_DICTIONARY.md §12.1 and a finite module-specific aggregate_kind allowlist in PHYSICAL_DATA_MODEL.md §21.1. The two Knowledge Core tables have detailed fields in dictionary §12.2. The total candidate inventory is now 104 tables (90 prior + 14 corrective structures). This addendum is a static source crosswalk; exact source-to-registry reconciliation is pending verification.
+
+
+## 12. Exact 104-table source-to-registry reconciliation — 2026-12-17
+
+A static parser compared the candidate physical inventory against the ER registry and lifecycle/provenance matrix:
+- PDM inventory: 90 prior entries (87 domain + 3 ops) + 14 corrective structures = 104 unique schema.table IDs.
+- ER registry: 90 prior entries + 14 corrective entries = 104 unique schema.table IDs.
+- Lifecycle/provenance matrix: 90 prior rows + 14 corrective rows = 104 unique schema.table IDs.
+- PDM ↔ ER registry: 104/104 IDs match; missing=0, extra=0, duplicate=0.
+- PDM ↔ lifecycle matrix: 104/104 IDs match; missing=0, extra=0, duplicate=0.
+- Field-list comparison: prior inventory/registry entries 90/90 exact; corrective structures 14/14 exact; total 104/104 exact field-list matches for all entries where the inventory exposes a field list.
+
+This closes documentary source-to-registry table and field-list reconciliation. It does not close PM-AUD-005 by itself: aggregate-specific state machine transitions, field-by-field provenance requirements, lifecycle eligibility, resolver behavior, merge consumer contract details, privacy/legal gates and runtime enforcement still require further design/verification. No DB/DDL/runtime validation was performed.
