@@ -151,3 +151,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Физическая матрица целостности и трассировка требований
 
 Продолжена работа по этапу 3 без перехода к SQL/DDL. Созданы PHYSICAL_TRACEABILITY.md 0.1.0 (25 FR + 20 NFR), PHYSICAL_INTEGRITY_MATRIX.md 0.1.0 (FK actions/deferrability/composite ownership/typed resolvers) и PHYSICAL_ER_VIEWS.md 0.1.0 (Mermaid source, index-to-query map). Аудит PM-AUD-007 закрыт на уровне документарной трассировки; PM-AUD-006/008/012 частично адресованы. Mermaid renderer и runtime/database tests не запускались. Этап 3 остаётся In Progress.
+
+
+## 2026-12-17 — Третий цикл физической модели
+
+Подготовлен PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 для K-04/K-08 XOR, typed target registries и module-local outbox/inbox atomicity. PHYSICAL_DATA_MODEL.md обновлён до 0.3.0, PHYSICAL_INTEGRITY_MATRIX.md до 0.3.0. Сверка показала 59 FK-marked columns, представленных в матрице; stale names исправлены. Создан PHYSICAL_ER_COVERAGE.md 0.1.0: 22/90 таблиц явно присутствуют в трёх обзорных ER views, 68 не визуализированы; PM-AUD-012 не закрыт. PHYSICAL_MODEL_AUDIT.md 0.3.0 остаётся Draft. Этап 3 In Progress, DDL/миграции не создавались.
