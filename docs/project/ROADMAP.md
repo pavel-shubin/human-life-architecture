@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.8  
+**Версия:** 1.0.9  
 **Дата:** 2026-12-17
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -96,6 +96,9 @@
 
 ## Контрольная точка этапа 3 — provenance/lifecycle row coverage, 2026-12-17
 
-PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0 расширяет module-first pass 0.1.0 до 90/90 записей физического ER-реестра: 87 доменных таблиц + 3 ops-owned таблицы. Каждая строка получила отдельный disposition по provenance, lifecycle, versioning, alias/merge. LPR-001..008 сохранены.
+PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 расширяет module-first pass 0.1.0 до 90/90 записей физического ER-реестра: 87 доменных таблиц + 3 ops-owned таблицы. Каждая строка получила отдельный disposition по provenance, lifecycle, versioning, alias/merge. LPR-001..008 сохранены.
 
-PM-AUD-005 остаётся Partially Addressed: coverage gap закрыт документарно, но source physical inventory/dictionary ещё не содержит полной owner-local provenance envelope, transition ledgers, immutable version contracts, alias resolver history и merge consumer reconciliation. PHYSICAL_MODEL_AUDIT.md 0.9.0 / NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0 / NOT PASSED. Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; no SQL/DDL/migrations.
+PM-AUD-005 остаётся Partially Addressed: coverage gap закрыт документарно, но source physical inventory/dictionary ещё не содержит полной owner-local provenance envelope, transition ledgers, immutable version contracts, alias resolver history и merge consumer reconciliation. PHYSICAL_MODEL_AUDIT.md 0.9.1 / NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.1 / NOT PASSED. Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; no SQL/DDL/migrations.
+
+
+Дополнительная static verification: 87/87 доменных table IDs и field-list text совпадают между PHYSICAL_DATA_MODEL.md 0.5.0 и PHYSICAL_ER_REGISTRY.md 0.2.0; 3 ops-owned tables доводят registry до 90. Lifecycle matrix совпадает с 90/90 registry IDs, без missing/extra/duplicates. PM-AUD-005 остаётся Partially Addressed; это не снимает overall NOT PASSED.
