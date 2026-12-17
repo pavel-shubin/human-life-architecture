@@ -1,179 +1,151 @@
-# AZH — аудит каталога сущностей по требованиям и контрактам модулей
+# AZH — повторный аудит каталога сущностей
 
 **Документ:** AZH-DATA-MODEL-AUDIT  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — документарная сверка выполнена; замечания требуют внесения в каталог до фиксации версии 1.0.0  
-**Источники:** `ENTITY_CATALOG.md` 0.1.0; `REQUIREMENTS.md` 1.0.0; `TRACEABILITY.md` 1.0.0; `MODULE_CONTRACTS.md` 1.0.0; `DOMAIN_MODEL.md` 1.0.0.
+**Статус:** Passed — каталог 0.2.0 согласован с требованиями и контрактами на уровне инвентаризации; разрешён переход к логической модели  
+**Проверяемые документы:** `ENTITY_CATALOG.md` 0.2.0; `REQUIREMENTS.md` 1.0.0; `TRACEABILITY.md` 1.0.0; `MODULE_CONTRACTS.md` 1.0.0; `DOMAIN_MODEL.md` 1.0.0.
 
-## 1. Результат
+## 1. Итог повторной проверки
 
-Проверены все **25 FR**, все **20 NFR** и ownership всех **12 модулей**.
+После устранения DM-AUD-001..008 выполнена повторная документарная сверка.
 
-- Все 25 FR имеют потенциальное отражение в каталоге через сущности, записи, проекции или инварианты. Это не означает, что все требования покрыты однозначно: выявлены частичные покрытия и семантические неоднозначности.
-- NFR не следует механически превращать в доменные сущности. Для 12 NFR достаточно архитектурных/процессных ограничений и тестовых свидетельств; для остальных в каталоге есть предметные записи или операционные кандидаты.
-- Все 12 модулей представлены в сводке ownership, однако несколько назначений расходятся с MODULE_CONTRACTS или допускают двойное владение.
-- Каталог пока не готов к фиксации 1.0.0 и к построению окончательной логической ER-модели без устранения замечаний DM-AUD-001..008.
+- 25/25 функциональных требований учтены; Partial blockers не осталось.
+- 20/20 нефункциональных требований имеют явное место обеспечения: в доменной модели, module contract, инфраструктурном ограничении или проверяемом критерии.
+- Все 12 доменных модулей имеют однозначное владение каноническими записями в каталоге.
+- 101 каталожная запись имеет класс K/D/V/R/P; дублирующего ID нет.
+- Сохраняются ровно девять типов графовых узлов и восемь групп отношений.
+- O-03 удалён как дубль P-08; Source identity и scientific profiles разведены.
+- Catalog 0.2.0 готов к переходу к логической модели.
 
-Проверка документарная. Она не подтверждает runtime-поведение, реализацию таблиц, API, безопасность или выполнение NFR.
+**Ограничение:** Passed означает согласованность проектной инвентаризации и ownership, а не наличие runtime-реализации, SQL-схемы, API или фактическое выполнение NFR. Кардинальности, optionality, уникальность, ссылочная целостность и aggregate boundaries подлежат явному определению в `LOGICAL_DATA_MODEL.md`.
 
-## 2. Проверка функциональных требований — 25/25
+## 2. FR coverage — 25/25
 
-Статусы:
-- **Covered** — каталог отражает требуемую предметную область и владеющий модуль достаточно ясно.
-- **Partial** — сущности присутствуют, но не хватает явной семантики, владельца или инварианта.
-- **Cross-cutting** — требование должно быть закреплено как инвариант/контракт/тест, а не обязательно отдельная сущность.
+| ID | Отражение в каталоге/контрактах | Итог |
+|---|---|---|
+| FR-001 | K-01..K-09; стабильный ID и identity invariants Knowledge Core | Covered |
+| FR-002 | K-01..K-09; единый canonical identity registry Knowledge Core | Covered |
+| FR-003 | K-01..K-09; фиксированная девятитипная таксономия | Covered |
+| FR-004 | G-01, G-05; восемь групп и relation type registry Graph & Relations | Covered |
+| FR-005 | G-01/G-05; доменное владение Graph & Relations, delegated governance port Administration & Audit | Covered |
+| FR-006 | G-03/G-04 и P-07; rationale/provenance с ownership у соответствующего агрегата | Covered |
+| FR-007 | G-01..G-05; семантика логических/дискуссионных отношений отделена от epistemic status | Covered |
+| FR-008 | G-06; перестраиваемые graph projections | Covered |
+| FR-009 | G-02, P-01/P-09; версии и история отношений/сущностей у owning module | Covered |
+| FR-010 | P-03..P-06; aliases, duplicate candidates, merge/retire с историей | Covered |
+| FR-011 | E-01..E-09; editorial workflow и permission-gated transitions | Covered |
+| FR-012 | E-06; authoritative publication visibility, IAM ACL, безопасные U/F/G projections | Covered |
+| FR-013 | M-01..M-10; quarantine → validate → stage → preview → approve → apply → reconcile/report | Covered |
+| FR-014 | M-01..M-10; immutable preview binding, fingerprint, approval, idempotency/reconciliation invariants | Covered |
+| FR-015 | F-01..F-05; производный индекс, ACL/visibility-aware; engine remains Open | Covered |
+| FR-016 | K-01..K-09 и G-06; фильтрация девяти типов как query/projection behavior | Covered |
+| FR-017 | A-01..A-08; suggestion, validation, human decision, owning-module command | Covered |
+| FR-018 | P-08; единственная canonical append-only Audit Event запись | Covered |
+| FR-019 | C-01..C-09; один канонический версионируемый источник контента и derived render | Covered |
+| FR-020 | L-01..L-06; learning paths/steps/progress с canonical references | Covered |
+| FR-021 | I-01..I-10; roles, permissions, grants, scopes, effective access policy | Covered |
+| FR-022 | I-03..I-10 и E-02/E-05; технические и научно-редакционные полномочия разделены | Covered |
+| FR-023 | E-05..E-08; correction/retraction/withdrawal/emergency unpublish с историей и audit | Covered |
+| FR-024 | U-01..U-04 плюс K-identity/P-03; stable routes, aliases, direct URL/history/not-found contract | Covered |
+| FR-025 | A-05..A-08 и P-08; AI provenance и human decision actor/outcome | Covered |
 
-| ID | Покрытие в каталоге | Оценка | Что требуется учесть |
-|---|---|---|---|
-| FR-001 | K-01..K-09; P-01; общие характеристики | Covered | Стабильный ID — инвариант Knowledge Core; не выводить ID из title/slug. |
-| FR-002 | K-01..K-09; раздел о едином реестре | Covered | Централизованное разрешение identity; отдельный реестр не должен создавать вторую identity. |
-| FR-003 | K-01..K-09 | Covered | Сохранить ровно девять типов; фильтрация — поведение Graph/Public, не новый тип данных. |
-| FR-004 | G-01, G-02, G-05 | Covered | Проверка группы и endpoint constraints в Graph contract. |
-| FR-005 | G-01, G-05, O-02 | Partial | Развести владельца relation registry и административное управление справочником; см. DM-AUD-002. |
-| FR-006 | G-03, G-04, S-04, S-07, P-07 | Partial | Уточнить, что provenance/rationale — данные отношения или встроенные value objects, без конкурирующих копий. |
-| FR-007 | S-01..S-10; G-01/G-02 | Partial | Явно различить contradiction, alternative explanation и complementarity как семантику/типы отношений; не смешивать с эпистемическим статусом. |
-| FR-008 | G-02, G-06 | Covered | Три графа — перестраиваемые проекции одной канонической relation set. |
-| FR-009 | P-01, G-02, C-02 | Covered | История relation и entity должна быть явной; не ограничивать версионирование только сущностями. |
-| FR-010 | P-03..P-06 | Covered | Merge/retire сохраняют исходные ID, aliases, ссылки и audit. |
-| FR-011 | E-01..E-09 | Covered | Workflow transitions и опубликованная ревизия должны оставаться инвариантами Editorial Workflow. |
-| FR-012 | E-01/E-05/E-06; U-01; F-01; I-10 | Partial | Явно определить visibility/publication state и распространение ACL в проекции, facets, cache, graph и export. Не считать editorial state эквивалентом visibility. |
-| FR-013 | M-01..M-10 | Covered | Каталог соответствует quarantine → validate → stage → preview → approval → apply → reconcile/report. |
-| FR-014 | M-01, M-03, M-07..M-10 | Covered | Fingerprint, immutable preview, approval binding, operation ID, idempotency и reconciliation должны быть инвариантами Import. |
-| FR-015 | F-01..F-05; I-10 | Covered | Индекс — производный, version-aware и ACL-filtered; search engine остаётся Open. |
-| FR-016 | K-01..K-09; G-06 | Partial | Девять типов есть, но фильтры и их поведение не выделены как явный контракт/проекция; не добавлять отдельные graph node types. |
-| FR-017 | A-01..A-08 | Covered | Suggestion не является canonical write; принятие вызывает команду owning module с повторной авторизацией. |
-| FR-018 | P-08; O-03 | Partial | Одна каноническая audit event сущность продублирована под двумя ID; см. DM-AUD-003. |
-| FR-019 | C-01..C-09 | Covered | C-03/C-04 могут быть value objects; один канонический source и воспроизводимые проекции. |
-| FR-020 | L-01..L-06 | Covered | Прогресс user-scoped/private; маршрут ссылается на канонический контент, не копирует его. |
-| FR-021 | I-03..I-10 | Covered | Scope и effective permissions требуют точной модели, но доменная область представлена. |
-| FR-022 | I-03/I-05/I-10; E-02/E-05 | Covered | Разделение technical admin и editorial/scientific grants — независимый permission invariant. |
-| FR-023 | E-05..E-09 | Covered | Correction, retraction, withdrawal и emergency unpublish — разные исходы/события с историей и audit. |
-| FR-024 | U-01..U-04; P-03; K-identity | Partial | Стабильный route resolver и not-found — контракт Public Experience; маршрут не должен зависеть от title. |
-| FR-025 | A-05..A-08; P-08 | Covered | Сохранять context/source/model/scenario и human decision actor/outcome. |
+**Итог FR:** 25 Covered, 0 Partial, 0 Uncovered.
 
-**Итог FR:** 17 Covered, 8 Partial; 0 требований без отражения. Частичное покрытие — это не отсутствие функции, а недостаточная однозначность каталога/контракта для логического моделирования.
+## 3. NFR coverage — 20/20
 
-## 3. Проверка нефункциональных требований — 20/20
+NFR не превращаются автоматически в доменные сущности. Сквозные требования покрываются архитектурными инвариантами, инфраструктурными механизмами и тестами.
 
-NFR классифицированы по характеру. Отсутствие отдельной доменной сущности для архитектурного или качественного требования не считается пробелом, если требование обеспечивается инвариантом, инфраструктурной конфигурацией и проверяемым свидетельством.
+| ID | Отражение/механизм | Итог |
+|---|---|---|
+| NFR-001 | 12 модульных ownership boundaries и запрет cross-module persistence access | Cross-cutting — covered |
+| NFR-002 | K/G/C/S/P: canonical references, relation endpoints, content revisions, citations | Covered |
+| NFR-003 | I-03..I-10; deny-by-default и server-side authorization | Covered |
+| NFR-004 | E-06 visibility decision + IAM ACL + fail-closed U/F/G/cache/export projections | Covered |
+| NFR-005 | M-01..M-10; quarantine/staging/validation; numeric limits/scanner — этап 10 | Covered |
+| NFR-006 | P-08 append-only audit events и audit-of-audit | Covered |
+| NFR-007 | G-06 и Public Experience accessible list/table alternative | Cross-cutting — covered |
+| NFR-008 | Public Experience accessibility criteria и тесты интерфейса | Cross-cutting — covered |
+| NFR-009 | Infrastructure & Operations workload baseline, metrics и SLO targets после измерений | Cross-cutting — covered; numeric targets Open |
+| NFR-010 | Модульный монолит и ADR gate для service split | Cross-cutting — covered |
+| NFR-011 | Infrastructure & Operations backup/restore, restore drill, RPO/RTO | Cross-cutting — covered; numeric targets Open |
+| NFR-012 | O-05 как инфраструктурная observability, не доменная запись Administration & Audit | Cross-cutting — covered |
+| NFR-013 | Local profile portability и configuration constraints | Cross-cutting — covered |
+| NFR-014 | A-02/A-03 allowlist и Identity & Access; outbound default-deny | Covered |
+| NFR-015 | P-07, G-04 и владельческие provenance components для import/merge/publication/relation changes | Covered |
+| NFR-016 | Deployment profiles Infrastructure & Operations; публичная целевая платформа | Cross-cutting — covered |
+| NFR-017 | Local profile loopback-only и privileged endpoint network policy | Cross-cutting — covered |
+| NFR-018 | C-09, G-06, F-01..F-05, U-01..U-04 — version-aware rebuildable projections | Covered |
+| NFR-019 | A-01..A-08, IAM and P-08; no direct DB access, permission inheritance, human approval | Covered |
+| NFR-020 | 12 module contracts, architecture/contract tests на этапе 5/15 | Cross-cutting — covered |
 
-| ID | Категория | Связанные записи/области каталога | Оценка |
-|---|---|---|---|
-| NFR-001 | Архитектура | 12 module ownership boundaries | Cross-cutting; сущность не нужна. |
-| NFR-002 | Целостность | K, G, C, S, citations, P-01/P-07 | Covered conceptually; ограничения и FK/cardinality определить в ER-модели. |
-| NFR-003 | Безопасность | I-03..I-10; A-01..A-08 | Covered conceptually; deny-by-default — authorization invariant. |
-| NFR-004 | Изоляция | E, U-01, F-01, G-06, I-10 | Partial; visibility/ACL propagation и cache/export boundaries нужно явно формализовать. |
-| NFR-005 | Импорт | M-01..M-10 | Covered; лимиты и scanner остаются параметрами этапа 10. |
-| NFR-006 | Аудит | P-08/O-03 | Partial; единая audit event модель, append-only и доступ — DM-AUD-003. |
-| NFR-007 | Доступность | G-06; U-01/U-04 | Cross-cutting; list/table alternative и паритет действий — UI contract/test, не доменная сущность. |
-| NFR-008 | Доступность | Public Experience | Cross-cutting; keyboard/focus/contrast/reflow/labels — критерии интерфейса и тестов. |
-| NFR-009 | Производительность | F-05, O-05 и инфраструктурная observability | Cross-cutting; baseline и численные цели после измерений. |
-| NFR-010 | Масштабирование | 12 модулей | Cross-cutting; модульный монолит и ADR gate, сущность не нужна. |
-| NFR-011 | Восстановление | O-05 и инфраструктурные backup/restore records | Partial; каталог не моделирует backup set/restore drill, но эти объекты могут оставаться инфраструктурными, а не доменными. |
-| NFR-012 | Наблюдаемость | O-05 | Partial; O-05 слишком общий, конкретные health/log/metric данные принадлежат Infrastructure & Operations, не доменному модулю. |
-| NFR-013 | Переносимость | O-01 и deployment configuration | Cross-cutting; конфигурация и тест воспроизводимого local profile, не предметная сущность. |
-| NFR-014 | Приватность/ИИ | A-02/A-03; I-10 | Covered conceptually; allowlist и outbound default-deny — policy invariant. |
-| NFR-015 | Качество данных | P-07, S-04..S-10, G-04, M, E | Partial; provenance должна быть обязательным шаблоном/компонентом соответствующих агрегатов, а не дублируемым универсальным владельцем. |
-| NFR-016 | Развёртывание | O-01 / deployment profiles | Cross-cutting; целевые профили описаны в архитектуре, не требуют доменной сущности. |
-| NFR-017 | Сетевые границы | O-01 / Infrastructure & Operations | Cross-cutting; loopback-only и exposure policy — инфраструктурные настройки и тесты. |
-| NFR-018 | Проекции | C-09, G-06, F-01..F-05, U-01 | Covered; rebuildable/version-aware projection contract. |
-| NFR-019 | AI security | A-01..A-08; I-10; P-08 | Covered conceptually; no direct DB access, inherited permissions и human approval — invariants. |
-| NFR-020 | Качество архитектуры | 12 module contracts | Cross-cutting; автоматические architecture/contract tests, не отдельная бизнес-сущность. |
+**Итог NFR:** 20/20 учтены; 9 покрываются конкретными предметными записями/процессами, 11 — сквозными архитектурными и инфраструктурными механизмами. Численные цели NFR-009/NFR-011 остаются Open по принятому решению и не блокируют логическую ER-модель.
 
-**Итог NFR:** 7 Covered, 6 Partial, 7 Cross-cutting без требования отдельной доменной сущности. Числа отражают документарную оценку покрытия каталога, не статус реализации или тестирования.
+## 4. Ownership — все 12 модулей
 
-## 4. Сверка владения по 12 модулям
+| Модуль | Каноническое владение по каталогу | Проверка |
+|---|---|---|
+| Identity & Access | I-01..I-10; access roles/permissions/scopes/policies | Pass |
+| Knowledge Core | K-01..K-09; P-01..P-06; canonical identity, aliases, merge/retire | Pass |
+| Content Management | C-01..C-09 | Pass |
+| Epistemic & Scientific Apparatus | S-01..S-11; scientific profiles/records; no canonical K-04/K-07/K-08 identity | Pass |
+| Graph & Relations | G-01..G-06; relation types and eight groups | Pass |
+| Editorial Workflow | E-01..E-09; publication visibility decision | Pass |
+| Import & Data Quality | M-01..M-10 | Pass |
+| Search & Discovery | F-01..F-05; derived index/config/jobs | Pass |
+| Learning | L-01..L-06 | Pass |
+| AI Assistance | A-01..A-08; scenario/model allowlist | Pass |
+| Public Experience | U-01..U-04; derived public views/routes | Pass |
+| Administration & Audit | P-08; O-01/O-04; delegated governance/audit ports | Pass |
 
-| Модуль | Контракт MODULE_CONTRACTS | Каталог | Результат |
-|---|---|---|---|
-| Identity & Access | Users, credentials, roles, permissions, memberships, sessions, grants | I-01..I-10 | Согласовано; I-06 Membership остаётся Open и необязательной. |
-| Knowledge Core | Canonical identity, stable IDs, type registry, aliases, lifecycle, duplicates, merge/retire | K-01..K-09; P-01..P-06 | В целом согласовано; K-07/S-06 и K-08/S-03/S-04 требуют явного разделения identity и профиля. |
-| Content Management | Content item/body/revisions/metadata/hierarchy/rendering source | C-01..C-09 | Согласовано; C-03/C-04/C-08/C-09 классифицировать как value object/record/projection. |
-| Epistemic & Scientific Apparatus | Claims/hypotheses profiles, arguments, evidence, sources, citations, assessment rationale | S-01..S-11 | Частично согласовано; Source ownership и связь S-06 с K-07 неоднозначны. |
-| Graph & Relations | Relations, relation type registry/groups, endpoint validation, versions, graph projection definitions | G-01..G-06 | G-05 owner расходится: каталог назначает Administration & Audit, контракт — Graph & Relations. Исправить. |
-| Editorial Workflow | Submissions, assignments, reviews, decisions, publication lifecycle, COI | E-01..E-09 | Согласовано; publication/visibility semantics должны быть разделены. |
-| Import & Data Quality | Jobs, manifests, fingerprints, quarantine, staging, issues, reconciliation | M-01..M-10 | Согласовано. |
-| Search & Discovery | Search docs, index versions, ranking config, jobs, lag | F-01..F-05 | Согласовано; только производные записи. |
-| Learning | Paths, steps, curation, progress | L-01..L-06 | Согласовано. |
-| AI Assistance | Jobs, allowlist references, tool calls, suggestions, outcomes, provenance | A-01..A-08 | Согласовано; A-02 governance через Administration, но policy execution у AI. |
-| Public Experience | Public view models, navigation, page composition | U-01..U-04 | Согласовано; исключительно производные записи. |
-| Administration & Audit | Audit events, operational settings, governed taxonomy, audit access policy | P-08; O-01..O-05; O-02 | Частично согласовано: дублирование audit; O-02 ownership не должен означать владение всеми доменными словарями. |
+Infrastructure & Operations остаётся сквозной технической ответственностью, не 13-м доменным модулем. O-05 observability/backup/restore records относятся к инфраструктурной области и не дают Administration & Audit владение чужими operational stores.
 
-## 5. Замечания и требуемые исправления
+## 5. Диспозиция DM-AUD-001..008
 
-### DM-AUD-001 — Не назначен класс K/D/V/R/P для каждой строки каталога
-**Приоритет:** High.  
-В начале каталога определены пять классов, но строки сущностей не маркируют класс последовательно. Это не позволяет понять, что является агрегатом/записью, вложенным value object, справочником или проекцией.
+| Finding | Исправление | Результат |
+|---|---|---|
+| DM-AUD-001 — Class K/D/V/R/P отсутствовал построчно | Добавлена колонка Class для всех 101 строк; значения предварительные, не равны решению о таблицах | Resolved |
+| DM-AUD-002 — G-05 ownership conflict | G-01/G-05 принадлежат Graph & Relations; Administration & Audit — только delegated governance | Resolved |
+| DM-AUD-003 — P-08/O-03 duplicate | P-08 — единственная Audit Event запись; O-03 удалён | Resolved |
+| DM-AUD-004 — Source identity split | K-07 — canonical Source identity; S-06 — scientific profile reference; registerSource orchestrated via Knowledge Core | Resolved |
+| DM-AUD-005 — Claim/Argument/Evidence ambiguity | K-04/K-08 — canonical graph identities; S-01..S-04 — scientific records/profiles with explicit optional canonical references | Resolved |
+| DM-AUD-006 — Provenance/lifecycle storage ambiguity | P-07/P-09/P-10 — aggregate-owned components; G-04 — Graph-owned relation provenance; P-08 — central audit event | Resolved |
+| DM-AUD-007 — Reference data ownership | Domain dictionaries owned by semantic domain modules; Administration & Audit only governance ports | Resolved |
+| DM-AUD-008 — Visibility/routes/operations boundaries | E-06 publication visibility; IAM ACL; Public Experience resolver; O-05 Infrastructure & Operations | Resolved |
 
-**Действие:** добавить колонку Class к каждому каталожному ID и назначить класс предварительно. Не считать класс автоматическим решением о таблице.
+## 6. Structural validation of catalog 0.2.0
 
-### DM-AUD-002 — Несогласованное владение relation registry/group
-**Приоритет:** High.  
-MODULE_CONTRACTS относит relation type registry и groups к Graph & Relations и предоставляет Administration & Audit команду administerRelationTypes. ENTITY_CATALOG назначает G-05 (группа отношений) Administration & Audit, а G-01 одновременно Graph & Relations / governed by Administration.
+Проверки после read-back из GitLab `main`:
 
-**Предлагаемое разрешение:** Graph & Relations — единственный владелец G-01 и G-05, endpoint/type invariants и lifecycle. Administration & Audit предоставляет делегированное governance/administration permission и audit, но не пишет напрямую в хранилище Graph. Требуется согласовать в каталоге.
+- 101 строки каталога распознаны; каждая содержит ровно один класс из K/D/V/R/P.
+- 13 таблиц каталога имеют согласованную колонку Class.
+- Duplicate catalog IDs: 0.
+- O-03: отсутствует.
+- G-01..G-06: Graph & Relations; G-05 включён.
+- S-06: Scientific source profile; canonical reference K-07.
+- P-08: единственная Audit Event запись.
+- O-05: Infrastructure & Operations, не доменный модуль.
+- Все 12 модулей присутствуют в ownership summary.
+- MODULE_CONTRACTS синхронизирован по Source profile/orchestration, relation registry/groups и delegated governance.
+- Девять node types и восемь relation groups не расширены.
 
-### DM-AUD-003 — Дублируется каноническая audit event
-**Приоритет:** High.  
-P-08 и O-03 описывают одно и то же событие аудита и оба отнесены к Administration & Audit.
+Это структурная и документарная проверка; она не заменяет проверку cardinality, normalization, referential constraints или runtime.
 
-**Предлагаемое разрешение:** оставить P-08 как единственную каноническую запись Audit Event; O-03 удалить из списка самостоятельных сущностей либо сделать явным alias на P-08. Audit append-only, query access и audit-of-audit остаются инвариантами Administration & Audit.
+## 7. Разрешение на следующий артефакт
 
-### DM-AUD-004 — Двойная идентичность Source
-**Приоритет:** High.  
-K-07 — канонический узел «Источник или исследование» под Knowledge Core. S-06 — «Источник научного аппарата» под Scientific Apparatus; описание запрещает вторую identity, но MODULE_CONTRACTS одновременно называет sources owned data Scientific Apparatus и команду registerSource.
+**Статус: Ready for logical data model.**
 
-**Предлагаемое разрешение:** Knowledge Core владеет canonical source identity (K-07). Scientific & Epistemic Apparatus владеет научным профилем/оценками/отношениями использования источника и Citation (S-06/S-07), ссылающимися на K-07. Команда registerSource должна быть уточнена как orchestration/команда регистрации canonical identity через Knowledge Core плюс создание scientific profile в Scientific Apparatus, либо разделена на две команды. Один source ID.
+Каталог 0.2.0 прошёл повторную проверку и может быть зафиксирован как baseline версии 1.0.0. Следующий артефакт — `docs/data-model/LOGICAL_DATA_MODEL.md`, который должен определить:
 
-### DM-AUD-005 — Не разведены canonical node и scientific records для Claim/Argument/Evidence
-**Приоритет:** High.  
-K-04 и K-08 — узлы графа под Knowledge Core; S-01..S-05 — научные профили/записи под Scientific Apparatus. Каталог говорит о различии, но не определяет ссылочную связь и lifecycle.
+1. агрегаты и entity boundaries по каждому owning module;
+2. связи, cardinalities, optionality и participation constraints;
+3. canonical references между модулями без cross-module table ownership;
+4. uniqueness, identity resolution, aliases, merge/retire;
+5. content/relation/entity/profile versioning и temporal validity;
+6. provenance, audit, lifecycle and retention boundaries;
+7. publication visibility vs IAM authorization vs public projections;
+8. import orchestration and idempotency boundaries;
+9. candidate keys, referential integrity and deletion/update semantics;
+10. unresolved decisions and traceability to FR/NFR.
 
-**Действие:** в логической модели представить K-04/K-08 как identity-bearing node records, а S-01..S-05 — как профиль/научные записи, ссылающиеся на каноническую identity, если такая node identity существует. Evidence может быть научной записью без graph node. Claim/Hypothesis и Argument/Evidence не превращать в новые верхнеуровневые типы.
-
-### DM-AUD-006 — Неоднозначность provenance и lifecycle cross-cutting записей
-**Приоритет:** High.  
-P-07, P-09, P-10 заявлены с владельцем «владелец соответствующей записи», а G-04 отдельно содержит provenance relation. Это правильно как принцип, но не задаёт самостоятельную модель хранения.
-
-**Действие:** считать provenance/state history/retention marker встроенными компонентами или подчинёнными записями соответствующего owning aggregate, а не общими таблицами с произвольной записью всех модулей. G-04 — специализированная provenance relation, связанная с G-02. Общая audit event P-08 принадлежит Administration & Audit.
-
-### DM-AUD-007 — Управляемые справочники и методики оценки имеют неоднозначного владельца
-**Приоритет:** Medium.  
-O-02 допускает Administration & Audit или доменного владельца; S-11 — Administration & Audit совместно с научным владельцем политики. Контракт запрещает Administration обходить доменные инварианты и определяет governed taxonomy administration ports.
-
-**Действие:** каждый справочник хранится у доменного владельца, который обеспечивает его семантические инварианты; Administration & Audit предоставляет governance permissions, аудит и общие процедуры изменения. Для S-11 научная семантика принадлежит Scientific Apparatus, а административное утверждение/управление версиями политики — через governance port. Не создавать универсальный центральный справочник всех доменов.
-
-### DM-AUD-008 — Visibility, route и operational records недостаточно отделены от доменных данных
-**Приоритет:** Medium.  
-FR-012/NFR-004 требуют изоляции draft/review/private данных во всех публичных поверхностях; FR-024 требует стабильных маршрутов. U-01/F-01/G-06 покрывают проекции, но не определено, где живут publication visibility policy и route resolution. O-05 смешивает доменную диагностику и Infrastructure & Operations.
-
-**Действие:** visibility/publication state остаётся в owning workflow/policy contracts и безопасных проекциях, не отдельным дублирующим статусом. Route resolution использует стабильную canonical identity/alias и Public Experience route contract. O-05 ограничить операционной диагностикой; инфраструктурные health/metrics/logs/backup не превращать в доменные сущности без отдельной потребности.
-
-## 6. Предварительное распределение классов
-
-Это классификация-кандидат для следующей редакции каталога, не решение о физической таблице.
-
-- **K:** K-01..K-09.
-- **D:** G-02; C-01/C-02; S-01..S-07/S-09/S-10; E-01..E-09; I-01..I-07; M-01..M-10; L-01/L-04/L-05; A-01/A-04..A-07.
-- **V:** G-03/G-04; C-03/C-04/C-05/C-08; S-08; P-07/P-09/P-10; I-08/I-09; L-02/L-03/L-06; A-08.
-- **R:** G-01/G-05; S-11; I-03/I-04/I-10; A-02/A-03; O-02; часть O-01.
-- **P:** G-06; C-09; P-08; F-01..F-05; U-01..U-04; O-05.
-- **Open / уточнить:** P-01..P-06 — отдельные доменные записи либо части Knowledge Core aggregate; I-06 — включать только после подтверждения membership use case; O-01/O-04 — уточнить границу конфигурации и запроса аудита.
-
-Классификация намеренно не фиксирует таблицы: некоторые D могут стать вложенными компонентами, а некоторые V/R могут требовать отдельного хранения из-за версионирования/управления.
-
-## 7. Готовность к логической ER-модели
-
-**Статус: Not Ready for baseline ER.**
-
-До начала базовой ER-модели необходимо:
-1. Внести DM-AUD-001..008 в ENTITY_CATALOG и отразить однозначное ownership.
-2. Устранить двойную identity Source и определить ссылки scientific profiles на Knowledge Core.
-3. Развести Claim/Hypothesis/Argument/Evidence как canonical node identity vs scientific records.
-4. Устранить P-08/O-03 duplication и определить cross-cutting provenance/lifecycle representation.
-5. Разделить domain-owned reference data и Administration governance.
-6. Зафиксировать visibility/route/projection invariants и определить границу operational observability.
-7. Повторно прогнать FR/NFR coverage и ownership review; целевой результат — 25/25 без Partial blocker, все 12 модулей имеют однозначное ownership.
-
-После выполнения допускается создать `LOGICAL_DATA_MODEL.md`: сущности и агрегаты, cardinalities, optionality, uniqueness, referential integrity, lifecycle/versioning, cross-module references и транзакционные границы. SQL, migrations и production implementation остаются вне текущего шага.
+Не создавать SQL, PostgreSQL DDL или миграции на этом шаге. Физическая модель-кандидат будет отдельным последующим результатом этапа 3 после аудита логической модели.
