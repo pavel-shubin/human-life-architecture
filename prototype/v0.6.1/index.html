@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="Архитектура человеческой жизни — открытая библиотека знаний о человеке, его жизни, отношениях, обществе и будущем.">
+  <title>Архитектура человеческой жизни</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <aside class="side-rail" id="sidebar" aria-label="Боковая навигация">
+    <div class="sidebar-topline">
+      <a class="brand" href="#home" aria-label="Архитектура человеческой жизни — главная">
+        <span class="brand-mark" aria-hidden="true">А</span>
+        <span class="brand-copy">
+          <strong>Архитектура<br>человеческой жизни</strong>
+          <small>ОТКРЫТАЯ БИБЛИОТЕКА</small>
+        </span>
+      </a>
+      <button class="icon-button sidebar-close" id="sidebarClose" type="button" aria-label="Скрыть боковое меню">×</button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <nav class="primary-nav" aria-label="Основная навигация">
+      <button class="nav-item is-active" data-page="home" data-nav-page="home" type="button"><span class="nav-icon" aria-hidden="true">⌂</span><span>Главная</span></button>
+      <button class="nav-item" data-page="library" data-nav-page="library" type="button"><span class="nav-icon" aria-hidden="true">▤</span><span>Библиотека</span></button>
+      <button class="nav-item" data-page="authors" data-nav-page="authors" type="button"><span class="nav-icon" aria-hidden="true">◉</span><span>Авторы</span></button>
+      <button class="nav-item" data-page="knowledge" data-nav-page="knowledge" type="button"><span class="nav-icon" aria-hidden="true">⌘</span><span>Карта знаний</span></button>
+      <button class="nav-item" data-page="education" data-nav-page="education" type="button"><span class="nav-icon" aria-hidden="true">△</span><span>Образование</span></button>
+      <button class="nav-item" data-page="research" data-nav-page="research" type="button"><span class="nav-icon" aria-hidden="true">⌕</span><span>Исследования</span></button>
+      <button class="nav-item" data-page="about" data-nav-page="about" type="button"><span class="nav-icon" aria-hidden="true">○</span><span>О проекте</span></button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+    <section class="sidebar-note" aria-label="Идея проекта">
+      <span class="eyebrow">ИДЕЯ ПРОЕКТА</span>
+      <p>Понимать человека, осмыслять жизнь, видеть связи между личным и общим.</p>
+    </section>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить оформление">
+      <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+      <span class="theme-toggle-copy"><small>ОФОРМЛЕНИЕ</small><strong data-theme-label>Светло-бежевая тема</strong></span>
+      <span class="theme-toggle-arrow" aria-hidden="true">↔</span>
+    </button>
+    <div class="sidebar-footer">Открытая система знаний</div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-leading">
+        <button class="icon-button menu-toggle" id="sidebarToggle" type="button" aria-label="Открыть боковое меню" aria-controls="sidebar" aria-expanded="true">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="breadcrumbs" id="breadcrumbs"><span>Открытая библиотека</span><span class="crumb-separator" aria-hidden="true">/</span><strong>Главная</strong></div>
+      </div>
+      <div class="top-actions">
+        <form class="search-box" id="searchForm" role="search">
+          <label class="visually-hidden" for="searchInput">Поиск по библиотеке</label>
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Поиск по библиотеке">
+          <kbd>⌘ K</kbd>
+        </form>
+        <button class="icon-button top-theme-toggle" id="mobileTheme" type="button" aria-label="Переключить оформление">◐</button>
+        <button class="login-button" id="loginButton" type="button">Личный кабинет</button>
+      </div>
+    </header>
+
+    <section id="content" class="content" aria-live="polite"></section>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><span class="footer-brand-mark" aria-hidden="true">А</span><span>Архитектура человеческой жизни</span></div>
+      <span>Открытая библиотека знаний · Русский язык</span>
+      <button class="text-button" data-page="about" type="button">О проекте <span aria-hidden="true">↗</span></button>
+    </footer>
+  </main>
+
+  <div class="popover-backdrop" id="popoverBackdrop" hidden></div>
+  <section class="author-popover" id="authorPopover" role="dialog" aria-modal="true" aria-labelledby="popoverName" hidden>
+    <button class="popover-close" id="popoverClose" type="button" aria-label="Закрыть карточку">×</button>
+    <div class="popover-head">
+      <div class="author-portrait portrait-vygotsky" id="popoverPortrait" aria-hidden="true"><span>ЛВ</span></div>
+      <div class="popover-heading-copy">
+        <div class="popover-kicker" id="popoverTradition">АВТОР · ПСИХОЛОГИЯ</div>
+        <h2 id="popoverName">Лев Выготский</h2>
+        <div class="popover-years" id="popoverYears">1896–1934</div>
+      </div>
+    </div>
+    <p class="popover-bio" id="popoverBio"></p>
+    <div class="popover-section"><div class="popover-label">КЛЮЧЕВЫЕ ИДЕИ</div><ul id="popoverIdeas"></ul></div>
+    <div class="popover-section"><div class="popover-label">ОСНОВНЫЕ ТРУДЫ</div><ul id="popoverWorks"></ul></div>
+    <div class="popover-bottom"><span id="popoverRelatedBooks"></span><button id="authorDetails" class="inline-link" type="button">Подробнее об авторе <span aria-hidden="true">↗</span></button></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module">
+    import('./src/app.js').catch((error) => {
+      console.error('Не удалось запустить приложение библиотеки:', error);
+      const content = document.getElementById('content');
+      if (content) {
+        content.innerHTML = `
+          <section class="startup-error" role="alert">
+            <span class="page-kicker">НЕ УДАЛОСЬ ЗАПУСТИТЬ БИБЛИОТЕКУ</span>
+            <h1>Не удалось загрузить содержание</h1>
+            <p>В приложении возникла ошибка при запуске. Обновите страницу. Если ошибка повторится, сохраните сообщение из консоли браузера и передайте его разработчику.</p>
+            <button class="primary-button" type="button" onclick="window.location.reload()">Обновить страницу <span aria-hidden="true">↻</span></button>
+          </section>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
