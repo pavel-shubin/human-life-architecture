@@ -121,3 +121,7 @@
 По поручению владельца устранены DM-AUD-001..008. Каталог `ENTITY_CATALOG.md` зафиксирован как 1.0.0 Baseline после повторной сверки: 25/25 FR Covered, 20/20 NFR учтены, ownership 12/12 модулей Pass. Все 101 каталожная запись классифицированы K/D/V/R/P; duplicate IDs = 0; O-03 удалён. `MODULE_CONTRACTS.md` обновлён до 1.0.1 для синхронизации Source identity/profile, relation taxonomy и delegated governance.
 
 Создан `docs/data-model/LOGICAL_DATA_MODEL.md` 0.1.0 Draft с aggregate boundaries, cardinalities, three Mermaid ER diagrams, cross-module reference rules, identity/integrity, versioning, provenance/audit, visibility/ACL and transaction boundaries. Логическая модель пока не принята; следующие задачи — проверка против module contracts/FR/NFR, LDM-OPEN-001..013, logical model audit. Физическую модель/DDL/миграции не начинать до завершения логического аудита.
+
+### Контрольная проверка read-back — 2026-12-17
+
+Read-back 10/10 целевых документов из GitLab main подтверждён. ENTITY_CATALOG 1.0.0: 101 классифицированная строка, duplicate IDs 0, 13 таблиц с Class, O-03 отсутствует. DATA_MODEL_AUDIT 0.2.0 Passed. MODULE_CONTRACTS 1.0.1. LOGICAL_DATA_MODEL 0.1.0 Draft содержит 13 разделов, 3 Mermaid ER diagrams и 13 LDM-OPEN вопросов. Логическая модель требует дальнейшего аудита; физическая схема/DDL/миграции не создавались.
