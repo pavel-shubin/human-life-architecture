@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.7.0 Draft (PostgreSQL candidate); corrective design 0.2.0 (CD-OPEN-001..010 Accepted); physical audit 1.1.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.7.0 Draft (PostgreSQL candidate); corrective design 0.2.0 (CD-OPEN-001..010 Accepted); physical audit 1.2.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -300,8 +300,8 @@ CD-OPEN-001..010 Accepted by owner 2026-12-17. TR-OPEN-001..008, EVT-OPEN-001..0
 Материализация:
 - PHYSICAL_DATA_MODEL.md 0.7.0: добавлены 12 owner-local state_transition ledgers (по одному в каждой domain schema) и 2 Knowledge Core структуры: entity_resolution, merge_consumer_status; расширен merge_operation; определены operation/actor/time, provenance, version/snapshot overlays.
 - PHYSICAL_DATA_DICTIONARY.md 0.3.0: поля, nullability, semantics and candidate constraints для переходных ledgers и merge structures.
-- PHYSICAL_ER_REGISTRY.md 0.3.0: добавлены 14 candidate table entries; expected inventory 104.
-- PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0: добавлены dispositions для 14 structures; точная 104-row/field reconciliation ещё не подтверждена.
+- PHYSICAL_ER_REGISTRY.md 0.4.0: добавлены 14 candidate table entries; expected inventory 104.
+- PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.5.0: добавлены dispositions для 14 structures; точная 104-row/field reconciliation ещё не подтверждена.
 - PHYSICAL_ER_COVERAGE.md 0.4.0: обзорные диаграммы 22/104; 82 таблицы не отображены отдельными узлами по принятому compact-view подходу.
 - PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0: применены принципы same-type merge, no automatic retargeting, fail-closed eligibility; TR-OPEN-001..008 остаются.
 - PHYSICAL_EVENT_CONTRACTS.md 0.3.0: отражены owner-local transitions и merge acknowledgements; EVT-OPEN-001..008 остаются.
@@ -310,3 +310,15 @@ CD-OPEN-001..010 Accepted by owner 2026-12-17. TR-OPEN-001..008, EVT-OPEN-001..0
 Проверка на этом checkpoint: 14/14 новых table IDs найдены в PDM, ER registry и lifecycle reconciliation addenda; по каждой из 12 схем присутствует свой state_transition ledger; две Knowledge Core merge tables присутствуют. Это проверка наличия имен, не полная 104-row/field-list equality и не DB/runtime enforcement. SQL/DDL/migrations не создавались. ADR-005/009/010 Open; LDM-OPEN-011 Deferred.
 
 **Следующий шаг:** строгая автоматизированная сверка 104 schema.table IDs и field lists между PDM, ER registry и lifecycle matrix; затем детализировать aggregate-specific state machines и event/typed-reference crosswalk, устранить остатки PM-AUD-005 и повторить полный audit.
+
+## 25. Точная статическая сверка 104 таблиц и field lists — 2026-12-17
+
+Завершена автоматизированная документарная сверка:
+- PDM 0.7.0: 104 уникальных schema.table IDs (87 domain + 3 ops + 14 corrective).
+- ER registry 0.4.0: 104 уникальных IDs.
+- Lifecycle/provenance matrix 0.5.0: 104 уникальных IDs.
+- PDM ↔ ER registry: 104/104 IDs, missing=0, extra=0, duplicate=0.
+- PDM ↔ lifecycle matrix: 104/104 IDs, missing=0, extra=0, duplicate=0.
+- PDM ↔ ER registry field lists: 90/90 исходных записей + 14/14 corrective = 104/104 exact, mismatches=0.
+
+Документарная сверка inventory/field lists завершена. PM-AUD-005 остаётся Partially Addressed: ещё нужны aggregate-specific state machines/allowed transitions/permissions, per-record provenance applicability, canonical resolver/merge consumer contract tests, final TR/EVT contracts, privacy/legal gate и повторный полный аудит. Общий аудит NOT PASSED; приёмка физической модели не запрашивалась. DDL запрещён.
