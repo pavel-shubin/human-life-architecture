@@ -1,10 +1,10 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.9.1  
+**Версия:** 1.0.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — fifth-cycle static review; NOT PASSED; owner acceptance not requested  
-**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.5.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.6.0; PHYSICAL_DATA_DICTIONARY.md 0.2.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 Draft; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.2.0; PHYSICAL_EVENT_CONTRACTS.md 0.2.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
 
@@ -39,7 +39,7 @@
 | PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines field-specific finite allowlists, owner resolvers, snapshot checks and fail-closed rules; final kind sets/contracts/tests remain |
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
-| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need complete aggregate reconciliation and corrective model design | Partially addressed — PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 provides table-level disposition for 90/90 ER registry rows; provenance/history/version/merge gaps remain unresolved in authoritative inventory/dictionary; privacy treatment remains gated |
+| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need complete aggregate reconciliation and corrective model design | Partially addressed — 90/90 table-level coverage remains verified; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 now proposes common operation context, owner-local transition history, Knowledge Core merge lifecycle, field-level reference reconciliation and domain-specific version snapshots. PDM 0.6.0 and dictionary 0.2.0 link to the proposal, but accepted field/table mapping and source-to-registry reconciliation are not complete; privacy treatment remains gated |
 | PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Addressed at static/documentary reconciliation level — PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact equality of 60 inventory child columns and 60 expanded matrix columns (60 constraint rows: 57 simple + 3 composite; 63 memberships); engine-specific execution/validation remains |
 | PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
@@ -234,3 +234,12 @@ No physical inventory/dictionary schema change, SQL/DDL/migration, database or r
 ## 15. Exact source-to-registry field reconciliation — 2026-12-17
 
 The 0.2.1 lifecycle/provenance artifact records a separate comparison: 87/87 domain table IDs and field-list texts in PHYSICAL_DATA_MODEL.md 0.5.0 match PHYSICAL_ER_REGISTRY.md 0.2.0 exactly; the registry adds three ops-owned tables. The lifecycle matrix has 90 unique rows matching 90/90 registry IDs, with zero missing, extra or duplicate rows. This strengthens PM-AUD-005 documentary coverage only; it does not resolve the provenance/lifecycle/version/merge design gaps or change the NOT PASSED verdict.
+
+
+## 16. Corrective design checkpoint — 2026-12-17
+
+Created `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 (Draft) covering the six requested design areas: shared logical operation context; owner-local transition history; Knowledge Core lifecycle/merge protocol; merge impact for every currently registered typed-reference family; distinct Knowledge/Content/Science/Editorial/AI version contracts; and event envelope/merge acknowledgement semantics. Updated PHYSICAL_DATA_MODEL.md 0.6.0, PHYSICAL_DATA_DICTIONARY.md 0.2.0, PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.3.0, PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.2.0 and PHYSICAL_EVENT_CONTRACTS.md 0.2.0 with references and design crosswalks.
+
+**PM-AUD-005 remains Partially Addressed.** The proposal is not yet an accepted physical inventory: new owner-local transition/provenance/merge structures and exact fields must be incorporated into the authoritative model/dictionary, then all affected registry rows and mappings reconciled. Existing 90/90 coverage is table-level only. PM-AUD-002 and PM-AUD-009 remain partial because target allowlists, payload schemas, consumer edges and operational delivery policies are not approved. Overall audit remains **NOT PASSED**; owner acceptance not requested.
+
+Design-only checks: document updates and internal cross-references prepared; no database, DDL, migrations, renderer, concurrency or runtime tests executed. ADR-009/ADR-005 remain Open; LDM-OPEN-011 remains Deferred. No SQL/DDL/migrations created.
