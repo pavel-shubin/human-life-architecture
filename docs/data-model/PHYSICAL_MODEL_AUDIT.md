@@ -1,10 +1,10 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.1.0  
+**Версия:** 1.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
-**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.3.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.3.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
 
@@ -246,8 +246,18 @@ Design-only checks: document updates and internal cross-references prepared; no 
 
 ## 17. Owner decision and corrective inventory checkpoint — 2026-12-17
 
-The owner explicitly approved CD-OPEN-001..010. PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 records the decisions. PHYSICAL_DATA_MODEL.md 0.7.0 adds 14 candidate structures (12 owner-local state_transition ledgers and knowledge.entity_resolution / knowledge.merge_consumer_status); PHYSICAL_DATA_DICTIONARY.md 0.3.0 specifies their field contracts; PHYSICAL_ER_REGISTRY.md 0.3.0 and PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0 contain matching 14-row addenda. Expected inventory is 104 candidate tables. PHYSICAL_ER_COVERAGE.md 0.4.0 reports 22/104 intentional overview nodes and 82 omitted nodes.
+The owner explicitly approved CD-OPEN-001..010. PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 records the decisions. PHYSICAL_DATA_MODEL.md 0.7.0 adds 14 candidate structures (12 owner-local state_transition ledgers and knowledge.entity_resolution / knowledge.merge_consumer_status); PHYSICAL_DATA_DICTIONARY.md 0.3.0 specifies their field contracts; PHYSICAL_ER_REGISTRY.md 0.4.0 and PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0 contain matching 14-row addenda. Expected inventory is 104 candidate tables. PHYSICAL_ER_COVERAGE.md 0.4.0 reports 22/104 intentional overview nodes and 82 omitted nodes.
 
 **PM-AUD-005 remains Partially Addressed.** The design and physical structures are now materialized at candidate inventory level, but exact full 104-table source-to-registry field-list reconciliation, detailed aggregate-specific state-machine constraints, provenance field coverage, typed-reference allowlist closure, event schema/consumer-edge closure and all remaining audit findings still require verification. This checkpoint is not Passed and not owner acceptance.
 
 PM-AUD-002 remains partial (TR-OPEN-001..008); PM-AUD-009 remains partial (EVT-OPEN-001..008). PM-AUD-012 remains partial pending Mermaid renderer/relationship validation; compact overview remains 22/104 by design. No DB/DDL/migration/runtime/concurrency/security/performance tests were run. ADR-009/ADR-005 Open; ADR-010 Open; LDM-OPEN-011 Deferred. No SQL/DDL/migrations created.
+
+
+## 18. Exact 104-row reconciliation — 2026-12-17
+
+Static source-to-registry verification completed:
+- 104/104 unique schema.table IDs match across PHYSICAL_DATA_MODEL 0.7.0, PHYSICAL_ER_REGISTRY 0.4.0 and PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION 0.5.0; missing=0, extra=0, duplicate=0.
+- 104/104 field-list entries match between PDM and ER registry (90 prior + 14 corrective structures); mismatches=0.
+- All 14 new corrective structures appear in all three artifacts; 12 module-local transition ledgers and 2 Knowledge Core merge support structures.
+
+This closes documentary inventory and field-list reconciliation for PM-AUD-005, not the entire finding. Remaining gaps: per-aggregate state machines and allowed transition/permission matrix; operation/provenance required/optional matrix by record family; canonical resolver and merge consumer semantics/contract tests; final typed-reference allowlists; event payload schemas, producer/consumer edges and audit/recovery guarantees; privacy/legal lifecycle gate; DB/runtime enforcement. PM-AUD-005 remains **Partially Addressed**. Overall audit remains **NOT PASSED**; no owner acceptance package; no SQL/DDL/migrations.
