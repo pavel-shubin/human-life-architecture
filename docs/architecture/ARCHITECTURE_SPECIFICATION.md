@@ -525,6 +525,7 @@ Deployment topology, network exposure, runtime count, background worker strategy
 - `docs/audit/DEFECT_REGISTER.md`
 - `docs/audit/STAGE_01_ACCEPTANCE.md`
 - `docs/architecture/REQUIREMENTS.md`
+- `docs/architecture/TRACEABILITY.md` — матрица требований, модулей, findings и этапов.
 - `docs/architecture/ADR/README.md`
 
 ---
