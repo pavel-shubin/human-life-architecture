@@ -1,10 +1,10 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
-**Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0.
+**Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
 
 ## 1. Границы и гарантии
 
@@ -135,3 +135,11 @@ Producer transaction is explicitly: authorize → validate → mutate aggregate 
 Each consumer uses an owner command and records its own reconciliation outcome (preserved, retargeted in a new version, review-required, invalidated, or policy-approved not-applicable), linked to merge_operation_id and resulting local aggregate version. Knowledge Core may track acknowledgement status as orchestration metadata only; it never writes consumer-owned data. Merge remains NeedsReconciliation until every mandatory consumer family has a terminal outcome or an explicitly approved exception. Historical references/snapshots are immutable.
 
 EVT-OPEN-001..008 remain unresolved for exact command names, payload schemas, final producer/consumer edges, durable audit failure behavior, merge reconciliation command details, IAM synchronous enforcement, operational retry/retention and transport/replay. PM-AUD-009 remains Partially Addressed.
+
+## 10. Owner-approved transition and merge semantics — 2026-12-17
+
+CD-OPEN-001, CD-OPEN-003, CD-OPEN-005, CD-OPEN-006, CD-OPEN-007 and CD-OPEN-010 are Accepted by owner. Each stateful aggregate emits state-change facts from its owning module; transition history is stored in one of twelve module-local ledgers, not in a global history table. State machine vocabulary is aggregate-specific. Operation/actor/time context is required; provenance, reason, decision and checksums are conditional on semantics. Merge has no direct unmerge; repair is a compensating operation. Knowledge Core may track per-consumer/reference-family reconciliation status as orchestration metadata only. Consumer effects remain consumer-owned.
+
+Merge operation completion requires terminal dispositions for all mandatory consumer families or an explicit owner-approved exception. The producer emits merge_committed only after its local atomic commit; each consumer acknowledgement is idempotent and tied to a local aggregate version. No blind rewrite command is carried by the event. At-least-once delivery remains the guarantee.
+
+The exact producer/consumer edge inventory, event names/payload schemas, audit sink failure semantics, retry/replay and transport policies remain EVT-OPEN-001..008. CD approval does not close EVT gates; PM-AUD-009 remains Partially Addressed. No event transport/runtime tests were run.
