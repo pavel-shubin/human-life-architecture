@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.4  
+**Версия документа:** 1.1.5  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.6.0 Draft (PostgreSQL candidate); corrective design 0.1.0 Draft; physical audit 1.0.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.7.0 Draft (PostgreSQL candidate); corrective design 0.2.0 (CD-OPEN-001..010 Accepted); physical audit 1.1.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -289,6 +289,24 @@ PM-AUD-005 — Partially Addressed, не закрыт. PHYSICAL_MODEL_AUDIT.md 0
 
 Результат — интегрированный проектный Draft, а не принятое владельцем решение. PM-AUD-005 остаётся Partially Addressed: поля/owner-local структуры ещё должны быть внесены в authoritative physical inventory/dictionary, затем нужно повторить 90+ table/field/source registry reconciliation. PM-AUD-002 и PM-AUD-009 остаются partial. Overall physical audit NOT PASSED; owner acceptance не запрашивалась.
 
-Open decisions CD-OPEN-001..010 требуют owner/contract review. TR-OPEN-001..008, EVT-OPEN-001..008, ADR-005, ADR-009, ADR-010 и LDM-OPEN-011 остаются открытыми/отложенными. SQL/DDL/migrations не создавались. Runtime, DB, concurrency, Mermaid и event delivery tests не выполнялись.
+CD-OPEN-001..010 Accepted by owner 2026-12-17. TR-OPEN-001..008, EVT-OPEN-001..008, ADR-005, ADR-009, ADR-010 и LDM-OPEN-011 остаются открытыми/отложенными. SQL/DDL/migrations не создавались. Runtime, DB, concurrency, Mermaid и event delivery tests не выполнялись.
 
-**Следующий шаг:** пройти owner review CD-OPEN-001..010 и зафиксировать принятые/изменённые решения; после этого материализовать одобренные поля и owner-local structures в PHYSICAL_DATA_MODEL/DICTIONARY, синхронизировать ER registry и typed/event contracts и повторно проверить PM-AUD-005.
+**Следующий шаг:** завершить точную 104-row/field-list/source-to-registry reconciliation; детализировать aggregate-specific state machines, provenance coverage, typed-reference allowlists и event schemas; повторно проверить PM-AUD-005 и полный physical audit.
+
+## 24. Приёмка принципов корректирующего проектирования и материализация физической модели — 2026-12-17
+
+Владелец явно ответил «да» на предложение принять CD-OPEN-001..010. Все десять принципов зафиксированы как Accepted в PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0. Это не приёмка всей физической модели и не разрешение DDL.
+
+Материализация:
+- PHYSICAL_DATA_MODEL.md 0.7.0: добавлены 12 owner-local state_transition ledgers (по одному в каждой domain schema) и 2 Knowledge Core структуры: entity_resolution, merge_consumer_status; расширен merge_operation; определены operation/actor/time, provenance, version/snapshot overlays.
+- PHYSICAL_DATA_DICTIONARY.md 0.3.0: поля, nullability, semantics and candidate constraints для переходных ledgers и merge structures.
+- PHYSICAL_ER_REGISTRY.md 0.3.0: добавлены 14 candidate table entries; expected inventory 104.
+- PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0: добавлены dispositions для 14 structures; точная 104-row/field reconciliation ещё не подтверждена.
+- PHYSICAL_ER_COVERAGE.md 0.4.0: обзорные диаграммы 22/104; 82 таблицы не отображены отдельными узлами по принятому compact-view подходу.
+- PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0: применены принципы same-type merge, no automatic retargeting, fail-closed eligibility; TR-OPEN-001..008 остаются.
+- PHYSICAL_EVENT_CONTRACTS.md 0.3.0: отражены owner-local transitions и merge acknowledgements; EVT-OPEN-001..008 остаются.
+- PHYSICAL_MODEL_AUDIT.md 1.1.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.6.0: NOT PASSED; PM-AUD-005 Partially Addressed.
+
+Проверка на этом checkpoint: 14/14 новых table IDs найдены в PDM, ER registry и lifecycle reconciliation addenda; по каждой из 12 схем присутствует свой state_transition ledger; две Knowledge Core merge tables присутствуют. Это проверка наличия имен, не полная 104-row/field-list equality и не DB/runtime enforcement. SQL/DDL/migrations не создавались. ADR-005/009/010 Open; LDM-OPEN-011 Deferred.
+
+**Следующий шаг:** строгая автоматизированная сверка 104 schema.table IDs и field lists между PDM, ER registry и lifecycle matrix; затем детализировать aggregate-specific state machines и event/typed-reference crosswalk, устранить остатки PM-AUD-005 и повторить полный audit.
