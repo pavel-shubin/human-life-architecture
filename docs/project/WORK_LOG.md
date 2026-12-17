@@ -299,3 +299,16 @@ GitLab create-file API вернул успешные ответы для трё�
 - PM-AUD-012 Partially Addressed на документарном уровне; Mermaid renderer validation не выполнена.
 - PM-AUD-006 остаётся Partially Addressed: 60 relationship rows не сопоставлены по членам составных FK с прежним счётчиком 59 FK-marked columns.
 - Общий аудит NOT PASSED; owner acceptance не запрашивалась. ADR-009/ADR-005 Open, LDM-OPEN-011 deferred. SQL/DDL/migrations и runtime tests не выполнялись.
+
+
+## 2026-12-17 — Шестой цикл: строгая FK column-level сверка
+
+- Извлечены все локальные FK declarations из PHYSICAL_DATA_MODEL.md; отдельно распознаны PK/FK, self-FK, nullable FK и conditional composite FK.
+- Сопоставлены 60 локальных FK constraint rows матрицы: 57 simple + 3 composite.
+- Composite FK раскрыты в 63 column memberships; после дедупликации по schema.table.column — 60 distinct FK child columns.
+- Проверено точное совпадение: 60 inventory columns = 60 expanded matrix columns; missing=0, extra=0, duplicate declarations=0.
+- Обнаружено несовпадение component_ref vs component_id в Evidence assessment; принято согласованное с dictionary/matrix имя component_id, nullable composite FK. PHYSICAL_DATA_MODEL.md 0.5.0.
+- Создан PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0.
+- PHYSICAL_MODEL_AUDIT.md 0.8.0: PM-AUD-006 addressed at static/documentary level; overall NOT PASSED. PHYSICAL_MODEL_REVIEW_REPORT.md 0.3.0.
+- Все изменённые документы прочитаны обратно из GitLab main. Никакие SQL/DDL/migrations, DB tests, concurrency tests или Mermaid rendering не выполнялись.
+- Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred.
