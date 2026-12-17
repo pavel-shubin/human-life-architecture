@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.1  
+**Версия документа:** 1.1.2  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -203,7 +203,7 @@ PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PA
 | PHYSICAL_TRACEABILITY.md | 0.1.0 | Draft — 25/25 FR, 20/20 NFR |
 | PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft — 3 overview diagrams |
 | PHYSICAL_ER_COVERAGE.md | 0.1.0 | Draft — 22/90 tables shown as nodes |
-| PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md | 0.1.0 | Draft — first pass across 12 modules; aggregate-level reconciliation incomplete |
+| PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md | 0.2.0 | Draft — 90/90 ER registry rows covered; underlying corrective model gaps remain |
 | PHYSICAL_TYPED_REFERENCE_REGISTRY.md | 0.1.0 | Draft — candidate allowlists; TR-OPEN-001..008 open |
 | PHYSICAL_EVENT_CONTRACTS.md | 0.1.0 | Draft — candidate producer/consumer inventory; EVT-OPEN-001..008 open |
 | PHYSICAL_MODEL_AUDIT.md | 0.8.0 | NOT PASSED; PM-AUD-006 addressed statically; no owner acceptance requested |
@@ -211,7 +211,7 @@ PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PA
 Fourth-cycle review:
 - LPR-001..008 track provenance, lifecycle, versioning, aliases and merge gaps.
 - PM-AUD-002 remains Partially Addressed; exact field allowlists and permission/publication policies are not approved.
-- PM-AUD-005 remains Partially Addressed; module-level first pass is not a complete row-by-row aggregate reconciliation.
+- PM-AUD-005 remains Partially Addressed; table-level coverage is 90/90, but provenance/history/version/merge gaps remain in authoritative physical model.
 - PM-AUD-009 remains Partially Addressed; candidate events exist, but exact payload schemas, delivery edges and operational retry/replay rules remain open.
 - PM-AUD-012 remains open/partial: 22/90 tables represented in overview diagrams; exhaustive table/FK/typed-reference inventory and Mermaid renderer validation not completed.
 - PM-AUD-001/003/006/008 retain their previous open/partial dispositions; PM-AUD-004 and PM-AUD-007 are closed only at documentary mapping level.
@@ -264,4 +264,13 @@ PHYSICAL_INTEGRITY_MATRIX.md 0.5.0: удалены семь дублирующи
 
 Выявлено и исправлено несоответствие имени поля Evidence assessment: `component_ref` в physical inventory против `component_id` в dictionary и composite FK. PHYSICAL_DATA_MODEL.md обновлён до 0.5.0; поле `component_id` теперь явно отмечено как nullable composite FK.
 
-PM-AUD-006 addressed at static/documentary reconciliation level. Это не DB/DDL validation: ADR-009 Open; engine-specific FK actions/deferrability, compilation and runtime tests remain open. PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0; PHYSICAL_MODEL_AUDIT.md 0.8.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.3.0. Overall audit NOT PASSED; Stage 3 In Progress; ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+PM-AUD-006 addressed at static/documentary reconciliation level. Это не DB/DDL validation: ADR-009 Open; engine-specific FK actions/deferrability, compilation and runtime tests remain open. PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0; PHYSICAL_MODEL_AUDIT.md 0.9.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0. Overall audit NOT PASSED; Stage 3 In Progress; ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+
+
+## 21. Седьмой цикл — row-level provenance/lifecycle reconciliation, 2026-12-17
+
+PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md обновлён до 0.2.0. Проверены все 90 записей PHYSICAL_ER_REGISTRY.md: 87 доменных таблиц в 12 модулях и 3 ops-owned таблицы. Условные module-local outbox/inbox structures разобраны отдельно; PDM-OPEN вопросы не считаются таблицами.
+
+Для каждой записи зафиксированы aggregate role и disposition по provenance, lifecycle, versioning, alias/merge. LPR-001..008 сохранены. Это закрывает только пробел покрытия реестра; сами corrective gaps остаются открытыми.
+
+PM-AUD-005 — Partially Addressed, не закрыт. PHYSICAL_MODEL_AUDIT.md 0.9.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0; overall NOT PASSED. Этап 3 In Progress. ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred. SQL/DDL/migrations не создавались, owner acceptance не запрашивалась.
