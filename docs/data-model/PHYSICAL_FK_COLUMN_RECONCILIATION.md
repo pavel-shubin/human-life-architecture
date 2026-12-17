@@ -1,10 +1,10 @@
 # AZH — построчная сверка FK по отдельным столбцам
 
 **Документ:** AZH-PHYSICAL-FK-COLUMN-RECONCILIATION  
-**Версия:** 0.1.0  
+**Версия:** 0.1.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — static source-to-matrix reconciliation; no database/DDL execution  
-**Источники:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_INTEGRITY_MATRIX.md 0.4.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0.
+**Источники:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0.
 
 ## 1. Итог сверки
 
@@ -210,4 +210,4 @@ This is a static textual reconciliation of candidate documents, not validation a
 
 ## 8. Change log
 
-- 0.1.0 — expanded all 60 local-FK matrix rows to 63 column memberships and reconciled the 60 distinct FK child columns against physical inventory; corrected Evidence assessment component column naming.
+- 0.1.1 — source reference aligned to PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; expanded all 60 local-FK matrix rows to 63 column memberships and reconciled the 60 distinct FK child columns against physical inventory; corrected Evidence assessment component column naming.
