@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.9  
+**Версия:** 1.0.10  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -214,3 +214,16 @@
 
 
 - Дополнительная проверка AZH-DM-025: 87/87 domain table IDs и field lists совпадают между physical inventory и ER registry; 3 ops-owned tables дополняют реестр до 90; lifecycle reconciliation 90/90, missing/extra/duplicate = 0. PM-AUD-005 всё ещё Partially Addressed.
+
+
+## Корректирующее проектирование PM-AUD-005 — 2026-12-17
+
+- [x] Создать интегрированный Draft `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 по envelope, owner-local history, Knowledge Core merge, cross-module references, domain versioning и event contracts.
+- [x] Связать corrective proposal с PDM, physical dictionary, lifecycle reconciliation, typed-reference registry и event contracts.
+- [x] Обновить audit/review reports; сохранить PM-AUD-005 Partially Addressed и overall NOT PASSED.
+- [ ] Получить owner review CD-OPEN-001..010; зафиксировать каждое принятое/изменённое решение.
+- [ ] Внести принятые owner-local transition/provenance/merge поля и структуры в authoritative PHYSICAL_DATA_MODEL и PHYSICAL_DATA_DICTIONARY.
+- [ ] Синхронизировать PHYSICAL_ER_REGISTRY, ER coverage, lifecycle matrix и catalog mapping после изменений inventory.
+- [ ] Уточнить per-field merge policies и permissions/publishability/citeability allowlists; закрыть соответствующие TR-OPEN items.
+- [ ] Уточнить event payload schemas, producer/consumer edges, audit integration and recovery; закрыть соответствующие EVT-OPEN items.
+- [ ] Повторить PM-AUD-005 и полный physical audit; acceptance/DDL остаются заблокированы до Passed + explicit owner acceptance.
