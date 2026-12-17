@@ -74,3 +74,10 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 ## 2026-12-17 — Приёмка этапа 2 и запуск этапа 3
 
 Владелец явно принял этап 2 («Да, принимаю»). Этап 2 переведён в Accepted; пакет docs/architecture/STAGE_02_ACCEPTANCE.md обновлён. Активирован этап 3 «Модель данных». Следующая работа — проектирование логической и физической моделей, правил владения данными, целостности, версионирования, provenance, канонического контента, миграций и проверок. Production implementation не начинать преждевременно.
+
+
+## 2026-12-17 — Проверка каталога по требованиям и module contracts
+
+Создан `docs/data-model/DATA_MODEL_AUDIT.md` 0.1.0 Draft. Сверены 25 FR, 20 NFR и все 12 module contracts. FR: 17 Covered / 8 Partial; NFR: 7 Covered / 6 Partial / 7 Cross-cutting. Findings DM-AUD-001..008 перечислены в отчёте. Главные несогласованности: Class K/D/V/R/P не проставлен по строкам; G-05 назначен Administration & Audit в каталоге, но Graph & Relations в контракте; P-08/O-03 дублируют Audit Event; K-07/S-06 допускают двойную identity Source; scientific profiles Claim/Argument/Evidence требуют явных ссылок на canonical node; provenance/lifecycle и reference-data governance требуют границ хранения; visibility/routes/operational observability требуют уточнения.
+
+**Точка продолжения:** не создавать LOGICAL_DATA_MODEL.md до исправления DM-AUD-001..008 и повторной проверки. Начать с обновления ENTITY_CATALOG.md, согласовав его с MODULE_CONTRACTS.md; затем повторить FR/NFR и ownership audit. Не создавать SQL/миграции и не начинать production implementation.
