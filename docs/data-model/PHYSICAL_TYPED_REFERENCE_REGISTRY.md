@@ -1,10 +1,10 @@
 # AZH — реестр типизированных межмодульных ссылок
 
 **Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — reconciled candidate allowlists; owner/contract review required  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0.
+**Статус:** Draft — owner-approved merge principles applied; final field allowlists and contract review remain open  
+**Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0.
 
 ## 1. Правила
 
@@ -91,3 +91,9 @@ This registry is a reconciled candidate, not a final approved allowlist. PM-AUD-
 Field-specific dispositions are defined in the corrective design for Content bindings; Science profiles, argument/evidence associations and citations; Graph endpoints; Editorial submissions/publications; Import staging; Search/Public projections; Learning steps/progress; AI context/suggestions; IAM resource grants; and Public route aliases. Derived projections are invalidated/rebuilt. Historical editorial, scientific, progress and AI snapshots remain pinned. Conflicts or unsafe semantics fail closed and require reconciliation.
 
 This crosswalk does not resolve TR-OPEN-001..008 or approve final target allowlists. Owner permissions, publishability and citeability remain open. PM-AUD-002 remains open/partial.
+
+## 8. Owner-approved merge policy overlay — 2026-12-17
+
+CD-OPEN-002 and CD-OPEN-004 are Accepted by owner. Merge compatibility defaults to exact same node_type K-01..K-09; cross-type merges are prohibited unless a separately reviewed compatibility rule is approved. No consumer reference is automatically retargeted. Historical refs and snapshots remain immutable. A current mutable reference may be changed only by its owning module command, with authorization, lifecycle/type/visibility validation, a new aggregate version and provenance/transition history. Knowledge Core resolution may return requested and canonical IDs separately; it does not rewrite consumer storage.
+
+Merge eligibility fails closed for published, retracted, protected, legally held or policy-unclear entities (CD-OPEN-008). Unresolved semantics require review/reconciliation. Search/Public projections are invalidated/rebuilt; AI suggestions are revalidated; Editorial/Science/Learning historical snapshots remain pinned. These owner decisions do not close TR-OPEN-001..008: exact field-specific target-kind sets, permission matrices and per-field applicability remain pending contract reconciliation. PM-AUD-002 remains Partially Addressed.
