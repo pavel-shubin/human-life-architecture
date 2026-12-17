@@ -190,3 +190,6 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 По следующему пункту плана создана версия 0.2.0 PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md. Она охватывает все 90 записей PHYSICAL_ER_REGISTRY.md: 87 доменных таблиц и 3 ops-owned таблицы. Каждая строка получила отдельную оценку provenance, lifecycle, versioning и alias/merge applicability. Два outbox/inbox patterns остаются условными module-local structures.
 
 Важно: PM-AUD-005 не закрыт. Заполнение 90/90 строк не устраняет обнаруженные пробелы в authoritative physical model: не завершены общая owner-local operation/history envelope, transition ledgers, version snapshot contracts, alias resolver history и merge consumer reconciliation. Audit remains NOT PASSED; Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred. SQL/DDL/migrations не создавались.
+
+
+Дополнительная статическая проверка подтвердила 87/87 точных совпадений domain table IDs и field-list text между physical inventory и ER registry, плюс 3 ops-owned tables. Lifecycle reconciliation 0.2.1 покрывает 90/90 уникальных registry IDs без missing/extra/duplicates. PM-AUD-005 остаётся частично адресованным; общая физическая модель NOT PASSED.
