@@ -33,7 +33,7 @@
 
 ## Артефакты этапа 3
 
-- `docs/data-model/ENTITY_CATALOG.md` — каталог доменных сущностей, версия 0.1.0 Draft; первый рабочий артефакт этапа 3.
+- `docs/data-model/ENTITY_CATALOG.md` — каталог доменных сущностей, версия 1.0.0 Baseline; `DATA_MODEL_AUDIT.md` 0.2.0 Passed; `LOGICAL_DATA_MODEL.md` 0.1.0 Draft.
 
 ## Архитектурные документы
 
@@ -55,7 +55,7 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Продолжить этап 3 «Модель данных»: инвентаризация сущностей → логическая модель → физическая модель-кандидат → ownership/constraints/indexes/versioning/provenance → сравнение канонического формата контента → миграционный и тестовый дизайн → аудит и пакет приёмки. Не начинать production implementation до завершения проектирования и проверки модели.
+Продолжить этап 3 «Модель данных» с аудита `LOGICAL_DATA_MODEL.md` 0.1.0. Проверить 12 contracts, 25 FR/20 NFR, ER diagrams, cardinalities, optionality, identity/profile boundaries, transaction/lifecycle constraints; разрешить/disposition LDM-OPEN-001..013; создать `LOGICAL_MODEL_AUDIT.md`. Физическую модель-кандидат, SQL/DDL и миграции не начинать до прохождения логического аудита.
 
 ## Ограничения достоверности
 
