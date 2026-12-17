@@ -4,7 +4,7 @@
 **Версия:** 1.0.0  
 **Дата:** 2026-12-17  
 **Статус:** Baseline — проверен по 25 FR, 20 NFR и 12 module contracts; принят как инвентарная основа логического моделирования  
-**Основание:** принятые DEC-01..DEC-12, DOMAIN_MODEL 1.0.0, MODULE_CONTRACTS 1.0.0, REQUIREMENTS 1.0.0, WORKFLOWS 1.0.0.
+**Основание:** принятые DEC-01..DEC-12, DOMAIN_MODEL 1.0.0, MODULE_CONTRACTS 1.0.1, REQUIREMENTS 1.0.0, WORKFLOWS 1.0.0.
 
 ## 1. Назначение и границы
 
