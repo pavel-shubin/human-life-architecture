@@ -1,119 +1,124 @@
 # AZH — матрица архитектурной трассировки
 
-**Версия:** 0.1.0-draft  
-**Дата:** 2026-12-17  
-**Статус:** Рабочий артефакт этапа 2
+**Версия:** 1.0.0 · **Дата:** 2026-12-17  
+**Статус:** Построчная трассировка требований и решений владельца.
 
-## 1. Утверждённые принципы → архитектурные решения
+## 1. Принципы → архитектура
 
-| Принцип / пакет | Отражение в архитектуре | Документ / ADR | Следующая проверка |
+| Принцип / решение | Архитектурное отражение | Документ / ADR | Проверяемое свидетельство |
 |---|---|---|---|
-| Граф знаний: 9 типов узлов | Каноническая типизация сущностей и UI-фильтры | SPEC §2, §7; ADR-004 | Этап 3: schema + constraints |
-| 8 групп отношений | Управляемый relation registry и универсальная relation модель | SPEC §7; ADR-002/004 | Этап 3: типы концов и семантика |
-| Расширение типов без изменения кода | Административный справочник relation types | SPEC §7.3; FR-005 | Этапы 3, 5, 8, 9 |
-| Споры и доказательства | Claims, arguments, evidence, source provenance | SPEC §7.5; FR-006/007 | Этапы 3, 7, 8 |
-| Три графовых представления | Проекции одного dataset | SPEC §7.6; ADR-002; FR-008 | Этап 8 |
-| Единая база знаний | Стабильные IDs, версии, deduplication | SPEC §7; ADR-003 | Этап 3 |
-| Контент и редакционный цикл | Content Management + Editorial Workflow | SPEC §8; ADR-005/006 | Этапы 6, 9 |
-| ZIP-импорт | Quarantine/staging/preview/apply/report | SPEC §9; ADR-007 | Этап 10 |
-| ИИ — помощник | Human review; no autonomous publication | SPEC §11; ADR-008/015 | Этап 14 |
-| Модульный монолит | Доменные модули в одном deployable | SPEC §5–6; ADR-001 | Этапы 4–5 |
-| 16 этапов и контроль приёмки | Stage gates, evidence, ADR and reports | ROADMAP; SPEC §21 | Все этапы |
+| 9 типов узлов | Canonical typed entities и UI filters | DOMAIN_MODEL; ADR-004 | Model/schema constraints; graph tests |
+| 8 групп отношений | Relation registry и универсальная relation model | DOMAIN_MODEL; ADR-002/004 | Registry validation and endpoint tests |
+| Расширяемые relation types | Admin-managed controlled vocabulary | MODULE_CONTRACTS; FR-005 | Permission and type-validation tests |
+| Разногласия/доказательства | Claims, arguments, evidence, provenance | DOMAIN_MODEL; WORKFLOWS | Evidence and relation integrity tests |
+| 3 графовых представления | Проекции одной модели | WORKFLOWS; FR-008 | Projection equivalence and filter tests |
+| Единая база знаний | Stable IDs, versions, deduplication | MODULE_CONTRACTS; ADR-003 | ID/merge/history tests |
+| Канонический контент | Один versioned source, rebuildable outputs | ADR-005; FR-019 | Round-trip and projection rebuild |
+| Editorial gate | State machine, roles, publication snapshot | WORKFLOWS; ADR-006/010 | Transition, permission and audit tests |
+| ZIP import | Quarantine → validate → stage → preview → approve → apply → report | WORKFLOWS; ADR-007 | Archive safety, idempotency and recovery tests |
+| AI assistance | Allowlist, least privilege, human approval | WORKFLOWS; SECURITY_DEPLOYMENT; ADR-008/015 | AI policy and permission tests |
+| Public target/local start | Deployment profiles and trust boundaries | SECURITY_DEPLOYMENT; ADR-012 | Local exposure and public deployment tests |
+| 12 module monolith | Ownership and explicit contracts | MODULE_CONTRACTS; ADR-016 | Architecture and contract tests |
+| 16 stage governance | Stage gates and evidence | ROADMAP; QUALITY_AND_ACCEPTANCE | Acceptance packages and owner approvals |
 
-## 2. Требования → модули
+## 2. Каждое функциональное требование → владелец, этап, evidence
 
-| Требования | Основной модуль | Зависимости |
+| ID | Primary owner | Stage(s) | Verification evidence |
+|---|---|---|---|
+| FR-001 | Knowledge Core | 3, 5 | Stable ID rename/move and route tests |
+| FR-002 | Knowledge Core | 3, 5 | Canonical registry, duplicate resolution and merge audit tests |
+| FR-003 | Knowledge Core | 3, 8 | Nine-type registry and validation tests |
+| FR-004 | Graph & Relations | 3, 8 | Eight-group registry and relation type tests |
+| FR-005 | Administration & Audit; Graph & Relations | 5, 8 | Admin permission and endpoint constraint tests |
+| FR-006 | Graph & Relations; Scientific Apparatus | 7, 8 | Published relation rationale/provenance tests |
+| FR-007 | Scientific Apparatus; Graph & Relations | 7, 8 | Distinct contradiction/alternative/complementarity semantics |
+| FR-008 | Graph & Relations | 8 | Same source dataset, separate projection tests |
+| FR-009 | Knowledge Core; Graph & Relations | 3, 8 | Entity/relation version history tests |
+| FR-010 | Knowledge Core | 3, 5 | Duplicate candidate, confirmed merge and alias resolution |
+| FR-011 | Editorial Workflow | 9 | State transition and permission matrix tests |
+| FR-012 | Public Experience; Editorial; Identity | 5, 9, 12 | Anonymous negative tests across API/search/facets/cache/graph |
+| FR-013 | Import & Data Quality | 10 | Quarantine, preview, approval and report tests |
+| FR-014 | Import & Data Quality | 10 | Fingerprint, idempotent retry, reconciliation and recovery tests |
+| FR-015 | Search & Discovery | 11 | Relevance, language, filter, ACL and reindex benchmark |
+| FR-016 | Graph & Relations; Public Experience | 8, 12 | Independent toggling of all nine node types |
+| FR-017 | AI Assistance | 14 | No-write without approval; no autonomous publication |
+| FR-018 | Administration & Audit | 5, 9, 14 | Audit completeness, access and tamper-resistance tests |
+| FR-019 | Content Management | 3, 6 | Canonical revision, round-trip and deterministic rebuild |
+| FR-020 | Learning | 13 | Path ordering, linked content and user-scoped progress |
+| FR-021 | Identity & Access | 5 | Server-side authorization and deny-by-default tests |
+| FR-022 | Identity & Access; Editorial | 5, 9 | System admin cannot publish absent editorial grant |
+| FR-023 | Editorial Workflow | 9 | Correction/retraction/withdrawal/emergency state and audit tests |
+| FR-024 | Public Experience | 5, 12 | Direct URL, refresh, back/forward, not-found tests |
+| FR-025 | AI Assistance; Administration & Audit | 14 | Suggestion provenance and human decision records |
+
+## 3. Каждое нефункциональное требование → владелец, этап, evidence
+
+| ID | Primary owner | Stage(s) | Verification evidence |
+|---|---|---|---|
+| NFR-001 | Architecture governance | 2, 5 | Module map and architecture tests |
+| NFR-002 | Knowledge Core; Content; Graph | 3, 15 | Referential integrity, revision and relation tests |
+| NFR-003 | Identity & Access | 5, 15 | Authz negative tests and deny-by-default review |
+| NFR-004 | Public Experience; Search; Editorial | 5, 11, 12, 15 | Draft leakage tests across all public surfaces |
+| NFR-005 | Import & Data Quality | 10, 15 | Archive traversal/limit/validation tests |
+| NFR-006 | Administration & Audit | 5, 15 | Audit append-only, completeness and access tests |
+| NFR-007 | Public Experience; Graph | 5, 8, 12, 15 | WCAG 2.2 AA manual/automated evidence and graph alternative |
+| NFR-008 | Public Experience | 5, 12, 15 | Keyboard, focus, contrast, reflow, labels and screen-reader tests |
+| NFR-009 | Infrastructure & Operations | 4, 15 | Workload baseline, p95/p99 report and target comparison |
+| NFR-010 | Architecture governance | 4, 5 | ADR review for any service split |
+| NFR-011 | Infrastructure & Operations | 4, 15, 16 | Restore drill and measured RPO/RTO |
+| NFR-012 | Infrastructure & Operations | 4, 15 | Health/logs/metrics and alert tests |
+| NFR-013 | Infrastructure & Operations | 4, 15 | Reproducible local setup and portability test |
+| NFR-014 | AI Assistance; Identity | 14, 15 | Default-deny outbound AI and allowlist tests |
+| NFR-015 | Knowledge; Import; Editorial; Graph | 3, 7, 9, 10 | Provenance completeness tests |
+| NFR-016 | Infrastructure; Public Experience | 4, 12, 16 | Local and public deployment profile validation |
+| NFR-017 | Infrastructure & Operations | 4, 15 | Port/interface exposure scan and network policy tests |
+| NFR-018 | Search; Graph; Content | 6, 8, 11 | Rebuild, stale-version and projection consistency tests |
+| NFR-019 | AI Assistance; Identity | 14, 15 | No direct DB credentials, permission inheritance and human approval |
+| NFR-020 | Architecture governance | 5, 15 | Automated dependency rule and contract test suite |
+
+## 4. Этап 1 findings → архитектурные меры
+
+| Finding | Архитектурное следствие | Этапы | Ограничение |
+|---|---|---|---|
+| AZH-DEF-001: все статьи открывают одну статью | Stable article ID, route resolver, direct URL/not-found | 5, 6, 12, 15 | Не исправлено в прототипе |
+| AZH-DEF-002: выбор главы не влияет на содержимое | Canonical chapter ID и resolver | 3, 6, 12, 15 | Отдельный runtime тест не подтверждён |
+| AZH-DEF-003: риск неполного Markdown export | Canonical content model и round-trip | 3, 6, 15 | Не означает фактическую потерю данных |
+| AZH-DEF-004: Markdown/HTML дублируются | Один source, versioned projections | 3, 6 | Не означает, что миграция выполнена |
+| AZH-DEF-005: риск небезопасного HTML insertion | Sanitize-before-render, CSP, security tests | 5, 6, 15 | XSS не воспроизведён |
+| AZH-DEF-006: неполная URL/history | Route contract, deep links, browser history | 5, 12, 15 | Не исправлено |
+| AZH-DEF-007: ограниченный поиск | Unified typed index and search | 11, 15 | Не реализовано |
+| AZH-DEF-008: крупные монолитные файлы | Domain module boundaries and dependency tests | 5, 15 | Не требует микросервисов |
+| AZH-DEF-009: несогласованные версии | App/content/schema/import version policy | 3, 6, 10, 15 | Не исправлено в прототипе |
+| AZH-SCOPE-001: граф-заглушка | Полноценный граф и фильтры | 3, 8, 12, 15 | Planned scope |
+| AZH-SCOPE-002: обучение-заглушка | Learning paths, steps and progress | 3, 13, 15 | Planned scope |
+| AZH-SCOPE-003: исследования-карточки | Research/source records and workflows | 6, 7, 11, 12, 15 | Planned scope |
+
+## 5. Риски и контроль
+
+| Риск | Контроль | Требования |
 |---|---|---|
-| FR-001..010 | Knowledge Core; Graph & Relations; Scientific Apparatus | Identity, Editorial, Audit |
-| FR-011..012 | Editorial Workflow; Content Management; Public Experience | Identity & Access, Search |
-| FR-013..014 | Import & Data Quality | Knowledge Core, Content, Audit |
-| FR-015 | Search & Discovery | Knowledge Core, Content, Identity |
-| FR-016 | Graph & Relations; Public Experience | Knowledge Core |
-| FR-017 | AI Assistance | Identity, Knowledge Core, Audit |
-| FR-018 | Administration & Audit | Все модули через события/порты |
-| FR-019 | Content Management; Knowledge Core | Search, Public Experience |
-| FR-020 | Learning | Content, Knowledge Core, Search |
-| NFR-001 | Все доменные модули | Application / Infrastructure boundaries |
-| NFR-003..006 | Identity & Access; Administration & Audit | Все защищённые use cases |
-| NFR-007..008 | Public Experience; Graph & Relations | UI components and semantic alternatives |
-| NFR-009..013 | Infrastructure & Operations (логическая ответственность) | Runtime, DB, storage, jobs |
-| NFR-014..015 | AI Assistance; Knowledge Core; Audit | Privacy and provenance policies |
+| Прототип принят за готовую платформу | Явно разделять baseline/target и stage gates | All |
+| Потеря данных при миграции | Canonical content, import preview, round-trip | FR-013/019; NFR-002 |
+| Нестабильные/дублирующиеся ID | Stable ID, unique constraints, merge audit | FR-001/002/010 |
+| Неопределённые permissions | RBAC/permissions matrix, deny-by-default, separation | FR-021/022; NFR-003/004 |
+| Неполная эпистемическая трассировка | Provenance, rationale, source/evidence links | FR-006/007; NFR-015 |
+| Runtime/accessibility/security дефекты | Automated + manual test strategy | NFR-003/007/008 |
+| Преждевременный выбор стека | ADR-009 open until evaluation | NFR-009/013 |
+| Backup/recovery gaps | Restore drills, measured SLO/RPO/RTO | NFR-011/012 |
 
-## 3. Findings этапа 1 → целевая архитектура и этапы
+## 6. Статус открытых технических решений
 
-| Finding | Архитектурное следствие | Этапы обработки | Не означает |
-|---|---|---|---|
-| AZH-DEF-001: все статьи открывают одну статью | Устойчивый article ID, маршрутизация по ID, direct URL и not-found | 5, 6, 12, регрессия 15 | Не исправлено в прототипе |
-| AZH-DEF-002: выбор главы не влияет на содержимое | Канонический chapter ID и resolver | 3, 6, 12, 15 | Не подтверждено как runtime fix |
-| AZH-DEF-003: риск неполного Markdown export | Каноническая модель и round-trip acceptance | 3, 6, 15 | Не отменяется пользовательским smoke test |
-| AZH-DEF-004: Markdown/HTML дублируются | Один источник контента, версии и rebuildable projections | 3, 6 | Не означает, что данные прототипа уже мигрированы |
-| AZH-DEF-005: риск небезопасного HTML draft insertion | Серверная валидация, sanitizer, safe rendering, security tests | 5, 6, 15 | XSS не считается воспроизведённым |
-| AZH-DEF-006: неполная URL/history routing | Route contract, deep links, browser history | 5, 12, 15 | Не исправлено |
-| AZH-DEF-007: ограниченный поиск | Единый индекс и поиск по сущностям/контенту | 11, 15 | Не реализовано |
-| AZH-DEF-008: крупные монолитные файлы | Модульные границы и dependency rules | 5, 15 | Не требует микросервисов |
-| AZH-DEF-009: несогласованные версии | Version policy для app/content/schema/import packages | 3, 6, 10, 15 | Не исправлено в прототипе |
-| AZH-SCOPE-001: граф — заглушка | Полноценные узлы, типы отношений, фильтры и проекции | 3, 8, 12, 15 | Не дефект ранее работавшей функции |
-| AZH-SCOPE-002: обучение — заглушка | LearningPath/Step и учебные сценарии | 3, 13, 15 | Не реализовано |
-| AZH-SCOPE-003: исследования — статические карточки | Research/source records, relations, discovery and interaction | 6, 7, 11, 12, 15 | Не реализовано |
-
-## 4. Архитектурные риски → контроль
-
-| Риск | Контроль | Связанные требования |
+| Область | Статус | Условие закрытия |
 |---|---|---|
-| RSK-001: принять прототип за готовую платформу | Явное разделение prototype/target; stage gates | Все |
-| RSK-002: потеря данных при миграции | Канонический формат, import preview, round-trip tests | FR-013/019, NFR-002 |
-| RSK-003: нестабильные/дублирующиеся ID | Stable ID, unique constraints, merge audit | FR-001/010 |
-| RSK-004: неопределённые permissions | RBAC matrix, deny-by-default, editorial separation | NFR-003/004 |
-| RSK-005: неполная эпистемическая трассировка | Provenance, relation rationale, source/evidence links | FR-006/007 |
-| RSK-006: неизвестные runtime/accessibility/security defects | Automated + manual test strategy, threat model | NFR-003/007/008 |
-| RSK-007: преждевременный выбор стека | ADR-009 open; compatibility/technology review | NFR-009/013 |
-| RSK-008: backup/recovery/observability gaps | Operational ADR, restore drills, SLO/RPO/RTO | NFR-011/012 |
+| Technology stack | Open (ADR-009) | Compatibility, local-first, security, maintainability evaluation |
+| Canonical content format | Open (ADR-005 format) | Editor, round-trip, structure, links, migration comparison |
+| Identity provider/session/MFA | Open (ADR-010 detail) | Threat model, deployment profile and usability review |
+| Search engine | Open (ADR-011 engine) | Language relevance, ACL and workload benchmark |
+| Numeric SLO/RPO/RTO | Open (ADR-013 values) | Workload/resource baseline and recovery tests |
+| Hosting/provider | Open | Deployment and cost/operations review; public target remains accepted |
+| Epistemic enum values | Open detail | Scientific semantics review and test examples |
 
-## 5. Непокрытые решения и владельческие входы
+## 7. Ограничения evidence
 
-| ID | Решение | Почему важно | Статус |
-|---|---|---|---|
-| OPEN-001 | Целевая среда и network exposure | Влияет на threat model, deployment, TLS и доступ | Open |
-| OPEN-002 | Точный технологический стек и версии | Влияет на runtime, DX, support и совместимость | Open |
-| OPEN-003 | Канонический формат контента | Влияет на editor, round-trip, versioning и migration | Open |
-| OPEN-004 | Auth/session и permissions matrix | Определяет все границы доступа | Open |
-| OPEN-005 | Эпистемические статусы и измерения evidence/consensus | Необходимо для непротиворечивой модели знания | Open |
-| OPEN-006 | Численные workload/SLO/RPO/RTO | Необходимы для измеримой эксплуатации | Open |
-| OPEN-007 | Целевой accessibility standard | Основа проверяемой приёмки UX | Open |
-| OPEN-008 | AI data policy/providers | Определяет privacy и допустимые интеграции | Open |
-| OPEN-009 | Search languages/ranking | Влияет на движок и качество поиска | Open |
-| OPEN-010 | Media/file storage and retention | Влияет на backup, import и lifecycle | Open |
+Архитектурные диаграммы и требования являются проектными свидетельствами, не runtime proof. Этап 1 accepted с сохранением дефектов/ограничений прототипа. Будущие security, accessibility, performance, import, backup и recovery проверки остаются задачами соответствующих этапов.
 
-## 6. Проверка полноты
-
-- [x] Утверждённые девять типов узлов и восемь групп отношений отражены.
-- [x] Approved / Proposed / Open разделены в архитектурной спецификации и ADR.
-- [x] Все известные AZH-DEF-001..009 и AZH-SCOPE-001..003 связаны с этапами.
-- [x] FR/NFR связаны с модулями.
-- [ ] Проверить исходные полные тексты всех пяти архитектурных пакетов и сверить формулировки.
-- [ ] Утвердить границы доменных модулей.
-- [ ] Закрыть или перенести с обоснованием OPEN-001..010.
-- [ ] Выполнить независимый архитектурный аудит.
-- [ ] Подготовить финальный пакет приёмки этапа 2.
-
----
-Эта матрица не является доказательством исправления findings прототипа и не разрешает начало реализации.
-
-
-## Дополнение 2026-12-17 — трассировка принятых решений владельца
-
-| Решение | Архитектурное требование | Основные владельцы-модули | Этапы | Проверяемое свидетельство |
-|---|---|---|---|---|
-| DEC-01/02 | 12 модулей, ownership данных, явные contracts, запрет cross-module table access | Все модули; Architecture governance | 2, 3, 5, 15 | Module contract matrix, dependency tests, contract tests |
-| DEC-03 | 9 типов узлов, 8 групп отношений; без новых верхнеуровневых типов | Knowledge Core, Epistemic & Scientific Apparatus, Graph & Relations | 2, 3, 7, 8 | Glossary, conceptual model, schema constraints, graph tests |
-| DEC-04 | Один канонический версионируемый источник контента | Content Management, Knowledge Core | 2, 3, 6 | Format decision record, round-trip tests, revision integrity tests |
-| DEC-05 | Публичная целевая платформа; локальное начальное размещение; защищённые внутренние зоны | Identity & Access, Public Experience, Administration & Audit, Infrastructure | 2, 4, 12, 15, 16 | Deployment profiles, trust-boundary diagrams, network/security tests |
-| DEC-06 | Separation of duties для технических и научно-редакционных полномочий | Identity & Access, Editorial Workflow, Administration & Audit | 2, 5, 9, 15 | Permission matrix, transition tests, audit trail |
-| DEC-07 | Измерение SLO/RPO/RTO после baseline и практическое восстановление | Infrastructure & Operations, Administration & Audit | 2, 4, 15, 16 | Baseline report, backup/restore evidence, SLO report |
-| DEC-08 | WCAG 2.2 AA, доступная альтернатива графу | Public Experience, Graph & Relations, Learning | 2, 5, 8, 12, 15 | Automated/manual accessibility evidence |
-| DEC-09 | AI allowlist, запрет внешней передачи по умолчанию, human approval | AI Assistance, Identity & Access, Administration & Audit | 2, 14, 15 | Policy tests, permission tests, provenance/audit evidence |
-| DEC-10 | Контролируемый идемпотентный ZIP-import с восстановлением | Import & Data Quality, Knowledge Core, Content Management | 2, 6, 10, 15 | Import state-machine tests, retry/rollback/reconciliation evidence |
-| DEC-11 | Поисковый движок выбирается после тестов; индекс производный | Search & Discovery, Knowledge Core, Identity & Access | 2, 11, 15 | Language relevance benchmark, ACL tests, reindex tests |
-| DEC-12 | Утверждённой базой считать только подтверждённое содержание пяти пакетов | Architecture governance | 2, all dependent stages | Source inventory and decision traceability |
-
-Принятые решения являются архитектурными ограничениями. Конкретные реализации и критерии свидетельств уточняются в соответствующих спецификациях; это дополнение не означает, что проверки будущих этапов уже выполнены.
