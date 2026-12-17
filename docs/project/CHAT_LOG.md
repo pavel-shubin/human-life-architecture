@@ -200,3 +200,11 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 Пользователь предложил следующий рабочий шаг для PM-AUD-005: (1) общая envelope operation/actor/provenance/correlation; (2) owner-local история переходов; (3) lifecycle и merge Knowledge Core; (4) последствия merge для межмодульных ссылок; (5) версионирование научных записей, контента, редакционных снимков и AI-контекста; (6) сверка с event contracts и повторная проверка PM-AUD-005.
 
 Выполнен первый интегрированный design cycle. Создан `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 Draft и обновлены связанные физические спецификации и audit reports. Предложение не считается owner-approved; CD-OPEN-001..010 вынесены на рассмотрение. PM-AUD-005 остаётся Partially Addressed; physical audit NOT PASSED; SQL/DDL/migrations не создавались.
+
+## 2026-12-17 — Владелец одобрил CD-OPEN-001..010
+
+Пользователь ответил «да» на предложение принять предложенные принципы корректирующего проектирования. Ответ зафиксирован как явное одобрение всех десяти CD-OPEN решений, но не как приёмка физической модели целиком и не как разрешение на DDL.
+
+В PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 зафиксированы: merge completion по обязательным consumer acknowledgements; same-node-type merge по умолчанию; отсутствие direct unmerge; запрет автоматического retargeting межмодульных refs; owner-specific state machines; module-local transition ledgers; common operation/actor/time baseline с условной provenance; fail-closed merge eligibility; immutable editorial/AI snapshot manifests; Knowledge Core orchestration receipts без записи в consumer data.
+
+Выполнена материализация 14 структур в physical inventory/dictionary и синхронизация ER registry/lifecycle addendum. Ожидаемый inventory — 104 таблицы. PM-AUD-005 остаётся Partially Addressed, полный аудит NOT PASSED. Следующий шаг — строгая 104-row/field-list reconciliation и завершение TR/EVT contracts.
