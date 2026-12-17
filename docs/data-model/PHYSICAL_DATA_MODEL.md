@@ -1,0 +1,395 @@
+# AZH — физическая модель данных (PostgreSQL candidate)
+
+**Документ:** AZH-PHYSICAL-DATA-MODEL  
+**Версия:** 0.1.0  
+**Дата:** 2026-12-17  
+**Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
+**Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
+
+## 1. Назначение и статус
+
+Документ переводит принятую логическую модель в кандидат физической организации реляционного хранилища. PostgreSQL используется как кандидат, поскольку он присутствует в предварительном архитектурном стеке, но ADR-009 остаётся Open. Документ не утверждает окончательный технологический стек, его версию, hosting или production deployment.
+
+В область входят: схемы модулей, таблицы, ключи, типы данных-кандидаты, локальные внешние ключи, уникальность, проверки, индексы, транзакционные границы, жизненный цикл данных и миграционный подход.
+
+Не входят: исполняемый DDL, ORM entities, migration scripts, production provisioning, конкретный identity provider, численные retention/SLO/RPO/RTO, окончательный content serialization format.
+
+Это физический проектный baseline для review. До его аудита и отдельной приёмки не создавать SQL/DDL и миграции.
+
+## 2. Физические принципы
+
+1. Один PostgreSQL database candidate, отдельная schema на каждый доменный модуль; schema boundary усиливает, но не заменяет application contracts.
+2. Только owning module получает право записи в свои таблицы. Cross-module reads — через application contracts или согласованные read models.
+3. Межмодульные references хранятся как typed stable IDs без cross-schema foreign keys. Владелец ссылки валидирует их через публичный contract и поддерживает reconciliation.
+4. Внутримодульные FK, unique/check constraints и транзакции обязательны там, где они выражают инварианты агрегата.
+5. Внутренние PK — UUID candidate. Публичные stable IDs отделены от PK и не должны раскрывать последовательность или содержать смысл.
+6. Исторические/версионные записи immutable; изменения состояния фиксируются новыми версиями или append-oriented events.
+7. Search, graph, render и public projections хранятся отдельно как rebuildable data и не становятся источником истины.
+8. Время хранится в UTC (timestamptz candidate); valid-time и recorded-time не смешиваются.
+9. JSONB допускается для ограниченных структурированных payloads и snapshots, но не для обхода нормализации, ссылочной целостности или индексации ключевых полей.
+10. Secrets, raw credentials, provider tokens и private keys в доменных таблицах не хранятся.
+11. Retention/erasure не реализуется до согласования privacy/legal policy (LDM-OPEN-011).
+12. Любая таблица имеет owner module, lifecycle, data classification, write path и retention disposition.
+
+## 3. Namespaces и общие типы
+
+| PostgreSQL schema candidate | Owning module |
+|---|---|
+| iam | Identity & Access |
+| knowledge | Knowledge Core |
+| content | Content Management |
+| science | Epistemic & Scientific Apparatus |
+| graph | Graph & Relations |
+| editorial | Editorial Workflow |
+| ingest | Import & Data Quality |
+| search | Search & Discovery |
+| learning | Learning |
+| ai | AI Assistance |
+| public_view | Public Experience |
+| admin | Administration & Audit |
+| ops | Infrastructure & Operations (cross-cutting, not a 13th domain module) |
+
+### 3.1 Type conventions
+
+| Logical type | PostgreSQL candidate | Notes |
+|---|---|---|
+| Internal primary key | uuid | UUID version/generation open until ADR-009 |
+| External stable ID | text/varchar with validation | Stable and non-semantic |
+| Short code | varchar(n) | Controlled registry |
+| Human text | text | Length limits in validation policy |
+| Locale | varchar(35) | BCP 47 validation and normalization |
+| UTC timestamp | timestamptz | Display timezone is presentation concern |
+| Calendar date | date | Only for date-only semantics |
+| Boolean | boolean | Avoid implicit tri-state |
+| Counter/ordinal | integer/bigint | Nonnegative CHECK; unique within parent |
+| Exact decimal | numeric(p,s) | Never float for exact quantities |
+| Structured payload | jsonb | Only schema-versioned and validated |
+| Binary/checksum | bytea for small values; object storage for large binaries | Media bytes behind storage port |
+| State | varchar + owner lookup table or CHECK | PostgreSQL ENUM choice remains open |
+| Actor reference | actor_kind + actor_id | User/service/system; no User-only FK |
+| Cross-module reference | typed *_ref | No FK across module schemas |
+
+### 3.2 Common columns
+
+Use only where relevant:
+- id uuid primary key;
+- created_at timestamptz not null;
+- created_by_kind and created_by_id for required actors;
+- recorded_at timestamptz not null for append/version records;
+- valid_from and valid_to only for valid-time semantics;
+- version_no integer not null for aggregate version sequences;
+- state_code referencing module-owned dictionary or CHECK;
+- metadata jsonb only for non-authoritative extension metadata.
+
+Do not add updated_at to immutable history tables. Use it only for mutable current-state projections or operational records.
+
+## 4. Module table inventory
+
+All listed FKs are within the owning schema. References to other modules are typed stable IDs without FK. Table names are candidates.
+
+### 4.1 Identity & Access — iam
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| user_account | id, status_code, created_at, disabled_at | Optional normalized handle unique when enabled; status index |
+| external_identity | id, user_id FK, issuer, subject, linked_at | UNIQUE(issuer, subject); index(user_id) |
+| credential_reference | id, user_id FK, credential_kind, secret_ref, status_code | Secret reference only; never secret material |
+| user_session | id, user_id FK, issued_at, expires_at, revoked_at, session_fingerprint | Unique fingerprint; index(user_id, expires_at); no raw session secret |
+| role | id, code, label, version_no, state_code | UNIQUE(code, version_no) |
+| permission | id, code, description, state_code | UNIQUE(code) |
+| role_permission | role_id FK, permission_id FK | Composite PK(role_id, permission_id) |
+| access_grant | id, subject_kind/ref, target_kind/ref, scope_kind/ref, grantor actor, validity, revoked_at | CHECK target_kind in role/permission; active-equivalence partial unique index; indexes subject/target/scope |
+| access_policy | id, policy_code, version_no, rules_schema_version, rules_payload, state_code | UNIQUE(policy_code, version_no) |
+| policy_assignment | id, policy_id FK, scope_kind/ref, priority, active interval | Scope index; deny precedence in evaluator |
+
+Membership is excluded until organization/group scope is approved. Grant target is Role XOR Permission.
+
+### 4.2 Knowledge Core — knowledge
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| knowledge_entity | id, public_id, node_type_code, lifecycle_state, created_at, retired_at | UNIQUE(public_id); CHECK exactly K-01..K-09; index(node_type_code,lifecycle_state) |
+| entity_version | id, entity_id FK, version_no, snapshot_payload, checksum, actor, recorded_at | UNIQUE(entity_id,version_no); immutable; history index |
+| external_identifier | id, entity_id FK, namespace, provider, identifier_value, verification_state | Unique namespace/provider/value where provider guarantees uniqueness |
+| entity_alias | id, entity_id FK, namespace, normalized_value, locale, alias_state | Active route uniqueness; index(entity_id); redirect loop checked by resolver |
+| duplicate_candidate | id, entity_a_id FK, entity_b_id FK, status, confidence, evidence_ref, detected_at | CHECK A <> B; canonical pair ordering; unique active pair |
+| merge_operation | id, source_entity_id FK, target_entity_id FK, decision_ref, actor, recorded_at | CHECK source <> target; indexes on both |
+| retire_operation | id, entity_id FK, reason, actor, recorded_at, effective_at | index(entity_id,recorded_at DESC) |
+
+### 4.3 Content Management — content
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| content_item | id, public_id, content_kind, lifecycle_state, source_locale | UNIQUE(public_id); indexes(kind,state) |
+| content_revision | id, content_id FK, locale, revision_no, author_actor, recorded_at, freeze_state, checksum, frozen_at | UNIQUE(content_id,locale,revision_no); immutable after freeze |
+| content_body | revision_id PK/FK, format_code, format_version, payload, payload_checksum | Exactly one body per revision; payload physical type unresolved ADR-005 |
+| content_element | id, revision_id FK, parent_element_id self-FK, ordinal, element_type, payload | UNIQUE(revision_id,parent,ordinal); parent must belong to same revision |
+| content_entity_binding | id, content_id FK, entity_ref (Knowledge Core), binding_role, context | UNIQUE(content_id,entity_ref,binding_role); index(entity_ref) |
+| publication_hierarchy_node | id, content_id FK, parent_node_id self-FK, sibling_order, structural_kind | Unique sibling order; no cycles |
+| media_asset | id, checksum_algorithm, checksum_value, media_kind, rights_state, source_ref, scan_state, storage_ref, lifecycle_state | Unique checksum subject to rights/tenant policy |
+| content_asset_reference | id, revision_id FK, asset_id FK, usage_role, ordinal | UNIQUE(revision_id,ordinal); index(asset_id) |
+| localization_lineage | id, content_id FK, locale, source_locale, state_code | One active lineage per content+locale via partial unique index |
+| render_projection | id, revision_id FK, renderer_name/version, source_checksum, output_checksum, storage_ref, generated_at | Unique revision+renderer+version+source checksum; rebuildable |
+
+The physical type of content_body.payload remains Open pending ADR-005 comparison (Markdown, structured JSON blocks, hybrid). Do not choose JSONB-only or Markdown-only prematurely.
+
+### 4.4 Epistemic & Scientific Apparatus — science
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| claim_profile | id, knowledge_entity_ref, profile_version, claim_scope, state_code, recorded_at | Unique K-04 reference; owner XOR invariant |
+| hypothesis_profile | id, knowledge_entity_ref, profile_version, test_conditions, predictions, state_code, recorded_at | Unique K-04 reference; owner XOR invariant |
+| scientific_profile_slot | knowledge_entity_ref, profile_kind, profile_id | One slot per K-04; profile kind Claim XOR Hypothesis |
+| argument_record | id, knowledge_entity_ref nullable (K-08 ref), argument_kind, completeness_state, version_no | Partial unique primary K-08 association |
+| argument_component | id, argument_id FK, ordinal, role_code, claim_profile_ref, rationale, provenance_ref | UNIQUE(argument_id,ordinal); role premise/conclusion |
+| evidence_record | id, knowledge_entity_ref nullable (K-08 ref), evidence_kind, scope_text, version_no | Partial unique primary K-08 association |
+| evidence_component | id, evidence_id FK, ordinal, role_code, description, provenance_payload, locator_payload | UNIQUE(evidence_id,ordinal) |
+| evidence_claim_association | id, evidence_id FK, claim_profile_ref, influence_kind, rationale, provenance_payload, recorded_at, valid_from/to, version_no | CHECK supports/challenges/qualifies; endpoint indexes |
+| evidence_assessment | id, evidence_id FK, method_version_ref, scope_kind, component_ref nullable, assessor_actor, result_payload, rationale, assessed_at | CHECK whole/component; component required iff component scope; composite FK prevents cross-evidence component |
+| source_profile | id, source_entity_ref (K-07), source_role, classification, profile_version | UNIQUE(source_entity_ref) |
+| citation | id, source_entity_ref (K-07), target_kind, target_ref, target_snapshot_ref, context, recorded_at | Exactly one source and one target; indexes source and typed target |
+| source_locator | id, citation_id FK, locator_kind, locator_value, edition_ref, ordinal | index(citation_id,ordinal) |
+| epistemic_assessment | id, claim_entity_ref, method_version_ref, assessor_actor, result_payload, rationale, recorded_at | index(claim_entity_ref,recorded_at DESC) |
+| support_consensus_assessment | id, scope_kind, scope_ref, method_version_ref, result_payload, sample_payload, recorded_at | index(scope_kind,scope_ref,recorded_at DESC) |
+| assessment_method | id, method_code, version_no, criteria_payload, state_code | UNIQUE(method_code,version_no) |
+
+K-04 XOR: one authoritative scientific_profile_slot per K-04; profile row must match slot kind/ID in same local transaction. Enforce with composite candidate keys/FKs where feasible, otherwise deferred constraint trigger. Knowledge Core reference remains external; validate K-04 type through contract.
+
+K-08 primary profile XOR: same slot pattern scoped to K-08 with Argument or Evidence subtype. Scientific records may exist without graph nodes.
+
+Complete Argument requires at least one Premise and one Conclusion. Validate on transition to complete in aggregate command and, if feasible, deferred trigger.
+
+Evidence assessment component scope must reference a component of the same Evidence. Use composite FK (component_id,evidence_id).
+
+### 4.5 Graph & Relations — graph
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| relation_group | id, group_code, label, definition, version_no, state_code | Exactly eight approved codes; UNIQUE(group_code,version_no) |
+| relation_type | id, group_id FK, type_code, directionality, source_type_set, target_type_set, self_loop_allowed, version_no, state_code | UNIQUE(type_code,version_no); index(group_id) |
+| relation | id, public_id, source_entity_ref, target_entity_ref, relation_type_id FK, state_code, version_no, recorded_at | Index(source,type), (target,type); endpoint validation through contract |
+| relation_version | id, relation_id FK, version_no, source_ref, target_ref, type_id FK, state_code, actor, recorded_at | UNIQUE(relation_id,version_no); immutable |
+| relation_rationale | id, relation_version_id FK, author_actor, rationale_text, recorded_at | index(relation_version_id) |
+| relation_provenance | id, relation_version_id FK, provenance_kind, source_ref, method_ref, actor, recorded_at | index(relation_version_id) |
+| graph_projection | id, projection_version, filter_spec, source_watermark, state_code, generated_at, storage_ref | Rebuildable; unique projection version/filter hash |
+
+### 4.6 Editorial Workflow — editorial
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| submission | id, target_kind, target_ref, snapshot_ref, submitter_actor, state_code, cycle_no, submitted_at | Typed target allowlist; snapshot immutable |
+| submission_target_snapshot | submission_id PK/FK, target_kind, target_ref, snapshot_token, snapshot_checksum, captured_at | Exactly one snapshot per submission |
+| editorial_assignment | id, submission_id FK, reviewer_actor, assignment_role, state_code, assigned_at | index(submission_id,state_code), reviewer |
+| review | id, assignment_id FK, snapshot_token, outcome, rationale, recorded_at | index(assignment_id,recorded_at) |
+| coi_declaration | id, submission_id FK, actor_ref, conflict_state, rationale, recorded_at | index(submission_id,actor_ref) |
+| editorial_decision | id, submission_id FK, snapshot_token, decision_code, actor_ref, rationale, recorded_at | index(submission_id,recorded_at DESC) |
+| publication_event | id, target_kind/ref, revision_ref, event_kind, visibility_state, actor_ref, rationale, recorded_at | Append-only; index(target,recorded_at DESC) |
+| appeal | id, decision_id FK, appellant_actor, rationale, state_code, recorded_at | index(decision_id) |
+| publication_notice | id, publication_event_id FK, notice_kind, content_ref, locale, published_at | index(publication_event_id) |
+| publication_schedule | id, submission_id FK, target_revision_ref, action_code, planned_at, state_code, outcome_ref | index(state_code,planned_at) |
+
+Polymorphic targets are typed references, not arbitrary unvalidated IDs. Each target kind must be allowlisted and expose an owner-provided snapshot contract.
+
+### 4.7 Import & Data Quality — ingest
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| import_job | id, operation_id, initiator_actor, state_code, created_at, finished_at | UNIQUE(operation_id); index(state,created_at) |
+| import_manifest | import_job_id PK/FK, schema_version, package_fingerprint, manifest_payload | Fingerprint and schema version policy |
+| quarantine_object | id, import_job_id FK, object_ref, checksum, media_type, scan_state | index(job,scan_state); bytes external |
+| staging_record | id, import_job_id FK, record_kind, external_key, payload, validation_state | UNIQUE(job,kind,external_key) |
+| validation_result | id, import_job_id FK, staging_record_id nullable FK, phase_code, result_code, details_payload, recorded_at | index(job,phase) |
+| data_quality_issue | id, import_job_id FK, staging_record_id nullable FK, severity, issue_code, details_payload, state_code | index(job,state,severity) |
+| import_preview | id, import_job_id FK, staging_fingerprint, preview_version, expires_at, state_code | UNIQUE(job,preview_version) |
+| import_approval | id, preview_id FK, approver_actor, approval_state, approved_at, approval_fingerprint | index(preview,state) |
+| reconciliation_result | id, import_job_id FK, record_ref, outcome_code, target_kind/ref, details_payload, recorded_at | index(job,outcome) |
+
+Quarantine bytes stay outside PostgreSQL behind storage port. Apply is idempotent by operation ID and exact preview fingerprint.
+
+### 4.8 Search & Discovery — search
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| search_document | id, source_kind/ref/version, visibility_class, locale, title, body_text, metadata, indexed_at | UNIQUE(source_kind,source_ref,source_version,locale); GIN/FTS candidate only |
+| indexing_job | id, source_kind/ref/version, state_code, attempts, scheduled_at, completed_at | index(state,scheduled_at) |
+| search_config_version | id, config_code, version_no, config_payload, active_from | UNIQUE(config_code,version_no) |
+
+Search documents are rebuildable. ACL and publication visibility must be applied at query time or through versioned access-aware projections. FTS remains candidate pending language and workload benchmark.
+
+### 4.9 Learning — learning
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| learning_path | id, public_id, title, state_code, version_no, created_at | UNIQUE(public_id) |
+| learning_step | id, path_id FK, ordinal, target_kind/ref, required_flag, state_code | UNIQUE(path_id,ordinal); typed target allowlist |
+| learning_progress | id, user_ref, path_ref, step_ref, current_state, updated_at | UNIQUE(user_ref,path_ref,step_ref) |
+| learning_progress_event | id, user_ref, path_ref, step_ref, event_code, result_payload, recorded_at | index(user_ref,path_ref,recorded_at DESC) |
+
+User/content references are external stable IDs; no cross-schema FK. Progress history is append-oriented; retention remains subject to privacy/legal policy.
+
+### 4.10 AI Assistance — ai
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| ai_scenario | id, scenario_code, version_no, allowed_data_classes, provider_policy, state_code | UNIQUE(scenario_code,version_no) |
+| ai_job | id, scenario_ref, requester_actor, state_code, started_at, finished_at, operation_id | UNIQUE(operation_id); index(state,started_at) |
+| ai_tool_invocation | id, job_id FK, tool_code, input_fingerprint, result_ref, state_code, invoked_at | index(job,invoked_at) |
+| ai_suggestion | id, job_id FK, target_kind/ref, suggestion_payload, provenance_payload, state_code, created_at | index(target,state) |
+| ai_review_outcome | id, suggestion_id FK, reviewer_actor, decision_code, rationale, decided_at | index(suggestion_id,decided_at) |
+
+Provider secrets are external secret-store references. AI cannot write directly to domain tables; accepted suggestions invoke owning-module commands.
+
+### 4.11 Public Experience — public_view
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| public_page_projection | id, source_kind/ref/version, locale, route_key, payload, visibility_version, generated_at | UNIQUE(route_key,locale); rebuildable |
+| public_route_alias | id, route_key, target_kind/ref, locale, redirect_state | UNIQUE(route_key,locale); resolver prevents loops |
+| sitemap_entry | id, route_key, locale, lastmod, visibility_version | UNIQUE(route_key,locale) |
+
+Public projections are derived, rebuildable and fail closed on stale/missing visibility.
+
+### 4.12 Administration & Audit — admin
+
+| Table candidate | Key columns / references | Constraints and indexes |
+|---|---|---|
+| audit_event | id, event_code, actor_kind/ref, subject_kind/ref, operation_id, correlation_id, payload, recorded_at | Append-only; indexes subject/time, operation, actor/time |
+| governance_request | id, domain_code, target_kind/ref, requested_action, requester_actor, state_code, decision_actor, decided_at | index(domain,state,created_at) |
+| admin_setting | id, setting_key, value_schema_version, value_payload, classification, changed_by, changed_at | UNIQUE(setting_key); audit every change |
+
+Audit actor is typed; no User-only FK. Audit payloads must not copy secrets or unrestricted personal data.
+
+### 4.13 Infrastructure & Operations — ops (cross-cutting)
+
+| Candidate | Purpose | Constraint |
+|---|---|---|
+| outbox_event | Reliable publication of committed module events | Final ownership should be per producing module or module-local schema |
+| inbox_deduplication | Idempotent message handling | Consumer-local uniqueness on message/operation key |
+| migration_history | Schema migration ledger | Deployment tooling-owned, not domain data |
+| backup_catalog | Backup metadata and restore verification | Infrastructure-only; backup bytes external |
+| health_snapshot | Operational health snapshots | Retention/partitioning after workload baseline |
+
+ops is not a thirteenth domain module. Centralized cross-module outbox writes are prohibited.
+
+## 5. Critical constraints and enforcement
+
+| Invariant | Candidate enforcement |
+|---|---|
+| Node type exactly K-01..K-09 | CHECK in knowledge.knowledge_entity |
+| Unique stable public identity | UNIQUE(public_id) |
+| Revision number unique per content+locale | UNIQUE(content_id,locale,revision_no) |
+| Exactly one body per revision | PK/FK content_body.revision_id |
+| Frozen revision immutable | Application command + restricted DB privileges; trigger candidate |
+| No cross-module FK | Architecture/CI schema contract test |
+| K-04 Claim XOR Hypothesis | Single subtype slot per K-04; composite key/FK or deferred trigger |
+| K-08 Argument XOR Evidence | Same subtype-slot strategy scoped to K-08 |
+| Complete Argument has Premise and Conclusion | Aggregate transition validation; deferred trigger candidate |
+| Evidence assessment component belongs to same Evidence | Composite FK(component_id,evidence_id) |
+| Citation exactly one source and target | NOT NULL typed columns + allowlisted target resolver |
+| Relation endpoints satisfy type | Graph command validation and contract tests |
+| No hierarchy cycles | Recursive validation in owning command with concurrency-safe locking |
+| One active localization per content+locale | Partial UNIQUE index |
+| One active equivalent grant | Partial unique index over normalized subject/target/scope |
+| Import approval bound to preview | Immutable approval fingerprint and composite constraint |
+| Public projection cannot expose stale private state | Visibility watermark/version check; fail-closed query |
+| Audit append-only | DB role privileges, no UPDATE/DELETE; audit-of-audit |
+| Valid-time interval well formed | CHECK(valid_to IS NULL OR valid_to > valid_from) |
+| Ordered components unique | UNIQUE(parent_id,ordinal) |
+
+RLS, exclusion constraints, deferred triggers and partial indexes are candidates, not assumed defaults. RLS is defense-in-depth, not replacement for application authorization.
+
+## 6. Indexing strategy
+
+- PK and local FK: B-tree by default.
+- Knowledge: (node_type_code,lifecycle_state), alias normalized lookup, external identifier composite key.
+- Content: (content_id,locale,revision_no DESC), hierarchy (parent_node_id,sibling_order), media checksum.
+- Science: K-04/K-08 profile refs, (evidence_id,assessed_at DESC), claim ref, citation source/target, method/version.
+- Graph: (source_entity_ref,type_id), (target_entity_ref,type_id), relation type/group.
+- Editorial: (target_kind,target_ref,snapshot_ref), (submission_id,recorded_at DESC), reviewer queues.
+- Import: (state_code,created_at), (import_job_id,phase_code), package fingerprint and preview version.
+- Search: GIN/tsvector only after Russian/English/multilingual relevance, ACL filtering and workload tests.
+- Learning: unique current progress tuple; history (user_ref,path_ref,recorded_at DESC).
+- AI: (state_code,started_at), suggestion target/state.
+- Public: unique route+locale; visibility and source version.
+- Audit: (subject_kind,subject_ref,recorded_at DESC), operation_id, actor/time.
+
+Every non-unique index must map to a query or measured workload. Avoid speculative indexes.
+
+## 7. Partitioning, scale and retention
+
+Do not partition initially without measured volume and maintenance evidence. Later candidates: audit_event, progress_event, relation_version, evidence_assessment, indexing_job, import validation/reconciliation records. Partitioning key and unique identity implications require workload design.
+
+Do not TTL/delete personal, scientific, editorial or audit records until privacy/legal policy defines legal basis, duration, legal hold, erasure and audit exceptions. Media/quarantine binaries remain external with checksums, scanning and lifecycle metadata. Backup scope includes DB, object storage references and key recovery; numeric RPO/RTO remain ADR-013 Open.
+
+## 8. Transaction and concurrency model
+
+- A command is transactional within one owning module aggregate.
+- Cross-module workflows use operation_id, idempotency, module-local outbox/inbox or orchestration state, audit and compensating actions; no distributed transaction.
+- Ordered tree updates require aggregate locking or optimistic/serializable concurrency to prevent duplicate ordinals and cycles.
+- Version number allocation must be concurrency-safe.
+- Import apply binds immutable package fingerprint and preview snapshot; approval invalidates if either changes.
+- Evidence/profile changes and K-04/K-08 XOR use owning-module transactions with Knowledge Core validation.
+- Audit append uses reliable local event/outbox flow; exact atomicity must preserve module ownership.
+
+## 9. Canonical content representation — ADR-005 Open
+
+Compare Markdown with constrained metadata, structured JSON blocks, and hybrid envelope. Evaluation: lossless round-trip, stable block IDs/order, nested structure, citations/links, author markers, localization, import/export, migration, editor ergonomics, diff/merge, validation and safe rendering. Until comparison passes, content_body.payload is abstract with format_code and format_version; physical payload type is not finalized. HTML is derived.
+
+## 10. Identity and permissions — ADR-010 Open details
+
+IAM candidate stores accounts, external identities, sessions, credential references, roles, permissions, grants and policy versions. No identity provider, password/MFA strategy or token/session cryptography is selected. secret_ref points to separate secret manager. Final permissions matrix is required before implementation.
+
+## 11. Privacy and lifecycle gate — LDM-OPEN-011
+
+Retention, legal basis, user erasure, anonymization, legal hold, backup expiry and audit exceptions remain unresolved. No numeric retention or cascade-delete is assigned. A privacy/legal decision is required before erasure or retention jobs. Impact analysis must include search/public projections, backups, import staging, AI jobs and audit records.
+
+## 12. Migration and schema evolution
+
+1. Version each module schema independently while coordinating compatible release boundaries.
+2. Prefer expand → migrate/backfill → verify → contract; avoid destructive one-shot migrations.
+3. Each migration records owner, preconditions, lock/availability analysis, rollback or forward-fix, backup and verification.
+4. Backfills are idempotent, resumable and observable.
+5. Never silently discard canonical content, aliases, provenance, audit, relation history or publication snapshots.
+6. Cross-module ID migration requires orchestration and reconciliation.
+7. Schema version differs from application, content schema and import package versions.
+8. Test empty DB, previous supported schema, interrupted migration and recovery.
+9. Migration ledger is deployment-owned; each module owns its schema evolution contract.
+10. No production DDL until candidate passes audit and owner acceptance.
+
+## 13. Open physical design questions
+
+| ID | Question | Disposition |
+|---|---|---|
+| PDM-OPEN-001 | ADR-009 final DB engine/version and driver | PostgreSQL candidate; evaluate portability/security/operations |
+| PDM-OPEN-002 | UUID version/generation and public ID encoding | Candidate UUID; finalize before implementation |
+| PDM-OPEN-003 | Content body physical type and serialization | ADR-005 comparison; no premature choice |
+| PDM-OPEN-004 | Exact K-04/K-08 XOR enforcement | Subtype slot + deferred trigger candidate; DDL review |
+| PDM-OPEN-005 | Typed-reference registry for polymorphic targets | Define per-module allowlists and resolver tests |
+| PDM-OPEN-006 | Bitemporal coverage and temporal indexes | Apply only to explicitly temporal domains |
+| PDM-OPEN-007 | Partitioning/retention/erasure | Privacy/legal gate + workload baseline |
+| PDM-OPEN-008 | RLS and tenant model | Tenant/org scope not approved; defer |
+| PDM-OPEN-009 | Event/outbox/inbox placement | Module-local pattern pending implementation design |
+| PDM-OPEN-010 | Binary/object storage and key recovery | Storage adapter and ADR-013 review |
+| PDM-OPEN-011 | Full permissions matrix, MFA/session provider | ADR-010 security design |
+| PDM-OPEN-012 | FTS language configuration and indexing | ADR-011 language/ACL/workload benchmark |
+| PDM-OPEN-013 | Final table naming and column bounds | Finalize before DDL |
+| PDM-OPEN-014 | Physical dictionary coverage and ER diagrams | Complete mapping and audit before acceptance |
+
+## 14. Acceptance criteria
+
+- 12 module schemas and ownership match contracts; no cross-module FK/direct table ownership.
+- Every logical aggregate maps to table, embedded value object, projection, storage port or explicit deferred disposition.
+- Critical invariants have named enforcement layer.
+- PK/FK, candidate keys, nullability, delete/update behavior and indexes specified.
+- K-04/K-08 XOR, Argument completeness, Evidence component scope and provenance preserved.
+- Content remains format-neutral pending ADR-005.
+- IAM secrets external; actor refs support user/service/system.
+- Projections rebuildable and visibility-safe.
+- Privacy/legal gate explicit; no invented retention.
+- Migration approach testable and recoverable.
+- Open decisions and ADR traceability explicit.
+- No production DDL/migration represented as implemented.
+
+## 15. Evidence limitations
+
+This is a proposed physical design, not a running database. No PostgreSQL instance, DDL, query plans, migration execution, concurrency test, security test or performance benchmark was run. Final table constraints must be verified with generated DDL and DB tests after physical model acceptance.
