@@ -240,16 +240,16 @@ erDiagram
   KNOWLEDGE_ENTITY ||--o| ARGUMENT_PROFILE : profile
   KNOWLEDGE_ENTITY ||--o| SOURCE_PROFILE : profile
   KNOWLEDGE_ENTITY ||--o{ EPISTEMIC_ASSESSMENT : assessed
-  KNOWLEDGE_ENTITY ||--o{ CITATION_SOURCE_REF : cited_source
+  KNOWLEDGE_ENTITY ||--o{ CITATION : canonical_source_K07
   CONTENT_REVISION ||--o{ CITATION : cited_in
   CITATION ||--o{ SOURCE_LOCATOR : locates
-  CITATION ||--|| CITATION_SOURCE_REF : references
+  
   EVIDENCE_RECORD ||--o{ EVIDENCE_ASSESSMENT : assessed
 ~~~
 
 Примечания:
 - KNOWLEDGE_ENTITY в диаграмме означает один из K-01..K-09; profile links ограничены допустимым node type.
-- CITATION_SOURCE_REF — логический reference на canonical K-07, а не отдельная сущность Source.
+- Связь Citation → Source ограничена canonical K-07; это reference, а не отдельная сущность Source.
 - Evidence Record может не иметь связи с KNOWLEDGE_ENTITY; если оно представлено graph node, ссылка идёт на K-08.
 - Claim/Hypothesis/Argument profiles не создают новых top-level node types.
 
@@ -300,7 +300,7 @@ erDiagram
   AI_SUGGESTION ||--o{ AI_VALIDATION : validates
   AI_SUGGESTION ||--o{ HUMAN_DECISION : decides
   AI_JOB ||--|| AI_PROVENANCE : records
-  AUDIT_EVENT }o--|| USER_ACCOUNT : actor
+  USER_ACCOUNT o|--o{ AUDIT_EVENT : optional_user_actor
 ~~~
 
 Audit Event is append-only and records actions across modules; the diagram does not imply that modules own or write to Administration & Audit storage directly. Import and AI use owning-module commands/contracts.
