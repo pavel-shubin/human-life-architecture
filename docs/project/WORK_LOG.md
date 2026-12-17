@@ -349,3 +349,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - PHYSICAL_MODEL_AUDIT.md 1.1.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.6.0 остаются NOT PASSED; PM-AUD-005 Partially Addressed.
 - Статически проверено наличие всех 14 новых table IDs в PDM, ER registry и lifecycle addenda. Это не полная 104-row/field-list equality; exact reconciliation ещё предстоит.
 - Не выполнялись DB/DDL/migration, renderer, runtime, concurrency, security, event transport tests. SQL/DDL/migrations не создавались. ADR-005/009/010 Open; LDM-OPEN-011 Deferred.
+
+
+## 2026-12-17 — Exact 104-table and field-list reconciliation
+
+- Сверены PDM 0.7.0, ER registry 0.4.0 и lifecycle/provenance matrix 0.5.0.
+- Получено 104/104 уникальных schema.table IDs в каждом артефакте; PDM↔registry и PDM↔lifecycle exact equality: missing=0, extra=0, duplicate=0.
+- Field-list equality PDM↔registry: 90/90 исходных строк и 14/14 corrective structures; всего 104/104, mismatch=0.
+- Обновлены ER registry, lifecycle reconciliation, physical audit 1.2.0, review report 0.7.0, PROJECT_STATE 1.1.5, HANDOFF 1.1.6, BACKLOG 1.0.12 и ROADMAP 1.0.12.
+- Результат: документарная сверка inventory/fields закрыта; PM-AUD-005 остаётся Partially Addressed по state-machine, provenance applicability, resolver, typed/event и runtime enforcement gaps. Overall audit NOT PASSED.
+- Никаких SQL/DDL/migrations и runtime/DB tests не выполнялось.
