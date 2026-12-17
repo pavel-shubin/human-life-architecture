@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.6  
+**Версия документа:** 1.0.7  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -185,3 +185,8 @@ PM-AUD-007 addressed at documentary mapping level. PM-AUD-006/008/012 partially 
 PHYSICAL_MODEL_AUDIT.md 0.3.0 remains Draft / review required. PM-AUD-001/002/003/005/006/008/009/012 partially addressed; PM-AUD-007 documentary mapping addressed; PM-AUD-010 deferred; PM-AUD-011 Open. No Mermaid rendering, DDL, DB, query plans, concurrency/security/performance tests. No SQL/DDL/migrations created. ADR-009 and ADR-005 remain Open; LDM-OPEN-011 privacy/legal gate remains. Stage 3 In Progress.
 
 Next: lifecycle/provenance row reconciliation; target allowlist reconciliation against authoritative contracts; module-by-module event contract inventory; expand ER coverage or obtain owner decision on compact views; repeat audit. No physical model acceptance requested.
+
+
+## 16. Повторный аудит физической модели — 2026-12-17
+
+PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PASSED**. High findings PM-AUD-001/002/003/005 остаются частично адресованными. PM-AUD-009/012 требуют дальнейшей работы; PM-AUD-010 deferred; PM-AUD-011 Open. Acceptance package не выпускается, owner acceptance не запрашивается. Этап 3 остаётся In Progress. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки. ADR-009/005 Open; LDM-OPEN-011 privacy/legal gate сохраняется.
