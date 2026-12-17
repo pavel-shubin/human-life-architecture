@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.7  
+**Версия:** 1.0.8  
 **Дата:** 2026-12-17
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -92,3 +92,10 @@
 ## Контрольная точка этапа 3 — FK column-level reconciliation, 2026-12-17
 
 Завершена статическая сверка локальных FK между physical inventory и integrity matrix. Реестр: 60 constraints (57 simple + 3 composite), 63 column memberships, 60 distinct child columns. После раскрытия composite members множества столбцов inventory и matrix совпадают: 0 missing, 0 extra, 0 duplicate. Исправлено имя `science.evidence_assessment.component_id` (nullable composite FK) в PHYSICAL_DATA_MODEL.md 0.5.0. Создан PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1. PM-AUD-006 addressed at static/documentary level; engine-specific DB/DDL validation remains open. PHYSICAL_MODEL_AUDIT.md 0.8.0 — NOT PASSED. Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+
+
+## Контрольная точка этапа 3 — provenance/lifecycle row coverage, 2026-12-17
+
+PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0 расширяет module-first pass 0.1.0 до 90/90 записей физического ER-реестра: 87 доменных таблиц + 3 ops-owned таблицы. Каждая строка получила отдельный disposition по provenance, lifecycle, versioning, alias/merge. LPR-001..008 сохранены.
+
+PM-AUD-005 остаётся Partially Addressed: coverage gap закрыт документарно, но source physical inventory/dictionary ещё не содержит полной owner-local provenance envelope, transition ledgers, immutable version contracts, alias resolver history и merge consumer reconciliation. PHYSICAL_MODEL_AUDIT.md 0.9.0 / NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0 / NOT PASSED. Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; no SQL/DDL/migrations.
