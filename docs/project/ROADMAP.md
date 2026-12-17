@@ -54,3 +54,8 @@
 ## Контрольная точка этапа 3 — повторный аудит и готовность логической модели, 2026-12-17
 
 Владелец подтвердил LDM-OPEN-001/003/013. LOGICAL_DATA_MODEL 0.3.0 и DATA_DICTIONARY 0.2.0 обновлены; LOGICAL_MODEL_AUDIT 0.3.0 Passed; LOGICAL_MODEL_ACCEPTANCE 0.3.0 Ready for owner acceptance. Проверены 12/12 module boundaries, 25/25 FR, 20/20 NFR; 9 node types и 8 relation groups сохранены. LDM-OPEN-011 остаётся privacy/legal deferred gate. Проверка документарная/статическая; Mermaid renderer и runtime/DB проверки не выполнялись. SQL/DDL/миграции не создавались. Этап 3 остаётся In Progress; требуется явная приёмка логической модели владельцем перед физическим моделированием.
+
+
+## Контрольная точка этапа 3 — логическая модель принята, физическая модель начата, 2026-12-17
+
+Владелец принял LOGICAL_DATA_MODEL 0.3.0; LOGICAL_MODEL_ACCEPTANCE 0.4.0 Accepted. Созданы PHYSICAL_DATA_MODEL 0.1.0 (PostgreSQL candidate; ADR-009 Open) и PHYSICAL_MODEL_AUDIT 0.1.0 Draft. PM-AUD-001..012 требуют проработки. Следующий результат — физический словарь и детальная проверка физического отображения 101 каталожной записи, ограничений и требований. SQL/DDL/миграции пока не создавать.
