@@ -1,0 +1,255 @@
+# AZH — физический словарь данных и mapping каталога
+
+**Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
+**Версия:** 0.1.0  
+**Дата:** 2026-12-17  
+**Статус:** Draft — candidate mapping; not approved for DDL  
+**Основание:** PHYSICAL_DATA_MODEL.md 0.1.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
+
+## 1. Назначение и ограничения
+
+Документ уточняет физические типы и отображение каталога в PostgreSQL-кандидат. PostgreSQL остаётся кандидатом (ADR-009 Open); формат тела контента остаётся Open (ADR-005). Это не SQL/DDL и не разрешение на миграции. Имена таблиц и типы являются кандидатами до закрытия архитектурных gates.
+
+Все 101 записи каталога сопоставлены с таблицей, подчинённой записью, value object, projection, storage port либо явным Deferred. Каталожная запись не обязана иметь отдельную таблицу.
+
+## 2. Типовой профиль
+
+| Логический тип | Физический кандидат | Nullability / правило |
+|---|---|---|
+| Internal ID | uuid | NOT NULL; PK агрегата |
+| Stable public ID | text | NOT NULL, UNIQUE; формат Open |
+| Controlled code | varchar(64) | NOT NULL; локальный registry FK или CHECK |
+| Human text | text | NOT NULL только для обязательного содержания |
+| Locale | varchar(35) | NOT NULL при локализуемой записи; BCP 47 validation |
+| Timestamp | timestamptz | NOT NULL для recorded/created events |
+| Date-only | date | NULL если неизвестна/неприменима |
+| Boolean | boolean | NOT NULL с явной бинарной семантикой; NULL не используется как третий статус |
+| Ordinal/counter | integer | NOT NULL, CHECK >= 0; UNIQUE внутри родителя |
+| Exact quantity | numeric(p,s) | Precision/scale определяются доменным диапазоном; float не использовать |
+| Structured value | jsonb | Schema-versioned; не использовать для обхода нормализации/ссылок |
+| Digest | bytea или text | Algorithm и digest обязательны как пара |
+| External binary | storage_ref text | Bytes за storage port |
+| Actor reference | actor_kind varchar(24) + actor_id text | NOT NULL для аудируемого действия; user/service/system |
+| Typed reference | target_kind varchar(64) + target_id text | NOT NULL для обязательной ссылки; allowlist + owner resolver; cross-module FK запрещён |
+| Version | integer | NOT NULL, CHECK > 0; UNIQUE с aggregate ID |
+| State | varchar(64) | NOT NULL; локальный dictionary FK или CHECK |
+
+Общие created/recorded/valid-time поля добавляются только по семантической применимости. Immutable history не получает updated_at. Nullable допустим только при предметно обоснованной optionality.
+
+## 3. Mapping всех 101 записей каталога
+
+| ID | Физическое отображение-кандидат | Хранение | Обязательность / ключевой инвариант |
+|---|---|---|---|
+| K-01 | knowledge.knowledge_entity + entity_version | table + history | node_type K-01; stable public ID |
+| K-02 | knowledge.knowledge_entity + content.publication_hierarchy_node | table + typed binding | canonical ID обязателен; hierarchy optional |
+| K-03 | knowledge.knowledge_entity + entity_alias | table + child | node_type K-03; aliases 0..N |
+| K-04 | knowledge.knowledge_entity + science.scientific_profile_slot + claim_profile OR hypothesis_profile | table + subtype | Claim XOR Hypothesis |
+| K-05 | knowledge.knowledge_entity + graph.relation | table + relations | node_type K-05 |
+| K-06 | knowledge.knowledge_entity + entity_alias + external_identifier | table + children | canonical identity; aliases 0..N |
+| K-07 | knowledge.knowledge_entity + science.source_profile | table + profile | one canonical Source identity |
+| K-08 | knowledge.knowledge_entity + scientific_profile_slot + argument_record OR evidence_record | table + subtype | Argument XOR Evidence |
+| K-09 | knowledge.knowledge_entity + entity_alias + graph.relation | table + children | node_type K-09 |
+| G-01 | graph.relation_type | table | group FK; code/version unique; endpoint validation |
+| G-02 | graph.relation + relation_version | table + history | typed endpoints NOT NULL |
+| G-03 | graph.relation_rationale | child table | relation_version FK and rationale NOT NULL |
+| G-04 | graph.relation_provenance | child table | relation_version FK and provenance/time NOT NULL |
+| G-05 | graph.relation_group | reference table | exactly eight approved codes |
+| G-06 | graph.graph_projection | projection + storage port | version/filter hash/watermark; rebuildable |
+| C-01 | content.content_item | table | public ID, kind, lifecycle, locale NOT NULL |
+| C-02 | content.content_revision | table | content FK, locale, revision, author, time, checksum NOT NULL; freeze immutable |
+| C-03 | content.content_body.payload | value object | one body/revision; representation Deferred ADR-005 |
+| C-04 | content.content_element | child table | revision/type/ordinal NOT NULL; parent nullable only for root |
+| C-05 | content.content_entity_binding | child table | content, entity ref, binding role NOT NULL |
+| C-06 | content.publication_hierarchy_node | table | content, kind, sibling order NOT NULL; parent optional |
+| C-07 | content.media_asset + content_asset_reference + storage port | table + storage | checksum/kind/rights/scan/lifecycle; bytes external |
+| C-08 | content.localization_lineage | table | content/locale/source locale/state NOT NULL |
+| C-09 | content.render_projection | projection + storage | revision/renderer/checksums; rebuildable |
+| S-01 | science.claim_profile | table | K-04 ref, scope, version, state NOT NULL |
+| S-02 | science.hypothesis_profile | table | K-04 ref, test conditions, predictions, version NOT NULL |
+| S-03 | science.argument_record + argument_component | table + child | optional K-08 ref; complete needs Premise and Conclusion |
+| S-04 | science.evidence_record + evidence_component | table + child | optional K-08 ref; one assessable unit |
+| S-05 | science.evidence_assessment | table | evidence/method/scope/assessor/result/time NOT NULL |
+| S-06 | science.source_profile | table | canonical K-07 ref NOT NULL; no second identity |
+| S-07 | science.citation + source_locator | table + child | source and typed target NOT NULL |
+| S-08 | science.source_locator | child/value | citation/kind/value NOT NULL |
+| S-09 | science.epistemic_assessment | table | claim/method/assessor/result/rationale/time NOT NULL |
+| S-10 | science.support_consensus_assessment | table | scope/method/result NOT NULL; sample conditional |
+| S-11 | science.assessment_method | reference table | code/version/criteria/state NOT NULL |
+| P-01 | knowledge.entity_version | child/history | entity/version/snapshot/checksum/actor/time NOT NULL |
+| P-02 | knowledge.external_identifier | child | entity/namespace/provider/value/verification NOT NULL |
+| P-03 | knowledge.entity_alias | child | entity/namespace/value/locale/state NOT NULL; active route unique |
+| P-04 | knowledge.duplicate_candidate | table | two distinct entity refs; canonical pair order |
+| P-05 | knowledge.merge_operation | table | source != target; decision/actor/time NOT NULL |
+| P-06 | knowledge.retire_operation | table | entity/reason/actor/recorded/effective time NOT NULL |
+| P-07 | owner-local provenance columns/children; graph.relation_provenance; ai.ai_provenance | value/child | provenance belongs to owning aggregate |
+| P-08 | admin.audit_event | append-only table | actor/action/typed target/outcome/time NOT NULL |
+| P-09 | owner-local lifecycle history/state transition | value/child | from/to/actor/reason/time for audited transitions |
+| P-10 | owner-local tombstone/retention marker | deferred value | behavior blocked by privacy/legal gate |
+| E-01 | editorial.submission + submission_target_snapshot | table + snapshot | target/snapshot/submitter/state/time NOT NULL |
+| E-02 | editorial.editorial_assignment | child table | submission/reviewer/role/state/time NOT NULL |
+| E-03 | editorial.review | table | assignment/snapshot/outcome/rationale/time NOT NULL |
+| E-04 | editorial.coi_declaration | table | submission/actor/conflict state/time NOT NULL |
+| E-05 | editorial.editorial_decision | table | submission/snapshot/decision/actor/rationale/time NOT NULL |
+| E-06 | editorial.publication_event | append-only table | target/revision/event/visibility/actor/time NOT NULL |
+| E-07 | editorial.appeal | table | decision/appellant/rationale/state/time NOT NULL |
+| E-08 | editorial.publication_notice | table | event/kind/content/locale; published_at nullable until publication |
+| E-09 | editorial.publication_schedule | table | submission/revision/action/planned_at/state NOT NULL |
+| I-01 | iam.user_account | table | status/created_at NOT NULL; disabled_at optional |
+| I-02 | iam.external_identity | child | user/issuer/subject/linked_at NOT NULL; UNIQUE issuer+subject |
+| I-03 | iam.role | reference table | code/label/version/state NOT NULL |
+| I-04 | iam.permission | reference table | code/description/state NOT NULL |
+| I-05 | iam.access_grant | table | subject/target/scope/grantor/validity; Role XOR Permission |
+| I-06 | Deferred pending organization/group domain approval | deferred | no table until scope approved |
+| I-07 | iam.user_session | table | user/issued/expires/fingerprint NOT NULL; revoked_at optional |
+| I-08 | iam.credential_reference | child | user/kind/secret_ref/state NOT NULL; secret bytes external |
+| I-09 | iam.access_grant.scope + policy_assignment.scope | value object | kind/id paired and allowlist-validated |
+| I-10 | iam.access_policy + policy_assignment | tables | code/version/rules schema/payload/state NOT NULL |
+| M-01 | ingest.import_job | table | operation ID/initiator/state/created_at NOT NULL; unique operation |
+| M-02 | ingest.import_manifest | 1:1 child | job/schema version/fingerprint/payload NOT NULL |
+| M-03 | ingest.quarantine_object + object storage | table + storage | job/checksum/media/scan/object ref NOT NULL |
+| M-04 | ingest.staging_record | table | job/kind/key/payload/validation state NOT NULL; unique job+kind+key |
+| M-05 | ingest.validation_result | table | job/phase/result/details/time NOT NULL |
+| M-06 | ingest.data_quality_issue | table | job/severity/code/details/state NOT NULL |
+| M-07 | ingest.import_preview | table | job/fingerprint/version/expiry/state NOT NULL |
+| M-08 | ingest.import_approval | table | preview/approver/state/fingerprint NOT NULL; approved_at conditional |
+| M-09 | ingest.reconciliation_result | table | job/record/target/outcome/details/time NOT NULL |
+| M-10 | ingest.import_report — missing from initial inventory, add candidate table | model gap | report/metrics required by catalog; detailed schema Open |
+| F-01 | search.search_document | projection | source/version/visibility/locale/indexed_at NOT NULL |
+| F-02 | search.index_version | reference | schema/config version and compatibility NOT NULL |
+| F-03 | search.indexing_job | table | operation/source/action/state/time NOT NULL |
+| F-04 | search.ranking_configuration | versioned reference | code/version/payload/state NOT NULL |
+| F-05 | search.search_sync_state | operational projection | checkpoint/status/lag/error state |
+| L-01 | learning.learning_path | table | goal/audience/state NOT NULL |
+| L-02 | learning.learning_step | child | path/ordinal/type/target ref NOT NULL |
+| L-03 | learning.sequence_rule | child/value | path/rule/payload NOT NULL; cycle validation |
+| L-04 | learning.learner_progress | table | actor/path/step/state/time NOT NULL; privacy gate |
+| L-05 | learning.learning_activity_result | table | actor/path/step/action/result/time NOT NULL |
+| L-06 | learning.curated_binding | child | path/target/role/order NOT NULL |
+| A-01 | ai.ai_job | table | initiator/purpose/scope/scenario/status/time NOT NULL |
+| A-02 | ai.ai_scenario + versioned policy | reference | code/version/allowlist/state NOT NULL |
+| A-03 | ai.provider_model_reference | configuration reference | provider/model adapter ref; secrets external |
+| A-04 | ai.tool_invocation | child | job/tool/version/outcome/time NOT NULL |
+| A-05 | ai.ai_suggestion | table | job/context/source/payload/state/time NOT NULL |
+| A-06 | ai.ai_validation | table | suggestion/validator/outcome/reasons/time NOT NULL |
+| A-07 | ai.human_decision | table | suggestion/actor/decision/time NOT NULL |
+| A-08 | ai.ai_provenance | child/value | model/version/template/context/policy/trace NOT NULL |
+| U-01 | public_view.public_read_model | projection | source/version/publication snapshot/visibility/time NOT NULL |
+| U-02 | public_view.navigation_item | projection | route/label/order/parent ref NOT NULL |
+| U-03 | public_view.sitemap_entry | projection | canonical route/lastmod/visibility NOT NULL |
+| U-04 | public_view.page_composition | projection | route/composition version/source refs NOT NULL |
+| O-01 | admin.admin_setting | table | key/type/scope/value schema/version/audit NOT NULL |
+| O-02 | owner-local reference governance metadata + admin delegated workflow | value + workflow | owning module retains dictionary values |
+| O-04 | admin.audit_access_request | table | requester/scope/purpose/state/decision/time NOT NULL |
+| O-05 | ops.health_observation + telemetry/backup adapters | operational record/projection | timestamp/component/check/result NOT NULL |
+
+**Coverage:** 101/101 IDs mapped. I-06 is explicitly deferred. M-10 is a model gap requiring addition to physical inventory. O-02 is owner-local governance metadata, not a centralized domain dictionary.
+
+## 4. Детальные контракты критических структур
+
+### 4.1 knowledge.knowledge_entity
+
+| Column | Candidate type | Null | Constraint |
+|---|---|---:|---|
+| id | uuid | NO | PK |
+| public_id | text | NO | UNIQUE |
+| node_type_code | varchar(16) | NO | CHECK K-01..K-09 |
+| lifecycle_state | varchar(32) | NO | owner-controlled |
+| created_at | timestamptz | NO | immutable creation time |
+| created_by_kind | varchar(24) | NO | actor allowlist |
+| created_by_id | text | NO | actor reference |
+| retired_at | timestamptz | YES | required only in retired state |
+
+### 4.2 Scientific subtype registry
+
+| Structure | Column | Candidate type | Null | Constraint |
+|---|---|---|---:|---|
+| scientific_profile_slot | knowledge_entity_ref | text | NO | PK; K-04/K-08 type checked through Knowledge Core |
+| scientific_profile_slot | profile_kind | varchar(16) | NO | CHECK Claim/Hypothesis/Argument/Evidence |
+| scientific_profile_slot | profile_id | uuid | NO | UNIQUE(profile_kind,profile_id); local resolver |
+| claim_profile | id, knowledge_entity_ref | uuid, text | NO | PK; unique K-04 ref |
+| hypothesis_profile | id, knowledge_entity_ref | uuid, text | NO | PK; unique K-04 ref |
+| argument_record | id | uuid | NO | PK |
+| argument_record | knowledge_entity_ref | text | YES | unique when present; K-08 ref |
+| evidence_record | id | uuid | NO | PK |
+| evidence_record | knowledge_entity_ref | text | YES | unique when present; K-08 ref |
+
+Invariant: one slot per canonical node; slot kind and profile row agree; K-04 Claim XOR Hypothesis; K-08 Argument XOR Evidence. A deferred cross-table constraint trigger is a candidate; exact DB implementation remains pending DDL review. Service-only validation is insufficient as sole integrity barrier under concurrent writes.
+
+### 4.3 content.content_element
+
+| Column | Candidate type | Null | Constraint |
+|---|---|---:|---|
+| id | uuid | NO | PK |
+| revision_id | uuid | NO | FK content_revision; UNIQUE(id,revision_id) candidate key |
+| parent_element_id | uuid | YES | composite self-FK (parent_element_id,revision_id) to (id,revision_id) |
+| ordinal | integer | NO | CHECK >= 0 |
+| element_type | varchar(64) | NO | controlled vocabulary |
+| payload | jsonb candidate | NO | schema-versioned; ADR-005 may change representation |
+
+Root and non-root sibling uniqueness both require enforcement. Candidate options: separate partial unique indexes for parent IS NULL and parent IS NOT NULL, or normalized parent-scope key. Cycle prevention is an aggregate invariant; FK alone does not prevent cycles.
+
+### 4.4 Evidence component ownership
+
+Evidence assessment component scope must use composite FK (component_id,evidence_id) to evidence_component(id,evidence_id). Whole-evidence scope requires component_id NULL; component scope requires non-NULL component_id. CHECK couples scope kind and nullability.
+
+## 5. Typed target registries
+
+| Reference family | Owner | Allowlisted target kinds (candidate) | Validation |
+|---|---|---|---|
+| Citation target | Scientific Apparatus | content revision, argument, evidence, claim profile, knowledge entity | owner resolver + immutable target/version snapshot |
+| Submission target | Editorial Workflow | content item/revision, knowledge entity, graph relation/version, scientific record | owner snapshot contract |
+| Learning target | Learning | content item/revision, knowledge entity, graph relation, learning action | owner resolver + eligibility/visibility |
+| Grant target | Identity & Access | role XOR permission | local FK/constraint |
+| Grant subject/scope | Identity & Access | user/service principal; approved scope kinds | fail-closed resolver; organization scope deferred |
+| Audit target | Administration & Audit | registered aggregate kind + stable ID | opaque typed ref; event survives target retirement |
+| AI context/provenance | AI Assistance | approved source/content/entity/model/scenario refs | allowlist + permission inheritance + transfer policy |
+| Graph endpoints | Graph & Relations | K-01..K-09 | Knowledge Core validates type/lifecycle |
+
+Unknown target kinds fail closed. Registry definitions are owned/versioned by the referencing module; they do not permit cross-module table access. Resolver failures are surfaced for reconciliation, never silently repaired.
+
+## 6. Delete, update and version policy
+
+| Relationship | Delete | Update | Constraint behavior |
+|---|---|---|---|
+| Aggregate → owned child | RESTRICT by default; explicit aggregate command | mutable only before freeze | local FK; deferred only for proven cyclic invariant |
+| User → identity/session/credential | disable/revoke, not cascade hard-delete | unlink/revoke audited | erasure blocked by privacy/legal gate |
+| Entity → entity_version | RESTRICT; preserve history | append new version | immutable child |
+| Entity → alias/external ID | deactivate/retire | append state/version; no silent retarget | local FK |
+| Entity merge | never delete source; preserve redirect | explicit merge operation | orchestration + reconciliation |
+| Content → revisions/body/elements | logical lifecycle; no destructive cascade | frozen revision immutable | composite ownership |
+| Revision → render projection | projection may be removed/rebuilt | new projection version | derived data |
+| Relation → versions/rationale/provenance | preserve history; retire relation | append relation version | local FK |
+| Submission → reviews/decisions/snapshots | preserve history | append review/decision cycle | local FK |
+| Import → quarantine/staging/results | policy-controlled lifecycle; no duration assigned | append validation/reconciliation | local FK; retention gate |
+| AI job → invocation/suggestion/decision | preserve decision/provenance | append result/decision | privacy/AI gate |
+| Search/graph/public projections | delete/rebuild allowed | regenerate | no cascade into canonical source |
+| Audit event | no application update/delete | append correction event | append-only; retention gate |
+
+No blanket ON DELETE CASCADE is approved. ON UPDATE CASCADE is not used for stable IDs. Retention, erasure, legal hold, backup expiry and tombstone behavior remain blocked by LDM-OPEN-011. This is a policy baseline, not executable FK DDL.
+
+## 7. Version and temporal semantics
+
+- Aggregate identity is stable; version sequence is monotonic per aggregate (and locale for content revisions).
+- Frozen content revisions, entity snapshots, relation versions, submission snapshots, audit events and human AI decisions are immutable.
+- Mutable operational state is a current-state projection; audited state transitions are recorded separately.
+- recorded_at is system-recorded UTC; valid_from/to are added only where domain semantics require valid time.
+- Cross-module refs use stable identity; snapshot/version token is additionally stored for historical reproducibility.
+- Merge, retire, correction, retraction and unpublish are explicit operations, not physical deletes.
+- Search/graph/public projections are versioned and rebuildable.
+
+## 8. Open issues
+
+- ADR-009 Open: final database engine/version/driver.
+- ADR-005 Open: content representation comparison and round-trip evidence.
+- LDM-OPEN-011 Deferred gate: retention, erasure, anonymization, legal hold and backup expiry.
+- UUID generation/public ID format, temporal coverage, tenant model, outbox/inbox, object storage, detailed permissions and FTS languages remain open.
+- I-06 membership deferred until organization/group domain is approved.
+- M-10 import report must be added to physical inventory or explicitly folded into reconciliation report contract; do not silently omit.
+
+## 9. Evidence limitations
+
+Static reconciliation only. No DB engine, DDL, migrations, query plans, concurrency/security/performance tests or ER renderer were run. Type mappings and relational constraints require review and later database-level verification after owner acceptance.
+
+## 10. Change log
+
+- 0.1.0 — initial type conventions, 101-entry mapping, critical field contracts, typed-reference registry, delete/update/version policy and open gates.
