@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.1.2  
+**Версия:** 1.1.3  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -45,12 +45,12 @@
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
 - `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.3.0 Draft; three compact overview diagrams, owner-approved approach.
 - `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.3.0 Draft; 22/90 intentional overview nodes; full registry coverage 90/90.
-- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.2.0 Draft; 90/90 ER registry rows have table-level provenance/lifecycle/version/alias-merge disposition; corrective model gaps remain.
+- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.2.1 Draft; 90/90 ER registry rows have table-level provenance/lifecycle/version/alias-merge disposition; corrective model gaps remain.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.1.0 Draft; candidate allowlists, TR-OPEN-001..008.
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.1.0 Draft; candidate event inventory, EVT-OPEN-001..008.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.2.0 Draft; 90 tables, 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.9.0 Draft, **NOT PASSED**; PM-AUD-005 table-level coverage 90/90, underlying design gaps remain; owner acceptance not requested.
-- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.4.0, NOT PASSED.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.9.1 Draft, **NOT PASSED**; PM-AUD-005 table-level coverage 90/90, underlying design gaps remain; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.4.1, NOT PASSED.
 - `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.1; 60/60 distinct child columns reconciled, 0 missing/extra.
 
 ## Архитектурные документы
@@ -208,3 +208,8 @@ Next: reconcile FK relationship rows to physical FK columns and composite member
 - PM-AUD-005 remains Partially Addressed; PHYSICAL_MODEL_AUDIT.md 0.9.0 and PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0 remain NOT PASSED.
 - ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; Stage 3 In Progress. No SQL/DDL/migrations or owner acceptance.
 - Next: define shared logical operation/history envelope; Knowledge Core alias/merge completion semantics; per-consumer merge commands against typed-ref registry; normalize Science/Content/Editorial/AI provenance/version; align state machines with event contracts.
+
+
+## 2026-12-17 — Дополнительная проверка source-to-registry
+
+PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 фиксирует строгую сверку: 87/87 domain table IDs и field lists совпадают между PHYSICAL_DATA_MODEL.md 0.5.0 и PHYSICAL_ER_REGISTRY.md 0.2.0; плюс 3 ops-owned tables. Матрица содержит 90/90 уникальных registry rows, missing/extra/duplicates = 0. PM-AUD-005 остаётся Partially Addressed из-за неустранённых design gaps; audit NOT PASSED.
