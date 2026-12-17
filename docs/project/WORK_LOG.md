@@ -326,3 +326,13 @@ GitLab create-file API вернул успешные ответы для трё�
 
 
 Дополнительная проверка этого цикла: 87/87 доменных table IDs и field-list text в PHYSICAL_DATA_MODEL.md 0.5.0 точно совпадают с PHYSICAL_ER_REGISTRY.md 0.2.0; плюс 3 ops-owned tables. PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 содержит 90/90 уникальных строк; missing=0, extra=0, duplicate=0. Все связанные audit/project docs прочитаны обратно после записи.
+
+
+## 2026-12-17 — Интегрированное корректирующее проектирование PM-AUD-005
+
+- В начале сессии прочитаны HANDOFF.md → PROJECT_STATE.md → ROADMAP.md; подтверждены этап 3 In Progress, физический аудит NOT PASSED, запрет DDL.
+- Прочитаны текущие physical model, dictionary, lifecycle reconciliation, typed-reference registry, event contracts, module contracts и workflows.
+- Создан `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 Draft: общая operation context envelope; owner-local transition history; Knowledge Core lifecycle/merge state machine и atomic commit; per-field merge impact matrix; version contracts для Knowledge, Content, Science, Editorial, AI; event contract alignment и contract test design; CD-OPEN-001..010.
+- Обновлены PDM 0.6.0, physical dictionary 0.2.0, lifecycle reconciliation 0.3.0, typed-reference registry 0.2.0, event contracts 0.2.0, physical audit 1.0.0, review report 0.5.0, PROJECT_STATE 1.1.4, HANDOFF 1.1.4, BACKLOG 1.0.10, ROADMAP 1.0.10 и CHAT_LOG.
+- Результат: proposal согласован по внутренней структуре документов, но не принят владельцем; PM-AUD-005 remains Partially Addressed; PM-AUD-002/009 remain partial; overall audit NOT PASSED.
+- Ограничения: не обновлён полностью authoritative table/field inventory и 90+ ER registry crosswalk; не выполнены DB/runtime/renderer/concurrency/event transport tests. SQL/DDL/migrations не создавались. ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred.
