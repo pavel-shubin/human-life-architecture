@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.7  
+**Версия документа:** 1.0.8  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.1.0 Draft (PostgreSQL candidate); physical audit Draft with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.3.0 Draft (PostgreSQL candidate); physical audit 0.5.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -190,3 +190,31 @@ Next: lifecycle/provenance row reconciliation; target allowlist reconciliation a
 ## 16. Повторный аудит физической модели — 2026-12-17
 
 PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PASSED**. High findings PM-AUD-001/002/003/005 остаются частично адресованными. PM-AUD-009/012 требуют дальнейшей работы; PM-AUD-010 deferred; PM-AUD-011 Open. Acceptance package не выпускается, owner acceptance не запрашивается. Этап 3 остаётся In Progress. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки. ADR-009/005 Open; LDM-OPEN-011 privacy/legal gate сохраняется.
+
+
+## 17. Четвёртый цикл физической модели — 2026-12-17
+
+| Артефакт | Версия | Статус |
+|---|---:|---|
+| PHYSICAL_DATA_MODEL.md | 0.3.0 | Draft — PostgreSQL candidate, ADR-009 Open |
+| PHYSICAL_DATA_DICTIONARY.md | 0.1.0 | Draft — 101/101 catalog mappings |
+| PHYSICAL_INTEGRITY_MATRIX.md | 0.3.0 | Draft — static 59 FK-marked columns |
+| PHYSICAL_ENFORCEMENT_DESIGN.md | 0.1.0 | Draft |
+| PHYSICAL_TRACEABILITY.md | 0.1.0 | Draft — 25/25 FR, 20/20 NFR |
+| PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft — 3 overview diagrams |
+| PHYSICAL_ER_COVERAGE.md | 0.1.0 | Draft — 22/90 tables shown as nodes |
+| PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md | 0.1.0 | Draft — first pass across 12 modules; aggregate-level reconciliation incomplete |
+| PHYSICAL_TYPED_REFERENCE_REGISTRY.md | 0.1.0 | Draft — candidate allowlists; TR-OPEN-001..008 open |
+| PHYSICAL_EVENT_CONTRACTS.md | 0.1.0 | Draft — candidate producer/consumer inventory; EVT-OPEN-001..008 open |
+| PHYSICAL_MODEL_AUDIT.md | 0.5.0 | NOT PASSED; no owner acceptance requested |
+
+Fourth-cycle review:
+- LPR-001..008 track provenance, lifecycle, versioning, aliases and merge gaps.
+- PM-AUD-002 remains Partially Addressed; exact field allowlists and permission/publication policies are not approved.
+- PM-AUD-005 remains Partially Addressed; module-level first pass is not a complete row-by-row aggregate reconciliation.
+- PM-AUD-009 remains Partially Addressed; candidate events exist, but exact payload schemas, delivery edges and operational retry/replay rules remain open.
+- PM-AUD-012 remains open/partial: 22/90 tables represented in overview diagrams; exhaustive table/FK/typed-reference inventory and Mermaid renderer validation not completed.
+- PM-AUD-001/003/006/008 retain their previous open/partial dispositions; PM-AUD-004 and PM-AUD-007 are closed only at documentary mapping level.
+- No Mermaid renderer, DB, DDL, migration, event bus, contract/runtime, concurrency, security or performance tests were run.
+
+Этап 3 remains In Progress. ADR-009 and ADR-005 remain Open. LDM-OPEN-011 privacy/legal gate remains deferred. SQL/DDL/migrations remain prohibited until the physical audit is Passed and the owner explicitly accepts the physical model.
