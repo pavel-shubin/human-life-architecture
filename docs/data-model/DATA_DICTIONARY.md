@@ -224,9 +224,9 @@ Exact enum codes and localized labels are physical/contract design tasks; no enu
 
 ## 6. Открытые и отложенные решения
 
-- LDM-OPEN-001: Claim/Hypothesis coexistence — requires owner decision.
-- LDM-OPEN-003: Argument component and Evidence–Claim association semantics — requires owner decision.
-- LDM-OPEN-013: Evidence atomic/composite semantics — requires owner decision.
+- LDM-OPEN-001: Resolved — owner confirmed 2026-12-17; Claim XOR Hypothesis.
+- LDM-OPEN-003: Resolved — owner confirmed 2026-12-17; Argument Components and Evidence–Claim Association.
+- LDM-OPEN-013: Resolved — owner confirmed 2026-12-17; one assessable Evidence unit with ordered components.
 - Privacy/legal retention periods, legal bases and erasure exceptions — deferred policy gate; no periods invented.
 - ADR-005 content representation, ADR-009 technology stack, ADR-010 identity provider/session/MFA details, ADR-011 search engine and ADR-013 numeric SLO/RPO/RTO remain Open as already accepted.
 
