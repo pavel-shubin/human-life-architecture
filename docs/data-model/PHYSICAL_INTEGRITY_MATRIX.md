@@ -187,7 +187,7 @@ This is a documentary correction only. No DB schema or FK execution was availabl
 
 ## 8.7 Column-level FK reconciliation — 2026-12-17
 
-Completed a strict static source-to-matrix reconciliation documented in `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0.
+Completed a strict static source-to-matrix reconciliation documented in `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1.
 
 | Unit | Count |
 |---|---:|
