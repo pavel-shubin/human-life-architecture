@@ -38,7 +38,7 @@
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
 - `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
-- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.3.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.4.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
 - `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.1.0 Draft; 101/101 catalog mappings.
 - `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.4.0 Draft; seven duplicate rows removed; 69 unique relationship/reference rows, column-count reconciliation still open.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
