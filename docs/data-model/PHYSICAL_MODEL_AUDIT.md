@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.7.0  
+**Версия:** 0.8.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — fifth-cycle static review; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.4.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
@@ -40,7 +40,7 @@
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
 | PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need row-level reconciliation | Partially addressed — PHYSICAL_DATA_DICTIONARY.md 0.1.0 maps 101 entries; PHYSICAL_TRACEABILITY.md 0.1.0 maps FR/NFR; aggregate-level lifecycle/provenance reconciliation and privacy treatment remain |
-| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 has 60 unique local-FK relationship rows; column/member reconciliation against historical 59 FK-marked columns remains unresolved; engine-specific execution/validation remains |
+| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Addressed at static/documentary reconciliation level — PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0 proves exact equality of 60 inventory child columns and 60 expanded matrix columns (60 constraint rows: 57 simple + 3 composite; 63 memberships); engine-specific execution/validation remains |
 | PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
 | PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines producer-local outbox and consumer-local inbox atomicity; event contracts and module-specific table placement remain to be enumerated |
@@ -197,3 +197,20 @@ Static checks on the generated registry:
 - Table classification totals: 41 local-FK-bearing, 17 typed-ref-only, 9 both, 23 root/registry/projection/independent (sum 90).
 
 PM-AUD-012 is Partially Addressed at documentary inventory level, not Passed: Mermaid renderer validation, owner contract review and database-level validation remain open. PM-AUD-006 remains Partially Addressed because 60 relationship rows have not yet been reconciled column-by-column against the historical 59 FK-marked column count. PM-AUD-002 remains Partially Addressed pending TR-OPEN-001..008. Overall verdict remains **NOT PASSED**. No SQL/DDL/migrations or runtime tests.
+
+
+## 13. Sixth-cycle FK column reconciliation — 2026-12-17
+
+PM-AUD-006 is now **Addressed at static/documentary reconciliation level**. PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0 was generated from PHYSICAL_DATA_MODEL.md 0.5.0 and PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 and read back from GitLab main.
+
+Verified:
+- 60 local FK constraint rows: 57 simple + 3 composite;
+- 63 child-column memberships across those constraints;
+- 60 distinct physical FK child columns in inventory;
+- 60 distinct child columns after expanding the matrix composite members;
+- 0 missing inventory columns, 0 extra matrix columns, 0 duplicate inventory declarations;
+- PK/FK, self-FK, nullable and reused composite-member columns explicitly accounted for.
+
+The historical 59 count was incomplete because `science.evidence_assessment.component_id` was present in the composite constraint definition and data dictionary but was not explicitly named/marked as an FK member in the physical inventory; the inventory previously called it `component_ref`. PHYSICAL_DATA_MODEL.md 0.5.0 now uses `component_id nullable composite FK`.
+
+This disposition is limited to static candidate-document reconciliation. PostgreSQL/other engine syntax, FK actions/deferrability support, DDL compilation, DB catalog comparison, concurrent behavior and runtime integrity tests remain unverified pending ADR-009 and implementation. Overall audit remains **NOT PASSED**; owner acceptance is not requested.
