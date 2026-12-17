@@ -1,0 +1,85 @@
+# AZH — реестр типизированных межмодульных ссылок
+
+**Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
+**Версия:** 0.1.0  
+**Дата:** 2026-12-17  
+**Статус:** Draft — reconciled candidate allowlists; owner/contract review required  
+**Основание:** PHYSICAL_DATA_MODEL.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0.
+
+## 1. Правила
+
+- Каждое поле имеет собственный конечный набор target kinds. Общего универсального polymorphic target registry нет.
+- target_kind — стабильный код типа, target_ref — стабильный ID владельца. Свободные имена таблиц, SQL identifiers и произвольные kind strings запрещены.
+- Consumer обращается к owner module resolver; resolver проверяет существование, точный тип, canonical identity, lifecycle eligibility, visibility, authorization и, если требуется, snapshot/version.
+- Неизвестный kind, неоднозначный resolver, timeout, stale snapshot или недостаточные права означают fail-closed.
+- Cross-module FK и каскадное удаление запрещены. Dangling refs попадают в reconciliation; автоматическое переназначение запрещено.
+- Исторические записи сохраняют первоначальный stable reference и snapshot. Canonical redirect после merge не переписывает историю.
+- Этот реестр задаёт проектный контракт, а не DDL. Финальные разрешения для публикации, доступа и AI-context должны совпасть с permissions matrix соответствующего этапа.
+
+## 2. Field-specific registry
+
+| Consumer field | Candidate finite target kinds | Owner resolver | Snapshot/version | Status |
+|---|---|---|---|---|
+| content.content_entity_binding.entity_ref | knowledge_entity (K-01..K-09) | Knowledge Core | Optional entity version when binding is revision-specific; binding belongs to content revision scope | Candidate — narrow |
+| science.scientific_profile_slot.knowledge_entity_ref | knowledge_entity restricted to K-04/K-08 according to node_family | Knowledge Core | Current canonical type at command commit; slot version local | Candidate — constrained by XOR |
+| science.claim_profile.knowledge_entity_ref | knowledge_entity restricted to K-04 | Knowledge Core | Stable entity ref; profile_version local | Candidate — constrained |
+| science.hypothesis_profile.knowledge_entity_ref | knowledge_entity restricted to K-04 | Knowledge Core | Stable entity ref; profile_version local | Candidate — constrained |
+| science.argument_record.knowledge_entity_ref | knowledge_entity restricted to K-08 | Knowledge Core | Stable entity ref; record version local | Candidate — optional |
+| science.evidence_record.knowledge_entity_ref | knowledge_entity restricted to K-08 | Knowledge Core | Stable entity ref; record version local | Candidate — optional |
+| science.argument_component.claim_profile_ref | claim_profile | Scientific Apparatus | Exact profile version required for immutable argument version | Candidate — owner-local resolver |
+| science.evidence_claim_association.claim_profile_ref | claim_profile | Scientific Apparatus | Exact claim profile/version snapshot required | Candidate — owner-local resolver |
+| science.citation.source_entity_ref | knowledge_entity restricted to K-07 | Knowledge Core | Stable source identity; source profile version separately addressable | Candidate — constrained |
+| science.citation.target_kind/ref | knowledge_entity, content_revision, relation_version, publication_event | respective owner: Knowledge Core, Content, Graph, Editorial | Snapshot/version required for mutable targets; immutable event/revision IDs are version-bound | Candidate — owner decision on citeability required |
+| graph.relation.source_entity_ref / target_entity_ref | knowledge_entity (K-01..K-09, then relation_type endpoint restrictions) | Knowledge Core | Stable identity; validate node type and lifecycle at relation command; relation_version stores endpoint snapshot refs | Candidate — constrained by relation type |
+| editorial.submission.target_kind/ref | content_item, content_revision, knowledge_entity, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, evidence_assessment, learning_path | respective owning module | Mandatory owner-issued immutable snapshot token/checksum at submission | Candidate — publishability policy must narrow |
+| editorial.publication_event.target_kind/ref | content_revision, knowledge_entity, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owning module | Mandatory exact published snapshot/version and visibility decision | Candidate — explicit publishable-kind approval required |
+| editorial.publication_schedule.target_revision_ref | content_revision | Content Management | Exact frozen revision ID/checksum | Candidate — narrow |
+| learning.learning_step.target_kind/ref | knowledge_entity, content_revision | Knowledge Core / Content | Pin target version when path version is published; current availability rechecked at read | Candidate — excludes undefined Learning Activity target |
+| learning.learning_progress.path_ref | learning_path | Learning | Path version at progress event; stable path identity in current summary | Candidate — owner-local |
+| learning.learning_progress.step_ref | learning_step | Learning | Step version/path version captured by progress event | Candidate — owner-local |
+| iam.access_grant.subject_kind/ref | user_account, service_principal | Identity & Access / service identity registry | Principal identity stable; grant validity interval recorded | Candidate — service_principal schema must be specified |
+| iam.access_grant.target_kind/ref | role, permission | Identity & Access | Role/policy version where grant semantics depend on it | Constrained by approved Role XOR Permission invariant |
+| iam.access_grant.scope_kind/ref and iam.policy_assignment.scope_kind/ref | global, module, resource | IAM scope resolver + relevant owner resolver | Scope version/identity required for resource scope | Candidate — scope taxonomy not yet approved; no implicit tenant/org scope |
+| ai.ai_job.scenario_ref | ai_scenario | AI Assistance | Exact scenario version | Candidate — owner-local |
+| ai.ai_suggestion.target_kind/ref | knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Exact context snapshot and source versions required; acceptance re-resolves and reauthorizes | Candidate — owner decision on suggestion targets required |
+| ai.ai_tool_invocation.result_ref | registered tool-result artifact kinds only | owning tool adapter / AI Assistance | Tool version, invocation ID and result checksum | Open — result artifact model not fully catalogued |
+| search.search_document.source_kind/ref/version | knowledge_entity, content_revision, relation, learning_path, publication_event | source owner | Mandatory source version + visibility watermark | Candidate — align to indexable/publicable set |
+| search.indexing_job.source_kind/ref/version | same finite source kinds as search document | source owner | Mandatory monotonic source version | Candidate — must match search_document |
+| public_view.public_page_projection.source_kind/ref/version | content_revision, knowledge_entity, relation, learning_path, publication_event | source owner | Mandatory source version, publication snapshot and visibility version | Candidate — public projection only |
+| public_view.public_route_alias.target_kind/ref | content_revision, knowledge_entity, learning_path | respective owner | Current canonical route resolver; redirect history retained | Candidate — distinct from entity_alias |
+| ingest.reconciliation_result.target_kind/ref | knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Import record fingerprint + owner operation result | Candidate — limited to importer-supported types |
+| admin.audit_event.actor_kind/ref | user_account, service_principal, system_process | IAM / service registry | Immutable actor identity snapshot | Candidate — system principal registry required |
+| admin.audit_event.subject_kind/ref | registered aggregate roots across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Candidate — registry and exact aggregate-root list required |
+| admin.governance_request.target_kind/ref | relation_type, relation_group, assessment_method, role, permission, ai_scenario | Graph, Science, IAM, AI owners | Target version and requested change snapshot | Candidate — delegated governance only; admin never writes target tables |
+
+## 3. Excluded targets and prohibited behavior
+
+1. Arbitrary database table names, SQL identifiers, URLs or free-form target_kind values.
+2. Direct cross-schema FK or direct consumer writes into owner storage.
+3. Unversioned references to mutable editorial snapshots, scientific assessments or AI context where exact version affects meaning.
+4. Implicit target kinds such as approved research record, Learning Activity, service or system unless represented by an explicit registered contract and stable identity.
+5. Automatic target rewrite after entity merge; preserve source ID and historical snapshot.
+6. Treating public_route_alias as a Knowledge Core entity alias.
+7. Treating Administration & Audit as owner of relation groups, scientific methods, IAM permissions or AI scenarios.
+8. Allowing a target kind in a citation/submission/AI field merely because another field allows it.
+
+## 4. Open decisions before this registry can be marked Approved
+
+| ID | Question | Required resolution |
+|---|---|---|
+| TR-OPEN-001 | Which exact target types are citeable by science.citation? | Confirm whether the four candidate kinds are complete; specify whether individual scientific records/assessments are citeable independently of their canonical node. |
+| TR-OPEN-002 | Which exact target types are editorially submittable and publishable? | Separate submission target allowlist from publication target allowlist; approve policy per target type and workflow. |
+| TR-OPEN-003 | Are Learning Paths the only Learning objects eligible for editorial publication? | Confirm no other Learning aggregate is a publication target; do not invent an Activity entity. |
+| TR-OPEN-004 | What are the registered IAM principal and scope kinds? | Define service principal ownership and scope taxonomy; organization/tenant scope remains unapproved. |
+| TR-OPEN-005 | Which targets may AI suggestions address? | Approve proposal target families and exact owner commands/permissions; AI never writes canonical targets directly. |
+| TR-OPEN-006 | What is the complete aggregate-root registry for audit subjects? | Derive from the final 12-module physical inventory; avoid arbitrary table-level audit subjects. |
+| TR-OPEN-007 | What are supported indexable/public projection source kinds? | Reconcile with publication and visibility policy; exclude private or non-public states. |
+| TR-OPEN-008 | What stable identity represents a service principal/system process and tool result artifact? | Specify registry/adapter contracts before implementation. |
+
+## 5. Required contract tests (design only)
+
+For every registry row: allowed kind resolves; disallowed kind rejected; missing target rejected; wrong canonical subtype rejected; retired/ineligible target rejected; stale snapshot rejected; insufficient permission rejected; owner timeout fails closed; merge does not rewrite historical refs; duplicate/replayed commands remain idempotent. Tests are planned, not executed.
+
+## 6. Gate
+
+This registry is a reconciled candidate, not a final approved allowlist. PM-AUD-002 remains open until TR-OPEN-001..008 are resolved, the resulting kind sets are reflected consistently in module contracts, requirements/workflows and physical inventory, and owner contract tests are specified. No SQL/DDL/migrations are authorized.
