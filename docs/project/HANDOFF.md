@@ -59,7 +59,7 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Продолжить этап 3 «Модель данных» с аудита `LOGICAL_DATA_MODEL.md` 0.1.0. Проверить 12 contracts, 25 FR/20 NFR, ER diagrams, cardinalities, optionality, identity/profile boundaries, transaction/lifecycle constraints; разрешить/disposition LDM-OPEN-001..013; создать `LOGICAL_MODEL_AUDIT.md`. Физическую модель-кандидат, SQL/DDL и миграции не начинать до прохождения логического аудита.
+Логическая модель 0.3.0 прошла повторный документарный аудит (LOGICAL_MODEL_AUDIT.md 0.3.0 Passed) и готова к явной приёмке владельцем. LDM-OPEN-001/003/013 подтверждены и зафиксированы; LDM-OPEN-011 остаётся deferred privacy/legal gate. Следующий шаг — получить отдельную явную приёмку логической модели. До неё не начинать физическую модель, SQL/DDL или миграции.
 
 ## Ограничения достоверности
 
