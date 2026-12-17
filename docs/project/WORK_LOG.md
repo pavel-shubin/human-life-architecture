@@ -202,3 +202,17 @@ GitLab create-file API вернул успешные ответы для трё�
 - Создан LOGICAL_MODEL_ACCEPTANCE.md 0.2.0 с критериями, evidence и owner decision register.
 - SQL/DDL/индексы/миграции и физическая схема не создавались. Mermaid renderer не запускался; диаграммы проверены статически.
 - Следующий шаг — получить подтверждение владельца по LDM-OPEN-001, LDM-OPEN-003, LDM-OPEN-013; затем обновить артефакты, выполнить read-back и завершить пакет приёмки логической модели.
+
+
+## 2026-12-17 — Фиксация owner decisions и повторный аудит логической модели
+
+- Получено явное подтверждение владельца по LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013.
+- LOGICAL_DATA_MODEL.md обновлён до 0.3.0: Claim XOR Hypothesis; Argument Components (Premise/Conclusion) и Evidence–Claim Association; Evidence как одна assessable unit с ordered components и explicit assessment scope.
+- DATA_DICTIONARY.md обновлён до 0.2.0 с атрибутами, обязательностью, cardinalities и invariants.
+- LOGICAL_MODEL_AUDIT.md обновлён до 0.3.0: повторный документарный аудит Passed.
+- LOGICAL_MODEL_ACCEPTANCE.md обновлён до 0.3.0: Ready for owner acceptance; LMA-ACC-01..12 Passed, LMA-ACC-13 ожидает явной приёмки владельца.
+- Повторно подтверждены 12/12 module boundaries, 25/25 FR, 20/20 NFR, девять типов узлов и восемь групп отношений.
+- LDM-OPEN-011 остаётся deferred privacy/legal gate; сроки retention/legal basis не назначались.
+- ER views проверены статически; Mermaid renderer не запускался. Не выполнялись runtime/DB/security/WCAG tests.
+- SQL/DDL/индексы/физическая схема/миграции не создавались.
+- Следующий gate: отдельная явная приёмка логической модели владельцем.
