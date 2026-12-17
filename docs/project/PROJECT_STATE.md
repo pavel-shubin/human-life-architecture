@@ -222,7 +222,7 @@ Fourth-cycle review:
 
 ## 18. Проверка FK matrix — 2026-12-17
 
-PHYSICAL_INTEGRITY_MATRIX.md 0.4.0: удалены семь дублирующихся relationship rows. Текущая статическая выборка содержит 69 уникальных relationship/reference rows: 60 local-FK candidate rows и 9 typed/no-direct-FK rows. Ранее заявленные 59 FK-marked columns пока не reconciled с relationship rows и composite FK members. PM-AUD-006 остаётся Partially Addressed; exhaustive FK completeness не подтверждена. PHYSICAL_MODEL_AUDIT.md 0.6.0 — NOT PASSED. Этап 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred. SQL/DDL/migrations не создавались.
+PHYSICAL_INTEGRITY_MATRIX.md 0.5.0: удалены семь дублирующихся relationship rows. Текущая статическая выборка содержит 69 уникальных relationship/reference rows: 60 local-FK candidate rows и 9 typed/no-direct-FK rows. Ранее заявленные 59 FK-marked columns пока не reconciled с relationship rows и composite FK members. PM-AUD-006 остаётся Partially Addressed; exhaustive FK completeness не подтверждена. PHYSICAL_MODEL_AUDIT.md 0.6.0 — NOT PASSED. Этап 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred. SQL/DDL/migrations не создавались.
 
 
 ## 19. Пятый цикл физической модели — компактные ER views и реестр
@@ -255,7 +255,7 @@ PHYSICAL_INTEGRITY_MATRIX.md 0.4.0: удалены семь дублирующи
 
 ## 20. Шестой цикл — FK column-level reconciliation, 2026-12-17
 
-Создан `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0. Результат статической сверки:
+Создан `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1. Результат статической сверки:
 - 60 local FK constraints: 57 simple + 3 composite;
 - 63 column memberships;
 - 60 distinct FK child columns in physical inventory;
