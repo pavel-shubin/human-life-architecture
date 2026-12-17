@@ -81,3 +81,11 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 Создан `docs/data-model/DATA_MODEL_AUDIT.md` 0.1.0 Draft. Сверены 25 FR, 20 NFR и все 12 module contracts. FR: 17 Covered / 8 Partial; NFR: 7 Covered / 6 Partial / 7 Cross-cutting. Findings DM-AUD-001..008 перечислены в отчёте. Главные несогласованности: Class K/D/V/R/P не проставлен по строкам; G-05 назначен Administration & Audit в каталоге, но Graph & Relations в контракте; P-08/O-03 дублируют Audit Event; K-07/S-06 допускают двойную identity Source; scientific profiles Claim/Argument/Evidence требуют явных ссылок на canonical node; provenance/lifecycle и reference-data governance требуют границ хранения; visibility/routes/operational observability требуют уточнения.
 
 **Точка продолжения:** не создавать LOGICAL_DATA_MODEL.md до исправления DM-AUD-001..008 и повторной проверки. Начать с обновления ENTITY_CATALOG.md, согласовав его с MODULE_CONTRACTS.md; затем повторить FR/NFR и ownership audit. Не создавать SQL/миграции и не начинать production implementation.
+
+## 2026-12-17 — Каталог принят как baseline; создана логическая модель
+
+`ENTITY_CATALOG.md` зафиксирован как 1.0.0 Baseline. Повторный аудит `DATA_MODEL_AUDIT.md` 0.2.0 Passed: 25/25 FR Covered; 20/20 NFR учтены (9 покрыты предметными записями/процессами, 11 сквозными механизмами); 12/12 module ownership Pass; DM-AUD-001..008 Resolved. Каталог содержит 101 классифицированную запись K/D/V/R/P, duplicate IDs = 0, O-03 удалён. `MODULE_CONTRACTS.md` обновлён до 1.0.1.
+
+Создан `docs/data-model/LOGICAL_DATA_MODEL.md` 0.1.0 Draft. Содержит aggregate boundaries 12 модулей, связи/cardinalities, cross-module references, identity/uniqueness/integrity, lifecycle/versioning, provenance/audit/retention, visibility vs IAM ACL, transaction/orchestration boundaries и 3 Mermaid ER diagrams.
+
+**Точка продолжения:** проверить LOGICAL_DATA_MODEL.md против 12 contracts, 25 FR/20 NFR; проверить ER-diagrams, cardinalities, optionality, identity/profile boundaries, transaction and lifecycle constraints. Разрешить или явно disposition LDM-OPEN-001..013. Подготовить `LOGICAL_MODEL_AUDIT.md`. Физическую модель-кандидат и миграции не начинать до логического аудита. SQL/DDL и production implementation не создавать.
