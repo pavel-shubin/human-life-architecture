@@ -1,0 +1,69 @@
+# AZH — аудит физической модели данных
+
+**Документ:** AZH-PHYSICAL-MODEL-AUDIT  
+**Версия:** 0.1.0  
+**Дата:** 2026-12-17  
+**Статус:** Draft — initial static review; owner acceptance not requested  
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.1.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
+
+## 1. Итог
+
+Подготовлен PostgreSQL physical candidate, не утверждающий окончательный стек (ADR-009 Open). Документ задаёт schema namespaces по 12 модулям, кандидатные таблицы, ключи, типы, локальные FK, cross-module reference policy, критические ограничения, индексы, транзакции и миграционный подход.
+
+**Статус: Draft / review required.** Это не Passed audit и не разрешение на SQL/DDL.
+
+## 2. Статическая сверка
+
+| Проверка | Ожидаемое | Результат |
+|---|---|---|
+| Module schemas | 12 domain namespaces + optional ops | 12/12 domain schemas mapped |
+| Ownership | Каждый модуль пишет только в свои таблицы | Mapped by schema; DB privilege enforcement still required |
+| Cross-module FK | Запрещены | Typed references proposed; verify DDL later |
+| Graph taxonomy | 9 node types / 8 relation groups | Preserved |
+| K-04 profile XOR | Claim XOR Hypothesis | Subtype slot/transaction enforcement proposed |
+| K-08 profile XOR | Argument XOR Evidence | Subtype slot/transaction enforcement proposed |
+| Argument completeness | Complete requires Premise + Conclusion | Aggregate validation + deferred trigger candidate |
+| Evidence assessment scope | Whole Evidence or component belonging to it | Composite local FK proposed |
+| Canonical content | One versioned source | One content_body per revision; payload format open |
+| Editorial snapshot | Exact target and snapshot | Typed target + snapshot token |
+| Provenance and audit | Owner-specific provenance; central append-only audit | Mapped |
+| Search/graph/public projections | Derived and rebuildable | Separate owner schemas |
+| Privacy/retention | No invented policy | Deferred gate preserved |
+| Requirements | 25 FR / 20 NFR | Logical coverage carried forward; physical row-level matrix pending |
+
+## 3. Findings requiring resolution or explicit disposition
+
+| ID | Severity | Finding | Required action |
+|---|---|---|---|
+| PM-AUD-001 | High | K-04/K-08 XOR requires cross-table subtype integrity; slot pattern needs exact relational constraint | Specify authoritative subtype registry and trigger/constraint behavior before DDL |
+| PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Define allowlisted target registries/resolvers and integrity tests |
+| PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Define composite unique/FK and null-root strategy |
+| PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
+| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need row-level reconciliation | Add mapping and ownership review |
+| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Specify per relationship before DDL |
+| PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Add mapping matrix |
+| PM-AUD-008 | Medium | Index candidates lack query workload evidence | Keep candidate status; add query/index map and benchmark gate |
+| PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Preserve module-local outbox/inbox pending implementation |
+| PM-AUD-010 | Medium | Partitioning, retention and privacy erasure not numerically specified | Deferred privacy/legal + workload gate |
+| PM-AUD-011 | Medium | Content body representation unresolved | Preserve ADR-005 options and round-trip comparison |
+| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Add diagrams and static validation when available |
+
+## 4. Required constraints
+
+- PostgreSQL remains candidate, ADR-009 Open.
+- ADR-005 content format Open.
+- No cross-module FKs or direct table access.
+- LDM-OPEN-011 privacy/legal retention remains blocking for personal-data lifecycle implementation.
+- No production DDL/migrations until physical audit Passed and owner acceptance.
+- Runtime, concurrency, security and performance results are not claimed.
+
+## 5. Next physical-model cycle
+
+1. Create physical dictionary with types, nullability, keys and constraints.
+2. Map all 101 catalog entries to table, value object, projection, storage port or deferred disposition.
+3. Specify polymorphic target registries and local integrity enforcement.
+4. Specify composite keys, root uniqueness and ordering.
+5. Add row-level FR/NFR traceability and module ownership checks.
+6. Add ER views, FK/delete behavior matrix and index-to-query map.
+7. Resolve PM-AUD-001..012 and repeat audit/read-back.
+8. Prepare physical acceptance package; request explicit owner acceptance only after Passed audit.
