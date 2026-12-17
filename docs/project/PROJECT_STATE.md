@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; начато проектирование физической модели и схемы данных |
+| Этап 3 — модель данных | In Progress; выполнена проверка каталога по требованиям и контрактам; логическая модель ещё не начата |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -84,3 +84,10 @@ ADR-016 Accepted. Приняты 12 модулей, ownership и contracts; 9 т
 Создан docs/architecture/STAGE_02_ACCEPTANCE.md — Ready for owner acceptance. Проверка read-back и структурная проверка: 25/25 FR и 20/20 NFR имеют строки трассировки; 12 модулей, 12 DEC и 16 ADR присутствуют; внутренних Markdown-ссылок в проверенном архитектурном комплекте с ошибками не обнаружено; дублирующиеся заголовки в проверенных документах не обнаружены.
 
 **Историческая запись:** на момент подготовки пакета этап 2 имел статус Ready for owner acceptance. Владелец принял этап 2 2026-12-17; актуальный статус — Accepted. Этап 3 активирован. Production implementation не начиналась.
+
+
+## 10. Аудит каталога сущностей — 2026-12-17
+
+Создан `docs/data-model/DATA_MODEL_AUDIT.md` (0.1.0 Draft). Проверены 25/25 FR, 20/20 NFR и ownership всех 12 модулей. FR: 17 Covered, 8 Partial; NFR: 7 Covered, 6 Partial, 7 Cross-cutting (не требуют отдельной доменной сущности). Выявлены DM-AUD-001..008: отсутствие явной Class маркировки K/D/V/R/P; расхождение ownership G-05; дублирование P-08/O-03; неоднозначность Source identity K-07/S-06; границы canonical node и scientific profiles для Claim/Argument/Evidence; cross-cutting provenance/lifecycle; ownership справочников; visibility/routes/operational records.
+
+**Текущий статус этапа 3:** каталог 0.1.0 остаётся Draft; базовая логическая ER-модель пока Not Ready. Следующий шаг — устранить DM-AUD-001..008 в каталоге и согласовать ownership с MODULE_CONTRACTS, затем повторить coverage review. SQL, миграции и production implementation не начинать.
