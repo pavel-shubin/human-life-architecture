@@ -22,6 +22,7 @@ ADR отделяют решения владельца от технически
 | ADR-013 | Backup/observability/SLO | Open | RPO/RTO, retention, metrics и цели производительности не заданы |
 | ADR-014 | Accessibility target | Open | Предлагается WCAG 2.2 AA как кандидат; требуется утверждение |
 | ADR-015 | AI data governance | Open | Провайдеры, классы данных и допустимая передача требуют отдельного решения |
+| ADR-016 | Доменные границы и ownership модулей | Proposed | 12 логических модулей и запрет прямого cross-module data access; ожидает решения владельца |
 
 ## Формат будущих ADR
 
@@ -120,3 +121,14 @@ PostgreSQL Full-Text Search — кандидат. Выбор зависит от
 **Статус:** Open.
 
 До решения внешние AI integrations выключены по умолчанию. Нужно определить разрешённые классы данных, провайдеры, хранение запросов, retention, обработку персональных/редакционных данных, logging и consent.
+
+
+## ADR-016 — Доменные границы и ownership модулей
+
+**Статус:** Proposed; требуется явное решение владельца DEC-01/DEC-02.
+
+Предлагается 12 логических модулей одного модульного монолита: Identity & Access; Knowledge Core; Content Management; Epistemic & Scientific Apparatus; Graph & Relations; Editorial Workflow; Import & Data Quality; Search & Discovery; Learning; AI Assistance; Public Experience; Administration & Audit.
+
+Предлагаемый принцип: каждый модуль владеет своими доменными данными и инвариантами; другие модули используют публичные application contracts и не пишут напрямую в его таблицы. Производные индексы/read models не являются источником истины. Циклические зависимости запрещены. Синхронные application ports — базовый механизм; event bus не вводится без обоснованной необходимости.
+
+**Альтернативы:** укрупнить число модулей; разделить некоторые модули; оставить каталог без строгого ownership (не рекомендуется). **Последствия:** повышается управляемость границ, но требуется contract testing и явное проектирование cross-module workflows. **Связанные документы:** ARCHITECTURE_AUDIT.md, MODULE_CONTRACTS.md, OWNER_DECISIONS.md. **Статус не означает разрешение на реализацию.**
