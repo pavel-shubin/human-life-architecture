@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0.
@@ -121,3 +121,17 @@ Outbox/inbox tables are not to be added mechanically to all modules. Final place
 ## 7. Audit disposition
 
 PM-AUD-009 remains Partially Addressed, not closed. This inventory identifies candidate producers, consumers and local transaction boundaries, but the event names, schemas, producer/consumer edges and delivery policy require contract reconciliation and owner review. No runtime event bus, outbox/inbox tables, DDL or migrations exist. ADR-009 remains Open; no transport or database implementation is selected.
+
+## 8. Corrective operation context and transition atomicity
+
+`PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 is the common design reference for operation_id, correlation_id, causation_id, actor_kind/ref, occurred_at/recorded_at, command/event code, schema_version, aggregate identity/version, reason/decision and conditional provenance references. Event schema_version, aggregate_version and source snapshot/version are separate axes. The event envelope carries only the minimal immutable payload; canonical bodies remain in owner modules.
+
+Producer transaction is explicitly: authorize → validate → mutate aggregate → append owner-local version/provenance/transition → insert producer-local outbox → commit. Consumer transaction is: insert unique inbox marker → validate producer/schema/aggregate version → apply local idempotent effect and any local reconciliation record → commit. At-least-once delivery and idempotent replay remain the guarantee; no exactly-once or distributed transaction claim is made.
+
+## 9. Knowledge Core merge event and consumer acknowledgements
+
+`knowledge.entity.merge_committed` must carry merge_operation_id, source and target stable refs, pinned before/after versions, decision reference/checksum, reason, actor/time, canonical resolution version and an immutable impact manifest keyed by registered consumer module/field-contract families. It must not instruct consumers to perform blind reference rewrites.
+
+Each consumer uses an owner command and records its own reconciliation outcome (preserved, retargeted in a new version, review-required, invalidated, or policy-approved not-applicable), linked to merge_operation_id and resulting local aggregate version. Knowledge Core may track acknowledgement status as orchestration metadata only; it never writes consumer-owned data. Merge remains NeedsReconciliation until every mandatory consumer family has a terminal outcome or an explicitly approved exception. Historical references/snapshots are immutable.
+
+EVT-OPEN-001..008 remain unresolved for exact command names, payload schemas, final producer/consumer edges, durable audit failure behavior, merge reconciliation command details, IAM synchronous enforcement, operational retry/retention and transport/replay. PM-AUD-009 remains Partially Addressed.
