@@ -1,7 +1,7 @@
 # AZH — пакет проверки и приёмки логической модели данных
 
 **Документ:** AZH-STAGE-03-LOGICAL-MODEL-ACCEPTANCE  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Pending owner decisions — не Accepted.
 
@@ -14,7 +14,7 @@
 
 ## 2. Итог проверки
 
-**Статус: Conditional Pass / Pending owner decisions.**
+**Статус: Conditional Pass / Pending owner decisions.** Corrective model updates are now recorded in LOGICAL_DATA_MODEL.md 0.2.0 and DATA_DICTIONARY.md 0.1.0.
 
 Положительно проверены:
 - 12/12 module ownership boundaries;
@@ -26,7 +26,7 @@
 - описаны versioning, provenance, audit, visibility, ACL, lifecycle и orchestration;
 - определены основные связи и ограничения.
 
-До финальной приёмки должны быть подтверждены три предметных решения LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013 и внесены в модель. Остальные вопросы получили решение либо формальную deferred disposition с gate.
+До финальной приёмки должны быть подтверждены три предметных решения LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013. Их рекомендуемые формулировки уже внесены в модель 0.2.0 и словарь; подтверждение владельца остаётся обязательным. Остальные вопросы получили решение либо формальную deferred disposition с gate.
 
 ## 3. Реестр owner decisions
 
@@ -46,13 +46,13 @@
 | LMA-ACC-02 | 25 FR покрыты логическими сущностями/процессами | Requirements traceability + audit | Pass |
 | LMA-ACC-03 | 20 NFR учтены предметной/сквозной моделью | Requirements traceability + audit | Pass |
 | LMA-ACC-04 | Девять типов узлов и восемь групп неизменны | Catalog + model | Pass |
-| LMA-ACC-05 | Кардинальности, optionality и endpoint rules однозначны | Logical model + corrected ER views | In progress |
+| LMA-ACC-05 | Кардинальности, optionality и endpoint rules однозначны | Logical model 0.2.0 + corrected ER views | Pass (documentary) |
 | LMA-ACC-06 | Identity/profile boundaries K-04/K-07/K-08 непротиворечивы | Owner decisions + model | Pending |
 | LMA-ACC-07 | Citation, argument, evidence and temporal semantics defined | Owner decisions + model | Pending |
-| LMA-ACC-08 | Submission exact snapshot and audit actor model explicit | Model + audit | Corrective update |
-| LMA-ACC-09 | Content hierarchy, media/localization and progress history boundaries explicit | Model + dictionary | Corrective update |
+| LMA-ACC-08 | Submission exact snapshot and audit actor model explicit | Model 0.2.0 + audit | Pass (documentary) |
+| LMA-ACC-09 | Content hierarchy, media/localization and progress history boundaries explicit | Model 0.2.0 + dictionary 0.1.0 | Pass (documentary) |
 | LMA-ACC-10 | Privacy/retention unresolved policy has explicit gate | Audit + backlog | Pass with deferred policy |
-| LMA-ACC-11 | ER diagrams agree with text and dictionary | Static/model audit | In progress |
+| LMA-ACC-11 | ER diagrams agree with text and dictionary | Static/model audit | Pass (static consistency; renderer not run) |
 | LMA-ACC-12 | No physical schema/DDL prematurely created | Repository review | Pass |
 | LMA-ACC-13 | Owner explicitly accepts logical model | Owner statement | Pending |
 
