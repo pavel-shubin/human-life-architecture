@@ -40,7 +40,7 @@
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
 | PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need row-level reconciliation | Partially addressed — PHYSICAL_DATA_DICTIONARY.md 0.1.0 maps 101 entries; PHYSICAL_TRACEABILITY.md 0.1.0 maps FR/NFR; aggregate-level lifecycle/provenance reconciliation and privacy treatment remain |
-| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Addressed at static/documentary reconciliation level — PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0 proves exact equality of 60 inventory child columns and 60 expanded matrix columns (60 constraint rows: 57 simple + 3 composite; 63 memberships); engine-specific execution/validation remains |
+| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Addressed at static/documentary reconciliation level — PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact equality of 60 inventory child columns and 60 expanded matrix columns (60 constraint rows: 57 simple + 3 composite; 63 memberships); engine-specific execution/validation remains |
 | PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
 | PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines producer-local outbox and consumer-local inbox atomicity; event contracts and module-specific table placement remain to be enumerated |
@@ -201,7 +201,7 @@ PM-AUD-012 is Partially Addressed at documentary inventory level, not Passed: Me
 
 ## 13. Sixth-cycle FK column reconciliation — 2026-12-17
 
-PM-AUD-006 is now **Addressed at static/documentary reconciliation level**. PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0 was generated from PHYSICAL_DATA_MODEL.md 0.5.0 and PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 and read back from GitLab main.
+PM-AUD-006 is now **Addressed at static/documentary reconciliation level**. PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 was generated from PHYSICAL_DATA_MODEL.md 0.5.0 and PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 and read back from GitLab main.
 
 Verified:
 - 60 local FK constraint rows: 57 simple + 3 composite;
