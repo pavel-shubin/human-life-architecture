@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.0.9  
+**Версия:** 1.1.0  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -43,12 +43,14 @@
 - `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.4.0 Draft; seven duplicate rows removed; 69 unique relationship/reference rows, column-count reconciliation still open.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
-- `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.1.0 Draft; three overview diagrams.
-- `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.1.0 Draft; 22/90 table nodes.
+- `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.2.0 Draft; three compact overview diagrams, owner-approved approach.
+- `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.2.0 Draft; 22/90 intentional overview nodes; full registry coverage 90/90.
 - `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.1.0 Draft; first pass across 12 modules, not yet aggregate-row complete.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.1.0 Draft; candidate allowlists, TR-OPEN-001..008.
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.1.0 Draft; candidate event inventory, EVT-OPEN-001..008.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.6.0 Draft, **NOT PASSED**; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.1.0 Draft; 90 tables, 60 local-FK rows, 40 typed-reference contracts, 9 matrix crosswalk rows.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.7.0 Draft, **NOT PASSED**; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.2.0, NOT PASSED.
 
 ## Архитектурные документы
 
@@ -171,3 +173,16 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 ## 2026-12-17 — FK matrix correction
 
 PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 was deduplicated after a machine scan found seven repeated relationship rows. Current unique row counts: 69 relationship/reference rows, 60 local-FK candidate rows, 9 typed/no-direct-FK rows. This does not yet reconcile with the previously reported 59 FK-marked columns; column-level/composite-FK reconciliation remains open and PM-AUD-006 is Partially Addressed. PHYSICAL_MODEL_AUDIT.md is 0.6.0, NOT PASSED. Do not claim exhaustive FK coverage yet. Stage 3 remains In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+
+
+## 2026-12-17 — Пятое обновление физической модели: ER registry
+
+Владелец согласовал три компактных тематических ER views + исчерпывающий статический реестр. Текущие артефакты:
+- PHYSICAL_ER_VIEWS.md 0.2.0 — три обзорных диаграммы, 22/90 nodes intentionally.
+- PHYSICAL_ER_COVERAGE.md 0.2.0 — owner decision and coverage semantics.
+- PHYSICAL_ER_REGISTRY.md 0.1.0 — 90/90 candidate tables, 60 local-FK relationship rows, 40 field-specific typed-reference contracts, 9 typed/no-direct-FK matrix crosswalk rows.
+- Static uniqueness checks: 90 table IDs, 60 FK row IDs, 40 typed-ref IDs; no duplicates. Table classification 41 local-FK-bearing, 17 typed-ref-only, 9 both, 23 root/registry/projection/independent.
+- PHYSICAL_MODEL_AUDIT.md 0.7.0 and PHYSICAL_MODEL_REVIEW_REPORT.md 0.2.0 remain NOT PASSED. PM-AUD-012 partially addressed, Mermaid renderer not run; PM-AUD-006 partially addressed, FK column/member reconciliation pending.
+- Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred. No SQL/DDL/migrations.
+
+Next: reconcile FK relationship rows to physical FK columns and composite members; complete aggregate/table-level provenance/lifecycle/merge/version reconciliation; resolve typed-reference and event contract open items; obtain/execute Mermaid validation; repeat PM-AUD-001..012 audit. No DDL before Passed audit and explicit owner acceptance.
