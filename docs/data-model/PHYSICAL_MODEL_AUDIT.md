@@ -1,10 +1,10 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.0.0  
+**Версия:** 1.1.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
-**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.6.0; PHYSICAL_DATA_DICTIONARY.md 0.2.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 Draft; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.2.0; PHYSICAL_EVENT_CONTRACTS.md 0.2.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.3.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
 
@@ -39,14 +39,14 @@
 | PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines field-specific finite allowlists, owner resolvers, snapshot checks and fail-closed rules; final kind sets/contracts/tests remain |
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
-| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need complete aggregate reconciliation and corrective model design | Partially addressed — 90/90 table-level coverage remains verified; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 now proposes common operation context, owner-local transition history, Knowledge Core merge lifecycle, field-level reference reconciliation and domain-specific version snapshots. PDM 0.6.0 and dictionary 0.2.0 link to the proposal, but accepted field/table mapping and source-to-registry reconciliation are not complete; privacy treatment remains gated |
+| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need complete aggregate reconciliation and corrective model design | Partially addressed — owner accepted CD-OPEN-001..010; PDM 0.7.0 now adds 12 owner-local transition ledgers and 2 Knowledge Core merge-support tables; dictionary 0.3.0 defines their field contracts; ER registry 0.3.0 and lifecycle reconciliation 0.4.0 add the 14 structures (candidate total 104). Exact full 104-row/field-list/source-to-registry reconciliation and aggregate-specific state-machine/typed-event validation remain pending; privacy treatment remains gated |
 | PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Addressed at static/documentary reconciliation level — PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact equality of 60 inventory child columns and 60 expanded matrix columns (60 constraint rows: 57 simple + 3 composite; 63 memberships); engine-specific execution/validation remains |
 | PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
 | PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines producer-local outbox and consumer-local inbox atomicity; event contracts and module-specific table placement remain to be enumerated |
 | PM-AUD-010 | Medium | Partitioning, retention and privacy erasure not numerically specified | Deferred privacy/legal + workload gate |
 | PM-AUD-011 | Medium | Content body representation unresolved | Preserve ADR-005 options and round-trip comparison |
-| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — owner approved compact thematic views plus PHYSICAL_ER_REGISTRY.md 0.1.0 (90/90 tables, 60 local-FK rows, 40 typed-reference contracts, 9 matrix crosswalk rows); Mermaid rendering and DB/column-level validation remain unrun |
+| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — owner approved compact thematic views plus PHYSICAL_ER_REGISTRY.md 0.1.0 (104/104 tables, 60 local-FK rows, 40 typed-reference contracts, 9 matrix crosswalk rows); Mermaid rendering and DB/column-level validation remain unrun |
 
 ## 4. Required constraints
 
@@ -79,7 +79,7 @@
 | PM-AUD-002 | Partially addressed | Добавлены target families, allowlist/resolver principles; точные конечные target-kind enums и contract test matrix требуют детализации |
 | PM-AUD-003 | Partially addressed | Composite self-FK same-revision и root/non-root sibling uniqueness варианты описаны; конкретный DDL-safe strategy и cycle enforcement требуют DB review |
 | PM-AUD-004 | Addressed at mapping level | 101/101 catalog IDs сопоставлены; M-10 выявлен как отсутствующая строка в исходном physical inventory и требует внесения в PHYSICAL_DATA_MODEL |
-| PM-AUD-005 | Partially addressed | 90/90 ER registry rows now have a table-level disposition; underlying provenance, lifecycle transition, version snapshot and merge-consumer gaps remain. Retention/erasure stays under privacy/legal gate. |
+| PM-AUD-005 | Partially addressed | 104/104 ER registry rows now have a table-level disposition; underlying provenance, lifecycle transition, version snapshot and merge-consumer gaps remain. Retention/erasure stays under privacy/legal gate. |
 | PM-AUD-006 | Open | Общая delete/update policy есть, но полной relationship-by-relationship FK action/deferrability matrix ещё нет |
 | PM-AUD-007 | Open | Row-level physical mapping FR/NFR ещё не подготовлена |
 | PM-AUD-008 | Open | Индексы не связаны с конкретными query families/workload evidence |
@@ -143,7 +143,7 @@ Updated:
 Static comparison:
 - 90 candidate tables in physical inventory.
 - 59 columns explicitly marked FK/PK-FK/self-FK in physical inventory; corresponding simple/composite rows are represented in integrity matrix. Nullable staging_record_id references are included.
-- 22/90 tables are explicit nodes in the three ER overview diagrams; 68 are not represented as separate nodes. Therefore PM-AUD-012 remains partially addressed and the diagrams must not be described as exhaustive.
+- 22/104 tables are explicit nodes in the three ER overview diagrams; 68 are not represented as separate nodes. Therefore PM-AUD-012 remains partially addressed and the diagrams must not be described as exhaustive.
 - No Mermaid renderer, DDL, DB, EXPLAIN, concurrency, security or performance tests were run.
 
 Updated dispositions: PM-AUD-001/002/003/005 remain Partially addressed; PM-AUD-006 addressed at static/documentary column-to-matrix reconciliation level; PM-AUD-007 addressed at documentary mapping level; PM-AUD-008 Partially addressed; PM-AUD-009 Partially addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-012 Partially addressed. Overall audit remains Draft / review required; no owner acceptance requested.
@@ -243,3 +243,11 @@ Created `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 (Draft) covering the six requested
 **PM-AUD-005 remains Partially Addressed.** The proposal is not yet an accepted physical inventory: new owner-local transition/provenance/merge structures and exact fields must be incorporated into the authoritative model/dictionary, then all affected registry rows and mappings reconciled. Existing 90/90 coverage is table-level only. PM-AUD-002 and PM-AUD-009 remain partial because target allowlists, payload schemas, consumer edges and operational delivery policies are not approved. Overall audit remains **NOT PASSED**; owner acceptance not requested.
 
 Design-only checks: document updates and internal cross-references prepared; no database, DDL, migrations, renderer, concurrency or runtime tests executed. ADR-009/ADR-005 remain Open; LDM-OPEN-011 remains Deferred. No SQL/DDL/migrations created.
+
+## 17. Owner decision and corrective inventory checkpoint — 2026-12-17
+
+The owner explicitly approved CD-OPEN-001..010. PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 records the decisions. PHYSICAL_DATA_MODEL.md 0.7.0 adds 14 candidate structures (12 owner-local state_transition ledgers and knowledge.entity_resolution / knowledge.merge_consumer_status); PHYSICAL_DATA_DICTIONARY.md 0.3.0 specifies their field contracts; PHYSICAL_ER_REGISTRY.md 0.3.0 and PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0 contain matching 14-row addenda. Expected inventory is 104 candidate tables. PHYSICAL_ER_COVERAGE.md 0.4.0 reports 22/104 intentional overview nodes and 82 omitted nodes.
+
+**PM-AUD-005 remains Partially Addressed.** The design and physical structures are now materialized at candidate inventory level, but exact full 104-table source-to-registry field-list reconciliation, detailed aggregate-specific state-machine constraints, provenance field coverage, typed-reference allowlist closure, event schema/consumer-edge closure and all remaining audit findings still require verification. This checkpoint is not Passed and not owner acceptance.
+
+PM-AUD-002 remains partial (TR-OPEN-001..008); PM-AUD-009 remains partial (EVT-OPEN-001..008). PM-AUD-012 remains partial pending Mermaid renderer/relationship validation; compact overview remains 22/104 by design. No DB/DDL/migration/runtime/concurrency/security/performance tests were run. ADR-009/ADR-005 Open; ADR-010 Open; LDM-OPEN-011 Deferred. No SQL/DDL/migrations created.
