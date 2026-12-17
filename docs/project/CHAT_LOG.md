@@ -178,3 +178,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Решение владельца по ER-представлению
 
 Пользователь согласовал систему из трёх компактных тематических ER views и исчерпывающего реестра таблиц/связей. Создан PHYSICAL_ER_REGISTRY.md 0.1.0: 90/90 candidate tables, 60 local-FK candidate relationship rows, 40 field-specific typed-reference contracts, 9 typed/no-direct-FK matrix crosswalk rows. PHYSICAL_ER_COVERAGE.md 0.2.0 и PHYSICAL_ER_VIEWS.md 0.2.0 фиксируют, что 22/90 node coverage в overview diagrams является намеренным, а полный статический inventory представлен в реестре. Статически проверены уникальность 90 table IDs, 60 FK row IDs и 40 typed-reference IDs. PM-AUD-012 остаётся Partially Addressed до Mermaid rendering и дальнейшей проверки; PM-AUD-006 остаётся Partially Addressed до column-level reconciliation. PHYSICAL_MODEL_AUDIT.md 0.7.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.2.0 сохраняют NOT PASSED. SQL/DDL/migrations не создавались.
+
+
+## 2026-12-17 — Решение о строгой FK column-level сверке и результат
+
+По предложенному пользователем рабочему шагу выполнена построчная сверка inventory и integrity matrix. Найдено несоответствие component_ref/component_id в Evidence assessment. Поле унифицировано как component_id nullable composite FK. Результат: 60 FK constraints (57 simple + 3 composite), 63 column memberships, 60 distinct FK child columns; матрица после раскрытия composite members содержит те же 60 столбцов, missing=0, extra=0, duplicate declarations=0. Создан PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0. PM-AUD-006 addressed at static/documentary level; DB/DDL validation remains open. Общий аудит NOT PASSED, этап 3 In Progress, SQL/DDL/migrations не создавались.
