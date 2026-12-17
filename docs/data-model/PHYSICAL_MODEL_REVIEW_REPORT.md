@@ -1,9 +1,9 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
-**Статус:** Review complete — NOT PASSED; owner acceptance package not issued  
+**Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.3.0  
 **Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.3.0.
 
@@ -68,3 +68,20 @@ No SQL compilation, database installation, migration, Mermaid rendering, EXPLAIN
 ## 8. Change log
 
 - 0.1.0 — repeat static audit after dictionary, FK matrix, enforcement design, FR/NFR traceability and ER coverage artifacts; verdict NOT PASSED.
+
+
+## 9. Fifth-cycle ER registry review — 2026-12-17
+
+The owner approved compact thematic ER views plus an exhaustive static table/relationship registry. `PHYSICAL_ER_REGISTRY.md` 0.1.0 was created and read back from GitLab main.
+
+Verified registry counts:
+- 90 unique candidate schema.table entries (90/90 physical inventory coverage);
+- 60 unique local-FK candidate relationship rows;
+- 40 field-specific typed-reference contracts;
+- 9 typed/no-direct-FK rows retained as a separate integrity-matrix crosswalk;
+- no duplicate table IDs or relationship row IDs;
+- table classes total 90: 41 local-FK-bearing, 17 typed-ref-only, 9 both, 23 root/registry/projection/independent.
+
+The three overview diagrams still show 22/90 nodes by design. This is not a claim that 68 tables are absent from the model: they are enumerated in the exhaustive registry. Mermaid rendering, database catalog comparison, SQL compilation and FK-column/member reconciliation were not performed. In particular, 60 relationship rows are not directly comparable to the historical 59 FK-marked columns until composite FK members and PK/FK semantics are expanded.
+
+PM-AUD-012 is Partially Addressed at documentary level. PM-AUD-006 remains Partially Addressed. Overall verdict remains **NOT PASSED**; no owner acceptance package is issued.
