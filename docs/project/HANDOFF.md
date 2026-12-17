@@ -31,6 +31,10 @@
 10. Search/graph/HTML/public read models — производные и перестраиваемые; search engine выбирается после тестов.
 11. SLO/RPO/RTO — после workload baseline; backup подтверждается restore drill.
 
+## Артефакты этапа 3
+
+- `docs/data-model/ENTITY_CATALOG.md` — каталог доменных сущностей, версия 0.1.0 Draft; первый рабочий артефакт этапа 3.
+
 ## Архитектурные документы
 
 - docs/architecture/ARCHITECTURE_SPECIFICATION.md
