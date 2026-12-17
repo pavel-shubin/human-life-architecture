@@ -94,3 +94,18 @@
 | AZH-DM-007 | Уточнить visibility, route и operational boundaries | Medium | Open — DM-AUD-008 |
 | AZH-DM-008 | Повторить FR/NFR и ownership audit; принять каталог 1.0.0 | High | Blocked by AZH-DM-004..007 |
 | AZH-DM-009 | Создать LOGICAL_DATA_MODEL.md после прохождения аудита | High | Blocked by AZH-DM-008 |
+
+
+## Этап 3 — логическая модель
+
+| ID | Задача | Приоритет | Статус |
+|---|---|---|---|
+| AZH-DM-010 | Зафиксировать ENTITY_CATALOG.md 1.0.0 после повторного аудита | High | Done — DATA_MODEL_AUDIT.md 0.2.0 Passed |
+| AZH-DM-011 | Согласовать ownership clarifications в MODULE_CONTRACTS.md | High | Done — версия 1.0.1, read-back подтверждён |
+| AZH-DM-012 | Создать первую логическую модель и ER diagrams | High | Done — LOGICAL_DATA_MODEL.md 0.1.0 Draft |
+| AZH-DM-013 | Проверить logical model против 12 module contracts и 25 FR/20 NFR | High | Open |
+| AZH-DM-014 | Разрешить/disposition LDM-OPEN-001..013 | High | Open |
+| AZH-DM-015 | Выполнить logical model audit, cardinality/integrity review | High | Open |
+| AZH-DM-016 | Подготовить словарь данных и финальные ER views | High | Open |
+| AZH-DM-017 | Подготовить физическую модель-кандидат после принятия логической модели | High | Blocked by AZH-DM-013..016 |
+| AZH-DM-018 | Подготовить migration/test design после физической модели | High | Blocked by AZH-DM-017 |
