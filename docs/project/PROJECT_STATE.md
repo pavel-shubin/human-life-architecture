@@ -91,3 +91,13 @@ ADR-016 Accepted. Приняты 12 модулей, ownership и contracts; 9 т
 Создан `docs/data-model/DATA_MODEL_AUDIT.md` (0.1.0 Draft). Проверены 25/25 FR, 20/20 NFR и ownership всех 12 модулей. FR: 17 Covered, 8 Partial; NFR: 7 Covered, 6 Partial, 7 Cross-cutting (не требуют отдельной доменной сущности). Выявлены DM-AUD-001..008: отсутствие явной Class маркировки K/D/V/R/P; расхождение ownership G-05; дублирование P-08/O-03; неоднозначность Source identity K-07/S-06; границы canonical node и scientific profiles для Claim/Argument/Evidence; cross-cutting provenance/lifecycle; ownership справочников; visibility/routes/operational records.
 
 **Текущий статус этапа 3:** каталог 0.1.0 остаётся Draft; базовая логическая ER-модель пока Not Ready. Следующий шаг — устранить DM-AUD-001..008 в каталоге и согласовать ownership с MODULE_CONTRACTS, затем повторить coverage review. SQL, миграции и production implementation не начинать.
+
+## 11. Каталог 1.0.0 и начало логической модели — 2026-12-17
+
+- `docs/data-model/ENTITY_CATALOG.md` зафиксирован как версия 1.0.0, Baseline после повторной проверки.
+- `docs/data-model/DATA_MODEL_AUDIT.md` версия 0.2.0: 25/25 FR Covered; 20/20 NFR учтены; ownership 12/12 модулей Pass; DM-AUD-001..008 Resolved.
+- Проверка каталога после read-back: 101 записи; все имеют класс K/D/V/R/P; duplicate IDs = 0; O-03 отсутствует; 13 таблиц имеют колонку Class.
+- `docs/architecture/MODULE_CONTRACTS.md` обновлён до 1.0.1 для Source profile/orchestration, relation taxonomy ownership и delegated governance.
+- Создан `docs/data-model/LOGICAL_DATA_MODEL.md` 0.1.0 Draft: aggregate boundaries 12 модулей, кардинальности, cross-module references, identity/integrity, versioning, provenance/audit, visibility/ACL, transaction boundaries и три сводные Mermaid ER-диаграммы.
+- Логическая модель не принята: LDM-OPEN-001..013 остаются для domain review. Следующая задача — consistency review логической модели, разрешение/диспозиция Open items и отдельный аудит перед физической моделью.
+- SQL/DDL/миграции и production implementation не создавались.
