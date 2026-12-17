@@ -1,16 +1,16 @@
 # AZH — аудит логической модели данных
 
 **Документ:** AZH-LOGICAL-MODEL-AUDIT  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
-**Статус:** Conditional Pass — структурные и архитектурные замечания выявлены и получили disposition; три предметных решения ожидают подтверждения владельца.  
+**Статус:** Conditional Pass — corrective updates внесены в LOGICAL_DATA_MODEL.md 0.2.0; три предметных решения ожидают подтверждения владельца.  
 **Объект:** `docs/data-model/LOGICAL_DATA_MODEL.md` 0.1.0, `ENTITY_CATALOG.md` 1.0.0, `DATA_MODEL_AUDIT.md` 0.2.0, `MODULE_CONTRACTS.md` 1.0.1, `REQUIREMENTS.md` 1.0.0, `TRACEABILITY.md` 1.0.0.
 
 ## 1. Итог
 
 Проведена документарная проверка логической модели по всем 12 module contracts, 25 FR и 20 NFR. Модель сохраняет принятые 12 модулей, девять типов узлов и восемь групп отношений. Межмодульное владение в целом согласовано с контрактами: канонические записи принадлежат одному модулю, межмодульные ссылки разрешаются через контракты, а производные проекции не становятся источниками истины.
 
-**Результат — Conditional Pass, не финальная приёмка.** Найдены несогласованности кардинальностей и неполнота ER-представлений. Они перечислены ниже и должны быть исправлены в логической модели. Три вопроса требуют предметного подтверждения владельца: совместимость Claim/Hypothesis, структура аргумента и гранулярность Evidence. Retention/legal policy и некоторые физические детали корректно остаются за пределами текущего решения.
+**Результат — Conditional Pass, не финальная приёмка.** Все документарные corrective actions LMA-001..014 отражены в LOGICAL_DATA_MODEL.md 0.2.0 и DATA_DICTIONARY.md 0.1.0. Остались три owner decisions: LDM-OPEN-001/003/013. Повторный read-back и структурная сверка артефактов выполняются после фиксации всего пакета. Три вопроса требуют предметного подтверждения владельца: совместимость Claim/Hypothesis, структура аргумента и гранулярность Evidence. Retention/legal policy и некоторые физические детали корректно остаются за пределами текущего решения.
 
 Проверка является DOC/MODEL/STATIC evidence. Она не подтверждает работающую БД, SQL constraints, runtime integrity, security, performance или accessibility.
 
@@ -31,14 +31,14 @@
 ## 3. Findings
 
 ### LMA-001 — ER diagram не полностью отражает научные профили и их cardinalities
-**Severity:** High · **Status:** Corrective action required.
+**Severity:** High · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0.
 
 В текстовой модели S-01 Claim, S-02 Hypothesis, S-03 Argument, S-04 Evidence и S-06 Source Profile имеют разные ограничения. В ER diagram отсутствует Hypothesis Profile; Evidence Record показан без полного набора связей; Source Profile не показан; generic Knowledge Entity → Citation визуально не выражает ограничение Source = K-07.
 
 **Коррекция:** добавить все profile/record links; явно указать допустимые node types; Source Profile связывать только с K-07; Evidence может существовать без K-08, а при наличии graph identity — ссылаться ровно на один K-08.
 
 ### LMA-002 — K-04/K-08 profile optionality не равна общей cardinality
-**Severity:** High · **Status:** Owner decision / model correction.
+**Severity:** High · **Status:** Model updated; owner decision pending.
 
 Ограничение «каждый Knowledge Entity имеет ровно один node type» совместимо с несколькими научными расширениями только при явно заданной семантике профилей. Текущая модель одновременно допускает по одному Claim и Hypothesis profile на K-04, не определяя совместимость. Аналогичная неоднозначность есть для Argument/Evidence на K-08.
 
@@ -52,14 +52,14 @@
 **Коррекция:** добавить явные логические связи «Argument component» с ролью Premise/Conclusion и порядком, а также Evidence–Claim association с типом влияния (supports/challenges/qualifies), rationale, provenance и temporal context. Конкретную кардинальность и допустимые роли подтвердить владельцу (LDM-OPEN-003).
 
 ### LMA-004 — Citation target и Source locator недостаточно формализованы
-**Severity:** Medium · **Status:** Resolved by baseline rule.
+**Severity:** Medium · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0.
 
 В каталоге Citation описана как связь контента/аргумента с источником, а логическая модель допускает один источник и один citing target, но не запрещает представлять составную ссылку неявным массивом.
 
 **Коррекция:** одна Citation = ровно один canonical Source K-07 + ровно один citing target + 0..N locators. Несколько источников или несколько citing targets представлены несколькими Citation records. Locator — value object, локатор ссылается на конкретную версию/издание источника при наличии такой идентичности.
 
 ### LMA-005 — Editorial Submission polymorphic target и snapshot не выражены в ER diagram
-**Severity:** High · **Status:** Resolved at logical-contract level; physical representation deferred.
+**Severity:** High · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0; physical representation deferred.
 
 Текст допускает не только Content Revision, но диаграмма показывает только Content Revision → Submission. Отсутствует единый инвариант exact snapshot.
 
@@ -80,7 +80,7 @@ Grant выдаёт ровно одну роль ИЛИ одно permission, но
 **Коррекция:** Grant содержит ровно один granted subject (User или допустимый service principal) и ровно один grant target (Role XOR Permission), optional scope reference. Effective authorization вычисляется через применимые grants и policy constraints; Grant не обязан владеть/ссылаться на единственную Policy. Подробная permission matrix остаётся ADR-010 / этап 5.
 
 ### LMA-008 — Knowledge Entity → Relation endpoints не фиксируют endpoint semantics
-**Severity:** Medium · **Status:** Resolved by baseline rule.
+**Severity:** Medium · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0.
 
 Каждая Relation имеет ровно один source и один target canonical Knowledge Entity. Один Entity может быть source/target в 0..N relations. Self-loop разрешён только для relation type, явно допускающего его. Endpoint type constraints принадлежат Graph & Relations; cross-module resolution — через Knowledge Core contract.
 
@@ -99,12 +99,12 @@ Grant выдаёт ровно одну роль ИЛИ одно permission, но
 **Коррекция:** один current Progress aggregate на (user, path, step); 0..N append-only Progress Events/Action Results. Прогресс private by default. Retention/deletion policy остаётся открытой в LDM-OPEN-011.
 
 ### LMA-011 — Bitemporal wording не определяет минимальную временную модель
-**Severity:** Medium · **Status:** Resolved by baseline rule; detailed granularity deferred.
+**Severity:** Medium · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0; detailed granularity deferred.
 
 **Коррекция:** transaction time обязателен для истории изменения и аудита; valid time optional, применяется к утверждениям/отношениям только когда предметная семантика задаёт период применимости. Не вводить универсальную bitemporal модель для всех сущностей. Исторические версии не перезаписываются. Полная точность временных интервалов проверяется на этапах 7/8.
 
 ### LMA-012 — Identity uniqueness и membership недостаточно определены
-**Severity:** Medium · **Status:** Resolved by baseline rule, residual product policy deferred.
+**Severity:** Medium · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0; residual product policy deferred.
 
 **Коррекция:** внутренний User ID стабилен; ExternalIdentity уникальна по (issuer, subject); email не является каноническим ключом. Membership остаётся optional и не включается в обязательную модель без подтверждения организаций/групп. Username — optional handle; если включён, uniqueness scope задаётся deployment/site namespace и нормализованным значением. Точный UX/policy — ADR-010.
 
@@ -114,14 +114,14 @@ Grant выдаёт ровно одну роль ИЛИ одно permission, но
 **Коррекция:** Media Asset — самостоятельный reusable aggregate Content Management, с независимым asset ID, checksum, rights/source metadata, scan state и lifecycle; binary bytes находятся за storage port и не встраиваются в модельные записи. Content Revision содержит 0..N asset references. Localization — отдельная locale lineage внутри Content Item; для пары (Content Item, locale) одна активная lineage, у каждой lineage собственные immutable revisions. Это не отдельная Knowledge Entity.
 
 ### LMA-014 — Retention, erasure и audit preservation требуют политики
-**Severity:** High · **Status:** Deferred with explicit gate.
+**Severity:** High · **Status:** Disposition recorded with explicit privacy/legal gate.
 
 Нельзя назначать сроки хранения или обещать абсолютное удаление до privacy/legal policy. При этом модель должна поддержать минимизацию персональных данных, retention class, legal hold/tombstone и контролируемую erasure orchestration без изменения чужих таблиц.
 
 **Disposition:** в логической модели фиксируются retention classification и policy reference, но сроки/основания/исключения не выдумываются. Решение — privacy/legal policy review до физического проектирования персональных данных и до production; аудит append-only не означает бессрочное хранение автоматически.
 
 ### LMA-015 — Evidence atomic/composite semantics unresolved
-**Severity:** High · **Status:** Owner decision required.
+**Severity:** High · **Status:** Model updated with recommendation; owner confirmation pending.
 
 Каталог допускает Evidence как observation, data, material или result, но не определяет, является ли одна запись неделимой единицей оценки или контейнером нескольких компонентов.
 
@@ -191,3 +191,21 @@ Grant выдаёт ровно одну роль ИЛИ одно permission, но
 - ADR-005 content format, ADR-009 stack, ADR-010 identity implementation, ADR-011 search engine and ADR-013 numeric SLO/RPO/RTO remain open as already decided.
 - Conditional Pass is not stage 3 acceptance and not runtime evidence.
 - Next: owner confirmation, update logical model to 0.2.0, data dictionary and acceptance package, then repeat static/model audit.
+
+
+## 8. Повторная проверка corrective actions — 2026-12-17
+
+Read-back логической модели 0.2.0 подтверждает наличие разделов 14–16: нормативные уточнения, исправленные ER views и change log. Словарь данных 0.1.0 содержит 12 модульных разделов, relationship dictionary и controlled-value dimensions. Пакет приёмки 0.1.0 содержит критерии и owner decision register.
+
+- LMA-001..014: документарные корректировки отражены в LDM 0.2.0 и словаре; статический consistency review — Passed на уровне текста.
+- LMA-015 / LDM-OPEN-013: рекомендация внесена, но требует подтверждения владельца.
+- LDM-OPEN-001 и LDM-OPEN-003: рекомендации и ограничения внесены; требуется подтверждение владельца.
+- FR: 25/25 остаются отображёнными в модели/процессах.
+- NFR: 20/20 остаются отображёнными в модели или сквозных механизмах.
+- 12/12 module ownership boundaries согласованы с MODULE_CONTRACTS 1.0.1.
+- Девять типов узлов и восемь групп отношений не изменены.
+- Физическая схема, SQL/DDL, индексы и миграции не создавались.
+
+**Ограничение:** Mermaid views проверены на согласованность с текстом статически; фактический рендерер Mermaid в этой проверке не запускался. Это не runtime/DB validation.
+
+**Итог:** Conditional Pass до подтверждения LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013. После подтверждения — обновить модель/словарь, повторить read-back и закрыть пакет на Ready for owner acceptance.
