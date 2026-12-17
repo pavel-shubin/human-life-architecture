@@ -181,3 +181,6 @@
 - LPR-001..008, TR-OPEN-001..008 and EVT-OPEN-001..008 are tracked in the new review artifacts.
 - Stage 3 remains In Progress. ADR-009/ADR-005 remain Open; LDM-OPEN-011 remains deferred.
 - No SQL/DDL/migrations or runtime infrastructure were created.
+
+
+- AZH-DM-022 уточнение: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 дедуплицирована (7 duplicate rows removed); 69 unique relationship/reference rows, 60 local-FK candidate rows, 9 typed/no-direct-FK rows. Reconcile these counts with 59 previously reported FK-marked columns at column level; do not claim completeness yet.
