@@ -104,9 +104,9 @@
 | AZH-DM-011 | Согласовать ownership clarifications в MODULE_CONTRACTS.md | High | Done — версия 1.0.1, read-back подтверждён |
 | AZH-DM-012 | Создать первую логическую модель и ER diagrams | High | Done — LOGICAL_DATA_MODEL.md 0.1.0 Draft |
 | AZH-DM-013 | Проверить logical model против 12 module contracts и 25 FR/20 NFR | High | Done — 12/12 ownership, 25/25 FR, 20/20 NFR mapped; findings in LOGICAL_MODEL_AUDIT.md |
-| AZH-DM-014 | Разрешить/disposition LDM-OPEN-001..013 | High | In Progress — 10 resolved/deferred; owner confirmation pending for 001/003/013 |
-| AZH-DM-015 | Выполнить logical model audit, cardinality/integrity review | High | In Progress — corrective updates recorded; Conditional Pass, repeat gate pending owner decisions |
-| AZH-DM-016 | Подготовить словарь данных и финальные ER views | High | In Progress — DATA_DICTIONARY 0.1.0 and corrected ER views in LDM 0.2.0; final confirmation pending |
+| AZH-DM-014 | Разрешить/disposition LDM-OPEN-001..013 | High | Done — 001/003/013 confirmed by owner; 011 deferred with privacy/legal gate |
+| AZH-DM-015 | Выполнить logical model audit, cardinality/integrity review | High | Done — LOGICAL_MODEL_AUDIT.md 0.3.0 Passed (documentary/static) |
+| AZH-DM-016 | Подготовить словарь данных и финальные ER views | High | Done — DATA_DICTIONARY.md 0.2.0; ER views statically reconciled; renderer not run |
 | AZH-DM-017 | Подготовить физическую модель-кандидат после принятия логической модели | High | Blocked by AZH-DM-013..016 |
 | AZH-DM-018 | Подготовить migration/test design после физической модели | High | Blocked by AZH-DM-017 |
 
@@ -118,3 +118,12 @@
 - AZH-DM-013 завершена документарно.
 - AZH-DM-014..016 остаются In Progress до подтверждения LDM-OPEN-001/003/013 и повторного аудита.
 - AZH-DM-017/018 заблокированы до приёмки логической модели.
+
+
+### Обновление 2026-12-17 — решения владельца и повторный аудит
+
+- AZH-DM-014 — Done: LDM-OPEN-001/003/013 подтверждены; LDM-OPEN-011 deferred с privacy/legal gate.
+- AZH-DM-015 — Done: LOGICAL_MODEL_AUDIT.md 0.3.0 Passed (documentary/static).
+- AZH-DM-016 — Done: DATA_DICTIONARY.md 0.2.0; диаграммы согласованы статически с текстом.
+- AZH-DM-017 — Blocked до явной приёмки логической модели.
+- AZH-DM-018 — Blocked до утверждения физической модели.
