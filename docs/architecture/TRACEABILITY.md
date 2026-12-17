@@ -98,3 +98,22 @@
 
 ---
 Эта матрица не является доказательством исправления findings прототипа и не разрешает начало реализации.
+
+
+## Дополнение 2026-12-17 — трассировка принятых решений владельца
+
+| Решение | Архитектурное требование | Основные владельцы-модули | Этапы | Проверяемое свидетельство |
+|---|---|---|---|---|
+| DEC-01/02 | 12 модулей, ownership данных, явные contracts, запрет cross-module table access | Все модули; Architecture governance | 2, 3, 5, 15 | Module contract matrix, dependency tests, contract tests |
+| DEC-03 | 9 типов узлов, 8 групп отношений; без новых верхнеуровневых типов | Knowledge Core, Epistemic & Scientific Apparatus, Graph & Relations | 2, 3, 7, 8 | Glossary, conceptual model, schema constraints, graph tests |
+| DEC-04 | Один канонический версионируемый источник контента | Content Management, Knowledge Core | 2, 3, 6 | Format decision record, round-trip tests, revision integrity tests |
+| DEC-05 | Публичная целевая платформа; локальное начальное размещение; защищённые внутренние зоны | Identity & Access, Public Experience, Administration & Audit, Infrastructure | 2, 4, 12, 15, 16 | Deployment profiles, trust-boundary diagrams, network/security tests |
+| DEC-06 | Separation of duties для технических и научно-редакционных полномочий | Identity & Access, Editorial Workflow, Administration & Audit | 2, 5, 9, 15 | Permission matrix, transition tests, audit trail |
+| DEC-07 | Измерение SLO/RPO/RTO после baseline и практическое восстановление | Infrastructure & Operations, Administration & Audit | 2, 4, 15, 16 | Baseline report, backup/restore evidence, SLO report |
+| DEC-08 | WCAG 2.2 AA, доступная альтернатива графу | Public Experience, Graph & Relations, Learning | 2, 5, 8, 12, 15 | Automated/manual accessibility evidence |
+| DEC-09 | AI allowlist, запрет внешней передачи по умолчанию, human approval | AI Assistance, Identity & Access, Administration & Audit | 2, 14, 15 | Policy tests, permission tests, provenance/audit evidence |
+| DEC-10 | Контролируемый идемпотентный ZIP-import с восстановлением | Import & Data Quality, Knowledge Core, Content Management | 2, 6, 10, 15 | Import state-machine tests, retry/rollback/reconciliation evidence |
+| DEC-11 | Поисковый движок выбирается после тестов; индекс производный | Search & Discovery, Knowledge Core, Identity & Access | 2, 11, 15 | Language relevance benchmark, ACL tests, reindex tests |
+| DEC-12 | Утверждённой базой считать только подтверждённое содержание пяти пакетов | Architecture governance | 2, all dependent stages | Source inventory and decision traceability |
+
+Принятые решения являются архитектурными ограничениями. Конкретные реализации и критерии свидетельств уточняются в соответствующих спецификациях; это дополнение не означает, что проверки будущих этапов уже выполнены.
