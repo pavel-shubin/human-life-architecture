@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.0.5  
+**Версия:** 1.0.6  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -132,3 +132,8 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 ## 2026-12-17 — FK matrix, physical traceability and ER views
 
 Созданы `PHYSICAL_TRACEABILITY.md` 0.1.0 (25/25 FR и 20/20 NFR mapped), `PHYSICAL_INTEGRITY_MATRIX.md` 0.1.0 (local FK behavior, delete/update/deferrability, typed refs, composite constraints) и `PHYSICAL_ER_VIEWS.md` 0.1.0 (три Mermaid ER views, candidate index-to-query map). PHYSICAL_MODEL_AUDIT.md обновлён: PM-AUD-007 addressed at documentary mapping level; PM-AUD-006/008/012 partially addressed. Renderer, DB, EXPLAIN, concurrency/security/performance tests не выполнялись. Следующий шаг — проверить полную полноту FK matrix относительно всех candidate tables, разрешить PM-AUD-001/002/003, выбрать module-local outbox/inbox disposition, затем повторить consistency audit. Этап 3 In Progress; DDL запрещён до Passed audit и owner acceptance.
+
+
+## 2026-12-17 — Третий цикл физической модели: enforcement и consistency
+
+Создан `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.0: K-04/K-08 authoritative slot XOR, deferred cross-table enforcement/concurrency lock, field-specific typed target allowlists/owner resolvers, producer-local outbox + consumer-local inbox atomicity (at-least-once). PHYSICAL_DATA_MODEL.md обновлён до 0.3.0; ops оставлен для migration/backup/health, доменные outbox/inbox — module-local conditional structures. PHYSICAL_INTEGRITY_MATRIX.md обновлён до 0.3.0: stale learning/AI names corrected, relation.relation_type_id added, current inventory aligned; static check found all 59 FK-marked columns represented (including composite self-FKs and nullable staging refs). Created PHYSICAL_ER_COVERAGE.md 0.1.0: 22/90 tables represented in three overview diagrams, 68 omitted; PM-AUD-012 remains partial. PHYSICAL_MODEL_AUDIT.md updated to 0.3.0; all findings still not Passed. Next: reconcile lifecycle/provenance row-by-row; finish final target-kind allowlists against contracts; enumerate event-producing/consuming modules from actual event contracts; expand ER views or obtain owner decision on compact views + authoritative machine-readable inventory; rerun audit. No SQL/DDL/migrations or runtime tests. Stage 3 In Progress.
