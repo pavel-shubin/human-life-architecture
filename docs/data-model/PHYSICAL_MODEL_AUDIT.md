@@ -1,9 +1,9 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — initial static review; owner acceptance not requested  
+**Статус:** Draft — second static review in progress; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.1.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
@@ -67,3 +67,46 @@
 6. Add ER views, FK/delete behavior matrix and index-to-query map.
 7. Resolve PM-AUD-001..012 and repeat audit/read-back.
 8. Prepare physical acceptance package; request explicit owner acceptance only after Passed audit.
+
+
+## 6. Повторная сверка после физического словаря — 2026-12-17
+
+Создан `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` 0.1.0 Draft. Read-back из GitLab main подтверждён; извлечено 101/101 строк mapping по Catalog ID. Это закрывает факт наличия mapping, но не означает, что каждая физическая структура окончательно проверена.
+
+| Finding | Новый статус | Основание / остаток |
+|---|---|---|
+| PM-AUD-001 | Partially addressed | Зафиксирован slot pattern, XOR, subtype kind/profile ID; точная межтабличная constraint/trigger реализация и race-safe доказательство остаются открытыми |
+| PM-AUD-002 | Partially addressed | Добавлены target families, allowlist/resolver principles; точные конечные target-kind enums и contract test matrix требуют детализации |
+| PM-AUD-003 | Partially addressed | Composite self-FK same-revision и root/non-root sibling uniqueness варианты описаны; конкретный DDL-safe strategy и cycle enforcement требуют DB review |
+| PM-AUD-004 | Addressed at mapping level | 101/101 catalog IDs сопоставлены; M-10 выявлен как отсутствующая строка в исходном physical inventory и требует внесения в PHYSICAL_DATA_MODEL |
+| PM-AUD-005 | Partially addressed | P-01..P-10, provenance, lifecycle, aliases/merge/version reconciled; row-level coverage каждого агрегата и tombstone policy ограничены privacy gate |
+| PM-AUD-006 | Open | Общая delete/update policy есть, но полной relationship-by-relationship FK action/deferrability matrix ещё нет |
+| PM-AUD-007 | Open | Row-level physical mapping FR/NFR ещё не подготовлена |
+| PM-AUD-008 | Open | Индексы не связаны с конкретными query families/workload evidence |
+| PM-AUD-009 | Open | Outbox/inbox placement and atomicity unresolved |
+| PM-AUD-010 | Deferred gate | Partitioning/retention/erasure не определяются до privacy/legal policy и workload baseline |
+| PM-AUD-011 | Deferred / Open | ADR-005 остаётся Open; content payload format intentionally not selected |
+| PM-AUD-012 | Open | ER views and relationship coverage still require validation/rendering |
+
+### Проверка нового словаря
+
+- Catalog mapping rows: 101.
+- Explicit deferred: I-06.
+- Explicit physical inventory gap: M-10.
+- K-04/K-08 subtype XOR described.
+- Content Element same-revision composite self-reference described.
+- Evidence component ownership composite reference described.
+- Typed target resolver families described.
+- No SQL/DDL/migrations created.
+
+### Следующие действия
+
+1. Внести M-10 в physical inventory и согласовать его contract с import report/reconciliation.
+2. Подготовить точную FK behavior/deferrability matrix по всем локальным FK.
+3. Подготовить row-level FR/NFR physical traceability.
+4. Подготовить ER views и проверку отношений; отдельно зафиксировать, что renderer не запускался, если он недоступен.
+5. Связать candidate indexes с query families из physical model; без workload не объявлять индексы оптимальными.
+6. Продолжить PM-AUD-001..003 до однозначного constraint design.
+7. Повторить аудит после этих изменений.
+
+Статус аудита остаётся Draft / review required. Отдельная приёмка физической модели не запрашивается.
