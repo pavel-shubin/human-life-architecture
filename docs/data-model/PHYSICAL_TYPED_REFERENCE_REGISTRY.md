@@ -1,7 +1,7 @@
 # AZH — реестр типизированных межмодульных ссылок
 
 **Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — reconciled candidate allowlists; owner/contract review required  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0.
@@ -83,3 +83,11 @@ For every registry row: allowed kind resolves; disallowed kind rejected; missing
 ## 6. Gate
 
 This registry is a reconciled candidate, not a final approved allowlist. PM-AUD-002 remains open until TR-OPEN-001..008 are resolved, the resulting kind sets are reflected consistently in module contracts, requirements/workflows and physical inventory, and owner contract tests are specified. No SQL/DDL/migrations are authorized.
+
+## 7. Merge-aware reference contract (Draft)
+
+`PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 defines the common merge behavior for the field registry above. For every typed reference, preserve the original stable ID and event-time snapshot. Knowledge Core resolution may return the current canonical target separately, but does not rewrite consumer storage. A mutable current reference can be retargeted only through its owning module command, after type/permission/lifecycle validation, with a new aggregate version and provenance/transition record.
+
+Field-specific dispositions are defined in the corrective design for Content bindings; Science profiles, argument/evidence associations and citations; Graph endpoints; Editorial submissions/publications; Import staging; Search/Public projections; Learning steps/progress; AI context/suggestions; IAM resource grants; and Public route aliases. Derived projections are invalidated/rebuilt. Historical editorial, scientific, progress and AI snapshots remain pinned. Conflicts or unsafe semantics fail closed and require reconciliation.
+
+This crosswalk does not resolve TR-OPEN-001..008 or approve final target allowlists. Owner permissions, publishability and citeability remain open. PM-AUD-002 remains open/partial.
