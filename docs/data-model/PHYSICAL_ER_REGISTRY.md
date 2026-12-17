@@ -1,10 +1,10 @@
 # AZH — исчерпывающий реестр ER-объектов и связей
 
 **Документ:** AZH-PHYSICAL-ER-REGISTRY  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — exhaustive static inventory assembled from current candidate model; not DB-verified  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; MODULE_CONTRACTS.md 1.0.1.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.2.0; MODULE_CONTRACTS.md 1.0.1.
 
 ## 1. Принятое представление
 
@@ -250,7 +250,7 @@
 
 | Проверка | Результат | Ограничение |
 |---|---:|---|
-| Кандидатные таблицы физической модели в реестре | 90/90 | Name-level extraction from section 4; no DB catalog |
+| Кандидатные таблицы физической модели в реестре | 104 (90 prior + 14 corrective addendum; static read-back pending) | Name-level extraction from section 4; no DB catalog |
 | Уникальные local-FK candidate relationship rows | 60/60 | Relationship-row count, not FK-column count |
 | Field-specific typed-reference contracts | 40/40 | Candidate allowlists, not owner-approved |
 | Typed/no-direct-FK rows in integrity matrix | 9/9 | Enforcement crosswalk; overlaps typed registry |
@@ -272,9 +272,34 @@
 
 - 0.1.0 — accepted compact ER-view approach; assembled all 90 candidate tables, 60 local-FK relationship rows, field-specific typed reference contracts and integrity-matrix typed-reference crosswalk.
 - 0.2.0 — reconciled 60 local-FK constraints / 63 memberships / 60 distinct columns; canonicalized Evidence assessment component field as component_id.
+- 0.3.0 — added 14 owner-approved corrective structures (12 owner-local transition ledgers + 2 Knowledge Core merge support tables); total candidate inventory 104.
 
 ## 10. FK column-level crosswalk
 
 See `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1 for the complete 60-column inventory-to-matrix crosswalk. The canonical Evidence assessment field is `science.evidence_assessment.component_id` (nullable, conditionally required), participating in composite FK `(component_id,evidence_id)` to `evidence_component(id,evidence_id)`.
 
 The matrix has 60 local FK constraint rows (57 simple, 3 composite), representing 63 column memberships and 60 distinct physical child columns. The expanded matrix column set equals the physical inventory column set: 0 missing, 0 extra. This is static documentary reconciliation only; no database catalog or DDL validation.
+
+
+## 11. Owner-approved corrective inventory addendum — 2026-12-17
+
+Owner-approved CD-OPEN-001..010 are materialized as 14 additional candidate tables in PHYSICAL_DATA_MODEL.md 0.7.0 and detailed in PHYSICAL_DATA_DICTIONARY.md 0.3.0. They are not catalog entities and do not change the 101/101 catalog mapping.
+
+| Schema.table | Owner | Field/role summary |
+|---|---|---|
+| `iam.state_transition` | Identity & Access | Owner-local append-only transitions for user_account, credential_reference, access_grant, access_policy, policy_assignment, user_session. |
+| `knowledge.state_transition` | Knowledge Core | Owner-local append-only transitions for knowledge_entity, entity_alias, external_identifier, duplicate_candidate, merge_operation, retire_operation, merge_consumer_status. |
+| `content.state_transition` | Content Management | Owner-local append-only transitions for content_item, content_revision, media_asset, content_asset_reference, localization_lineage. |
+| `science.state_transition` | Epistemic & Scientific Apparatus | Owner-local append-only transitions for claim_profile, hypothesis_profile, argument_record, evidence_record, evidence_claim_association, source_profile, assessment_method. |
+| `graph.state_transition` | Graph & Relations | Owner-local append-only transitions for relation_group, relation_type, relation. |
+| `editorial.state_transition` | Editorial Workflow | Owner-local append-only transitions for submission, editorial_assignment, appeal, publication_schedule. |
+| `ingest.state_transition` | Import & Data Quality | Owner-local append-only transitions for import_job, quarantine_object, staging_record, import_preview, import_approval, data_quality_issue. |
+| `search.state_transition` | Search & Discovery | Owner-local append-only transitions for indexing_job and search_config_version. |
+| `learning.state_transition` | Learning | Owner-local append-only transitions for learning_path and learning_step; learner activity remains append-oriented. |
+| `ai.state_transition` | AI Assistance | Owner-local append-only transitions for ai_scenario, ai_job and ai_suggestion. |
+| `public_view.state_transition` | Public Experience | Owner-local append-only transitions for public_page_projection, public_route_alias and sitemap_entry. |
+| `admin.state_transition` | Administration & Audit | Owner-local append-only transitions for governance_request and admin_setting; audit_event remains central and append-only. |
+| `knowledge.entity_resolution` | Knowledge Core | Immutable source→target canonical resolution history, pinned to merge operation; distinct from aliases and route redirects. |
+| `knowledge.merge_consumer_status` | Knowledge Core | Current orchestration receipt/status per merge operation, consumer module and typed-reference family; no consumer data writes. |
+
+Each state_transition ledger has the common field contract in PHYSICAL_DATA_DICTIONARY.md §12.1 and a finite module-specific aggregate_kind allowlist in PHYSICAL_DATA_MODEL.md §21.1. The two Knowledge Core tables have detailed fields in dictionary §12.2. The total candidate inventory is now 104 tables (90 prior + 14 corrective structures). This addendum is a static source crosswalk; exact source-to-registry reconciliation is pending verification.
