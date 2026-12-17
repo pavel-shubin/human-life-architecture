@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.5  
+**Версия документа:** 1.0.6  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -168,3 +168,20 @@ Backlog: AZH-DM-019 In Progress; AZH-DM-020 Done at mapping level; AZH-DM-021/02
 | PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft; Mermaid source + index-to-query map |
 
 PM-AUD-007 addressed at documentary mapping level. PM-AUD-006/008/012 partially addressed. PM-AUD-001/002/003/005 remain partially addressed; PM-AUD-009 open; PM-AUD-010 deferred; PM-AUD-011 open under ADR-005. Renderer, DB/DDL, query plans, concurrency/security/performance tests not run. Этап 3 In Progress. SQL/DDL/миграции не создавались.
+
+
+## 15. Этап 3 — enforcement и consistency cycle (2026-12-17)
+
+| Артефакт | Версия | Статус |
+|---|---:|---|
+| PHYSICAL_DATA_MODEL.md | 0.3.0 | Draft |
+| PHYSICAL_DATA_DICTIONARY.md | 0.1.0 | Draft; 101/101 mapping |
+| PHYSICAL_INTEGRITY_MATRIX.md | 0.3.0 | Draft; static reconciliation of 59 FK-marked columns |
+| PHYSICAL_ENFORCEMENT_DESIGN.md | 0.1.0 | Draft; XOR, typed refs, outbox/inbox atomicity |
+| PHYSICAL_TRACEABILITY.md | 0.1.0 | Draft; 25/25 FR, 20/20 NFR |
+| PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft; 3 overview Mermaid diagrams |
+| PHYSICAL_ER_COVERAGE.md | 0.1.0 | Draft; 22/90 table nodes represented |
+
+PHYSICAL_MODEL_AUDIT.md 0.3.0 remains Draft / review required. PM-AUD-001/002/003/005/006/008/009/012 partially addressed; PM-AUD-007 documentary mapping addressed; PM-AUD-010 deferred; PM-AUD-011 Open. No Mermaid rendering, DDL, DB, query plans, concurrency/security/performance tests. No SQL/DDL/migrations created. ADR-009 and ADR-005 remain Open; LDM-OPEN-011 privacy/legal gate remains. Stage 3 In Progress.
+
+Next: lifecycle/provenance row reconciliation; target allowlist reconciliation against authoritative contracts; module-by-module event contract inventory; expand ER coverage or obtain owner decision on compact views; repeat audit. No physical model acceptance requested.
