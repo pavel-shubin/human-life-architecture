@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.0.6  
+**Версия:** 1.0.7  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -137,3 +137,8 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 ## 2026-12-17 — Третий цикл физической модели: enforcement и consistency
 
 Создан `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.0: K-04/K-08 authoritative slot XOR, deferred cross-table enforcement/concurrency lock, field-specific typed target allowlists/owner resolvers, producer-local outbox + consumer-local inbox atomicity (at-least-once). PHYSICAL_DATA_MODEL.md обновлён до 0.3.0; ops оставлен для migration/backup/health, доменные outbox/inbox — module-local conditional structures. PHYSICAL_INTEGRITY_MATRIX.md обновлён до 0.3.0: stale learning/AI names corrected, relation.relation_type_id added, current inventory aligned; static check found all 59 FK-marked columns represented (including composite self-FKs and nullable staging refs). Created PHYSICAL_ER_COVERAGE.md 0.1.0: 22/90 tables represented in three overview diagrams, 68 omitted; PM-AUD-012 remains partial. PHYSICAL_MODEL_AUDIT.md updated to 0.3.0; all findings still not Passed. Next: reconcile lifecycle/provenance row-by-row; finish final target-kind allowlists against contracts; enumerate event-producing/consuming modules from actual event contracts; expand ER views or obtain owner decision on compact views + authoritative machine-readable inventory; rerun audit. No SQL/DDL/migrations or runtime tests. Stage 3 In Progress.
+
+
+## 2026-12-17 — Повторный аудит физической модели: NOT PASSED
+
+Подготовлен `PHYSICAL_MODEL_REVIEW_REPORT.md` 0.1.0; `PHYSICAL_MODEL_AUDIT.md` обновлён до 0.4.0. Verdict NOT PASSED. PM-AUD-001/002/003/005 High остаются partially addressed; PM-AUD-009/012 требуют дальнейшего закрытия; PM-AUD-010 deferred; PM-AUD-011 Open. Owner acceptance package не выпускается и approval не запрашивается. Следующая работа: row-level lifecycle/provenance reconciliation, окончательные allowlists по контрактам, event-contract producer/consumer inventory, решение/доработка ER coverage и renderer check. Этап 3 In Progress. No DDL/SQL/migrations.
