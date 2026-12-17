@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.8  
+**Версия документа:** 1.0.9  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -198,7 +198,7 @@ PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PA
 |---|---:|---|
 | PHYSICAL_DATA_MODEL.md | 0.3.0 | Draft — PostgreSQL candidate, ADR-009 Open |
 | PHYSICAL_DATA_DICTIONARY.md | 0.1.0 | Draft — 101/101 catalog mappings |
-| PHYSICAL_INTEGRITY_MATRIX.md | 0.3.0 | Draft — static 59 FK-marked columns |
+| PHYSICAL_INTEGRITY_MATRIX.md | 0.4.0 | Draft — 7 duplicate rows removed; 69 unique relationship/reference rows; FK column count reconciliation open |
 | PHYSICAL_ENFORCEMENT_DESIGN.md | 0.1.0 | Draft |
 | PHYSICAL_TRACEABILITY.md | 0.1.0 | Draft — 25/25 FR, 20/20 NFR |
 | PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft — 3 overview diagrams |
@@ -206,7 +206,7 @@ PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PA
 | PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md | 0.1.0 | Draft — first pass across 12 modules; aggregate-level reconciliation incomplete |
 | PHYSICAL_TYPED_REFERENCE_REGISTRY.md | 0.1.0 | Draft — candidate allowlists; TR-OPEN-001..008 open |
 | PHYSICAL_EVENT_CONTRACTS.md | 0.1.0 | Draft — candidate producer/consumer inventory; EVT-OPEN-001..008 open |
-| PHYSICAL_MODEL_AUDIT.md | 0.5.0 | NOT PASSED; no owner acceptance requested |
+| PHYSICAL_MODEL_AUDIT.md | 0.6.0 | NOT PASSED; no owner acceptance requested |
 
 Fourth-cycle review:
 - LPR-001..008 track provenance, lifecycle, versioning, aliases and merge gaps.
@@ -218,3 +218,8 @@ Fourth-cycle review:
 - No Mermaid renderer, DB, DDL, migration, event bus, contract/runtime, concurrency, security or performance tests were run.
 
 Этап 3 remains In Progress. ADR-009 and ADR-005 remain Open. LDM-OPEN-011 privacy/legal gate remains deferred. SQL/DDL/migrations remain prohibited until the physical audit is Passed and the owner explicitly accepts the physical model.
+
+
+## 18. Проверка FK matrix — 2026-12-17
+
+PHYSICAL_INTEGRITY_MATRIX.md 0.4.0: удалены семь дублирующихся relationship rows. Текущая статическая выборка содержит 69 уникальных relationship/reference rows: 60 local-FK candidate rows и 9 typed/no-direct-FK rows. Ранее заявленные 59 FK-marked columns пока не reconciled с relationship rows и composite FK members. PM-AUD-006 остаётся Partially Addressed; exhaustive FK completeness не подтверждена. PHYSICAL_MODEL_AUDIT.md 0.6.0 — NOT PASSED. Этап 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred. SQL/DDL/migrations не создавались.
