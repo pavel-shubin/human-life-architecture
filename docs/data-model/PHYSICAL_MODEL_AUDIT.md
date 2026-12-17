@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — fourth-cycle static review; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.1.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
@@ -170,3 +170,12 @@ Updated review notes:
 - PM-AUD-012: existing evidence remains 22/90 table nodes in three overview diagrams; no complete machine-readable relationship inventory or renderer validation has yet been established.
 
 No changes to ADR-009, ADR-005 or LDM-OPEN-011. No SQL/DDL/migrations, database, Mermaid renderer, event transport, contract tests or runtime tests were run. Overall verdict remains **NOT PASSED**. No physical-model acceptance package is issued and no owner approval is requested.
+
+
+## 11. FK matrix duplicate cleanup — 2026-12-17
+
+PHYSICAL_INTEGRITY_MATRIX.md обновлён до 0.4.0. Повторная статическая проверка обнаружила и устранила семь повторных строк ссылок в addendum; после дедупликации осталось 69 уникальных relationship/reference rows: 60 local-FK candidate rows и 9 typed/no-direct-FK rows.
+
+Обнаружено расхождение с ранее заявленными 59 FK-marked columns в PHYSICAL_DATA_MODEL.md. Счётчики относятся к разным единицам (relationship rows, columns, composite FK members), но их точное соответствие ещё не доказано. PM-AUD-006 остаётся Partially Addressed; требуется column-level reconciliation между physical inventory, integrity matrix и composite FK definitions. Предыдущее утверждение о полном соответствии всех 59 колонок не считать окончательно подтверждённым до этой проверки.
+
+Никаких FK/DDL/database tests не выполнялось. ADR-009 Open. Overall audit remains **NOT PASSED**; owner acceptance не запрашивается.
