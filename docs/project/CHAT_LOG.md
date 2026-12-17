@@ -115,3 +115,9 @@
 ## 2026-12-17 — Проверка полноты каталога и владения сущностями
 
 Владелец указал следующий шаг: проверить каталог по всем 25 функциональным и 20 нефункциональным требованиям, сверить ownership с контрактами 12 модулей и после этого переходить к логической ER-модели. Выполнена документарная сверка актуальных документов GitLab. Результат сохранён в `docs/data-model/DATA_MODEL_AUDIT.md` (0.1.0 Draft): FR — 17 Covered / 8 Partial; NFR — 7 Covered / 6 Partial / 7 Cross-cutting. Зафиксированы DM-AUD-001..008. Логическая ER-модель отложена до исправления каталога и повторной проверки; не создавать SQL/миграции и не начинать production implementation.
+
+## 2026-12-17 — Устранение замечаний каталога и переход к логической модели
+
+По поручению владельца устранены DM-AUD-001..008. Каталог `ENTITY_CATALOG.md` зафиксирован как 1.0.0 Baseline после повторной сверки: 25/25 FR Covered, 20/20 NFR учтены, ownership 12/12 модулей Pass. Все 101 каталожная запись классифицированы K/D/V/R/P; duplicate IDs = 0; O-03 удалён. `MODULE_CONTRACTS.md` обновлён до 1.0.1 для синхронизации Source identity/profile, relation taxonomy и delegated governance.
+
+Создан `docs/data-model/LOGICAL_DATA_MODEL.md` 0.1.0 Draft с aggregate boundaries, cardinalities, three Mermaid ER diagrams, cross-module reference rules, identity/integrity, versioning, provenance/audit, visibility/ACL and transaction boundaries. Логическая модель пока не принята; следующие задачи — проверка против module contracts/FR/NFR, LDM-OPEN-001..013, logical model audit. Физическую модель/DDL/миграции не начинать до завершения логического аудита.
