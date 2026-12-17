@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.10  
+**Версия:** 1.0.11  
 **Дата:** 2026-12-17
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -107,3 +107,9 @@ PM-AUD-005 остаётся Partially Addressed: coverage gap закрыт до�
 ## Контрольная точка этапа 3 — корректирующее проектирование PM-AUD-005, 2026-12-17
 
 Подготовлен интегрированный Draft `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 для operation envelope, owner-local transition history, Knowledge Core merge, межмодульных ссылок, domain versioning и event contracts. Связанные physical artifacts и audit/review reports обновлены. Это design proposal, не owner-approved physical baseline. PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. Следующий gate — owner review CD-OPEN-001..010, затем материализация одобренных структур в inventory/dictionary и повторная registry reconciliation. Этап 3 In Progress; SQL/DDL/migrations запрещены до Passed audit и отдельной приёмки.
+
+## Контрольная точка этапа 3 — одобрение CD-OPEN и материализация корректирующей модели, 2026-12-17
+
+Владелец явно одобрил CD-OPEN-001..010. PHYSICAL_CORRECTIVE_DESIGN.md обновлён до 0.2.0. PHYSICAL_DATA_MODEL.md 0.7.0 содержит 12 owner-local state_transition ledgers и 2 Knowledge Core merge-support tables; PHYSICAL_DATA_DICTIONARY.md 0.3.0 описывает поля; PHYSICAL_ER_REGISTRY.md 0.3.0 и PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0 расширены на 14 структур (ожидаемый inventory 104); PHYSICAL_ER_COVERAGE.md 0.4.0 отражает 22/104 compact overview nodes. Typed-reference registry 0.3.0 и event contracts 0.3.0 учитывают одобренные принципы.
+
+PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. Следующий gate — точная 104-row/field-list/source-to-registry reconciliation, per-aggregate state machine/provenance completion, TR/EVT contract closure and repeat audit. Этап 3 In Progress. ADR-005/ADR-009/ADR-010 Open; LDM-OPEN-011 Deferred. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки.
