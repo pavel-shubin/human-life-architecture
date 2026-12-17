@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.0.0  
+**Версия:** 1.0.1  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -33,7 +33,11 @@
 
 ## Артефакты этапа 3
 
-- `docs/data-model/ENTITY_CATALOG.md` — каталог доменных сущностей, версия 1.0.0 Baseline; `DATA_MODEL_AUDIT.md` 0.2.0 Passed; `LOGICAL_DATA_MODEL.md` 0.1.0 Draft.
+- `docs/data-model/ENTITY_CATALOG.md` — 1.0.0 Baseline; `DATA_MODEL_AUDIT.md` 0.2.0 Passed.
+- `docs/data-model/LOGICAL_DATA_MODEL.md` — 0.2.0 Draft, corrective updates and corrected ER views.
+- `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.2.0 Conditional Pass; LDM-OPEN-001/003/013 await owner confirmation.
+- `docs/data-model/DATA_DICTIONARY.md` — 0.1.0 Draft.
+- `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.2.0 Conditional Pass / Pending owner decisions.
 
 ## Архитектурные документы
 
@@ -89,3 +93,9 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 Создан `docs/data-model/LOGICAL_DATA_MODEL.md` 0.1.0 Draft. Содержит aggregate boundaries 12 модулей, связи/cardinalities, cross-module references, identity/uniqueness/integrity, lifecycle/versioning, provenance/audit/retention, visibility vs IAM ACL, transaction/orchestration boundaries и 3 Mermaid ER diagrams.
 
 **Точка продолжения:** проверить LOGICAL_DATA_MODEL.md против 12 contracts, 25 FR/20 NFR; проверить ER-diagrams, cardinalities, optionality, identity/profile boundaries, transaction and lifecycle constraints. Разрешить или явно disposition LDM-OPEN-001..013. Подготовить `LOGICAL_MODEL_AUDIT.md`. Физическую модель-кандидат и миграции не начинать до логического аудита. SQL/DDL и production implementation не создавать.
+
+## 2026-12-17 — Logical model audit checkpoint
+
+Проверены LOGICAL_DATA_MODEL 0.1.0, ENTITY_CATALOG 1.0.0, DATA_MODEL_AUDIT 0.2.0, MODULE_CONTRACTS 1.0.1, REQUIREMENTS и TRACEABILITY. Выполнены corrective updates: LOGICAL_DATA_MODEL 0.2.0; LOGICAL_MODEL_AUDIT 0.2.0; DATA_DICTIONARY 0.1.0; LOGICAL_MODEL_ACCEPTANCE 0.2.0. Модель отражает 12 module ownership boundaries, 25 FR и 20 NFR; девять типов узлов и восемь групп отношений сохранены. Статус — Conditional Pass, не финальная приёмка.
+
+**Точка продолжения:** получить подтверждение владельца по трём рекомендациям LDM-OPEN-001 (Claim/Hypothesis profile XOR), LDM-OPEN-003 (Argument components и Evidence–Claim associations), LDM-OPEN-013 (atomic/composite Evidence). После ответа внести итоговые формулировки, повторить consistency/read-back, закрыть пакет логической модели на Ready for owner acceptance. Privacy/legal retention policy имеет отдельный gate; сроки не назначать. SQL/DDL/миграции и физическую модель не начинать до явной приёмки логической модели.
