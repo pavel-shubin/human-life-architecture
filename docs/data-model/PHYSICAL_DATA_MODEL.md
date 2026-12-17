@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -203,6 +203,7 @@ Polymorphic targets are typed references, not arbitrary unvalidated IDs. Each ta
 | import_preview | id, import_job_id FK, staging_fingerprint, preview_version, expires_at, state_code | UNIQUE(job,preview_version) |
 | import_approval | id, preview_id FK, approver_actor, approval_state, approved_at, approval_fingerprint | index(preview,state) |
 | reconciliation_result | id, import_job_id FK, record_ref, outcome_code, target_kind/ref, details_payload, recorded_at | index(job,outcome) |
+| import_report | id, import_job_id FK, report_version, summary_payload, metrics_payload, generated_at, storage_ref nullable | UNIQUE(import_job_id,report_version); immutable report snapshot; large export behind storage port |
 
 Quarantine bytes stay outside PostgreSQL behind storage port. Apply is idempotent by operation ID and exact preview fingerprint.
 
@@ -393,3 +394,14 @@ Retention, legal basis, user erasure, anonymization, legal hold, backup expiry a
 ## 15. Evidence limitations
 
 This is a proposed physical design, not a running database. No PostgreSQL instance, DDL, query plans, migration execution, concurrency test, security test or performance benchmark was run. Final table constraints must be verified with generated DDL and DB tests after physical model acceptance.
+
+
+## 16. Inventory reconciliation addendum — 2026-12-17
+
+The physical dictionary mapping identified M-10 (Import Report) as a catalog entry absent from the initial table inventory. Candidate table `ingest.import_report` is now included under Import & Data Quality. It is a versioned immutable report snapshot associated with one import job; detailed metric vocabulary and retention remain open. The report does not replace individual validation, issue or reconciliation records.
+
+The physical dictionary is `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` 0.1.0 Draft and maps 101/101 catalog entries. This mapping is a design artifact, not proof of implemented structures.
+
+Critical integrity clarifications are documented in the physical dictionary: K-04/K-08 subtype slot pattern, content element same-revision composite ownership, root/non-root sibling uniqueness alternatives, and Evidence component ownership. Exact database-specific enforcement remains subject to audit and later DDL tests.
+
+No SQL/DDL, migrations or runtime database tests have been created.
