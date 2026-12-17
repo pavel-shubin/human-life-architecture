@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -435,3 +435,12 @@ A strict comparison against PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 identified a nami
 The reconciled inventory has 60 distinct local-FK child columns. This includes the three PK/FK columns, two self-FK columns, and the conditional `science.evidence_assessment.component_id`. Composite FK members are counted as column memberships, not additional physical columns. See `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1 for the complete crosswalk.
 
 This is a candidate-model/documentation correction only. ADR-009 remains Open; no SQL/DDL/migrations or database execution.
+
+
+## 14. Corrective design — provenance, lifecycle, merge and versioning
+
+`PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 is the integrated design proposal for the common logical operation context, owner-local transition history, Knowledge Core merge protocol, typed-reference reconciliation, immutable version/snapshot contracts and event alignment. It is Draft pending owner review; it does not select the final DB engine or authorize DDL.
+
+The logical envelope is a value object/contract, not a global table. Transition history remains module-local and aggregate-owner controlled; Administration & Audit remains the canonical audit sink, not the owner of domain history. Knowledge Core merge is a durable, idempotent owner command with pinned source/target versions, explicit impact manifest and consumer reconciliation. Historical cross-module references and snapshots are never silently rewritten. Current mutable references may change only through their owning module command and a new version.
+
+The existing table inventory is not yet fully amended to materialize all accepted transition/provenance/merge structures. The corrective design therefore does not close PM-AUD-005. PostgreSQL remains a candidate (ADR-009 Open); ADR-005 and LDM-OPEN-011 remain Open/Deferred. No SQL/DDL/migrations are created.
