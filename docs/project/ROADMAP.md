@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.5  
+**Версия:** 1.0.6  
 **Дата:** 2026-12-17
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -82,3 +82,8 @@
 
 
 Дополнительная контрольная точка: повторная проверка integrity matrix обнаружила семь дублирующихся строк, которые удалены в версии 0.4.0. Остаётся расхождение между 60 local-FK candidate relationship rows и ранее заявленными 59 FK-marked columns; требуется строгая column-level сверка. PM-AUD-006 остаётся partially addressed, этап 3 In Progress, аудит NOT PASSED.
+
+
+## Контрольная точка этапа 3 — ER registry, 2026-12-17
+
+Владелец согласовал компактные тематические ER views + исчерпывающий реестр. Создан PHYSICAL_ER_REGISTRY.md 0.1.0: 90/90 candidate tables, 60 local-FK relationship rows, 40 field-specific typed-reference contracts, 9 typed/no-direct-FK crosswalk rows. 22/90 diagram nodes remain intentional overview coverage; full static table inventory is 90/90. Static uniqueness checks passed (90 table IDs, 60 FK row IDs, 40 typed-reference IDs). PHYSICAL_ER_COVERAGE.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.2.0; PHYSICAL_MODEL_AUDIT.md 0.7.0 — NOT PASSED. PM-AUD-012 Partially Addressed; Mermaid renderer validation pending. PM-AUD-006 Partially Addressed; 60 relationship rows vs historical 59 FK-marked columns need column/member reconciliation. Этап 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
