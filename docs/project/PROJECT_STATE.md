@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.9  
+**Версия документа:** 1.1.0  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.3.0 Draft (PostgreSQL candidate); physical audit 0.5.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.3.0 Draft (PostgreSQL candidate); physical audit 0.7.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -223,3 +223,31 @@ Fourth-cycle review:
 ## 18. Проверка FK matrix — 2026-12-17
 
 PHYSICAL_INTEGRITY_MATRIX.md 0.4.0: удалены семь дублирующихся relationship rows. Текущая статическая выборка содержит 69 уникальных relationship/reference rows: 60 local-FK candidate rows и 9 typed/no-direct-FK rows. Ранее заявленные 59 FK-marked columns пока не reconciled с relationship rows и composite FK members. PM-AUD-006 остаётся Partially Addressed; exhaustive FK completeness не подтверждена. PHYSICAL_MODEL_AUDIT.md 0.6.0 — NOT PASSED. Этап 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred. SQL/DDL/migrations не создавались.
+
+
+## 19. Пятый цикл физической модели — компактные ER views и реестр
+
+Решение владельца: сохранить три компактных тематических ER views и обеспечить полноту исчерпывающим статическим реестром.
+
+| Артефакт | Версия | Состояние |
+|---|---:|---|
+| PHYSICAL_ER_VIEWS.md | 0.2.0 | Draft — 3 compact overview diagrams |
+| PHYSICAL_ER_COVERAGE.md | 0.2.0 | Draft — 22/90 diagram nodes are intentional; full inventory crosswalk is 90/90 |
+| PHYSICAL_ER_REGISTRY.md | 0.1.0 | Draft — 90 tables, 60 local-FK relationship rows, 40 typed-reference contracts, 9 matrix crosswalk rows |
+| PHYSICAL_MODEL_AUDIT.md | 0.7.0 | NOT PASSED |
+| PHYSICAL_MODEL_REVIEW_REPORT.md | 0.2.0 | NOT PASSED |
+
+Статическая проверка реестра:
+- 90 unique schema.table IDs;
+- 60 unique local-FK relationship row IDs;
+- 40 unique field-specific typed-reference row IDs;
+- 9 typed/no-direct-FK integrity-matrix crosswalk rows;
+- no duplicate IDs;
+- table classification: 41 local-FK-bearing, 17 typed-ref-only, 9 both, 23 root/registry/projection/independent; sum 90.
+
+Ограничения:
+- 60 relationship rows не равны автоматически 60 FK columns; требуется раскрыть составные FK и сопоставить members с историческим числом 59 FK-marked columns.
+- Mermaid rendering не выполнен; DB/DDL/runtime validation не выполнены.
+- PM-AUD-012 Partially Addressed, not Passed; PM-AUD-006 Partially Addressed.
+- PM-AUD-002/005/009 and other prior open findings remain as previously documented.
+- Stage 3 In Progress. ADR-009/ADR-005 Open; LDM-OPEN-011 deferred. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
