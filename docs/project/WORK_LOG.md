@@ -177,3 +177,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - Создан `docs/data-model/DATA_MODEL_AUDIT.md` 0.1.0 Draft; read-back выполнен, размер 18,406 символов, контрольные маркеры FR/NFR и DM-AUD-001..008 подтверждены.
 - Findings: классификация K/D/V/R/P не назначена построчно; G-05 ownership расходится с module contract; P-08/O-03 дублируют audit event; Source identity K-07/S-06 неоднозначна; Claim/Argument/Evidence canonical identity и scientific profiles недостаточно связаны; provenance/lifecycle и справочники нуждаются в ownership boundary; visibility/routes/operational records требуют уточнения.
 - Базовая ER-модель пока не создаётся: сначала требуется исправить каталог и повторить аудит. SQL, migrations и production implementation не создавались.
+
+
+## 2026-12-17 — Каталог 1.0.0 и логическая модель 0.1.0
+
+- Устранены DM-AUD-001..008 в ENTITY_CATALOG; все 101 строки получили K/D/V/R/P class, O-03 удалён, ownership G-05/Source/provenance/reference data/visibility/operations приведён в соответствие с contracts.
+- MODULE_CONTRACTS обновлён и версионирован 1.0.1: Source identity K-07 остаётся в Knowledge Core; S-06 profile в Scientific Apparatus; relation registry/groups — Graph & Relations; Administration & Audit — delegated governance only.
+- Повторный аудит `DATA_MODEL_AUDIT.md` 0.2.0 Passed: 25/25 FR, 20/20 NFR, 12/12 module ownership.
+- Каталог ENTITY_CATALOG.md зафиксирован 1.0.0 Baseline.
+- Создан `LOGICAL_DATA_MODEL.md` 0.1.0 Draft, включая 3 ER diagrams, агрегаты/границы, cardinalities, identity/integrity, versioning, provenance/audit, visibility/ACL и transaction orchestration.
+- Логическая модель не принята; LDM-OPEN-001..013 и аудит остаются следующими задачами. SQL/DDL/migrations не создавались.
