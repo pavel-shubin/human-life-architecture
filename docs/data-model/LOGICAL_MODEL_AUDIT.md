@@ -73,7 +73,7 @@ Audit Event может быть инициирован пользователе�
 **Коррекция:** заменить её на Actor Reference с actor kind + stable actor ID; User Account — один из допустимых видов. Actor reference не создаёт межмодульного FK. Actor, action, target, timestamp, outcome, reason, correlation/operation ID обязательны согласно NFR-006/FR-018.
 
 ### LMA-007 — Grant/Role/Permission/Policy связи неполны
-**Severity:** High · **Status:** Corrective action required.
+**Severity:** High · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0.
 
 Grant выдаёт ровно одну роль ИЛИ одно permission, но диаграмма показывает только роль. Permission membership в Role отражено; исключена явная альтернативная связь Grant → Permission. Policy evaluation показан как обязательная прямая связь каждого Grant с Access Policy, что не является утверждённым правилом.
 
