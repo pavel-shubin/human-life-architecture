@@ -136,3 +136,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 Пользователь подтвердил все три решения: Claim XOR Hypothesis для K-04; ordered Argument Components с Premise/Conclusion и Evidence–Claim Association; одна Evidence Record как assessable unit с ordered components и явным assessment scope. Решения зафиксированы в GitLab.
 
 Обновлены LOGICAL_DATA_MODEL 0.3.0, DATA_DICTIONARY 0.2.0, LOGICAL_MODEL_AUDIT 0.3.0 и LOGICAL_MODEL_ACCEPTANCE 0.3.0. Повторный документарный аудит Passed: 12/12 module boundaries, 25/25 FR, 20/20 NFR; девять типов узлов и восемь групп отношений сохранены. LDM-OPEN-011 privacy/legal gate остаётся отложенным. Пакет готов к явной приёмке владельцем, но не принят; этап 3 остаётся In Progress. Физическая модель/SQL/DDL/миграции не создавались.
+
+
+## 2026-12-17 — Приёмка логической модели и начало физического моделирования
+
+Пользователь явно принял LOGICAL_DATA_MODEL 0.3.0 и разрешил создание физической модели. LOGICAL_MODEL_ACCEPTANCE 0.4.0 фиксирует Accepted. Созданы PHYSICAL_DATA_MODEL 0.1.0 и PHYSICAL_MODEL_AUDIT 0.1.0 Draft. PostgreSQL остаётся кандидатом (ADR-009 Open). Этап 3 продолжается; требуется разрешить PM-AUD-001..012, подготовить физический словарь и mapping 101 catalog entries. SQL/DDL/миграции не создавались.
