@@ -176,7 +176,7 @@
 
 - AZH-DM-021: In Progress — создан PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 с field-specific candidate allowlists; TR-OPEN-001..008 остаются открытыми, final approval отсутствует.
 - AZH-DM-022: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 содержит статическую сверку 59 FK-marked columns; machine-generated exhaustive verification и DB-specific enforcement остаются.
-- AZH-DM-023: In Progress — созданы PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.1.0 и PHYSICAL_EVENT_CONTRACTS.md 0.1.0; ER coverage remains 22/90, complete relationship registry and Mermaid renderer validation pending.
+- AZH-DM-023: In Progress — PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0 covers 90/90 ER registry rows; PHYSICAL_EVENT_CONTRACTS.md 0.1.0 remains candidate; ER overview remains 22/90 by owner-approved compact design, full registry coverage 90/90; Mermaid renderer validation pending.
 - AZH-DM-024: Blocked — PHYSICAL_MODEL_AUDIT.md 0.5.0 remains NOT PASSED; no acceptance package.
 - LPR-001..008, TR-OPEN-001..008 and EVT-OPEN-001..008 are tracked in the new review artifacts.
 - Stage 3 remains In Progress. ADR-009/ADR-005 remain Open; LDM-OPEN-011 remains deferred.
