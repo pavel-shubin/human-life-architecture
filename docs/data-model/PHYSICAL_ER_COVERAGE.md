@@ -1,13 +1,13 @@
 # AZH — сверка покрытия физических ER views
 
 **Документ:** AZH-PHYSICAL-ER-COVERAGE  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — compact-view decision accepted; exhaustive static registry assembled; Mermaid renderer not run
 
 ## 1. Результат сверки
 
-Сверка выполнена по 90 кандидатным таблицам в PHYSICAL_DATA_MODEL.md 0.4.0 и трём Mermaid ER views в PHYSICAL_ER_VIEWS.md 0.1.0.
+Сверка выполнена по 90 кандидатным таблицам в PHYSICAL_DATA_MODEL.md 0.5.0 и трём Mermaid ER views в PHYSICAL_ER_VIEWS.md 0.1.0.
 
 - Кандидатных таблиц: **90**.
 - Таблиц, явно представленных узлами ER views: **22**.
@@ -144,3 +144,10 @@
 4. DB catalog/DDL validation после ADR-009 и отдельного gate.
 
 PM-AUD-012 частично закрыт на уровне документарного inventory, но не Passed. PM-AUD-006 остаётся Partially Addressed. No SQL/DDL/migrations.
+
+
+## 7. FK column coverage checkpoint — 2026-12-17
+
+The ER registry is now accompanied by `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0. Static check confirms 60 local FK constraints (57 simple + 3 composite), 63 column memberships and 60 distinct child columns. Expanded matrix and physical inventory sets match exactly (0 missing, 0 extra). This resolves the previous 59-vs-60 counting ambiguity by making `science.evidence_assessment.component_id` explicit in the physical inventory.
+
+This is documentary/static evidence only. Mermaid rendering and database/DDL validation remain unrun. PM-AUD-012 remains Partially Addressed; PM-AUD-006 is addressed at static reconciliation level.
