@@ -199,7 +199,7 @@
 
 ## Шестой цикл физической модели — FK column reconciliation, 2026-12-17
 
-- AZH-DM-022: Static/documentary FK column reconciliation **Done**. PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0 proves exact set equality: 60 distinct inventory child columns = 60 expanded matrix columns; 0 missing/extra/duplicate. 60 constraints (57 simple + 3 composite), 63 memberships.
+- AZH-DM-022: Static/documentary FK column reconciliation **Done**. PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact set equality: 60 distinct inventory child columns = 60 expanded matrix columns; 0 missing/extra/duplicate. 60 constraints (57 simple + 3 composite), 63 memberships.
 - Physical inventory correction: `science.evidence_assessment.component_id` explicitly marked nullable composite FK; previous `component_ref` naming was inconsistent with dictionary/matrix.
 - PM-AUD-006 addressed at static/documentary level. DB-engine syntax, FK action/deferrability execution, DDL compile and runtime tests remain deferred until ADR-009 and implementation.
 - PM-AUD-006 does not make overall audit Passed. Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
