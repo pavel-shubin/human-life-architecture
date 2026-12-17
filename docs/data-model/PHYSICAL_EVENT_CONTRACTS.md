@@ -1,0 +1,123 @@
+# AZH — каталог доменных событий и Outbox/Inbox contracts
+
+**Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
+**Версия:** 0.1.0  
+**Дата:** 2026-12-17  
+**Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
+**Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0.
+
+## 1. Границы и гарантии
+
+- Domain event is emitted by the owning module only after its local aggregate command succeeds.
+- Aggregate mutation, immutable version/history append and producer-local outbox insert commit in one local transaction. Outbox failure rolls back that aggregate command.
+- Consumer-local inbox dedup marker and consumer-local effect commit atomically.
+- Delivery is at-least-once. No exactly-once or distributed transaction claim.
+- Event ID is stable and unique; consumers deduplicate by producer + event_id. Aggregate version is monotonic within aggregate. operation_id and correlation_id link orchestrations.
+- Event payload contains stable references and version/snapshot tokens, not duplicated canonical domain bodies. Consumer resolves through owner contracts where needed.
+- Retry, backoff, poison-message quarantine and retention values remain Open until operational baseline and ADR decisions. No numeric values are invented.
+- ops is not a domain event owner and does not own a centralized outbox/inbox. Outbox tables belong only to producer modules that emit events; inbox tables belong only to actual consumers.
+- Administration & Audit owns canonical audit_event records. Owner modules preserve domain provenance/lifecycle. Audit delivery failure must not silently erase a committed privileged operation; exact durable integration pattern remains to be specified per module.
+
+## 2. Candidate event envelope
+
+| Field | Meaning | Required |
+|---|---|---|
+| event_id | Stable unique event identity | Yes |
+| event_type | Registered versioned event code | Yes |
+| schema_version | Payload schema version | Yes |
+| producer_module | Owning module code | Yes |
+| aggregate_kind / aggregate_ref | Stable aggregate identity | Yes |
+| aggregate_version | Monotonic aggregate version at event commit | Yes |
+| operation_id | Idempotent command/orchestration identity | Yes for command-derived events |
+| correlation_id / causation_id | Workflow correlation and triggering event/command | Yes where applicable |
+| occurred_at / recorded_at | Domain occurrence and durable record time | Yes |
+| actor_kind / actor_ref | User/service/system actor | Required for actor-attributable actions; system actor otherwise |
+| payload | Minimal event-specific immutable data and typed refs | Yes, schema-validated |
+| snapshot_ref / checksum | Exact snapshot when event semantics depend on mutable source | Conditional |
+
+Event payloads must not carry secrets, credentials, unrestricted personal data or canonical content bodies unless a separately approved data contract requires it. Consumer authorization and visibility checks remain mandatory.
+
+## 3. Candidate producer/consumer inventory
+
+| Producer module | Candidate event contract | Aggregate / atomic write | Candidate consumers | Purpose / notes |
+|---|---|---|---|---|
+| Identity & Access | iam.account.status_changed | user_account + state history + outbox | Editorial, Search, Public, Learning, AI, Import | Re-evaluate access; deindex/restrict where required. Exact privacy-safe payload. |
+| Identity & Access | iam.permission.grant_changed | access_grant / policy_assignment + outbox | Editorial, Search, Public, Learning, AI, Import, Administration & Audit | Permission revocation/grant invalidation; consumers must fail closed. |
+| Identity & Access | iam.session.revoked | user_session + outbox | Application/session gateway, Administration & Audit | Immediate subsequent request denial; may be handled synchronously rather than broad domain fan-out. |
+| Knowledge Core | knowledge.entity.registered | knowledge_entity + initial entity_version + outbox | Content, Science, Graph, Editorial, Import, Search, Learning, AI, Public | Canonical identity available. |
+| Knowledge Core | knowledge.entity.versioned | entity_version + entity lifecycle metadata + outbox | Content, Science, Graph, Editorial, Search, Learning, AI, Public | Stable ID with new canonical version; exact consumers depend on changed fields. |
+| Knowledge Core | knowledge.entity.alias_changed | entity_alias + outbox | Search, Public, Content, Graph, Learning | Route/term resolution refresh; distinguish canonical alias from public route alias. |
+| Knowledge Core | knowledge.entity.merge_committed | merge_operation + source/target entity versions + outbox | Content, Science, Graph, Editorial, Import, Search, Learning, AI, Public, Administration & Audit | Trigger owner-specific reference reconciliation; never silently rewrite historical refs. |
+| Knowledge Core | knowledge.entity.retired | retire_operation + lifecycle transition + outbox | Content, Science, Graph, Editorial, Search, Learning, AI, Public | Eligibility/visibility re-evaluation; history remains resolvable. |
+| Content Management | content.revision.created | content_item/content_revision + outbox | Editorial, Science, Import, Search, AI | New immutable revision identity; no public exposure by event alone. |
+| Content Management | content.revision.frozen | content_revision freeze/checksum + outbox | Editorial, Import, Search, Public, AI | Freeze snapshot and checksum; publication still requires Editorial command. |
+| Content Management | content.item.lifecycle_changed | content_item lifecycle history + outbox | Editorial, Search, Public, Learning, AI | Availability/visibility changes; policy-aware consumers. |
+| Scientific Apparatus | science.profile.changed | profile/record version + provenance + outbox | Knowledge Core (resolver coordination only), Graph, Editorial, Search, AI, Public | K-04/K-08 slot changes remain owner-enforced; event does not mutate canonical identity. |
+| Scientific Apparatus | science.assessment.recorded | assessment snapshot + outbox | Graph, Editorial, Search, AI, Public | Exact method/version/scope and provenance refs required. |
+| Scientific Apparatus | science.citation.changed | citation/locator version + outbox | Search, Content, AI, Public | Citation graph/search projections; owner-local records remain canonical. |
+| Graph & Relations | graph.relation.created | relation + relation_version + outbox | Search, Public, AI, Editorial | Relation projection and review workflows. |
+| Graph & Relations | graph.relation.versioned | relation_version + rationale/provenance + outbox | Search, Public, AI, Editorial | Monotonic relation version; type and endpoints snapshot-bound. |
+| Graph & Relations | graph.relation.retired | relation lifecycle transition + outbox | Search, Public, AI, Editorial | Invalidate projections; retain historical versions. |
+| Editorial Workflow | editorial.submission.state_changed | submission + transition history + outbox | Content, Administration & Audit, authorized workflow participants | Workflow notification and durable orchestration. |
+| Editorial Workflow | editorial.decision.recorded | editorial_decision + exact snapshot + outbox | Content, Administration & Audit, Search, Public | Decision is not itself public publication unless decision code and command authorize publish. |
+| Editorial Workflow | editorial.publication.published | publication_event + exact target revision/snapshot + outbox | Content, Search, Public, Graph, Learning, Administration & Audit | Public projection only after committed publication event. |
+| Editorial Workflow | editorial.publication.visibility_changed | publication_event + visibility transition + outbox | Search, Public, Graph, Learning, Administration & Audit | Unpublish/emergency unpublish; fail-closed invalidation. |
+| Editorial Workflow | editorial.publication.corrected_or_retracted | publication_event + notice + target snapshot + outbox | Content, Search, Public, Graph, Learning, Administration & Audit | Preserve prior publication history and public notice. |
+| Import & Data Quality | ingest.job.state_changed | import_job + transition history + outbox | Administration & Audit, operator notification/orchestrator | Operational import workflow; canonical entity changes are emitted by owning modules, not importer. |
+| Import & Data Quality | ingest.reconciliation.required | reconciliation_result / operation state + outbox | Import orchestrator, Administration & Audit | Partial apply requires explicit recovery; does not claim domain mutation. |
+| Search & Discovery | search.indexing.completed_or_failed | indexing_job + attempt state + outbox if downstream consumer exists | Administration & Audit, Infrastructure & Operations | Emit only if a real consumer needs it; avoid pointless event chain. |
+| Learning | learning.path.versioned_or_published | learning_path version/state + outbox | Public, Search, AI, Editorial | Public/search exposure requires publication eligibility. |
+| Learning | learning.progress.recorded | progress event + current progress update + outbox only if consumer exists | Learning analytics/authorized user views, Administration & Audit where privileged | User-scoped/private by default; minimize event payload and fan-out. |
+| AI Assistance | ai.suggestion.created | suggestion + provenance + outbox only if consumer exists | AI review workflow, Administration & Audit | Suggestion is noncanonical and cannot mutate target. |
+| AI Assistance | ai.suggestion.decided | human decision + outbox | AI Assistance, target owner command orchestrator, Administration & Audit | Acceptance triggers separately authorized owner command; rejection does not write target. |
+| Public Experience | public.projection.updated_or_invalidated | projection build/version state + outbox only if consumer exists | Sitemap/cache adapters, Infrastructure & Operations | Derived projection event; never a canonical domain event. |
+| Administration & Audit | admin.audit_event.appended | audit_event append + outbox only if a registered consumer exists | Security/operations monitoring | Avoid recursive audit-of-audit loops; audit persistence remains authoritative. |
+
+## 4. Candidate module-local outbox/inbox placement
+
+| Module | Producer outbox candidate | Consumer inbox candidate | Current justification |
+|---|---|---|---|
+| Identity & Access | Yes — account/grant/session events | Yes — permission-sensitive consumers if async delivery selected | IAM changes can invalidate multiple module decisions. |
+| Knowledge Core | Yes — entity/alias/merge/retire events | Yes — consumes owner commands/resolution results only if asynchronous coordination is required | Canonical identity and merge fan-out. |
+| Content Management | Yes — revision/freeze/lifecycle events | Yes — Editorial, Search, Public, AI if they consume asynchronously | Revision/projection/publication coordination. |
+| Scientific Apparatus | Yes — profile/assessment/citation events | Conditional — only for explicit incoming workflow events | Scientific provenance and search/graph consumers. |
+| Graph & Relations | Yes — relation lifecycle/version events | Conditional — explicit Knowledge Core/IAM invalidation consumers only | Relation projections and endpoint eligibility. |
+| Editorial Workflow | Yes — submission/decision/publication events | Yes — Content, Search, Public and audit integration | Publication is a privileged cross-module workflow. |
+| Import & Data Quality | Yes — import state/reconciliation events | Yes — receives owner-module apply acknowledgements if async orchestration used | Import apply is multi-owner and resumable. |
+| Search & Discovery | Conditional — job outcome events only when consumed | Yes — receives source change/invalidation events | Search is a projection consumer; avoid unnecessary outbox. |
+| Learning | Conditional — path/progress events only when consumed | Yes — receives content/entity publication or invalidation events | Public learning routes and progress eligibility. |
+| AI Assistance | Conditional — suggestion/job events only when consumed | Yes — receives approved context-change/invalidation events if needed | AI is noncanonical; minimize event surface and sensitive payload. |
+| Public Experience | Conditional — projection state events only when consumed | Yes — receives publication/source invalidation events | Public read models must fail closed on visibility changes. |
+| Administration & Audit | Yes — only if a separate audit-event consumer is registered | Yes — receives privileged owner audit facts/events | Audit is a canonical sink; avoid event recursion. |
+
+Outbox/inbox tables are not to be added mechanically to all modules. Final placement is derived from approved event edges and implementation transport. ops remains limited to migration history, backup catalog and health snapshots.
+
+## 5. Mandatory delivery and recovery semantics
+
+1. Producer transaction: authorize → validate → mutate aggregate → append version/lifecycle/provenance → insert outbox event → commit.
+2. Publisher: claim committed outbox rows; deliver at least once; record delivery attempt without changing canonical event payload.
+3. Consumer transaction: insert unique inbox dedup key → validate event schema/producer/aggregate version → apply local idempotent effect → commit inbox marker and effect together.
+4. Duplicate event: acknowledge without repeating effect.
+5. Stale aggregate version: ignore or reconcile according to consumer contract; never overwrite a newer projection.
+6. Version gap: request replay or rebuild from canonical owner query; do not fabricate missing state.
+7. Poison/invalid event: quarantine and audit; no infinite retry loop.
+8. Consumer failure: retry with bounded operational policy; numeric limits remain Open pending baseline.
+9. External side effect: use a separate idempotency key and reconciliation; no atomicity claim across external systems.
+10. Merge/retire/unpublish/permission revocation: consumers must preserve historical refs and apply fail-closed visibility/eligibility behavior.
+
+## 6. Required unresolved items
+
+| ID | Open item | Why it blocks final event contracts |
+|---|---|---|
+| EVT-OPEN-001 | Exact domain commands and transition names for each event | Candidate event names must match owner contracts and lifecycle matrix. |
+| EVT-OPEN-002 | Exact event payload schema and schema evolution compatibility | Prevents ambiguous or over-broad payloads. |
+| EVT-OPEN-003 | Final producer/consumer edges and whether each edge is async | Avoids boilerplate outbox/inbox tables and unnecessary fan-out. |
+| EVT-OPEN-004 | Durable audit integration and failure semantics | Ensure privileged operation and audit cannot silently diverge. |
+| EVT-OPEN-005 | Merge impact/reconciliation commands for each consuming module | Merge cannot be treated as a generic redirect event. |
+| EVT-OPEN-006 | IAM revocation propagation and synchronous enforcement boundary | Async propagation alone may leave stale authorization. |
+| EVT-OPEN-007 | Retry/backoff/poison queue/retention/partitioning values | Require operations baseline and privacy/legal review. |
+| EVT-OPEN-008 | Transport ordering guarantees and replay mechanism | Must be selected after ADR-009 and infrastructure design. |
+
+## 7. Audit disposition
+
+PM-AUD-009 remains Partially Addressed, not closed. This inventory identifies candidate producers, consumers and local transaction boundaries, but the event names, schemas, producer/consumer edges and delivery policy require contract reconciliation and owner review. No runtime event bus, outbox/inbox tables, DDL or migrations exist. ADR-009 remains Open; no transport or database implementation is selected.
