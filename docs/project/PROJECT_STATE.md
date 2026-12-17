@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.4  
+**Версия документа:** 1.0.5  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -154,3 +154,17 @@ Mapping 101/101 выполнен. I-06 Membership явно Deferred до под�
 Backlog: AZH-DM-019 In Progress; AZH-DM-020 Done at mapping level; AZH-DM-021/022 In Progress; AZH-DM-023 Open; AZH-DM-024 Blocked. Этап 3 остаётся In Progress. SQL/DDL/миграции не создавались. PostgreSQL ADR-009 и content format ADR-005 остаются Open; LDM-OPEN-011 privacy/legal gate не снят.
 
 **Следующие работы:** завершить per-FK ON DELETE/UPDATE/deferrability matrix; row-level physical FR/NFR traceability; ER views/relationship validation; index-to-query mapping; exact subtype/typed-reference enforcement; повторный аудит. Не переходить к DDL до Passed audit и явной приёмки владельца.
+
+
+## 14. Этап 3 — физическая целостность, трассировка и ER views (2026-12-17)
+
+| Артефакт | Версия | Статус |
+|---|---:|---|
+| PHYSICAL_DATA_MODEL.md | 0.2.0 | Draft |
+| PHYSICAL_DATA_DICTIONARY.md | 0.1.0 | Draft; 101/101 catalog IDs mapped |
+| PHYSICAL_MODEL_AUDIT.md | 0.2.0 | Draft / review required |
+| PHYSICAL_TRACEABILITY.md | 0.1.0 | Draft; 25/25 FR and 20/20 NFR mapped |
+| PHYSICAL_INTEGRITY_MATRIX.md | 0.1.0 | Draft; candidate FK/delete/update/deferrability policy |
+| PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft; Mermaid source + index-to-query map |
+
+PM-AUD-007 addressed at documentary mapping level. PM-AUD-006/008/012 partially addressed. PM-AUD-001/002/003/005 remain partially addressed; PM-AUD-009 open; PM-AUD-010 deferred; PM-AUD-011 open under ADR-005. Renderer, DB/DDL, query plans, concurrency/security/performance tests not run. Этап 3 In Progress. SQL/DDL/миграции не создавались.
