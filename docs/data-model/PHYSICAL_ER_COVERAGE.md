@@ -1,9 +1,9 @@
 # AZH — сверка покрытия физических ER views
 
 **Документ:** AZH-PHYSICAL-ER-COVERAGE  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — static inventory reconciliation; Mermaid renderer not run
+**Статус:** Draft — compact-view decision accepted; exhaustive static registry assembled; Mermaid renderer not run
 
 ## 1. Результат сверки
 
@@ -122,3 +122,25 @@
 ## 5. Change log
 
 - 0.1.0 — initial static inventory-to-diagram node coverage check.
+
+
+## 6. Решение владельца и исчерпывающий реестр — 2026-12-17
+
+Владелец согласовал подход: три компактных тематических ER views сохраняются как обзорные представления, а полнота обеспечивается отдельным исчерпывающим реестром таблиц и связей.
+
+Создан `PHYSICAL_ER_REGISTRY.md` 0.1.0:
+- 90/90 candidate tables перечислены с owning module и классом ссылок;
+- 60 уникальных local-FK candidate relationship rows перенесены из integrity matrix;
+- 40 field-specific typed-reference contracts включены из typed-reference registry;
+- 9 typed/no-direct-FK rows из integrity matrix сохранены отдельным crosswalk;
+- классификация таблиц: 41 local-FK-bearing, 17 typed-ref-only, 9 with both local FK and typed refs, 23 root/registry/projection/independent.
+
+Таким образом, 22/90 — это намеренное покрытие узлами трёх обзорных диаграмм, а не покрытие реестра. Реестр покрывает все 90 таблиц на уровне schema.table и все отношения, перечисленные в двух исходных матрицах. Он остаётся статическим candidate inventory, не доказательством полноты физических колонок или DB constraints.
+
+Остаются:
+1. column-level expansion of composite FK members и reconciliation 60 relationship rows с историческим счётчиком 59 FK-marked columns;
+2. Mermaid renderer/syntax validation;
+3. сверка всех typed refs с финальными owner contracts и разрешение TR-OPEN-001..008;
+4. DB catalog/DDL validation после ADR-009 и отдельного gate.
+
+PM-AUD-012 частично закрыт на уровне документарного inventory, но не Passed. PM-AUD-006 остаётся Partially Addressed. No SQL/DDL/migrations.
