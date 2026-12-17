@@ -156,4 +156,4 @@ Do not interpret the 22/90 diagram-node count as missing model coverage. Do not 
 
 ## 9. FK column reconciliation reference
 
-The static FK column crosswalk is maintained in `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0. It reconciles 60 local FK constraints, 63 column memberships and 60 distinct child columns across the physical inventory and integrity matrix with no missing or extra columns. PM-AUD-006 is addressed at documentary/static level. This does not constitute Mermaid rendering or DB/DDL validation.
+The static FK column crosswalk is maintained in `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1. It reconciles 60 local FK constraints, 63 column memberships and 60 distinct child columns across the physical inventory and integrity matrix with no missing or extra columns. PM-AUD-006 is addressed at documentary/static level. This does not constitute Mermaid rendering or DB/DDL validation.
