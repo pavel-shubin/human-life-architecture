@@ -170,3 +170,14 @@
 - Blocking high findings PM-AUD-001/002/003/005 remain partially addressed.
 - PM-AUD-009 and PM-AUD-012 require further closure; PM-AUD-010 deferred; PM-AUD-011 open.
 - No SQL/DDL/migrations until Passed audit + explicit owner acceptance.
+
+
+## Четвёртый цикл физической модели — 2026-12-17
+
+- AZH-DM-021: In Progress — создан PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 с field-specific candidate allowlists; TR-OPEN-001..008 остаются открытыми, final approval отсутствует.
+- AZH-DM-022: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 содержит статическую сверку 59 FK-marked columns; machine-generated exhaustive verification и DB-specific enforcement остаются.
+- AZH-DM-023: In Progress — созданы PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.1.0 и PHYSICAL_EVENT_CONTRACTS.md 0.1.0; ER coverage remains 22/90, complete relationship registry and Mermaid renderer validation pending.
+- AZH-DM-024: Blocked — PHYSICAL_MODEL_AUDIT.md 0.5.0 remains NOT PASSED; no acceptance package.
+- LPR-001..008, TR-OPEN-001..008 and EVT-OPEN-001..008 are tracked in the new review artifacts.
+- Stage 3 remains In Progress. ADR-009/ADR-005 remain Open; LDM-OPEN-011 remains deferred.
+- No SQL/DDL/migrations or runtime infrastructure were created.
