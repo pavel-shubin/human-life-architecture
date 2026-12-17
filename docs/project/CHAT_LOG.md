@@ -193,3 +193,10 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 
 
 Дополнительная статическая проверка подтвердила 87/87 точных совпадений domain table IDs и field-list text между physical inventory и ER registry, плюс 3 ops-owned tables. Lifecycle reconciliation 0.2.1 покрывает 90/90 уникальных registry IDs без missing/extra/duplicates. PM-AUD-005 остаётся частично адресованным; общая физическая модель NOT PASSED.
+
+
+## 2026-12-17 — Переход от диагностики к корректирующему проектированию
+
+Пользователь предложил следующий рабочий шаг для PM-AUD-005: (1) общая envelope operation/actor/provenance/correlation; (2) owner-local история переходов; (3) lifecycle и merge Knowledge Core; (4) последствия merge для межмодульных ссылок; (5) версионирование научных записей, контента, редакционных снимков и AI-контекста; (6) сверка с event contracts и повторная проверка PM-AUD-005.
+
+Выполнен первый интегрированный design cycle. Создан `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 Draft и обновлены связанные физические спецификации и audit reports. Предложение не считается owner-approved; CD-OPEN-001..010 вынесены на рассмотрение. PM-AUD-005 остаётся Partially Addressed; physical audit NOT PASSED; SQL/DDL/migrations не создавались.
