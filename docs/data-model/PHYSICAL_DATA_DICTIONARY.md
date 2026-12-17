@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.1.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
@@ -260,3 +260,92 @@ Static reconciliation only. No DB engine, DDL, migrations, query plans, concurre
 `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 defines the proposed logical operation context and owner-local provenance/transition patterns. The common envelope is not a catalog entity or shared table. Owner-local immutable history may be represented by constrained module-owned transition records or immutable aggregate snapshots; exact table/field mapping awaits owner review and reconciliation with the 101-entry catalog and 90-table ER registry.
 
 Version axes remain distinct: aggregate version, domain revision/profile/relation version, snapshot token/checksum, event schema version, content format/schema version, AI execution/context versions and deployment schema version. This section is a design pointer, not a claim that all physical fields are already present.
+
+## 12. Owner-approved corrective structures and field dictionary
+
+Owner approval: CD-OPEN-001..010 Accepted 2026-12-17. This section maps the approved principles into 14 candidate physical structures added by PHYSICAL_DATA_MODEL.md 0.7.0. These are cross-cutting implementation structures and do not add catalog entity IDs; the 101/101 domain catalog mapping remains unchanged. No DDL is authorized.
+
+### 12.1 Common owner-local transition ledger field contract
+
+Each of the twelve module-owned `<schema>.state_transition` tables has the following candidate field dictionary. The aggregate_kind allowlist is finite and module-specific as recorded in PDM §21.1; no cross-schema/global ledger exists.
+
+| Field | Type candidate | Null | Meaning / constraint |
+|---|---|---:|---|
+| transition_id | UUID | NO | PK; immutable transition identity |
+| aggregate_kind | varchar(64) | NO | Finite owner-module allowlist; no arbitrary table names |
+| aggregate_ref | stable ID / UUID candidate | NO | Opaque ID resolved only by owning module command |
+| from_state | varchar(64) | YES | NULL only for initial creation; aggregate-specific state vocabulary |
+| to_state | varchar(64) | NO | State after transition |
+| transition_code | varchar(96) | NO | Registered owner-module transition command code |
+| operation_id | UUID / stable opaque ID | NO | Idempotency identity of the command |
+| correlation_id | UUID / stable opaque ID | conditional | Required for multi-step workflow; may equal operation_id for single operation |
+| causation_id | UUID / stable opaque ID | conditional | Direct command/event cause when causally derived |
+| actor_kind | varchar(32) | NO | Registered user/service/system actor kind |
+| actor_ref | stable opaque ID | NO | Stable actor identity; system process must use registered system actor |
+| occurred_at | timestamptz candidate | NO | Domain occurrence time, UTC |
+| recorded_at | timestamptz candidate | NO | Owner persistence time, UTC; immutable |
+| reason_code | varchar(96) | conditional | Required for privileged/terminal/merge/retire/revoke/retract/exception transitions |
+| reason_text | text | conditional | Explanation where policy requires; minimize sensitive data |
+| decision_ref | typed stable ref | conditional | Formal decision/approval reference |
+| aggregate_version_after | bigint candidate | NO | Monotonic aggregate version after commit |
+| context_schema_version | integer | conditional | Schema version for optional immutable context payload |
+| context_snapshot_ref | typed stable ref | conditional | Exact snapshot when reproducibility requires it |
+| context_checksum | varchar(128) | conditional | Integrity checksum for referenced snapshot |
+
+Candidate keys: PK(transition_id); UNIQUE(aggregate_kind,aggregate_ref,aggregate_version_after). Append-only; no updated_at. A module-local resolver validates aggregate_ref against the finite aggregate_kind and the owning module. No cross-module FK. Current state, transition, aggregate version and producer-local outbox event commit atomically. Event schema_version is not aggregate_version.
+
+### 12.2 Knowledge Core merge support structures
+
+**knowledge.entity_resolution**
+
+| Field | Type candidate | Null | Meaning / constraint |
+|---|---|---:|---|
+| resolution_id | UUID | NO | PK |
+| source_entity_id | UUID | NO | Local FK to knowledge_entity; source != target |
+| target_entity_id | UUID | NO | Local FK to knowledge_entity; same node type by default |
+| merge_operation_id | UUID | NO | Local FK to merge_operation |
+| resolution_version | bigint | NO | Monotonic per source entity |
+| resolution_state | varchar(24) | NO | Candidate values Active/Superseded; no generic alias state |
+| activated_at | timestamptz | NO | Domain activation time |
+| recorded_at | timestamptz | NO | Immutable persistence time |
+| actor_kind / actor_ref | typed actor | NO | Initiating actor or registered system actor |
+
+Constraints: UNIQUE(source_entity_id,resolution_version); at most one active resolution per source; append-only history. Resolver enforces no cycles and returns requested ID, resolved canonical ID, resolution status and version. This table is distinct from entity_alias, external_identifier and public_route_alias.
+
+**knowledge.merge_consumer_status**
+
+| Field | Type candidate | Null | Meaning / constraint |
+|---|---|---:|---|
+| merge_operation_id | UUID | NO | Local FK to merge_operation |
+| consumer_module | varchar(48) | NO | Registered module code |
+| reference_family | varchar(96) | NO | Registered typed-reference family/contract key |
+| registry_version | integer | NO | Immutable version of impact/typed-reference registry used |
+| status | varchar(32) | NO | Pending/Processing/Terminal/Blocked/Failed candidate orchestration status |
+| disposition | varchar(32) | conditional | Preserved/RetargetedInNewVersion/ReviewRequired/Invalidated/NotApplicableApproved |
+| acknowledgement_operation_id | stable ID | conditional | Consumer acknowledgement operation; idempotent |
+| resulting_aggregate_ref | stable ID | conditional | Consumer-owned aggregate identity, stored as opaque receipt only |
+| resulting_aggregate_version | bigint | conditional | Consumer-reported version after reconciliation |
+| last_error_code | varchar(96) | conditional | Sanitized error code, no unrestricted payload |
+| updated_at | timestamptz | NO | Current orchestration status update time |
+
+Unique key: (merge_operation_id, consumer_module, reference_family). This is Knowledge Core orchestration metadata only; it is not a consumer-domain write. Every status transition is recorded in knowledge.state_transition. Merge Completed requires terminal dispositions for all mandatory families or explicit owner-approved exception.
+
+### 12.3 Extended Knowledge Core merge_operation contract
+
+Existing `knowledge.merge_operation` is retained and extended; it is not a second table. Required candidate fields: operation_id (unique idempotency key), correlation_id, causation_id, source_entity_id/target_entity_id, source_version_before/after, target_version_before/after, source_node_type/target_node_type, decision_ref, decision_snapshot_ref/checksum, reason_code, actor_kind/ref, state_code, impact_manifest_ref/checksum, registry_version, canonical_resolution_version, created_at, committed_at, completed_at. Source and target types must match unless a separately approved compatibility rule exists. Direct unmerge is prohibited; repair is a new compensating operation.
+
+### 12.4 Owner operation/provenance/version field overlays
+
+| Owner records | Required/common fields | Conditional provenance/snapshot fields | Version rule |
+|---|---|---|---|
+| knowledge.entity_version | operation_id, actor_kind/ref, occurred_at, recorded_at, aggregate_version | correlation_id, causation_id, reason/decision, checksum | Immutable entity version; merge pins before/after source and target versions |
+| content.content_revision | operation_id, author_actor, recorded_at, revision_no, freeze_state, checksum | correlation_id, causation_id, format_code/version, asset and binding version tokens | Immutable per content+locale revision once frozen; ADR-005 format remains Open |
+| science claim/hypothesis/argument/evidence/profile/association | operation_id, actor, recorded_at, aggregate version | source/method refs+versions, rationale, provenance checksum | Monotonic owner versions; assessments/citations pin exact method/source/target snapshots |
+| editorial submission_target_snapshot/review/decision/publication | operation_id, actor, captured/recorded time, immutable snapshot token/checksum | all semantically relevant source aggregate versions and policy version | Review/decision/publication pinned to exact snapshot; corrections create new event/snapshot |
+| ai.ai_job/ai_suggestion/ai_provenance | operation_id, requester/actor, scenario/policy version, model/provider version | prompt/template/tool versions, retrieval manifest, source versions/checksums, ACL watermark, locale/parameters | Immutable minimized context manifest; stale context/permission/resolution requires revalidation |
+
+The operation envelope is a logical contract and is not materialized as a global table. Fields are stored only where their semantics apply. Domain history remains owner-local; admin.audit_event remains central append-only audit. No universal provenance table, global state history, universal bitemporal model or retention policy is introduced.
+
+### 12.5 Coverage and limitations
+
+The 14 structures are additional cross-cutting physical structures beyond the 101 catalog mappings. PDM 0.7.0 adds them to the candidate inventory. ER registry and lifecycle/provenance matrix must be reconciled to 104 candidate tables. This is documentary design only: no DB catalog, DDL, migration, concurrency, permission, renderer or runtime validation has been performed.
