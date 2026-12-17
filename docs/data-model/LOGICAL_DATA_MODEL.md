@@ -211,7 +211,101 @@ Public Experience owns projections, not authoritative domain records.
 - Domain reference data remain owned by their domain modules. Administration & Audit provides governance workflow/approval ports only.
 - Operational health, metrics, structured logs, projection lag, backup/restore records (O-05) belong to Infrastructure & Operations as a cross-cutting technical responsibility, not a 13th domain module.
 
-## 4. Cross-module reference map
+## 4. Сводные логические ER-диаграммы
+
+Диаграммы показывают ключевые связи и не являются физической схемой. Связи через границы модулей — логические references по stable IDs и contracts; они не подразумевают межмодульные foreign keys.
+
+### 4.1 Knowledge, relations, content and scientific apparatus
+
+~~~mermaid
+erDiagram
+  KNOWLEDGE_ENTITY ||--|{ ENTITY_VERSION : versions
+  KNOWLEDGE_ENTITY ||--o{ EXTERNAL_IDENTIFIER : identifies
+  KNOWLEDGE_ENTITY ||--o{ ENTITY_ALIAS : resolves
+  KNOWLEDGE_ENTITY ||--o{ RELATION : source_endpoint
+  KNOWLEDGE_ENTITY ||--o{ RELATION : target_endpoint
+  RELATION_TYPE ||--o{ RELATION : classifies
+  RELATION_GROUP ||--o{ RELATION_TYPE : groups
+  RELATION ||--o{ RELATION_RATIONALE : explains
+  RELATION ||--o{ RELATION_PROVENANCE : provenance
+  RELATION ||--|{ RELATION_VERSION : versions
+  CONTENT_ITEM ||--|{ CONTENT_REVISION : revisions
+  CONTENT_REVISION ||--|| CONTENT_BODY : contains
+  CONTENT_BODY ||--o{ CONTENT_ELEMENT : structures
+  CONTENT_ITEM ||--o{ CONTENT_ENTITY_BINDING : binds
+  KNOWLEDGE_ENTITY ||--o{ CONTENT_ENTITY_BINDING : referenced
+  CONTENT_REVISION ||--o{ RENDER_PROJECTION : renders
+  KNOWLEDGE_ENTITY ||--o| CLAIM_PROFILE : profile
+  KNOWLEDGE_ENTITY ||--o| HYPOTHESIS_PROFILE : profile
+  KNOWLEDGE_ENTITY ||--o| ARGUMENT_PROFILE : profile
+  KNOWLEDGE_ENTITY ||--o| SOURCE_PROFILE : profile
+  KNOWLEDGE_ENTITY ||--o{ EPISTEMIC_ASSESSMENT : assessed
+  KNOWLEDGE_ENTITY ||--o{ CITATION_SOURCE_REF : cited_source
+  CONTENT_REVISION ||--o{ CITATION : cited_in
+  CITATION ||--o{ SOURCE_LOCATOR : locates
+  CITATION ||--|| CITATION_SOURCE_REF : references
+  EVIDENCE_RECORD ||--o{ EVIDENCE_ASSESSMENT : assessed
+~~~
+
+Примечания:
+- KNOWLEDGE_ENTITY в диаграмме означает один из K-01..K-09; profile links ограничены допустимым node type.
+- CITATION_SOURCE_REF — логический reference на canonical K-07, а не отдельная сущность Source.
+- Evidence Record может не иметь связи с KNOWLEDGE_ENTITY; если оно представлено graph node, ссылка идёт на K-08.
+- Claim/Hypothesis/Argument profiles не создают новых top-level node types.
+
+### 4.2 Identity, editorial publication and public projections
+
+~~~mermaid
+erDiagram
+  USER_ACCOUNT ||--o{ EXTERNAL_IDENTITY : links
+  USER_ACCOUNT ||--o{ USER_SESSION : owns
+  USER_ACCOUNT ||--o{ ACCESS_GRANT : receives
+  ROLE ||--o{ ACCESS_GRANT : granted_as
+  PERMISSION ||--o{ ROLE_PERMISSION : included
+  ROLE ||--o{ ROLE_PERMISSION : contains
+  ACCESS_GRANT }o--|| ACCESS_POLICY : evaluated_by
+  CONTENT_REVISION ||--o{ EDITORIAL_SUBMISSION : submitted
+  EDITORIAL_SUBMISSION ||--o{ EDITORIAL_ASSIGNMENT : assigns
+  EDITORIAL_ASSIGNMENT ||--o{ REVIEW : receives
+  EDITORIAL_SUBMISSION ||--o{ EDITORIAL_DECISION : decides
+  EDITORIAL_SUBMISSION ||--o{ PUBLICATION_EVENT : publishes
+  EDITORIAL_DECISION ||--o{ APPEAL : appealed
+  PUBLICATION_EVENT ||--o{ PUBLICATION_NOTICE : announces
+  CONTENT_REVISION ||--o{ PUBLIC_READ_MODEL : projects
+  PUBLIC_READ_MODEL ||--o{ SITEMAP_ENTRY : routes
+  USER_ACCOUNT ||--o{ LEARNING_PROGRESS : progresses
+  LEARNING_PATH ||--|{ LEARNING_STEP : contains
+  LEARNING_STEP ||--o{ LEARNING_PROGRESS : tracks
+~~~
+
+Примечания:
+- Editorial submission может ссылаться на иной допустимый canonical target, не только Content Revision; полиморфный target contract уточняется.
+- Diagram shows conceptual relationships; user grants and editorial assignments remain separate permission scopes.
+- Public Read Model exists only for a publication event/version permitted by visibility policy; IAM authorization remains separate.
+
+### 4.3 Import, AI assistance and audit
+
+~~~mermaid
+erDiagram
+  IMPORT_JOB ||--|| IMPORT_MANIFEST : describes
+  IMPORT_JOB ||--o{ QUARANTINE_OBJECT : quarantines
+  IMPORT_JOB ||--o{ STAGING_RECORD : stages
+  IMPORT_JOB ||--o{ VALIDATION_RESULT : validates
+  IMPORT_JOB ||--o{ DATA_QUALITY_ISSUE : reports
+  IMPORT_JOB ||--o{ IMPORT_PREVIEW : previews
+  IMPORT_PREVIEW ||--o{ APPLY_APPROVAL : approves
+  IMPORT_JOB ||--o{ RECONCILIATION_RESULT : reconciles
+  AI_JOB ||--o{ TOOL_INVOCATION : invokes
+  AI_JOB ||--o{ AI_SUGGESTION : proposes
+  AI_SUGGESTION ||--o{ AI_VALIDATION : validates
+  AI_SUGGESTION ||--o{ HUMAN_DECISION : decides
+  AI_JOB ||--|| AI_PROVENANCE : records
+  AUDIT_EVENT }o--|| USER_ACCOUNT : actor
+~~~
+
+Audit Event is append-only and records actions across modules; the diagram does not imply that modules own or write to Administration & Audit storage directly. Import and AI use owning-module commands/contracts.
+
+## 6. Cross-module reference map
 
 | Consumer | Reference | Owning module | Access rule |
 |---|---|---|---|
@@ -226,7 +320,7 @@ Public Experience owns projections, not authoritative domain records.
 | Public Experience | Public read models/routes | Knowledge Core / Content / Editorial / Search / Graph | Public-only projection contracts |
 | Administration & Audit | Governance requests | Domain owners | Delegated ports; owner validates invariants |
 
-## 5. Logical cardinality summary
+## 6. Logical cardinality summary
 
 The following constraints are baseline candidates; any deviation requires rationale in the data model audit.
 
@@ -255,7 +349,7 @@ The following constraints are baseline candidates; any deviation requires ration
 | AI Job → Suggestions/Tool Calls | 1 : 0..N |
 | Published target → Publication Events | 1 : 0..N |
 
-## 6. Identity, uniqueness and referential integrity rules
+## 7. Identity, uniqueness and referential integrity rules
 
 ### 6.1 Identity
 - Every canonical Knowledge Entity has a globally unique stable ID; ID is never derived from title/slug.
@@ -282,7 +376,7 @@ The following constraints are baseline candidates; any deviation requires ration
 - (learning_path_id, step_order) unique; (user_id, path_id, step_id) unique for current progress state.
 - Exact uniqueness scopes for usernames, citations, route paths and grants remain Open pending identity/search/legal policy.
 
-## 7. Lifecycle, versioning and temporal semantics
+## 8. Lifecycle, versioning and temporal semantics
 
 - Knowledge Entity lifecycle (active/retired/merged) is separate from editorial state and publication visibility.
 - Entity versions capture canonical metadata changes; content revisions capture content body and metadata snapshots; relation versions capture relation semantics/endpoints/rationale changes.
@@ -293,7 +387,7 @@ The following constraints are baseline candidates; any deviation requires ration
 - Valid time (when a claim/relation is considered true/applicable) and transaction time (when AZH recorded it) are distinct concepts. Exact bitemporal requirements and granularity remain Open for domain validation.
 - Retention markers and tombstones are owned by the data-owning aggregate; retention policy approval is governance, not cross-module write authority.
 
-## 8. Transaction and consistency boundaries
+## 9. Transaction and consistency boundaries
 
 ### Local module transaction
 A command may atomically update one aggregate and its owned subordinate records, including local provenance/history/outbox intent where selected by later technical design.
@@ -308,7 +402,7 @@ Cross-module workflows use an orchestrator and durable operation/correlation ID:
 
 No distributed transaction or direct cross-module database write is assumed. Partial failure must be observable and reconciled; public projections must not expose partially authorized states.
 
-## 9. Deletion, merge and retention semantics
+## 10. Deletion, merge and retention semantics
 
 - Canonical Knowledge Entity is retired/merged, not physically deleted where historical references exist.
 - Merge keeps source IDs resolvable through alias/redirect and preserves provenance and relation/content references.
@@ -318,7 +412,7 @@ No distributed transaction or direct cross-module database write is assumed. Par
 - Media assets are deleted only when no retained revision/citation/reference requires them and rights/policy permit.
 - Audit events remain append-only at application level; access and retention are separately governed.
 
-## 10. Open decisions for next logical review
+## 11. Open decisions for next logical review
 
 | ID | Question | Proposed handling |
 |---|---|---|
@@ -336,7 +430,7 @@ No distributed transaction or direct cross-module database write is assumed. Par
 | LDM-OPEN-012 | Aggregate boundary for Media Asset and localization | Validate round-trip/editor workflow and asset reuse. |
 | LDM-OPEN-013 | Whether evidence is a single observation or composite evidence package | Define domain semantics before physical schema. |
 
-## 11. Validation checklist
+## 12. Validation checklist
 
 - [ ] All 25 FR have logical entity/process mapping.
 - [ ] All 20 NFR have model or cross-cutting enforcement mapping.
@@ -352,7 +446,7 @@ No distributed transaction or direct cross-module database write is assumed. Par
 - [ ] Open decisions have owners/target stages before physical model.
 - [ ] Mermaid diagrams and references are structurally valid.
 
-## 12. Next steps
+## 13. Next steps
 
 1. Review this logical model against the 12 module contracts and 25 FR/20 NFR.
 2. Resolve or explicitly disposition LDM-OPEN-001..013.
