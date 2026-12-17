@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.0.7  
+**Версия:** 1.0.8  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -12,10 +12,10 @@
 
 - Этап 1 «Аудит проекта» — **Accepted 2026-12-17** с сохранёнными ограничениями и findings.
 - Этап 2 «Архитектурная спецификация» — **Accepted 2026-12-17**; явная приёмка владельца получена.
-- Этап 3 «Модель данных» — **In Progress**; начинается детализация логической и физической модели.
+- Этап 3 «Модель данных» — **In Progress**; логическая модель принята, физическая модель Draft и не прошла аудит.
 - Все решения владельца DEC-01..DEC-12 — **Accepted**.
 - ADR-016 — **Accepted**.
-- Программирование production-системы не начиналось. Этап 3 не активировать до явной приёмки этапа 2.
+- Программирование production-системы не начиналось. Этап 2 принят; этап 3 активен.
 
 ## Принятые архитектурные ограничения
 
@@ -38,8 +38,17 @@
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
 - `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
-- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.1.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.1.0 Draft; PM-AUD-001..012 identified.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.3.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.1.0 Draft; 101/101 catalog mappings.
+- `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.3.0 Draft; static 59 FK-column reconciliation.
+- `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
+- `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
+- `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.1.0 Draft; three overview diagrams.
+- `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.1.0 Draft; 22/90 table nodes.
+- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.1.0 Draft; first pass across 12 modules, not yet aggregate-row complete.
+- `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.1.0 Draft; candidate allowlists, TR-OPEN-001..008.
+- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.1.0 Draft; candidate event inventory, EVT-OPEN-001..008.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.5.0 Draft, **NOT PASSED**; owner acceptance not requested.
 
 ## Архитектурные документы
 
@@ -142,3 +151,18 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 ## 2026-12-17 — Повторный аудит физической модели: NOT PASSED
 
 Подготовлен `PHYSICAL_MODEL_REVIEW_REPORT.md` 0.1.0; `PHYSICAL_MODEL_AUDIT.md` обновлён до 0.4.0. Verdict NOT PASSED. PM-AUD-001/002/003/005 High остаются partially addressed; PM-AUD-009/012 требуют дальнейшего закрытия; PM-AUD-010 deferred; PM-AUD-011 Open. Owner acceptance package не выпускается и approval не запрашивается. Следующая работа: row-level lifecycle/provenance reconciliation, окончательные allowlists по контрактам, event-contract producer/consumer inventory, решение/доработка ER coverage и renderer check. Этап 3 In Progress. No DDL/SQL/migrations.
+
+
+## 2026-12-17 — Четвёртый цикл физической модели
+
+Текущая точка:
+- Этап 3 In Progress; логическая модель принята, физическая модель 0.3.0 Draft.
+- PHYSICAL_MODEL_AUDIT.md 0.5.0 — NOT PASSED; owner acceptance package не выпускается.
+- Первый проход provenance/lifecycle/aliases/merge/versioning охватывает 12 модулей, но ещё не каждую физическую таблицу/aggregate; LPR-001..008 открыты.
+- PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 содержит candidate field-specific allowlists; TR-OPEN-001..008 открыты, финальные наборы не утверждены.
+- PHYSICAL_EVENT_CONTRACTS.md 0.1.0 содержит candidate producers/consumers; EVT-OPEN-001..008 открыты, точные event schemas и async edges не утверждены.
+- ER coverage остаётся 22/90 table nodes; требуется полный relationship inventory и проверка Mermaid renderer либо явное owner decision по компактной системе.
+- PM-AUD-001..012 должны быть повторно проверены; ADR-009 и ADR-005 Open; LDM-OPEN-011 privacy/legal gate не снят.
+- No SQL/DDL/migrations. Не создавать до Passed audit и отдельной явной приёмки физической модели.
+
+Следующие действия: aggregate/table-level provenance and lifecycle matrix; resolve typed-reference open decisions against contracts/permissions; finalize producer-consumer event edges and payload schemas; prepare exhaustive ER table/FK/typed-reference inventory and validate rendering; final audit.
