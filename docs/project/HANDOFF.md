@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.0.8  
+**Версия:** 1.0.9  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -40,7 +40,7 @@
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
 - `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.3.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
 - `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.1.0 Draft; 101/101 catalog mappings.
-- `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.3.0 Draft; static 59 FK-column reconciliation.
+- `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.4.0 Draft; seven duplicate rows removed; 69 unique relationship/reference rows, column-count reconciliation still open.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
 - `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.1.0 Draft; three overview diagrams.
@@ -48,7 +48,7 @@
 - `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.1.0 Draft; first pass across 12 modules, not yet aggregate-row complete.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.1.0 Draft; candidate allowlists, TR-OPEN-001..008.
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.1.0 Draft; candidate event inventory, EVT-OPEN-001..008.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.5.0 Draft, **NOT PASSED**; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.6.0 Draft, **NOT PASSED**; owner acceptance not requested.
 
 ## Архитектурные документы
 
@@ -166,3 +166,8 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 - No SQL/DDL/migrations. Не создавать до Passed audit и отдельной явной приёмки физической модели.
 
 Следующие действия: aggregate/table-level provenance and lifecycle matrix; resolve typed-reference open decisions against contracts/permissions; finalize producer-consumer event edges and payload schemas; prepare exhaustive ER table/FK/typed-reference inventory and validate rendering; final audit.
+
+
+## 2026-12-17 — FK matrix correction
+
+PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 was deduplicated after a machine scan found seven repeated relationship rows. Current unique row counts: 69 relationship/reference rows, 60 local-FK candidate rows, 9 typed/no-direct-FK rows. This does not yet reconcile with the previously reported 59 FK-marked columns; column-level/composite-FK reconciliation remains open and PM-AUD-006 is Partially Addressed. PHYSICAL_MODEL_AUDIT.md is 0.6.0, NOT PASSED. Do not claim exhaustive FK coverage yet. Stage 3 remains In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
