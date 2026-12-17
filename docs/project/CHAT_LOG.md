@@ -146,3 +146,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Продолжение физической модели: словарь и mapping
 
 Пользователь подтвердил продолжение этапа 3 по шести направлениям и запрет на SQL/DDL/миграции до проверки физической модели. Создан PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft с типовым профилем, mapping всех 101 записей каталога, критическими field contracts, typed reference families и delete/update/version policy. В ходе mapping найден пропуск M-10 Import Report; кандидатная ingest.import_report добавлена в PHYSICAL_DATA_MODEL.md 0.2.0. PHYSICAL_MODEL_AUDIT.md обновлён до 0.2.0. PM-AUD-004 закрыт только на уровне наличия mapping; ряд критических замечаний частично проработан, остальные остаются открытыми/deferred. Этап 3 In Progress; DDL и миграции не создавались.
+
+
+## 2026-12-17 — Физическая матрица целостности и трассировка требований
+
+Продолжена работа по этапу 3 без перехода к SQL/DDL. Созданы PHYSICAL_TRACEABILITY.md 0.1.0 (25 FR + 20 NFR), PHYSICAL_INTEGRITY_MATRIX.md 0.1.0 (FK actions/deferrability/composite ownership/typed resolvers) и PHYSICAL_ER_VIEWS.md 0.1.0 (Mermaid source, index-to-query map). Аудит PM-AUD-007 закрыт на уровне документарной трассировки; PM-AUD-006/008/012 частично адресованы. Mermaid renderer и runtime/database tests не запускались. Этап 3 остаётся In Progress.
