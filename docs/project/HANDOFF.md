@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.0.2  
+**Версия:** 1.0.3  
 **Актуально на:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -34,10 +34,12 @@
 ## Артефакты этапа 3
 
 - `docs/data-model/ENTITY_CATALOG.md` — 1.0.0 Baseline; `DATA_MODEL_AUDIT.md` 0.2.0 Passed.
-- `docs/data-model/LOGICAL_DATA_MODEL.md` — 0.3.0; owner decisions incorporated; Ready for owner acceptance.
+- `docs/data-model/LOGICAL_DATA_MODEL.md` — 0.3.0; Accepted by owner 2026-12-17.
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
-- `docs/data-model/DATA_DICTIONARY.md` — 0.2.0; confirmed scientific semantics incorporated.
-- `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.3.0 Ready for owner acceptance; final owner acceptance pending.
+- `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
+- `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.1.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.1.0 Draft; PM-AUD-001..012 identified.
 
 ## Архитектурные документы
 
@@ -59,7 +61,7 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Логическая модель 0.3.0 прошла повторный документарный аудит (LOGICAL_MODEL_AUDIT.md 0.3.0 Passed) и готова к явной приёмке владельцем. LDM-OPEN-001/003/013 подтверждены и зафиксированы; LDM-OPEN-011 остаётся deferred privacy/legal gate. Следующий шаг — получить отдельную явную приёмку логической модели. До неё не начинать физическую модель, SQL/DDL или миграции.
+Логическая модель 0.3.0 принята владельцем 2026-12-17; LOGICAL_MODEL_ACCEPTANCE.md обновлён до 0.4.0. Создана PHYSICAL_DATA_MODEL.md 0.1.0 (PostgreSQL candidate; ADR-009 Open) и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. Следующий шаг — устранить PM-AUD-001..012, подготовить физический словарь, матрицы ограничений/трассировки и повторный аудит. SQL/DDL/миграции не создавать до Passed audit и отдельной приёмки физической модели.
 
 ## Ограничения достоверности
 
@@ -115,3 +117,8 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 - SQL/DDL, физическая схема и миграции не создавались.
 
 **Следующий шаг:** получить явную приёмку логической модели от владельца. До этого не переходить к физической модели и не создавать SQL/DDL/миграции.
+
+
+## 2026-12-17 — Приёмка логической модели и запуск физического проектирования
+
+Владелец явно принял LOGICAL_DATA_MODEL 0.3.0 («Принимаю. Создавай физическую модель»). LOGICAL_MODEL_ACCEPTANCE обновлён до 0.4.0; LMA-ACC-13 Accepted. Созданы PHYSICAL_DATA_MODEL.md 0.1.0 и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. PostgreSQL остаётся кандидатом, ADR-009 Open. Начальный аудит выявил PM-AUD-001..012. Следующая работа — физический словарь, mapping 101 catalog entries, exact keys/FK/check/delete semantics, typed target registry, ER views, index-query map, row-level FR/NFR traceability. LDM-OPEN-011 privacy/legal gate сохраняется. SQL/DDL/миграции не создавались.
