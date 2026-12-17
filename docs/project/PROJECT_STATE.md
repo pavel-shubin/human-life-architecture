@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.3  
+**Версия документа:** 1.0.4  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -139,3 +139,18 @@ Privacy/legal retention periods, legal basis и erasure exceptions не опре
 ## 12. Приёмка логической модели и физический кандидат — 2026-12-17
 
 Логическая модель 0.3.0 явно принята владельцем; LOGICAL_MODEL_ACCEPTANCE.md 0.4.0, LMA-ACC-13 Accepted. Созданы PHYSICAL_DATA_MODEL.md 0.1.0 и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. PostgreSQL — только кандидат, ADR-009 Open. Начальный физический аудит перечисляет PM-AUD-001..012. Этап 3 In Progress. Следующий цикл: физический словарь, mapping 101 записей каталога, целостность typed refs и subtype XOR, FK/delete matrix, FR/NFR traceability, ER views, index-query map, повторный аудит. SQL/DDL/миграции не создавались. Privacy/legal gate LDM-OPEN-011 сохраняется.
+
+
+## 13. Этап 3 — физический словарь и повторная сверка (2026-12-17)
+
+| Артефакт | Версия | Статус |
+|---|---:|---|
+| PHYSICAL_DATA_MODEL.md | 0.2.0 | Draft — PostgreSQL candidate |
+| PHYSICAL_DATA_DICTIONARY.md | 0.1.0 | Draft — 101/101 catalog IDs mapped |
+| PHYSICAL_MODEL_AUDIT.md | 0.2.0 | Draft — second static review |
+
+Mapping 101/101 выполнен. I-06 Membership явно Deferred до подтверждения organization/group domain. M-10 Import Report выявлен как пропуск в исходном physical inventory; кандидат ingest.import_report добавлен. PM-AUD-004 закрыт на уровне наличия mapping. PM-AUD-001/002/003/005 частично адресованы; точные constraints/resolvers и полная row-level reconciliation ещё требуют работы. PM-AUD-006/007/008/009/012 открыты; PM-AUD-010 deferred privacy/legal + workload gate; PM-AUD-011 остаётся Open по ADR-005.
+
+Backlog: AZH-DM-019 In Progress; AZH-DM-020 Done at mapping level; AZH-DM-021/022 In Progress; AZH-DM-023 Open; AZH-DM-024 Blocked. Этап 3 остаётся In Progress. SQL/DDL/миграции не создавались. PostgreSQL ADR-009 и content format ADR-005 остаются Open; LDM-OPEN-011 privacy/legal gate не снят.
+
+**Следующие работы:** завершить per-FK ON DELETE/UPDATE/deferrability matrix; row-level physical FR/NFR traceability; ER views/relationship validation; index-to-query mapping; exact subtype/typed-reference enforcement; повторный аудит. Не переходить к DDL до Passed audit и явной приёмки владельца.
