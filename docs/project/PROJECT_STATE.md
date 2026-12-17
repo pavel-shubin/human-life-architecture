@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.0  
+**Версия документа:** 1.0.1  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; выполнена проверка каталога по требованиям и контрактам; логическая модель ещё не начата |
+| Этап 3 — модель данных | In Progress; каталог принят как baseline; логическая модель 0.2.0 и аудит 0.2.0 Conditional Pass; ожидаются 3 owner decisions |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -98,3 +98,23 @@ ADR-016 Accepted. Приняты 12 модулей, ownership и contracts; 9 т
 - Создан `docs/data-model/LOGICAL_DATA_MODEL.md` 0.1.0 Draft: aggregate boundaries 12 модулей, кардинальности, cross-module references, identity/integrity, versioning, provenance/audit, visibility/ACL, transaction boundaries и три сводные Mermaid ER-диаграммы.
 - Логическая модель не принята: LDM-OPEN-001..013 остаются для domain review. Следующая задача — consistency review логической модели, разрешение/диспозиция Open items и отдельный аудит перед физической моделью.
 - SQL/DDL/миграции и production implementation не создавались.
+
+## 10. Этап 3 — аудит логической модели (2026-12-17)
+
+| Артефакт | Версия | Статус |
+|---|---:|---|
+| ENTITY_CATALOG.md | 1.0.0 | Baseline |
+| DATA_MODEL_AUDIT.md | 0.2.0 | Passed |
+| LOGICAL_DATA_MODEL.md | 0.2.0 | Draft; corrective updates and ER views |
+| LOGICAL_MODEL_AUDIT.md | 0.2.0 | Conditional Pass |
+| DATA_DICTIONARY.md | 0.1.0 | Draft |
+| LOGICAL_MODEL_ACCEPTANCE.md | 0.2.0 | Pending owner decisions |
+
+Проверка: 12/12 module ownership boundaries согласованы; 25/25 FR и 20/20 NFR отображены в модели/сквозных механизмах; девять типов узлов и восемь групп отношений сохранены. LMA-001..014 получили документарные corrective dispositions. Mermaid ER views сверены статически с текстом; Mermaid renderer не запускался.
+
+**Ожидается подтверждение владельца:**
+- LDM-OPEN-001 — Claim и Hypothesis: один primary profile subtype на K-04 (XOR).
+- LDM-OPEN-003 — ordered Premise/Conclusion components и Evidence–Claim association types.
+- LDM-OPEN-013 — Evidence как одна assessable unit; composite Evidence через компоненты.
+
+Privacy/legal retention periods, legal basis и erasure exceptions не определяются без отдельной политики; установлен gate до физического проектирования персональных данных и production. SQL/DDL/индексы/миграции не создавались.
