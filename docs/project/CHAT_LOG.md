@@ -208,3 +208,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 В PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 зафиксированы: merge completion по обязательным consumer acknowledgements; same-node-type merge по умолчанию; отсутствие direct unmerge; запрет автоматического retargeting межмодульных refs; owner-specific state machines; module-local transition ledgers; common operation/actor/time baseline с условной provenance; fail-closed merge eligibility; immutable editorial/AI snapshot manifests; Knowledge Core orchestration receipts без записи в consumer data.
 
 Выполнена материализация 14 структур в physical inventory/dictionary и синхронизация ER registry/lifecycle addendum. Ожидаемый inventory — 104 таблицы. PM-AUD-005 остаётся Partially Addressed, полный аудит NOT PASSED. Следующий шаг — строгая 104-row/field-list reconciliation и завершение TR/EVT contracts.
+
+
+## 2026-12-17 — Результат статической сверки 104 таблиц
+
+После одобрения CD-OPEN-001..010 и добавления 14 корректирующих структур выполнена точная сверка PDM, ER registry и lifecycle matrix. Во всех трёх документах по 104 уникальных schema.table IDs; PDM↔registry и PDM↔lifecycle совпадают 104/104, missing/extra/duplicate=0. Field lists PDM↔registry совпадают 104/104, mismatch=0. Это закрывает документарный inventory crosswalk, но не PM-AUD-005 целиком: per-aggregate state machines, provenance applicability, resolver/consumer contracts, TR/EVT and runtime enforcement остаются. Общий audit NOT PASSED; DDL запрещён.
