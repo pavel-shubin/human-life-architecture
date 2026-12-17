@@ -259,7 +259,7 @@ erDiagram
 erDiagram
   USER_ACCOUNT ||--o{ EXTERNAL_IDENTITY : links
   USER_ACCOUNT ||--o{ USER_SESSION : owns
-  USER_ACCOUNT ||--o{ ACCESS_GRANT : receives
+  GRANT_SUBJECT ||--o{ ACCESS_GRANT : subject
   ROLE ||--o{ ACCESS_GRANT : granted_as
   PERMISSION ||--o{ ROLE_PERMISSION : included
   ROLE ||--o{ ROLE_PERMISSION : contains
@@ -646,7 +646,7 @@ erDiagram
   LEARNING_STEP ||--o{ CURRENT_LEARNING_PROGRESS : progress
   CURRENT_LEARNING_PROGRESS ||--o{ PROGRESS_EVENT : records
 
-  ACTOR_REFERENCE ||--o{ AUDIT_EVENT : acts
+  ACTOR_REFERENCE o|--o{ AUDIT_EVENT : acts
 ~~~
 
 ACTOR_REFERENCE — логический typed reference (actor kind + stable actor ID), а не отдельный владелец user/service identities. Audit Event остаётся append-oriented записью Administration & Audit; модули вызывают audit port и не пишут в его хранилище напрямую.
