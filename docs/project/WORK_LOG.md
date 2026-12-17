@@ -242,3 +242,16 @@ GitLab create-file API вернул успешные ответы для трё�
 - PHYSICAL_MODEL_AUDIT.md обновлён: PM-AUD-007 addressed at documentary mapping level; PM-AUD-006/008/012 partially addressed.
 - Не запускались Mermaid renderer, database, DDL compilation, EXPLAIN, concurrency/security/performance tests.
 - Этап 3 остаётся In Progress; SQL/DDL/миграции не создавались.
+
+
+## 2026-12-17 — Третий цикл физической модели: subtype XOR, typed refs, event atomicity, ER coverage
+
+- Создан PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0: authoritative scientific_profile_slot, deferred cross-table XOR validation, lock/concurrency approach, finite field-specific target allowlists, owner resolvers, fail-closed and snapshot checks.
+- Уточнён event pattern: producer-local outbox and consumer-local inbox; aggregate+outbox same transaction; inbox+consumer effect same transaction; at-least-once delivery, idempotent processing; ops remains infrastructure-only.
+- PHYSICAL_DATA_MODEL.md updated to 0.3.0.
+- PHYSICAL_INTEGRITY_MATRIX.md updated to 0.3.0; stale learning/AI table names removed; relation.relation_type_id included.
+- Static reconciliation: all 59 columns explicitly marked FK/PK-FK/self-FK in current model are represented in matrix (composite/self FK rows and nullable staging refs included).
+- Created PHYSICAL_ER_COVERAGE.md 0.1.0: 22/90 candidate tables are explicit nodes in the three overview ER diagrams; 68 are omitted. PM-AUD-012 remains partial.
+- PHYSICAL_MODEL_AUDIT.md updated to 0.3.0; overall status Draft / review required.
+- No Mermaid renderer, SQL/DDL, migrations, DB, EXPLAIN, concurrency, security or performance tests run.
+- Stage 3 remains In Progress.
