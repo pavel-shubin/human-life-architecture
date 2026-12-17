@@ -58,12 +58,10 @@ ADR-016 Accepted. Приняты 12 модулей, ownership и contracts; 9 т
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-1. Проверить `LOGICAL_DATA_MODEL.md` против 12 module contracts и 25 FR/20 NFR.
-2. Проверить aggregate boundaries, ER diagrams, cardinalities, optionality, identity/profile boundaries, transaction and lifecycle constraints.
-3. Разрешить или явно disposition LDM-OPEN-001..013.
-4. Подготовить `LOGICAL_MODEL_AUDIT.md` и пройти документарную проверку.
-5. После принятия логической модели перейти к физической модели-кандидату, словарю данных, индексам, ограничениям, миграционному и тестовому дизайну.
-6. Не создавать SQL/DDL/миграции и не начинать production implementation до прохождения соответствующих gate.
+1. Получить отдельную явную приёмку логической модели владельцем по пакету `LOGICAL_MODEL_ACCEPTANCE.md` 0.3.0.
+2. После приёмки начать физическую модель-кандидат и закрыть соответствующие ADR/технические решения, сохраняя privacy/legal gate для retention/erasure.
+3. Только после физической модели подготовить migration/test design.
+4. Не создавать SQL/DDL/миграции до соответствующего gate.
 
 ## 7. Результат первого шага этапа 3 — каталог сущностей
 
