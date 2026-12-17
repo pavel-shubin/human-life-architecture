@@ -130,3 +130,17 @@ GitLab create-file API вернул успешные ответы для трё�
 - ADR-016 принят; открытые технические детали сохранены открытыми. Findings ARCH-FND-001..011 не закрыты автоматически.
 - Этап 2 остаётся In Progress; программирование не начиналось.
 - Следующий шаг — детализировать архитектурные артефакты по findings, затем повторный аудит и read-back.
+
+
+## 2026-12-17 — Завершение архитектурного комплекта 1.0.0 и повторный аудит
+
+- Прочитаны HANDOFF, PROJECT_STATE, ROADMAP и релевантные архитектурные документы из GitLab main.
+- Подготовлены DOMAIN_MODEL.md, WORKFLOWS.md, SECURITY_DEPLOYMENT.md и QUALITY_AND_ACCEPTANCE.md.
+- MODULE_CONTRACTS.md приведён к версии 1.0.0 с ownership, логическими commands/queries, dependencies, invariants, prohibited operations, transaction policy и contract testing.
+- ARCHITECTURE_SPECIFICATION.md приведён к версии 1.0.0, согласованы 12 принятых модулей и добавлены ссылки на детализирующие документы.
+- REQUIREMENTS.md приведён к 25 FR и 20 NFR; TRACEABILITY.md содержит отдельные строки для каждого требования.
+- ADR-009..015 дополнены; статусы ADR и принятые решения согласованы.
+- Project state/backlog/roadmap/handoff синхронизированы; версия DEFECT_REGISTER сохранена как исходный реестр findings этапа 1.
+- Повторный документарный аудит выполнен: ARCH-FND-001..011 получили disposition; проверены read-back, counts, внутренние ссылки и заголовки.
+- Подготовлен STAGE_02_ACCEPTANCE.md со статусом Ready for owner acceptance.
+- Этап 2 остаётся непринятым до явного решения владельца; этап 3 и программирование не начинались.
