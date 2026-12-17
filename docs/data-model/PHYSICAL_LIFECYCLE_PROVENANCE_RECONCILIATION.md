@@ -1,7 +1,7 @@
 # AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
-**Версия:** 0.2.1  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — static table-level reconciliation; corrective design and owner review remain  
 **Источники:** PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0.
@@ -248,3 +248,17 @@ A separate static comparison was run after the table matrix was written:
 - PHYSICAL_ER_REGISTRY.md contains 90 unique table IDs; this reconciliation contains 90 unique table rows; missing rows = 0, extra rows = 0, duplicate IDs = 0.
 
 This confirms source-to-registry coverage and field-list alignment at documentary level. It does not validate DDL, database catalog, FK enforcement or runtime behavior.
+
+
+## 5. Integrated corrective design checkpoint — 2026-12-17
+
+Created `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 as a unified Draft proposal addressing LPR-001..008:
+
+- Common operation context separates operation/correlation/causation, actor, domain/record time, aggregate/version, reason/decision and conditional source/method/tool provenance. It is a logical value object, not a universal history table.
+- State-transition history is owner-local, append-only and scoped to finite aggregate roots of each module. Current state is a projection; state change, version/history and producer outbox are one owner-local transaction.
+- Knowledge Core merge has explicit preconditions, pinned source/target versions, durable idempotent operation state, canonical redirect, impact manifest and per-consumer reconciliation. Merge is not complete while mandatory consumer outcomes remain unresolved.
+- Historical typed references and snapshots remain immutable. Current references may be retargeted only by owner commands with new versions and provenance; unresolved semantics fail closed.
+- Knowledge, content, science, editorial and AI version axes/snapshot contracts are distinguished; event schema version is not aggregate version.
+- Event contract is aligned with owner-local transition/provenance append and module-local outbox/inbox; delivery remains at-least-once.
+
+This is design-level progress only. PHYSICAL_DATA_MODEL and PHYSICAL_DATA_DICTIONARY now reference the proposal, but the authoritative inventory does not yet contain the complete accepted field/table mapping. 90/90 registry row coverage from 0.2.1 remains a table-level reconciliation result, not proof that new structures/fields exist. LPR-001..008 remain open pending owner review and source-model amendment. PM-AUD-005 remains Partially Addressed; overall audit NOT PASSED.
