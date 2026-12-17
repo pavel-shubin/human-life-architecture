@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.5  
+**Версия:** 1.0.6  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -184,3 +184,14 @@
 
 
 - AZH-DM-022 уточнение: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 дедуплицирована (7 duplicate rows removed); 69 unique relationship/reference rows, 60 local-FK candidate rows, 9 typed/no-direct-FK rows. Reconcile these counts with 59 previously reported FK-marked columns at column level; do not claim completeness yet.
+
+
+## Пятый цикл физической модели — ER registry, 2026-12-17
+
+- AZH-DM-023: In Progress — владелец согласовал три компактных тематических ER views + исчерпывающий статический реестр.
+- Создан PHYSICAL_ER_REGISTRY.md 0.1.0: 90/90 таблиц; 60 local-FK relationship rows; 40 field-specific typed-reference contracts; 9 typed/no-direct-FK crosswalk rows.
+- PHYSICAL_ER_COVERAGE.md 0.2.0 и PHYSICAL_ER_VIEWS.md 0.2.0 обновлены; 22/90 node coverage в overview diagrams — intentional, полное inventory coverage — 90/90.
+- Статические проверки: 90 unique schema.table IDs; 60 unique FK row IDs; 40 unique typed-reference row IDs; table classes 41/17/9/23, sum 90.
+- PM-AUD-012 Partially Addressed, не Passed: Mermaid renderer/DB validation не выполнены.
+- PM-AUD-006 остаётся Partially Addressed: 60 relationship rows не reconciled column-by-column с историческим 59 FK-marked columns.
+- Этап 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; SQL/DDL/migrations запрещены до Passed audit и явной приёмки.
