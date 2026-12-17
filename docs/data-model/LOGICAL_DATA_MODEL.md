@@ -1,9 +1,9 @@
 # AZH — логическая модель данных
 
 **Документ:** AZH-LOGICAL-DATA-MODEL  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — первая логическая модель, требует проверки aggregate boundaries, cardinalities и ссылочной целостности  
+**Статус:** Draft 0.2.0 — исправления по аудиту внесены; три предметных решения ожидают подтверждения владельца  
 **Основание:** ENTITY_CATALOG.md 1.0.0; DATA_MODEL_AUDIT.md 0.2.0; MODULE_CONTRACTS.md 1.0.1; DOMAIN_MODEL.md 1.0.0; REQUIREMENTS.md 1.0.0; принятые DEC-01..DEC-12.
 
 ## 1. Назначение и границы
@@ -454,3 +454,207 @@ No distributed transaction or direct cross-module database write is assumed. Par
 4. Conduct logical model audit for normalization, cardinality, identity, privacy and cross-module integrity.
 5. Only after logical review, prepare the PostgreSQL physical model candidate and migration/test design.
 6. Do not create SQL DDL or production migrations in this document revision.
+
+
+## 14. Нормативные уточнения после аудита 0.2.0
+
+Этот раздел имеет приоритет над противоречащими формулировками и диаграммами разделов 3–7 версии 0.1.0. Он не меняет принятые 12 модулей, девять типов узлов или восемь групп отношений.
+
+### 14.1 Профили K-04 и K-08
+
+- K-04 остаётся одной canonical Knowledge Entity типа «Утверждение или гипотеза». На одну K-04 допускается не более одного primary scientific subtype profile. Вариант Claim XOR Hypothesis — рекомендуемая базовая семантика, ожидающая подтверждения владельца по LDM-OPEN-001. До подтверждения модель не разрешает два независимых профиля одновременно.
+- K-08 остаётся одной canonical Knowledge Entity типа «Аргумент или доказательство». На одну K-08 допускается не более одного primary profile: Argument XOR Evidence. Это не запрещает нескольким научным Evidence/Argument records существовать без graph node или ссылаться на собственные канонические узлы по явным правилам.
+- S-01..S-04 не создают новую Knowledge Entity и не меняют node_type.
+- S-06 Source Profile ссылается только на K-07; K-07 identity принадлежит Knowledge Core.
+
+### 14.2 Argument components и Evidence–Claim associations
+
+- Argument Record содержит 1..N ordered Argument Components.
+- Каждый компонент имеет роль Premise или Conclusion, ordinal, ссылку на K-04 и собственное rationale/provenance context.
+- Для complete Argument рекомендуется минимум одна Premise и одна Conclusion. Draft/incomplete Argument может временно не удовлетворять этому условию; статус completeness должен быть явным.
+- Evidence–Claim Association связывает ровно одну Evidence Record и ровно один Claim/Hypothesis K-04 profile; одно Evidence и один Claim могут участвовать в 0..N associations.
+- Association имеет influence kind (supports, challenges, qualifies), rationale, provenance, recorded time и optional valid-time scope.
+- Эти роли и ограничения являются Proposed domain semantics и требуют подтверждения владельца по LDM-OPEN-003. Они не кодируются как новые graph node types или relation groups.
+
+### 14.3 Evidence granularity
+
+- Базовая рекомендация: одна Evidence Record описывает одну assessable unit.
+- Составное свидетельство может включать 0..N ordered Evidence Components / child Evidence records с ролью, provenance и optional locator.
+- Evidence Assessment явно указывает scope: whole Evidence или конкретный component.
+- Evidence Record может существовать без K-08; если представлена как K-08 node, она ссылается ровно на одну canonical identity.
+- Это решение ожидает подтверждения владельца по LDM-OPEN-013.
+
+### 14.4 Citation и locators
+
+- Одна Citation имеет ровно один canonical Source K-07 и ровно один citing target.
+- Citation может иметь 0..N Source Locators.
+- Несколько источников для одного утверждения/фрагмента представлены несколькими Citation records; одна Citation не скрывает список источников.
+- Несколько citing targets представлены отдельными Citation records.
+- Locator — value object; если локатор зависит от издания/версии источника, он содержит typed reference на соответствующую edition/version.
+
+### 14.5 Editorial target и snapshot
+
+- Submission имеет ровно один typed target reference и ровно один immutable snapshot reference/token.
+- Target kinds допускаются только если соответствующий owner module предоставляет version/snapshot query contract. Базовые кандидаты: Content Revision, Knowledge Entity Version и versioned scientific record.
+- Review и Editorial Decision закрепляются за тем же snapshot. Новая submitted revision создаёт новый snapshot/cycle.
+- Непроверяемый произвольный polymorphic target запрещён. Конкретная физическая реализация reference и resolver остаётся задачей физической модели.
+
+### 14.6 Content hierarchy, media и localization
+
+- Publication Hierarchy принадлежит Content Management и структурирует Content Items. Каждый hierarchy node указывает ровно на один Content Item; parent = 0..1, children = 0..N; циклы запрещены; sibling order уникален в пределах parent/scope.
+- Entity Binding — отдельная явная связь Content Item → Knowledge Entity 0..N. Нельзя автоматически считать Content Item и K-02 одной identity.
+- Media Asset — reusable aggregate Content Management с собственным stable ID, checksum, rights/source metadata, scan state и lifecycle. Он может быть использован в 0..N revisions при наличии прав; binary bytes обслуживаются storage port.
+- Localization — отдельная locale lineage внутри Content Item. Для пары (Content Item, locale) существует не более одной active lineage; каждая lineage имеет собственную цепочку immutable revisions. Localization не является Knowledge Entity.
+
+### 14.7 Identity, grants и audit actor
+
+- External Identity unique по (issuer, subject); email не является canonical identity.
+- Membership остаётся optional до подтверждения organization/group scope.
+- Username/handle optional; если включён, нормализованное значение уникально в пределах выбранного site/tenant namespace. Это не создаёт обязательной организации.
+- Grant имеет ровно один subject и ровно один grant target: Role XOR Permission; scope optional. Equivalent active grants deduplicated. Grant не обязан иметь единственную прямую ссылку на Access Policy: effective authorization вычисляется из применимых grants и policy constraints.
+- Audit Event actor — Actor Reference (kind + stable ID), который может обозначать User, service principal или system actor. Он не сводится к User Account и не требует cross-module FK. Для явно анонимного события actor может быть отсутствующим только при разрешении policy.
+
+### 14.8 Learning progress и temporal model
+
+- Current Progress уникален по (user, path, step) и описывает текущее состояние.
+- Progress Events / Learning Action Results — 0..N append-oriented history records на Progress.
+- Transaction/recorded time сохраняется для каждой версии/события.
+- Valid time optional и используется для Claim/Relation только при наличии предметного периода применимости. Универсальная bitemporal модель для всех сущностей не вводится.
+- Exact timestamp precision, timezone representation и interval conventions остаются физическим/контрактным решением; смысл valid-time scope должен быть согласован на этапах 7/8.
+
+### 14.9 Уникальность и retention
+
+- (issuer, subject) — unique для External Identity.
+- (namespace/provider, external identifier) — unique там, где семантика провайдера гарантирует уникальность.
+- Citation не имеет глобальной уникальности по Source или target; одинаковый источник может цитироваться многократно в разных контекстах.
+- Canonical route unique в пределах site + locale + normalized path.
+- Username unique в пределах namespace только если функция включена.
+- Активный эквивалентный Grant deduplicated по subject + grant target + scope + validity window.
+- Learning current progress unique по (user, path, step).
+- Retention classes/policy references могут присутствовать в логической модели; конкретные сроки, legal basis, legal holds и erasure exceptions не назначаются без privacy/legal decision. Это обязательный policy gate до физического проектирования персональных данных и production.
+
+## 15. Исправленные логические ER views
+
+Следующие диаграммы являются исправленными представлениями после LMA-001..013. Они показывают логические связи, а не физические foreign keys. Ограничения XOR, typed references и межмодульного доступа дополнительно задаются текстом раздела 14.
+
+### 15.1 Knowledge, graph, content and scientific apparatus
+
+~~~mermaid
+erDiagram
+  KNOWLEDGE_ENTITY ||--|{ ENTITY_VERSION : versions
+  KNOWLEDGE_ENTITY ||--o{ EXTERNAL_IDENTIFIER : identifies
+  KNOWLEDGE_ENTITY ||--o{ ENTITY_ALIAS : aliases
+  KNOWLEDGE_ENTITY ||--o{ RELATION : source_endpoint
+  KNOWLEDGE_ENTITY ||--o{ RELATION : target_endpoint
+  RELATION_TYPE ||--o{ RELATION : classifies
+  RELATION_GROUP ||--o{ RELATION_TYPE : groups
+  RELATION ||--o{ RELATION_RATIONALE : explains
+  RELATION ||--o{ RELATION_PROVENANCE : provenance
+  RELATION ||--|{ RELATION_VERSION : versions
+
+  CONTENT_ITEM ||--|{ CONTENT_REVISION : revisions
+  CONTENT_REVISION ||--|| CONTENT_BODY : contains
+  CONTENT_BODY ||--o{ CONTENT_ELEMENT : structures
+  CONTENT_ITEM ||--o{ CONTENT_ENTITY_BINDING : binds
+  KNOWLEDGE_ENTITY ||--o{ CONTENT_ENTITY_BINDING : referenced
+  CONTENT_ITEM ||--o{ PUBLICATION_HIERARCHY_NODE : placed
+  CONTENT_REVISION ||--o{ RENDER_PROJECTION : renders
+  MEDIA_ASSET ||--o{ CONTENT_ASSET_REFERENCE : reused
+  CONTENT_REVISION ||--o{ CONTENT_ASSET_REFERENCE : embeds
+  CONTENT_ITEM ||--o{ LOCALIZATION_LINEAGE : localizes
+  LOCALIZATION_LINEAGE ||--|{ CONTENT_REVISION : locale_revisions
+
+  KNOWLEDGE_ENTITY ||--o| CLAIM_PROFILE : claim_profile
+  KNOWLEDGE_ENTITY ||--o| HYPOTHESIS_PROFILE : hypothesis_profile
+  KNOWLEDGE_ENTITY ||--o| ARGUMENT_PROFILE : argument_profile
+  KNOWLEDGE_ENTITY ||--o| EVIDENCE_PROFILE : evidence_profile
+  KNOWLEDGE_ENTITY ||--o| SOURCE_PROFILE : source_profile
+  ARGUMENT_RECORD ||--|{ ARGUMENT_COMPONENT : components
+  EVIDENCE_RECORD ||--o{ EVIDENCE_CLAIM_ASSOCIATION : supports_or_challenges
+  CLAIM_PROFILE ||--o{ EVIDENCE_CLAIM_ASSOCIATION : evaluated_claim
+  EVIDENCE_RECORD ||--o{ EVIDENCE_ASSESSMENT : assessed
+  EVIDENCE_RECORD ||--o{ EVIDENCE_COMPONENT : composite_parts
+  KNOWLEDGE_ENTITY ||--o{ EPISTEMIC_ASSESSMENT : assessed
+  KNOWLEDGE_ENTITY ||--o{ CITATION : cited_source_K07
+  CONTENT_REVISION ||--o{ CITATION : cited_in
+  CITATION ||--o{ SOURCE_LOCATOR : locates
+~~~
+
+Ограничения:
+- Profile links ограничены node type; K-04 Claim/Hypothesis XOR и K-08 Argument/Evidence XOR — Proposed owner decision.
+- KNOWLEDGE_ENTITY → CITATION в отношении source означает только K-07; другой source type запрещён.
+- Evidence без graph node допустим; при наличии K-08 profile он ссылается ровно на одну K-08 identity.
+- Argument components и Evidence–Claim associations имеют proposed semantics до owner confirmation.
+
+### 15.2 Identity, editorial publication and public projections
+
+~~~mermaid
+erDiagram
+  USER_ACCOUNT ||--o{ EXTERNAL_IDENTITY : links
+  USER_ACCOUNT ||--o{ USER_SESSION : owns
+  USER_ACCOUNT ||--o{ CREDENTIAL_REFERENCE : owns
+  ROLE ||--o{ ROLE_PERMISSION : contains
+  PERMISSION ||--o{ ROLE_PERMISSION : included
+  USER_ACCOUNT ||--o{ ACCESS_GRANT : receives
+  ROLE ||--o{ ACCESS_GRANT : granted_as
+  PERMISSION ||--o{ ACCESS_GRANT : granted_directly
+
+  EDITORIAL_SUBMISSION ||--|| SUBMISSION_TARGET_SNAPSHOT : pins
+  EDITORIAL_SUBMISSION ||--o{ EDITORIAL_ASSIGNMENT : assigns
+  EDITORIAL_ASSIGNMENT ||--o{ REVIEW : receives
+  EDITORIAL_SUBMISSION ||--o{ COI_DECLARATION : declares
+  EDITORIAL_SUBMISSION ||--o{ EDITORIAL_DECISION : decides
+  EDITORIAL_SUBMISSION ||--o{ PUBLICATION_EVENT : coordinates
+  EDITORIAL_DECISION ||--o{ APPEAL : appealed
+  PUBLICATION_EVENT ||--o{ PUBLICATION_NOTICE : announces
+  CONTENT_REVISION ||--o{ PUBLIC_READ_MODEL : projects
+  PUBLIC_READ_MODEL ||--o{ SITEMAP_ENTRY : routes
+  USER_ACCOUNT ||--o{ CURRENT_LEARNING_PROGRESS : progresses
+  LEARNING_PATH ||--|{ LEARNING_STEP : contains
+  LEARNING_STEP ||--o{ CURRENT_LEARNING_PROGRESS : tracks
+  CURRENT_LEARNING_PROGRESS ||--o{ PROGRESS_EVENT : history
+~~~
+
+Ограничения:
+- ACCESS_GRANT связывается с Role XOR Permission, не с обоими сразу; grant subject может быть User или service principal.
+- Policy evaluation — вычисление по применимым grants и policy constraints, не обязательная прямая связь Grant → одна Policy.
+- Submission target/snapshot — typed reference; диаграмма не подразумевает cross-module FK.
+- Publication visibility authoritative в Editorial Workflow; public read model — производная и fail-closed.
+- Current progress отделён от progress history.
+
+### 15.3 Import, AI, audit and actor references
+
+~~~mermaid
+erDiagram
+  IMPORT_JOB ||--|| IMPORT_MANIFEST : describes
+  IMPORT_JOB ||--o{ QUARANTINE_OBJECT : quarantines
+  IMPORT_JOB ||--o{ STAGING_RECORD : stages
+  IMPORT_JOB ||--|{ VALIDATION_RESULT : validates
+  IMPORT_JOB ||--o{ DATA_QUALITY_ISSUE : reports
+  IMPORT_JOB ||--o{ IMPORT_PREVIEW : previews
+  IMPORT_PREVIEW ||--o{ APPLY_APPROVAL : approves
+  IMPORT_JOB ||--o{ RECONCILIATION_RESULT : reconciles
+  IMPORT_JOB ||--|{ IMPORT_REPORT : reports
+
+  AI_JOB ||--o{ TOOL_INVOCATION : invokes
+  AI_JOB ||--o{ AI_SUGGESTION : proposes
+  AI_SUGGESTION ||--o{ AI_VALIDATION : validates
+  AI_SUGGESTION ||--o{ HUMAN_DECISION : decides
+  AI_JOB ||--|| AI_PROVENANCE : records
+
+  LEARNING_PATH ||--|{ LEARNING_STEP : contains
+  LEARNING_STEP ||--o{ CURRENT_LEARNING_PROGRESS : progress
+  CURRENT_LEARNING_PROGRESS ||--o{ PROGRESS_EVENT : records
+
+  ACTOR_REFERENCE ||--o{ AUDIT_EVENT : acts
+~~~
+
+ACTOR_REFERENCE — логический typed reference (actor kind + stable actor ID), а не отдельный владелец user/service identities. Audit Event остаётся append-oriented записью Administration & Audit; модули вызывают audit port и не пишут в его хранилище напрямую.
+
+## 16. Изменения версии 0.2.0
+
+- Добавлены normative resolutions и corrections LMA-001..013.
+- Добавлены точные правила для Citation, Submission snapshot, Actor Reference, Grant XOR, Content hierarchy, Media Asset, Localization, Learning Progress history, temporal semantics и uniqueness.
+- Добавлены исправленные ER views; диаграммы раздела 4 версии 0.1.0 считаются superseded этими views.
+- LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013 вынесены на подтверждение владельца; retention/privacy policy явно отложена с обязательным gate.
+- SQL/DDL, физические типы, индексы и миграции не создавались.
