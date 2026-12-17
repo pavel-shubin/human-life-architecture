@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.2  
+**Версия документа:** 1.1.3  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -203,7 +203,7 @@ PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PA
 | PHYSICAL_TRACEABILITY.md | 0.1.0 | Draft — 25/25 FR, 20/20 NFR |
 | PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft — 3 overview diagrams |
 | PHYSICAL_ER_COVERAGE.md | 0.1.0 | Draft — 22/90 tables shown as nodes |
-| PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md | 0.2.0 | Draft — 90/90 ER registry rows covered; underlying corrective model gaps remain |
+| PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md | 0.2.1 | Draft — 90/90 ER registry rows covered; underlying corrective model gaps remain |
 | PHYSICAL_TYPED_REFERENCE_REGISTRY.md | 0.1.0 | Draft — candidate allowlists; TR-OPEN-001..008 open |
 | PHYSICAL_EVENT_CONTRACTS.md | 0.1.0 | Draft — candidate producer/consumer inventory; EVT-OPEN-001..008 open |
 | PHYSICAL_MODEL_AUDIT.md | 0.8.0 | NOT PASSED; PM-AUD-006 addressed statically; no owner acceptance requested |
@@ -264,7 +264,7 @@ PHYSICAL_INTEGRITY_MATRIX.md 0.5.0: удалены семь дублирующи
 
 Выявлено и исправлено несоответствие имени поля Evidence assessment: `component_ref` в physical inventory против `component_id` в dictionary и composite FK. PHYSICAL_DATA_MODEL.md обновлён до 0.5.0; поле `component_id` теперь явно отмечено как nullable composite FK.
 
-PM-AUD-006 addressed at static/documentary reconciliation level. Это не DB/DDL validation: ADR-009 Open; engine-specific FK actions/deferrability, compilation and runtime tests remain open. PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0; PHYSICAL_MODEL_AUDIT.md 0.9.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0. Overall audit NOT PASSED; Stage 3 In Progress; ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+PM-AUD-006 addressed at static/documentary reconciliation level. Это не DB/DDL validation: ADR-009 Open; engine-specific FK actions/deferrability, compilation and runtime tests remain open. PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0; PHYSICAL_MODEL_AUDIT.md 0.9.1; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.1. Overall audit NOT PASSED; Stage 3 In Progress; ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
 
 
 ## 21. Седьмой цикл — row-level provenance/lifecycle reconciliation, 2026-12-17
@@ -274,3 +274,8 @@ PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md обновлён до 0.2.0. П�
 Для каждой записи зафиксированы aggregate role и disposition по provenance, lifecycle, versioning, alias/merge. LPR-001..008 сохранены. Это закрывает только пробел покрытия реестра; сами corrective gaps остаются открытыми.
 
 PM-AUD-005 — Partially Addressed, не закрыт. PHYSICAL_MODEL_AUDIT.md 0.9.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.4.0; overall NOT PASSED. Этап 3 In Progress. ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred. SQL/DDL/migrations не создавались, owner acceptance не запрашивалась.
+
+
+## 22. Source-to-registry exact comparison — 2026-12-17
+
+Подтверждено: 87/87 доменных таблиц и field-list text совпадают между PHYSICAL_DATA_MODEL.md 0.5.0 и PHYSICAL_ER_REGISTRY.md 0.2.0; реестр добавляет 3 ops-owned таблицы. PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 содержит 90 уникальных строк, точное совпадение с 90 registry IDs, missing=0, extra=0, duplicate=0. Это документарная полнота, не runtime validation. PM-AUD-005 остаётся Partially Addressed; overall physical audit NOT PASSED.
