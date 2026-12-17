@@ -127,3 +127,15 @@
 - AZH-DM-016 — Done: DATA_DICTIONARY.md 0.2.0; диаграммы согласованы статически с текстом.
 - AZH-DM-017 — Blocked до явной приёмки логической модели.
 - AZH-DM-018 — Blocked до утверждения физической модели.
+
+
+### AZH-DM-019..024 — физическая модель
+
+| ID | Задача | Priority | Status |
+|---|---|---|---|
+| AZH-DM-019 | Подготовить физический словарь данных (типы, nullability, keys, constraints) | High | In Progress |
+| AZH-DM-020 | Сопоставить 101 каталожную запись с таблицами/value objects/projections/storage ports/deferred | High | Open |
+| AZH-DM-021 | Уточнить polymorphic target registries и integrity enforcement | High | Open |
+| AZH-DM-022 | Подготовить FK/delete/update/deferrability matrix и composite/root constraints | High | Open |
+| AZH-DM-023 | Подготовить row-level FR/NFR traceability, ER views и index-to-query map | High | Open |
+| AZH-DM-024 | Повторный аудит физической модели и пакет приёмки | High | Blocked by AZH-DM-019..023 |
