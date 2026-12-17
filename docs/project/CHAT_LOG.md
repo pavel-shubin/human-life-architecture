@@ -168,3 +168,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 Пользователь подтвердил порядок следующего цикла: (1) построчная сверка provenance/lifecycle/aliases/merge/versioning; (2) конечные allowlists полиморфных ссылок; (3) события и Outbox/Inbox producer/consumer; (4) ER-представление; (5) заключительный аудит PM-AUD-001–012. Пользователь отдельно подтвердил: этап 3 остаётся In Progress; ADR-009 и ADR-005 Open; privacy/legal gate не снят; к SQL/DDL нельзя переходить до Passed audit и отдельной явной приёмки физической модели.
 
 В ходе сессии созданы три Draft-артефакта: PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.1.0 (первичный охват 12 модулей, но не все агрегаты построчно), PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 (candidate allowlists, TR-OPEN-001..008), PHYSICAL_EVENT_CONTRACTS.md 0.1.0 (candidate event producers/consumers, EVT-OPEN-001..008). PHYSICAL_MODEL_AUDIT.md обновлён до 0.5.0 и сохраняет NOT PASSED. Ни один gate не закрыт; SQL/DDL/migrations не создавались.
+
+
+## 2026-12-17 — Дополнительная проверка FK matrix
+
+В процессе подготовки ER relationship inventory выполнена повторная дедупликация PHYSICAL_INTEGRITY_MATRIX.md. Найдены семь повторных строк (argument_component.argument_id, evidence_claim_association.evidence_id, relation.relation_type_id, learning_step.path_id, ai_tool_invocation.job_id, ai_suggestion.job_id, ai_review_outcome.suggestion_id); дубли удалены, документ обновлён до 0.4.0. Осталось 69 уникальных relationship/reference rows, включая 60 local-FK candidate rows и 9 typed/no-direct-FK rows. Это не совпадает напрямую с прежним счётчиком 59 FK-marked columns; требуется column-level reconciliation. PHYSICAL_MODEL_AUDIT.md обновлён до 0.6.0, PM-AUD-006 остаётся partially addressed, audit NOT PASSED.
