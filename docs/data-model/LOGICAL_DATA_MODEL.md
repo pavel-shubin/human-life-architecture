@@ -418,9 +418,9 @@ No distributed transaction or direct cross-module database write is assumed. Par
 
 | ID | Вопрос | Disposition | Статус |
 |---|---|---|---|
-| LDM-OPEN-001 | Claim и Hypothesis на одном K-04 | Рекомендуется один primary subtype (Claim XOR Hypothesis); версия профиля сохраняет историю классификации. | Требуется подтверждение владельца |
+| LDM-OPEN-001 | Claim и Hypothesis на одном K-04 | Один primary subtype (Claim XOR Hypothesis); версия профиля сохраняет историю классификации. | Resolved — owner confirmed 2026-12-17 |
 | LDM-OPEN-002 | Несколько Argument/Evidence profiles на K-08 | Один primary subtype (Argument XOR Evidence); независимые научные записи без graph node допустимы. | Resolved baseline |
-| LDM-OPEN-003 | Premise/Conclusion и Evidence–Claim | Ordered Argument Components; Evidence–Claim Association с supports/challenges/qualifies, rationale и provenance. | Требуется подтверждение владельца |
+| LDM-OPEN-003 | Premise/Conclusion и Evidence–Claim | Ordered Argument Components; Evidence–Claim Association с supports/challenges/qualifies, rationale и provenance. | Resolved — owner confirmed 2026-12-17 |
 | LDM-OPEN-004 | Несколько источников/цитируемых объектов в Citation | Одна Citation = один K-07 Source + один citing target; множественность представляется несколькими Citation. | Resolved |
 | LDM-OPEN-005 | Bitemporal model | Recorded/transaction time сохраняется; valid time optional для Claim/Relation; глобальная bitemporal модель не вводится. | Resolved baseline; granularity later |
 | LDM-OPEN-006 | Иерархия контента и Knowledge Entity | Раздельные модели; structural node → один Content Item; Knowledge Entity mapping только explicit binding. | Resolved |
@@ -430,7 +430,7 @@ No distributed transaction or direct cross-module database write is assumed. Par
 | LDM-OPEN-010 | Citation/route/username/grant uniqueness | Citation не globally unique; route unique site+locale+path; username scoped if enabled; equivalent active grants deduplicated. | Resolved baseline; exact deployment scope later |
 | LDM-OPEN-011 | Retention и privacy erasure | Retention class/policy ref; сроки, legal basis и erasure exceptions требуют privacy/legal policy. | Deferred with mandatory gate |
 | LDM-OPEN-012 | Media Asset и Localization | Reusable Media Asset aggregate в Content Management; locale-specific revision lineage под Content Item. | Resolved |
-| LDM-OPEN-013 | Atomic или composite Evidence | Рекомендуется одна assessable unit; composite Evidence содержит ordered components; assessment scope явный. | Требуется подтверждение владельца |
+| LDM-OPEN-013 | Atomic или composite Evidence | Одна assessable unit; composite Evidence содержит ordered components; assessment scope явный. | Resolved — owner confirmed 2026-12-17 |
 
 ## 12. Validation checklist
 
