@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.3  
+**Версия документа:** 1.1.4  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.5.0 Draft (PostgreSQL candidate); physical audit 0.8.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.6.0 Draft (PostgreSQL candidate); corrective design 0.1.0 Draft; physical audit 1.0.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -279,3 +279,16 @@ PM-AUD-005 — Partially Addressed, не закрыт. PHYSICAL_MODEL_AUDIT.md 0
 ## 22. Source-to-registry exact comparison — 2026-12-17
 
 Подтверждено: 87/87 доменных таблиц и field-list text совпадают между PHYSICAL_DATA_MODEL.md 0.5.0 и PHYSICAL_ER_REGISTRY.md 0.2.0; реестр добавляет 3 ops-owned таблицы. PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 содержит 90 уникальных строк, точное совпадение с 90 registry IDs, missing=0, extra=0, duplicate=0. Это документарная полнота, не runtime validation. PM-AUD-005 остаётся Partially Addressed; overall physical audit NOT PASSED.
+
+
+## 23. Этап 3 — корректирующее проектирование provenance/lifecycle/merge/versioning, 2026-12-17
+
+Создан `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 Draft. Он охватывает общую логическую operation envelope; owner-local append-only transition history; lifecycle и idempotent merge protocol Knowledge Core; merge disposition для всех семейств typed references из текущего registry; версионирование Knowledge, Content, Science, Editorial и AI; event envelope, outbox/inbox atomicity и consumer acknowledgements.
+
+Обновлены: PHYSICAL_DATA_MODEL.md 0.6.0; PHYSICAL_DATA_DICTIONARY.md 0.2.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.2.0; PHYSICAL_EVENT_CONTRACTS.md 0.2.0; PHYSICAL_MODEL_AUDIT.md 1.0.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.5.0.
+
+Результат — интегрированный проектный Draft, а не принятое владельцем решение. PM-AUD-005 остаётся Partially Addressed: поля/owner-local структуры ещё должны быть внесены в authoritative physical inventory/dictionary, затем нужно повторить 90+ table/field/source registry reconciliation. PM-AUD-002 и PM-AUD-009 остаются partial. Overall physical audit NOT PASSED; owner acceptance не запрашивалась.
+
+Open decisions CD-OPEN-001..010 требуют owner/contract review. TR-OPEN-001..008, EVT-OPEN-001..008, ADR-005, ADR-009, ADR-010 и LDM-OPEN-011 остаются открытыми/отложенными. SQL/DDL/migrations не создавались. Runtime, DB, concurrency, Mermaid и event delivery tests не выполнялись.
+
+**Следующий шаг:** пройти owner review CD-OPEN-001..010 и зафиксировать принятые/изменённые решения; после этого материализовать одобренные поля и owner-local structures в PHYSICAL_DATA_MODEL/DICTIONARY, синхронизировать ER registry и typed/event contracts и повторно проверить PM-AUD-005.
