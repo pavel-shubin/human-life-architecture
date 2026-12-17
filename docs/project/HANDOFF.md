@@ -173,7 +173,7 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## 2026-12-17 — FK matrix correction
 
-PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 was deduplicated after a machine scan found seven repeated relationship rows. Current unique row counts: 69 relationship/reference rows, 60 local-FK candidate rows, 9 typed/no-direct-FK rows. This does not yet reconcile with the previously reported 59 FK-marked columns; column-level/composite-FK reconciliation remains open and PM-AUD-006 is Partially Addressed. PHYSICAL_MODEL_AUDIT.md is 0.6.0, NOT PASSED. Do not claim exhaustive FK coverage yet. Stage 3 remains In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 was deduplicated after a machine scan found seven repeated relationship rows. Current unique row counts: 69 relationship/reference rows, 60 local-FK candidate rows, 9 typed/no-direct-FK rows. This does not yet reconcile with the previously reported 59 FK-marked columns; column-level/composite-FK reconciliation remains open and PM-AUD-006 is Partially Addressed. PHYSICAL_MODEL_AUDIT.md is 0.6.0, NOT PASSED. Do not claim exhaustive FK coverage yet. Stage 3 remains In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
 
 
 ## 2026-12-17 — Пятое обновление физической модели: ER registry
@@ -193,7 +193,7 @@ Next: reconcile FK relationship rows to physical FK columns and composite member
 
 - PHYSICAL_DATA_MODEL.md 0.5.0: evidence_assessment component field standardized as nullable `component_id composite FK`, consistent with dictionary and matrix.
 - PHYSICAL_INTEGRITY_MATRIX.md 0.5.0: 60 local FK constraint rows (57 simple + 3 composite), 63 column memberships, 60 distinct child columns.
-- PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0: static crosswalk; model/matrix sets match exactly, 0 missing, 0 extra, 0 duplicate declarations.
+- PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1: static crosswalk; model/matrix sets match exactly, 0 missing, 0 extra, 0 duplicate declarations.
 - Special cases included: 3 PK/FK, 2 self-FK columns, 3 nullable/conditional local FK columns, shared composite-member columns.
 - PM-AUD-006 addressed at static/documentary reconciliation level; engine-specific FK semantics, DDL compilation and DB/runtime tests remain open.
 - PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0; PHYSICAL_MODEL_AUDIT.md 0.8.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.3.0.
