@@ -4,7 +4,7 @@
 **Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — exhaustive static inventory assembled from current candidate model; not DB-verified  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.4.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; MODULE_CONTRACTS.md 1.0.1.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; MODULE_CONTRACTS.md 1.0.1.
 
 ## 1. Принятое представление
 
@@ -116,7 +116,7 @@
 
 ## 3. Локальные FK-кандидаты
 
-Из PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 извлечено **60** уникальных строк-кандидатов локальных FK. Строка не всегда равна числу FK-столбцов: составные FK и PK/FK требуют отдельного подсчёта по столбцам. Поэтому этот раздел не объявляет reconciliation с историческим числом 59 FK-marked columns завершённым.
+Из PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 извлечено **60** локальных FK constraint rows (57 simple + 3 composite). Их 63 column memberships соответствуют 60 уникальным FK child columns. Точный crosswalk приведён в PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1.
 
 | ID | Schema | Child table.column(s) | Parent table.key | Nullability | ON DELETE candidate | ON UPDATE | Deferrability | Reason / additional rule |
 |---|---|---|---|---|---|---|---|---|
@@ -230,7 +230,7 @@
 
 ## 5. Сверка с Integrity Matrix typed/no-direct-FK rows
 
-Ниже приведены все typed/no-direct-FK строки матрицы 0.4.0. Они являются дополнительным crosswalk по enforcement, а не новыми локальными FK. Поля, уже представленные в разделе 4, могут пересекаться по смыслу.
+Ниже приведены все typed/no-direct-FK строки матрицы 0.5.0. Они являются дополнительным crosswalk по enforcement, а не новыми локальными FK. Поля, уже представленные в разделе 4, могут пересекаться по смыслу.
 
 | Owning schema | Matrix reference | Resolver / target | Classification note |
 |---|---|---|---|
@@ -257,7 +257,7 @@
 | Duplicate table IDs | 0 | Checked by exact schema.table key |
 | Duplicate local-FK row keys | 0 | Checked by exact schema + child field expression |
 
-Не выполнено: column-level expansion of composite FK members; reconciliation of 60 relationship rows against the historical 59 FK-marked column count; Mermaid rendering; DB catalog comparison; SQL compilation; runtime referential-integrity and concurrency tests.
+Не выполнено: Mermaid rendering; DB catalog comparison; SQL compilation; runtime referential-integrity and concurrency tests.
 
 ## 8. Open gates
 
@@ -271,9 +271,10 @@
 ## 9. Change log
 
 - 0.1.0 — accepted compact ER-view approach; assembled all 90 candidate tables, 60 local-FK relationship rows, field-specific typed reference contracts and integrity-matrix typed-reference crosswalk.
+- 0.2.0 — reconciled 60 local-FK constraints / 63 memberships / 60 distinct columns; canonicalized Evidence assessment component field as component_id.
 
 ## 10. FK column-level crosswalk
 
-See `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0 for the complete 60-column inventory-to-matrix crosswalk. The canonical Evidence assessment field is `science.evidence_assessment.component_id` (nullable, conditionally required), participating in composite FK `(component_id,evidence_id)` to `evidence_component(id,evidence_id)`.
+See `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1 for the complete 60-column inventory-to-matrix crosswalk. The canonical Evidence assessment field is `science.evidence_assessment.component_id` (nullable, conditionally required), participating in composite FK `(component_id,evidence_id)` to `evidence_component(id,evidence_id)`.
 
 The matrix has 60 local FK constraint rows (57 simple, 3 composite), representing 63 column memberships and 60 distinct physical child columns. The expanded matrix column set equals the physical inventory column set: 0 missing, 0 extra. This is static documentary reconciliation only; no database catalog or DDL validation.
