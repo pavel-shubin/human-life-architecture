@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.0  
+**Версия:** 1.0.1  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -103,9 +103,18 @@
 | AZH-DM-010 | Зафиксировать ENTITY_CATALOG.md 1.0.0 после повторного аудита | High | Done — DATA_MODEL_AUDIT.md 0.2.0 Passed |
 | AZH-DM-011 | Согласовать ownership clarifications в MODULE_CONTRACTS.md | High | Done — версия 1.0.1, read-back подтверждён |
 | AZH-DM-012 | Создать первую логическую модель и ER diagrams | High | Done — LOGICAL_DATA_MODEL.md 0.1.0 Draft |
-| AZH-DM-013 | Проверить logical model против 12 module contracts и 25 FR/20 NFR | High | Open |
-| AZH-DM-014 | Разрешить/disposition LDM-OPEN-001..013 | High | Open |
-| AZH-DM-015 | Выполнить logical model audit, cardinality/integrity review | High | Open |
-| AZH-DM-016 | Подготовить словарь данных и финальные ER views | High | Open |
+| AZH-DM-013 | Проверить logical model против 12 module contracts и 25 FR/20 NFR | High | Done — 12/12 ownership, 25/25 FR, 20/20 NFR mapped; findings in LOGICAL_MODEL_AUDIT.md |
+| AZH-DM-014 | Разрешить/disposition LDM-OPEN-001..013 | High | In Progress — 10 resolved/deferred; owner confirmation pending for 001/003/013 |
+| AZH-DM-015 | Выполнить logical model audit, cardinality/integrity review | High | In Progress — corrective updates recorded; Conditional Pass, repeat gate pending owner decisions |
+| AZH-DM-016 | Подготовить словарь данных и финальные ER views | High | In Progress — DATA_DICTIONARY 0.1.0 and corrected ER views in LDM 0.2.0; final confirmation pending |
 | AZH-DM-017 | Подготовить физическую модель-кандидат после принятия логической модели | High | Blocked by AZH-DM-013..016 |
 | AZH-DM-018 | Подготовить migration/test design после физической модели | High | Blocked by AZH-DM-017 |
+
+
+### Обновление этапа 3 — logical model review
+
+- Созданы LOGICAL_MODEL_AUDIT.md 0.2.0, DATA_DICTIONARY.md 0.1.0, LOGICAL_MODEL_ACCEPTANCE.md 0.2.0.
+- LOGICAL_DATA_MODEL.md обновлён до 0.2.0; LMA-001..014 corrective changes документированы.
+- AZH-DM-013 завершена документарно.
+- AZH-DM-014..016 остаются In Progress до подтверждения LDM-OPEN-001/003/013 и повторного аудита.
+- AZH-DM-017/018 заблокированы до приёмки логической модели.
