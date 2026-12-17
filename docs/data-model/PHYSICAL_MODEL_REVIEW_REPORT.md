@@ -35,7 +35,7 @@
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
 | PM-AUD-005 | High | Partially addressed | Row-by-row provenance/lifecycle/version/alias/merge reconciliation across all owning aggregates; retention/erasure remains privacy/legal gate |
-| PM-AUD-006 | Medium | Partially addressed | Static FK inventory matrix present; final DB-engine behavior and all FK action/deferrability tests remain |
+| PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
 | PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
 | PM-AUD-009 | Medium | Partially addressed | Enumerate real event contracts and exact producer/consumer modules; specify retries, replay, poison-message handling and event schema evolution |
