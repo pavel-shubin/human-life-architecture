@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.4.0 Draft (PostgreSQL candidate); physical audit 0.7.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.5.0 Draft (PostgreSQL candidate); physical audit 0.8.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -196,9 +196,9 @@ PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PA
 
 | Артефакт | Версия | Статус |
 |---|---:|---|
-| PHYSICAL_DATA_MODEL.md | 0.3.0 | Draft — PostgreSQL candidate, ADR-009 Open |
+| PHYSICAL_DATA_MODEL.md | 0.5.0 | Draft — PostgreSQL candidate, ADR-009 Open |
 | PHYSICAL_DATA_DICTIONARY.md | 0.1.0 | Draft — 101/101 catalog mappings |
-| PHYSICAL_INTEGRITY_MATRIX.md | 0.5.0 | Draft — 7 duplicate rows removed; 69 unique relationship/reference rows; FK column count reconciliation open |
+| PHYSICAL_INTEGRITY_MATRIX.md | 0.5.0 | Draft — 69 unique relationship/reference rows; 60 local FK constraints, 63 memberships, 60 distinct child columns; static reconciliation complete |
 | PHYSICAL_ENFORCEMENT_DESIGN.md | 0.1.0 | Draft |
 | PHYSICAL_TRACEABILITY.md | 0.1.0 | Draft — 25/25 FR, 20/20 NFR |
 | PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft — 3 overview diagrams |
@@ -206,7 +206,7 @@ PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PA
 | PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md | 0.1.0 | Draft — first pass across 12 modules; aggregate-level reconciliation incomplete |
 | PHYSICAL_TYPED_REFERENCE_REGISTRY.md | 0.1.0 | Draft — candidate allowlists; TR-OPEN-001..008 open |
 | PHYSICAL_EVENT_CONTRACTS.md | 0.1.0 | Draft — candidate producer/consumer inventory; EVT-OPEN-001..008 open |
-| PHYSICAL_MODEL_AUDIT.md | 0.6.0 | NOT PASSED; no owner acceptance requested |
+| PHYSICAL_MODEL_AUDIT.md | 0.8.0 | NOT PASSED; PM-AUD-006 addressed statically; no owner acceptance requested |
 
 Fourth-cycle review:
 - LPR-001..008 track provenance, lifecycle, versioning, aliases and merge gaps.
