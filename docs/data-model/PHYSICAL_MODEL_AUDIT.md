@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — second static review in progress; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.1.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
@@ -35,18 +35,18 @@
 
 | ID | Severity | Finding | Required action |
 |---|---|---|---|
-| PM-AUD-001 | High | K-04/K-08 XOR requires cross-table subtype integrity; slot pattern needs exact relational constraint | Specify authoritative subtype registry and trigger/constraint behavior before DDL |
-| PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Define allowlisted target registries/resolvers and integrity tests |
-| PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Define composite unique/FK and null-root strategy |
+| PM-AUD-001 | High | K-04/K-08 XOR requires cross-table subtype integrity; slot pattern needs exact relational constraint | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 specifies authoritative slot, family/kind CHECK, deferred cross-table validation and concurrency lock; DB-engine-specific enforcement/tests remain |
+| PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines field-specific finite allowlists, owner resolvers, snapshot checks and fail-closed rules; final kind sets/contracts/tests remain |
+| PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Produce mapping matrix: table/value object/projection/storage port/deferred |
-| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need row-level reconciliation | Add mapping and ownership review |
-| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.1.0 lists candidate local FK behavior; inventory reconciliation and DB-specific validation remain |
+| PM-AUD-005 | High | Provenance, lifecycle, alias/merge and version semantics need row-level reconciliation | Partially addressed — PHYSICAL_DATA_DICTIONARY.md 0.1.0 maps 101 entries; PHYSICAL_TRACEABILITY.md 0.1.0 maps FR/NFR; aggregate-level lifecycle/provenance reconciliation and privacy treatment remain |
+| PM-AUD-006 | Medium | Delete/update actions and FK deferrability matrix incomplete | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 reconciled against all 59 FK-marked inventory columns (including composite self-FKs); engine-specific execution/validation remains |
 | PM-AUD-007 | Medium | Row-level FR/NFR physical traceability absent | Addressed at documentary mapping level — PHYSICAL_TRACEABILITY.md 0.1.0 maps 25 FR and 20 NFR; runtime evidence remains future work |
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
-| PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Preserve module-local outbox/inbox pending implementation |
+| PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 defines producer-local outbox and consumer-local inbox atomicity; event contracts and module-specific table placement remain to be enumerated |
 | PM-AUD-010 | Medium | Partitioning, retention and privacy erasure not numerically specified | Deferred privacy/legal + workload gate |
 | PM-AUD-011 | Medium | Content body representation unresolved | Preserve ADR-005 options and round-trip comparison |
-| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 adds Mermaid ER source; renderer and full relationship validation not run |
+| PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 plus PHYSICAL_ER_COVERAGE.md 0.1.0: only 22/90 tables represented as nodes; 68 omitted from overview views; renderer and complete relationship validation not run |
 
 ## 4. Required constraints
 
@@ -126,3 +126,24 @@
 - PM-AUD-012 Partially addressed: ER source подготовлен, renderer и полная relationship validation не запускались.
 
 PM-AUD-001/002/003/005 остаются Partially addressed. PM-AUD-009 remains Open. PM-AUD-010 Deferred privacy/legal + workload gate. PM-AUD-011 Open under ADR-005. Audit status remains Draft / review required.
+
+
+## 8. Third-cycle static reconciliation — 2026-12-17
+
+New artifact: `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.0 defines:
+- authoritative K-04/K-08 subtype slot and deferred cross-table integrity algorithm;
+- finite field-specific typed target allowlists, owner resolvers, snapshot/version checks and fail-closed behavior;
+- producer-local outbox / consumer-local inbox with atomic local transactions and at-least-once delivery semantics.
+
+Updated:
+- `PHYSICAL_DATA_MODEL.md` 0.3.0 — module-local event ownership clarified; ops no longer treated as canonical domain outbox/inbox owner.
+- `PHYSICAL_INTEGRITY_MATRIX.md` 0.3.0 — stale learning/AI table names removed; relation.relation_type_id added; matrix aligned to current physical inventory.
+- `PHYSICAL_ER_COVERAGE.md` 0.1.0 — static table-node coverage inventory.
+
+Static comparison:
+- 90 candidate tables in physical inventory.
+- 59 columns explicitly marked FK/PK-FK/self-FK in physical inventory; corresponding simple/composite rows are represented in integrity matrix. Nullable staging_record_id references are included.
+- 22/90 tables are explicit nodes in the three ER overview diagrams; 68 are not represented as separate nodes. Therefore PM-AUD-012 remains partially addressed and the diagrams must not be described as exhaustive.
+- No Mermaid renderer, DDL, DB, EXPLAIN, concurrency, security or performance tests were run.
+
+Updated dispositions: PM-AUD-001/002/003/005 remain Partially addressed; PM-AUD-006 Partially addressed with static FK-column reconciliation; PM-AUD-007 addressed at documentary mapping level; PM-AUD-008 Partially addressed; PM-AUD-009 Partially addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-012 Partially addressed. Overall audit remains Draft / review required; no owner acceptance requested.
