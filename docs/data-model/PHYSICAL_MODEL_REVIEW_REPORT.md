@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Дата:** 2026-12-17  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
-**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.6.0  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.2.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 Draft; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.3.0.
+**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.7.0  
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.3.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.3.0.
 
 ## 1. Итог аудита
 
@@ -23,7 +23,7 @@
 | K-04/K-08 XOR | Slot + deferred validation + transaction lock design documented | Нет DDL, trigger implementation или concurrency test |
 | Typed references | Field-specific allowlist/resolver/fail-closed pattern documented | Конечные target-kind values требуют reconciliation с контрактами и permissions matrix |
 | Event atomicity | Producer-local outbox / consumer-local inbox design documented | Конкретные event contracts и producer/consumer module inventory не завершены |
-| ER view coverage | 22/90 table nodes represented; 68 omitted | Views обзорные, не полная ER-схема; Mermaid renderer не запускался |
+| ER view coverage | 22/104 table nodes represented; 82 omitted | Views обзорные, не полная ER-схема; Mermaid renderer не запускался |
 | Index-to-query mapping | Candidate query families mapped | Нет workload, EXPLAIN или benchmark evidence |
 
 ## 3. Disposition PM-AUD-001..012
@@ -34,7 +34,7 @@
 | PM-AUD-002 | High | Partially addressed | Final per-field target-kind allowlists reconciled with FRs, MODULE_CONTRACTS, workflows and IAM permissions; contract test matrix |
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
-| PM-AUD-005 | High | Partially addressed | PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.3.0 retains 90/90 table-level coverage; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 proposes the integrated envelope, owner-local transition ledgers, merge protocol, typed-reference impact and version contracts. Source physical inventory/dictionary mapping and owner approval remain incomplete; retention/erasure remains privacy/legal gate |
+| PM-AUD-005 | High | Partially addressed | PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0 retains 104 candidate tables; 14 corrective structures added, exact full reconciliation pending; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 proposes the integrated envelope, owner-local transition ledgers, merge protocol, typed-reference impact and version contracts. Source physical inventory/dictionary mapping and owner approval remain incomplete; retention/erasure remains privacy/legal gate |
 | PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
 | PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
@@ -130,3 +130,9 @@ The six-area corrective proposal is now documented in `PHYSICAL_CORRECTIVE_DESIG
 The proposal provides a coherent design baseline but does not yet establish an accepted physical model. The source inventory still requires explicit owner-local transition/provenance/merge fields and structure mapping, followed by registry reconciliation. PM-AUD-005 remains Partially Addressed. PM-AUD-002 and PM-AUD-009 remain partial; all other findings retain their prior disposition. Overall result remains **NOT PASSED**; no owner acceptance package issued.
 
 No DDL, database/runtime tests, event transport, concurrency tests or renderer checks were performed. ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred.
+
+## 14. Owner approval and physical inventory materialization — 2026-12-17
+
+Owner approved CD-OPEN-001..010. Corrective design is 0.2.0; PDM 0.7.0 adds 14 candidate structures; dictionary 0.3.0 defines the field contracts; ER registry 0.3.0 and lifecycle reconciliation 0.4.0 add the corresponding 14 entries. Candidate inventory target is 104 tables; compact ER views intentionally show 22/104 nodes.
+
+Review disposition remains **NOT PASSED**. PM-AUD-005 is Partially Addressed: source inventory structures are now present, but exact 104-row and field-list reconciliation plus per-aggregate state machines/provenance, typed-reference/event contract closure and remaining audit evidence are pending. PM-AUD-002 and PM-AUD-009 remain partial. No owner acceptance package issued. No DDL, DB catalog, Mermaid rendering, concurrency, event transport or runtime tests were performed.
