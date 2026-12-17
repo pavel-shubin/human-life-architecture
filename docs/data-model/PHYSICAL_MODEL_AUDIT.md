@@ -146,7 +146,7 @@ Static comparison:
 - 22/90 tables are explicit nodes in the three ER overview diagrams; 68 are not represented as separate nodes. Therefore PM-AUD-012 remains partially addressed and the diagrams must not be described as exhaustive.
 - No Mermaid renderer, DDL, DB, EXPLAIN, concurrency, security or performance tests were run.
 
-Updated dispositions: PM-AUD-001/002/003/005 remain Partially addressed; PM-AUD-006 Partially addressed with static FK-column reconciliation; PM-AUD-007 addressed at documentary mapping level; PM-AUD-008 Partially addressed; PM-AUD-009 Partially addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-012 Partially addressed. Overall audit remains Draft / review required; no owner acceptance requested.
+Updated dispositions: PM-AUD-001/002/003/005 remain Partially addressed; PM-AUD-006 addressed at static/documentary column-to-matrix reconciliation level; PM-AUD-007 addressed at documentary mapping level; PM-AUD-008 Partially addressed; PM-AUD-009 Partially addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-012 Partially addressed. Overall audit remains Draft / review required; no owner acceptance requested.
 
 
 ## 9. Итог повторного аудита — 2026-12-17
