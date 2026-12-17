@@ -1,9 +1,9 @@
 # AZH — логическая модель данных
 
 **Документ:** AZH-LOGICAL-DATA-MODEL  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft 0.2.0 — исправления по аудиту внесены; три предметных решения ожидают подтверждения владельца  
+**Статус:** Ready for owner acceptance — решения владельца LDM-OPEN-001/003/013 зафиксированы; документарный повторный аудит Passed  
 **Основание:** ENTITY_CATALOG.md 1.0.0; DATA_MODEL_AUDIT.md 0.2.0; MODULE_CONTRACTS.md 1.0.1; DOMAIN_MODEL.md 1.0.0; REQUIREMENTS.md 1.0.0; принятые DEC-01..DEC-12.
 
 ## 1. Назначение и границы
@@ -660,3 +660,61 @@ ACTOR_REFERENCE — логический typed reference (actor kind + stable ac
 - Добавлены исправленные ER views; диаграммы раздела 4 версии 0.1.0 считаются superseded этими views.
 - LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013 вынесены на подтверждение владельца; retention/privacy policy явно отложена с обязательным gate.
 - SQL/DDL, физические типы, индексы и миграции не создавались.
+
+
+## 17. Подтверждённые решения владельца — 2026-12-17
+
+Владелец проекта подтвердил все три предложенных решения: LDM-OPEN-001, LDM-OPEN-003 и LDM-OPEN-013. Настоящий раздел нормативен и заменяет любые более ранние формулировки «рекомендуется», «Proposed» или «ожидает подтверждения» по этим вопросам в разделах 11, 14 и 15.
+
+### 17.1 LDM-OPEN-001 — Claim XOR Hypothesis
+
+- Каждая K-04 имеет не более одного primary scientific profile: Claim либо Hypothesis; одновременное наличие двух профилей запрещено.
+- Классификация может изменяться только как версионируемое изменение профиля/событие с сохранением истории; canonical Knowledge Entity ID не меняется.
+- Profile subtype не создаёт новый верхнеуровневый node type.
+
+### 17.2 LDM-OPEN-003 — Argument components и Evidence–Claim Association
+
+- Argument Record содержит 1..N упорядоченных Argument Components; каждый компонент имеет ordinal и ровно одну роль: Premise или Conclusion.
+- Полный (complete) Argument обязан содержать не менее одной Premise и одной Conclusion. Неполный черновик допустим только с явным состоянием completeness=draft/incomplete; он не считается complete.
+- Каждый компонент ссылается на ровно одно K-04 Claim/Hypothesis profile и хранит rationale/provenance context.
+- Evidence–Claim Association связывает ровно одну Evidence Record и ровно один K-04 Claim/Hypothesis profile. Каждая сторона может участвовать в 0..N associations.
+- Association имеет ровно один influence kind из controlled values: supports, challenges, qualifies; rationale, provenance и recorded time обязательны; valid-time scope optional и используется только при наличии предметного периода применимости.
+- Эти записи принадлежат Scientific Apparatus. Они не добавляют graph node types или relation groups и не подменяют универсальные Graph & Relations relations.
+
+### 17.3 LDM-OPEN-013 — атомарность и составность Evidence
+
+- Одна Evidence Record представляет одну assessable unit.
+- Составное свидетельство представляется одним Evidence Record с 0..N упорядоченными Evidence Components; каждый компонент имеет stable component identity, ordinal, роль/описание и собственный provenance; при необходимости — source locator.
+- Evidence Assessment обязан явно указывать scope: whole Evidence либо один конкретный component. Оценка компонента не должна автоматически трактоваться как оценка всего Evidence.
+- Evidence Record может существовать без K-08; если представлена как графовый узел, она связывается ровно с одной canonical K-08 identity.
+
+### 17.4 Согласованные cardinalities и invariants
+
+| Связь | Кардинальность | Инвариант |
+|---|---|---|
+| K-04 → Claim/Hypothesis profile | 1 : 0..1 total | XOR; не более одного subtype |
+| Argument → Argument Components | 1 : 1..N | ordinal уникален внутри Argument |
+| Argument → Premise components | 1 : 1..N для complete Argument | Не менее одной Premise |
+| Argument → Conclusion components | 1 : 1..N для complete Argument | Не менее одного Conclusion |
+| Argument Component → K-04 profile | N : 1 | Ровно один Claim/Hypothesis target |
+| Evidence → Evidence Components | 1 : 0..N | Порядок стабилен; provenance на компоненте |
+| Evidence → Evidence Assessments | 1 : 0..N | Assessment scope explicit |
+| Evidence → Claim Associations | 1 : 0..N | Каждая association имеет один Claim target |
+| Claim/Hypothesis → Evidence Associations | 1 : 0..N | Каждая association имеет один Evidence target |
+| Evidence–Claim Association → influence kind | N : 1 | supports/challenges/qualifies |
+
+### 17.5 Обновлённый disposition открытых вопросов
+
+| ID | Решение | Статус |
+|---|---|---|
+| LDM-OPEN-001 | Claim XOR Hypothesis на K-04 | Resolved — owner confirmed |
+| LDM-OPEN-002 | Argument XOR Evidence primary profile на K-08 | Resolved baseline |
+| LDM-OPEN-003 | Argument Components и Evidence–Claim Association | Resolved — owner confirmed |
+| LDM-OPEN-004..010 | Как описано в разделе 11 | Resolved baseline |
+| LDM-OPEN-011 | Privacy/legal retention policy | Deferred with mandatory privacy/legal gate |
+| LDM-OPEN-012 | Media Asset и Localization | Resolved baseline |
+| LDM-OPEN-013 | Evidence — одна assessable unit; компоненты и scope assessment | Resolved — owner confirmed |
+
+### 17.6 Change control
+
+Подтверждение владельца получено в чате 2026-12-17. Решения должны быть перенесены в физическую модель без ослабления указанных XOR, cardinality, ordering, completeness, provenance и assessment-scope invariants. Любое изменение требует нового документированного решения/ADR. SQL/DDL/миграции этим обновлением не создавались.
