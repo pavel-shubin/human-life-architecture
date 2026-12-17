@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.9  
+**Версия:** 1.0.10  
 **Дата:** 2026-12-17
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -102,3 +102,8 @@ PM-AUD-005 остаётся Partially Addressed: coverage gap закрыт до�
 
 
 Дополнительная static verification: 87/87 доменных table IDs и field-list text совпадают между PHYSICAL_DATA_MODEL.md 0.5.0 и PHYSICAL_ER_REGISTRY.md 0.2.0; 3 ops-owned tables доводят registry до 90. Lifecycle matrix совпадает с 90/90 registry IDs, без missing/extra/duplicates. PM-AUD-005 остаётся Partially Addressed; это не снимает overall NOT PASSED.
+
+
+## Контрольная точка этапа 3 — корректирующее проектирование PM-AUD-005, 2026-12-17
+
+Подготовлен интегрированный Draft `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 для operation envelope, owner-local transition history, Knowledge Core merge, межмодульных ссылок, domain versioning и event contracts. Связанные physical artifacts и audit/review reports обновлены. Это design proposal, не owner-approved physical baseline. PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. Следующий gate — owner review CD-OPEN-001..010, затем материализация одобренных структур в inventory/dictionary и повторная registry reconciliation. Этап 3 In Progress; SQL/DDL/migrations запрещены до Passed audit и отдельной приёмки.
