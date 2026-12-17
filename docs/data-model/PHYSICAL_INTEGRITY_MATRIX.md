@@ -1,7 +1,7 @@
 # AZH — матрица ссылочной целостности и FK behavior
 
 **Документ:** AZH-PHYSICAL-INTEGRITY-MATRIX  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate relational policy; not executable DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.2.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
@@ -147,20 +147,13 @@ A full table inventory comparison found the matrix's initial row set was not exh
 
 | Owning schema | Child table.column | Parent table.key | Null | ON DELETE candidate | ON UPDATE | Deferrability | Reason / extra rule |
 |---|---|---|---:|---|---|---|---|
-| graph | relation.relation_type_id | relation_type.id | NO | RESTRICT | NO ACTION | IMMEDIATE | canonical relation type |
-| science | argument_component.argument_id | argument_record.id | NO | RESTRICT | NO ACTION | IMMEDIATE | ordered argument components |
-| science | evidence_claim_association.evidence_id | evidence_record.id | NO | RESTRICT | NO ACTION | IMMEDIATE | preserve claim/evidence association history |
 | science | scientific_profile_slot.profile_id | subtype row selected by profile_kind | NO | no direct FK | n/a | deferred trigger/resolver | cross-table XOR; validated by deferred constraint trigger |
 | science | claim_profile.knowledge_entity_ref | Knowledge Core entity | NO | no FK | n/a | resolver | K-04 type checked by Knowledge Core |
 | science | hypothesis_profile.knowledge_entity_ref | Knowledge Core entity | NO | no FK | n/a | resolver | K-04 type checked by Knowledge Core |
 | science | argument_record.knowledge_entity_ref | Knowledge Core entity | YES | no FK | n/a | resolver | optional K-08 primary association |
 | science | evidence_record.knowledge_entity_ref | Knowledge Core entity | YES | no FK | n/a | resolver | optional K-08 primary association |
-| learning | learning_step.path_id | learning_path.id | NO | RESTRICT | NO ACTION | IMMEDIATE | current physical inventory name |
 | learning | learning_progress.path_ref | Learning Path owner record | NO | no FK | n/a | owner resolver | path_ref is a typed reference in current model |
 | learning | learning_progress_event.path_ref | Learning Path owner record | NO | no FK | n/a | owner resolver | path_ref is typed reference; no local FK |
-| ai | ai_tool_invocation.job_id | ai_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | current physical inventory name |
-| ai | ai_suggestion.job_id | ai_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | suggestion belongs to job |
-| ai | ai_review_outcome.suggestion_id | ai_suggestion.id | NO | RESTRICT | NO ACTION | IMMEDIATE | human review outcome belongs to suggestion |
 
 ### 8.3 Complete inventory disposition
 
@@ -181,3 +174,12 @@ Each polymorphic consumer field uses a finite allowlist, owner resolver, snapsho
 ### 8.5 Outbox/inbox
 
 Producer-local outbox row and aggregate mutation commit in the same local transaction. Consumer-local inbox dedup key and local effect commit together. At-least-once delivery; idempotent consumer; no distributed transaction or exactly-once claim. Remove centralized ops ownership; ops retains only infrastructure records.
+
+
+### 8.6 Duplicate-row cleanup and count reconciliation — 2026-12-17
+
+A repeated-row scan found seven duplicate child-reference rows introduced by the current-inventory addendum: argument_component.argument_id, evidence_claim_association.evidence_id, relation.relation_type_id, learning_step.path_id, ai_tool_invocation.job_id, ai_suggestion.job_id and ai_review_outcome.suggestion_id. Duplicate rows were removed, retaining the original authoritative matrix entries.
+
+After deduplication, the matrix contains 69 unique relationship/reference rows, of which 60 are local-FK candidate rows and 9 are typed/no-direct-FK rows. This count does not yet reconcile cleanly with the previously reported 59 FK-marked columns in the physical inventory: composite references, PK/FK columns and candidate-vs-actual column counting need a strict column-level reconciliation. Do not claim 59/59 or exhaustive FK completeness until that reconciliation is completed.
+
+This is a documentary correction only. No DB schema or FK execution was available; ON DELETE/UPDATE and deferrability remain candidate policy pending ADR-009 and implementation tests.
