@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.1  
+**Версия:** 1.0.2  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -133,9 +133,19 @@
 
 | ID | Задача | Priority | Status |
 |---|---|---|---|
-| AZH-DM-019 | Подготовить физический словарь данных (типы, nullability, keys, constraints) | High | In Progress |
-| AZH-DM-020 | Сопоставить 101 каталожную запись с таблицами/value objects/projections/storage ports/deferred | High | Open |
-| AZH-DM-021 | Уточнить polymorphic target registries и integrity enforcement | High | Open |
-| AZH-DM-022 | Подготовить FK/delete/update/deferrability matrix и composite/root constraints | High | Open |
+| AZH-DM-019 | Подготовить физический словарь данных (типы, nullability, keys, constraints) | High | In Progress — PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft; critical structures specified, exhaustive per-column detail remains |
+| AZH-DM-020 | Сопоставить 101 каталожную запись с таблицами/value objects/projections/storage ports/deferred | High | Done at mapping level — 101/101 mapped in PHYSICAL_DATA_DICTIONARY.md; detailed audit continues |
+| AZH-DM-021 | Уточнить polymorphic target registries и integrity enforcement | High | In Progress — target families/resolver rules drafted; exact allowlists and tests remain |
+| AZH-DM-022 | Подготовить FK/delete/update/deferrability matrix и composite/root constraints | High | In Progress — policy and composite constraints drafted; complete per-FK matrix remains |
 | AZH-DM-023 | Подготовить row-level FR/NFR traceability, ER views и index-to-query map | High | Open |
 | AZH-DM-024 | Повторный аудит физической модели и пакет приёмки | High | Blocked by AZH-DM-019..023 |
+
+
+## Обновление физической модели — 2026-12-17
+
+- Создан PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft.
+- Mapping 101/101 catalog IDs выполнен; I-06 Deferred; M-10 выявлен как отсутствующий элемент исходного physical inventory и добавлен в PHYSICAL_DATA_MODEL.md 0.2.0.
+- PHYSICAL_DATA_MODEL.md обновлён до 0.2.0; PHYSICAL_MODEL_AUDIT.md до 0.2.0.
+- PM-AUD-004 закрыт на уровне mapping; PM-AUD-001/002/003/005 частично проработаны, но не закрыты полностью.
+- PM-AUD-006/007/008/009/012 остаются открытыми; PM-AUD-010 и PM-AUD-011 сохраняют deferred/open gates.
+- SQL/DDL/миграции не создавались. Физическая модель не принята.
