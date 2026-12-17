@@ -54,3 +54,12 @@
 ## Последующие этапы
 
 Этапы 3–16 сохраняют порядок из docs/project/ROADMAP.md. Реализация не начинается до приёмки этапа 2.
+
+
+## Обновление 2026-12-17 — повторный аудит и пакет приёмки
+
+- Архитектурный комплект 1.0.0 сформирован: 12 модулей/contracts; domain model; editorial/import/search/graph/AI workflows; deployment/trust boundaries; 25 FR и 20 NFR; полная трассировка; ADR-001..016.
+- Повторный документарный аудит выполнен; ARCH-FND-001..011 получили disposition в ARCHITECTURE_AUDIT.md.
+- Создан docs/architecture/STAGE_02_ACCEPTANCE.md — Ready for owner acceptance.
+- AZH-ARCH-008: Ready for owner acceptance; ожидается явная приёмка.
+- Этап 2 не переводится в Accepted автоматически. Этап 3/программирование не начинать до решения владельца.
