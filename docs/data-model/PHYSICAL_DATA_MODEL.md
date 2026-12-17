@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -264,8 +264,8 @@ Audit actor is typed; no User-only FK. Audit payloads must not copy secrets or u
 
 | Candidate | Purpose | Constraint |
 |---|---|---|
-| outbox_event | Reliable publication of committed module events | Final ownership should be per producing module or module-local schema |
-| inbox_deduplication | Idempotent message handling | Consumer-local uniqueness on message/operation key |
+| module-local outbox_event (only for event-producing modules) | Reliable publication of committed module events | Owned by producer schema; inserted in same local transaction as aggregate mutation |
+| module-local inbox_deduplication (only for event-consuming modules) | Idempotent message handling | Owned by consumer schema; unique producer/event ID; marker and local side effect commit atomically |
 | migration_history | Schema migration ledger | Deployment tooling-owned, not domain data |
 | backup_catalog | Backup metadata and restore verification | Infrastructure-only; backup bytes external |
 | health_snapshot | Operational health snapshots | Retention/partitioning after workload baseline |
@@ -405,3 +405,14 @@ The physical dictionary is `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` 0.1.0 D
 Critical integrity clarifications are documented in the physical dictionary: K-04/K-08 subtype slot pattern, content element same-revision composite ownership, root/non-root sibling uniqueness alternatives, and Evidence component ownership. Exact database-specific enforcement remains subject to audit and later DDL tests.
 
 No SQL/DDL, migrations or runtime database tests have been created.
+
+
+## 17. Event ownership and subtype enforcement addendum — 2026-12-17
+
+The detailed constraint and transaction design is in PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0.
+
+- K-04/K-08 use one authoritative science.scientific_profile_slot per canonical entity, with constrained family→kind mapping and unique profile ID. Deferred cross-table validation verifies exactly one matching subtype and owner-resolved canonical node type; transaction-scoped lock + unique slot key protect concurrent changes. Exact trigger syntax remains DB-engine-dependent.
+- Typed polymorphic references use finite field-specific allowlists and owner resolvers; unknown kind, missing target, stale snapshot, unauthorized target or resolver failure fails closed. They are not cross-schema FKs.
+- Outbox is producer-module-owned; inbox deduplication is consumer-module-owned. Aggregate mutation and outbox insertion share one local transaction; consumer inbox marker and local effect share one consumer transaction. Delivery is at-least-once with idempotent handling, not exactly-once.
+- ops is not the owner of domain outbox/inbox. It retains migration_history, backup_catalog and health_snapshot. Module-local event tables exist only where an event contract requires them.
+- No SQL/DDL/migrations or database tests were created.
