@@ -1,10 +1,10 @@
 # AZH — физические ER views и index-to-query map
 
 **Документ:** AZH-PHYSICAL-ER-VIEWS  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — Mermaid source and candidate query/index mapping; renderer/DB not executed  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.3.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.4.0; PHYSICAL_ER_REGISTRY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0.
 
 ## 1. Scope and evidence
 
@@ -152,3 +152,8 @@ The owner approved the compact thematic ER-view approach. The three diagrams in 
 Do not interpret the 22/90 diagram-node count as missing model coverage. Do not interpret the registry as executable or database-verified. Mermaid rendering remains unrun; FK column-level reconciliation remains open. PM-AUD-012 is Partially Addressed, not Passed.
 
 - 0.2.0 — records owner-approved compact views + exhaustive static ER registry crosswalk.
+
+
+## 9. FK column reconciliation reference
+
+The static FK column crosswalk is maintained in `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0. It reconciles 60 local FK constraints, 63 column memberships and 60 distinct child columns across the physical inventory and integrity matrix with no missing or extra columns. PM-AUD-006 is addressed at documentary/static level. This does not constitute Mermaid rendering or DB/DDL validation.
