@@ -1,16 +1,16 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — integrated corrective proposal; owner review and source-model reconciliation required  
+**Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
 
 ## 1. Назначение, статус и решения, которые не принимаются этим документом
 
 Документ сводит в единый корректирующий проект шесть взаимозависимых областей: operation/actor/provenance/correlation envelope; owner-local state-transition history; lifecycle и merge Knowledge Core; последствия merge для typed references; версионирование научных, контентных, редакционных и AI-данных; согласование событий.
 
-Это проектный Draft, а не принятая владельцем политика и не разрешение на DDL. Он предлагает логические контракты и кандидатные физические структуры. До отдельного owner review они не считаются утверждёнными инвариантами. ADR-009 (СУБД), ADR-005 (формат канонического контента) и LDM-OPEN-011 (privacy/legal retention and erasure) остаются Open/Deferred. Сроки хранения, legal basis и erasure exceptions здесь не устанавливаются.
+Владелец явно одобрил предложенные принципы CD-OPEN-001..010 2026-12-17. Эти решения являются утверждёнными проектными принципами для дальнейшей детализации физической модели, но не приёмкой физической модели целиком и не разрешением на DDL. Конкретные поля и структуры материализуются в PHYSICAL_DATA_MODEL/DICTIONARY и подлежат повторному статическому аудиту. ADR-009 (СУБД), ADR-005 (формат канонического контента) и LDM-OPEN-011 (privacy/legal retention and erasure) остаются Open/Deferred. Сроки хранения, legal basis и erasure exceptions здесь не устанавливаются.
 
 Не меняются: 12 модулей и их ownership; stable identity Knowledge Core; девять типов узлов и восемь групп отношений; отсутствие cross-module table writes/FK; append-only audit ownership Administration & Audit; at-least-once event delivery; запрет автономного merge/публикации ИИ.
 
@@ -328,22 +328,24 @@ It must not include a request for blind bulk rewrite. Consumer response is a sep
 
 Tests are specified, not executed.
 
-## 8. Open owner decisions and gates
+## 8. Owner decisions and remaining gates
 
-| ID | Decision required | Proposed default | Gate |
-|---|---|---|---|
-| CD-OPEN-001 | Knowledge Core merge lifecycle terminal semantics and whether Completed requires every consumer acknowledgement | Require all mandatory consumer families to reach terminal disposition; otherwise NeedsReconciliation | Owner approval |
-| CD-OPEN-002 | Which node types K-01..K-09 may be merged with which other types | Exact same-type merge by default; explicit reviewed compatibility matrix for exceptions | Domain decision |
-| CD-OPEN-003 | Whether a merged source may be restored/reopened | No direct unmerge; repair via new compensating operation, preserving history | Owner approval |
-| CD-OPEN-004 | Which consumer references may be automatically retargeted by owner command | No automatic retarget; explicit per-field policy and human review for semantic references | Owner approval |
-| CD-OPEN-005 | Exact lifecycle state machine per module/aggregate | Keep module-specific vocabularies; approve each with owner contracts | Contract review |
-| CD-OPEN-006 | Transition ledger physical shape (per-aggregate table vs module-local constrained ledger) | Module-local owner ledger with finite aggregate allowlist where useful | ADR-009 + owner module review |
-| CD-OPEN-007 | Required provenance fields by aggregate class | Required operation/actor/time baseline; source/method/checksum conditional by semantics | Owner review |
-| CD-OPEN-008 | Merge eligibility for published/retracted/protected entities and legal holds | Fail closed until policy is defined | Editorial/privacy review |
-| CD-OPEN-009 | Version snapshot coverage for AI context and cross-module editorial snapshots | Immutable manifest with source version tokens/checksums | Owner review |
-| CD-OPEN-010 | Whether Knowledge Core may track consumer reconciliation receipts | Yes, orchestration status only; consumer data remains consumer-owned | Owner approval |
+**Owner decision:** on 2026-12-17 the owner explicitly approved the proposed principles CD-OPEN-001..010 ("да"). All ten decisions are Accepted as design principles. They authorize updating the physical inventory and dictionary, but do not constitute acceptance of the complete physical model or authorize SQL/DDL/migrations.
 
-Other open gates remain: TR-OPEN-001..008, EVT-OPEN-001..008, ADR-005, ADR-009, ADR-010 and LDM-OPEN-011. This document does not close them implicitly.
+| ID | Accepted owner decision | Implementation consequence |
+|---|---|---|
+| CD-OPEN-001 | Merge reaches Completed only after every mandatory consumer family has a terminal disposition; otherwise NeedsReconciliation. | Persist required impact manifest and per-consumer reconciliation status. |
+| CD-OPEN-002 | Default merge compatibility is exact same node type K-01..K-09; cross-type merge is prohibited unless a separately reviewed compatibility rule is approved. | Validate source/target node_type equality at Knowledge Core command boundary. |
+| CD-OPEN-003 | No direct unmerge or restoration of the merged source. Corrections require a new compensating/repair operation with complete history. | Preserve source redirect and merge history; no destructive rollback. |
+| CD-OPEN-004 | No automatic retargeting of consumer references. Every mutable reference change requires an explicit command from its owning module and a new version. | Preserve historical refs; require owner-local reconciliation and per-field policy. |
+| CD-OPEN-005 | Lifecycle vocabularies remain module- and aggregate-specific; no universal state enum. | Each module constrains aggregate_kind and transition semantics in its own ledger. |
+| CD-OPEN-006 | Use owner-local transition ledgers, not one global history table. A module-local ledger may cover a finite allowlist of its aggregate families. | Add one constrained state_transition structure per domain schema where stateful aggregates exist. |
+| CD-OPEN-007 | Operation/actor/time context is the baseline for attributable history; source/method/tool/version/checksum/reason/decision are required conditionally by semantics. | Store common context on owner-local transitions and provenance-bearing records; no universal provenance table. |
+| CD-OPEN-008 | Merge eligibility fails closed for published, retracted, protected, legally held or otherwise policy-unclear entities until the relevant owner policy authorizes it. | Knowledge Core preflight checks owner-provided eligibility; unresolved policy blocks merge. |
+| CD-OPEN-009 | AI context and cross-module editorial snapshots use immutable manifests with exact source version tokens and checksums where required. | Persist immutable context/snapshot manifests; stale source/permission/canonical resolution requires revalidation. |
+| CD-OPEN-010 | Knowledge Core may track consumer reconciliation receipts/status for orchestration only; consumer domain data remains consumer-owned. | Add Knowledge Core merge_consumer_status; consumer performs and records its own domain changes. |
+
+Remaining gates are not implicitly closed: TR-OPEN-001..008, EVT-OPEN-001..008, ADR-005, ADR-009, ADR-010 and LDM-OPEN-011. These decisions do not select a database engine, canonical content format, permissions matrix or retention/erasure policy.
 
 ## 9. PM-AUD-005 disposition and implementation sequence
 
@@ -356,4 +358,4 @@ This design addresses the conceptual corrective gaps but does not by itself clos
 6. Re-run source-to-registry, row coverage, field coverage, version/snapshot coverage and event/typed-ref crosswalk checks.
 7. Re-run PM-AUD-005 and complete physical audit; no DDL until overall audit Passed and physical model separately accepted.
 
-Current result: design proposal drafted; authoritative inventory not yet fully amended; static/runtime enforcement not tested; PM-AUD-005 remains Partially Addressed; overall physical audit remains NOT PASSED.
+Current result: CD-OPEN-001..010 Accepted by owner; physical inventory/dictionary materialization and registry reconciliation are in progress; static/runtime enforcement not tested; PM-AUD-005 remains Partially Addressed until source-to-registry checks and audit pass; overall physical audit remains NOT PASSED.
