@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.1  
+**Версия документа:** 1.0.2  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; каталог принят как baseline; логическая модель 0.2.0 и аудит 0.2.0 Conditional Pass; ожидаются 3 owner decisions |
+| Этап 3 — модель данных | In Progress; каталог принят; логическая модель 0.3.0 и аудит 0.3.0 Passed; пакет логической модели Ready for owner acceptance |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -118,3 +118,21 @@ ADR-016 Accepted. Приняты 12 модулей, ownership и contracts; 9 т
 - LDM-OPEN-013 — Evidence как одна assessable unit; composite Evidence через компоненты.
 
 Privacy/legal retention periods, legal basis и erasure exceptions не определяются без отдельной политики; установлен gate до физического проектирования персональных данных и production. SQL/DDL/индексы/миграции не создавались.
+
+
+## 11. Этап 3 — повторный аудит логической модели после решений владельца (2026-12-17)
+
+| Артефакт | Версия | Статус |
+|---|---:|---|
+| ENTITY_CATALOG.md | 1.0.0 | Baseline |
+| DATA_MODEL_AUDIT.md | 0.2.0 | Passed |
+| LOGICAL_DATA_MODEL.md | 0.3.0 | Ready for owner acceptance |
+| LOGICAL_MODEL_AUDIT.md | 0.3.0 | Passed — documentary/static |
+| DATA_DICTIONARY.md | 0.2.0 | Updated; owner semantics incorporated |
+| LOGICAL_MODEL_ACCEPTANCE.md | 0.3.0 | Ready for owner acceptance; explicit owner acceptance pending |
+
+Подтверждены владельцем LDM-OPEN-001/003/013. Повторная проверка: 12/12 module boundaries; 25/25 FR; 20/20 NFR; 9 node types; 8 relation groups. K-04 Claim XOR Hypothesis; Argument Components с Premise/Conclusion и complete invariant; Evidence–Claim Association; Evidence как assessable unit с ordered components и explicit assessment scope. LDM-OPEN-011 privacy/legal policy остаётся deferred gate.
+
+Проверка ограничена документарной/статической согласованностью. Mermaid renderer не запускался; DB/runtime/security/WCAG tests не выполнялись. SQL/DDL/physical schema/migrations не создавались.
+
+**Текущий gate:** ожидается отдельная явная приёмка логической модели владельцем. Физическую модель до этого не начинать.
