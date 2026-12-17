@@ -45,7 +45,7 @@
 **Коррекция:** зафиксировать discriminator/профильную cardinality. Для K-08 рекомендуется ровно один primary subtype (Argument или Evidence), а научная запись Evidence без graph node остаётся допустимой. Для K-04 требуется решение владельца по LDM-OPEN-001.
 
 ### LMA-003 — Аргументная структура и связи Evidence–Claim не моделируются явно
-**Severity:** High · **Status:** Owner decision / model correction.
+**Severity:** High · **Status:** Model updated with recommendation; owner decision pending.
 
 В модели упомянуты premises, conclusions и support/contradiction, но не заданы association records, роли, порядок, cardinalities и provenance. Это оставляет FR-006/007 недостаточно конкретными.
 
@@ -66,7 +66,7 @@
 **Коррекция:** Submission имеет ровно один typed target reference и ровно один immutable target snapshot token/version. Разрешённые target kinds ограничиваются контрактом Editorial Workflow (Content Revision, versioned Knowledge Entity и versioned scientific record, если владелец предоставляет snapshot contract). Не использовать неограниченный произвольный polymorphic reference. На этапе физической модели определить безопасный resolver и ссылочную проверку.
 
 ### LMA-006 — Audit actor ошибочно упрощён до User Account
-**Severity:** Medium · **Status:** Corrective action required.
+**Severity:** Medium · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0.
 
 Audit Event может быть инициирован пользователем, системным процессом или service principal. ER diagram показывает только необязательную связь с User Account.
 
@@ -85,7 +85,7 @@ Grant выдаёт ровно одну роль ИЛИ одно permission, но
 Каждая Relation имеет ровно один source и один target canonical Knowledge Entity. Один Entity может быть source/target в 0..N relations. Self-loop разрешён только для relation type, явно допускающего его. Endpoint type constraints принадлежат Graph & Relations; cross-module resolution — через Knowledge Core contract.
 
 ### LMA-009 — Content hierarchy и Knowledge Entity могут быть ошибочно слиты
-**Severity:** High · **Status:** Resolved by baseline rule.
+**Severity:** High · **Status:** Corrected in LOGICAL_DATA_MODEL.md 0.2.0.
 
 Структурный узел публикации не должен автоматически создавать вторую identity или подразумевать, что каждый Content Item является K-02.
 
