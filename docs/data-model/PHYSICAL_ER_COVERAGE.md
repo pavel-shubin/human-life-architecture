@@ -7,7 +7,7 @@
 
 ## 1. Результат сверки
 
-Сверка выполнена по 90 кандидатным таблицам в PHYSICAL_DATA_MODEL.md 0.3.0 и трём Mermaid ER views в PHYSICAL_ER_VIEWS.md 0.1.0.
+Сверка выполнена по 90 кандидатным таблицам в PHYSICAL_DATA_MODEL.md 0.4.0 и трём Mermaid ER views в PHYSICAL_ER_VIEWS.md 0.1.0.
 
 - Кандидатных таблиц: **90**.
 - Таблиц, явно представленных узлами ER views: **22**.
