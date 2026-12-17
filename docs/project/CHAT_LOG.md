@@ -156,3 +156,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Третий цикл физической модели
 
 Подготовлен PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 для K-04/K-08 XOR, typed target registries и module-local outbox/inbox atomicity. PHYSICAL_DATA_MODEL.md обновлён до 0.3.0, PHYSICAL_INTEGRITY_MATRIX.md до 0.3.0. Сверка показала 59 FK-marked columns, представленных в матрице; stale names исправлены. Создан PHYSICAL_ER_COVERAGE.md 0.1.0: 22/90 таблиц явно присутствуют в трёх обзорных ER views, 68 не визуализированы; PM-AUD-012 не закрыт. PHYSICAL_MODEL_AUDIT.md 0.3.0 остаётся Draft. Этап 3 In Progress, DDL/миграции не создавались.
+
+
+## 2026-12-17 — Повторный аудит физической модели завершён без приёмки
+
+Повторный статический аудит завершён с verdict NOT PASSED. Создан PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.4.0. Высокие PM-AUD-001/002/003/005 остаются частично открытыми. Пакет приёмки не выпускается, approval не запрашивается. SQL/DDL/migrations не создавались; этап 3 In Progress.
