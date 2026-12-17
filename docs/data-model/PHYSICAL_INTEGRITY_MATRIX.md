@@ -1,7 +1,7 @@
 # AZH — матрица ссылочной целостности и FK behavior
 
 **Документ:** AZH-PHYSICAL-INTEGRITY-MATRIX  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate relational policy; not executable DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.2.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
@@ -134,3 +134,53 @@ Resolver failure/timeout/unknown kind fails closed for writes. Reconciliation ma
 ## 7. Change log
 
 - 0.1.0 — initial local FK behavior, typed reference resolver policy, composite constraints and deferrability candidate matrix.
+
+
+## 8. Inventory reconciliation and enforcement addendum — 2026-12-17
+
+### 8.1 FK matrix reconciliation notes
+
+A full table inventory comparison found the matrix's initial row set was not exhaustive and contained stale logical names from an earlier draft. In particular:
+- The physical inventory uses learning_step, learning_progress and learning_progress_event; references to sequence_rule, learning_activity_result and curated_binding in the first matrix draft are not current physical inventory names and must not be treated as tables.
+- The physical inventory uses ai_tool_invocation, not tool_invocation.
+- relation.relation_type_id is a local FK and must be included in the row-level FK matrix.
+- The matrix must classify all inventory tables, including tables with no local FK (because their references are external typed refs, roots, or independent registries). A table absent from FK rows is not implicitly forgotten.
+
+### 8.2 Additional current-inventory FK rows
+
+| Owning schema | Child table.column | Parent table.key | Null | ON DELETE candidate | ON UPDATE | Deferrability | Reason / extra rule |
+|---|---|---|---:|---|---|---|---|
+| graph | relation.relation_type_id | relation_type.id | NO | RESTRICT | NO ACTION | IMMEDIATE | canonical relation type |
+| science | argument_component.argument_id | argument_record.id | NO | RESTRICT | NO ACTION | IMMEDIATE | ordered argument components |
+| science | evidence_claim_association.evidence_id | evidence_record.id | NO | RESTRICT | NO ACTION | IMMEDIATE | preserve claim/evidence association history |
+| science | scientific_profile_slot.profile_id | subtype row selected by profile_kind | NO | no direct FK | n/a | deferred trigger/resolver | cross-table XOR; validated by deferred constraint trigger |
+| science | claim_profile.knowledge_entity_ref | Knowledge Core entity | NO | no FK | n/a | resolver | K-04 type checked by Knowledge Core |
+| science | hypothesis_profile.knowledge_entity_ref | Knowledge Core entity | NO | no FK | n/a | resolver | K-04 type checked by Knowledge Core |
+| science | argument_record.knowledge_entity_ref | Knowledge Core entity | YES | no FK | n/a | resolver | optional K-08 primary association |
+| science | evidence_record.knowledge_entity_ref | Knowledge Core entity | YES | no FK | n/a | resolver | optional K-08 primary association |
+| learning | learning_step.path_id | learning_path.id | NO | RESTRICT | NO ACTION | IMMEDIATE | current physical inventory name |
+| learning | learning_progress.path_ref | Learning Path owner record | NO | no FK | n/a | owner resolver | path_ref is a typed reference in current model |
+| learning | learning_progress_event.path_ref | Learning Path owner record | NO | no FK | n/a | owner resolver | path_ref is typed reference; no local FK |
+| ai | ai_tool_invocation.job_id | ai_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | current physical inventory name |
+| ai | ai_suggestion.job_id | ai_job.id | NO | RESTRICT | NO ACTION | IMMEDIATE | suggestion belongs to job |
+| ai | ai_review_outcome.suggestion_id | ai_suggestion.id | NO | RESTRICT | NO ACTION | IMMEDIATE | human review outcome belongs to suggestion |
+
+### 8.3 Complete inventory disposition
+
+The current PHYSICAL_DATA_MODEL inventory is authoritative for candidate table names. Every table must be classified as one of:
+1. local-FK-bearing table — all local FK columns appear in the matrix;
+2. typed-reference-only table — owner resolver required, no cross-module FK;
+3. root/registry/independent table — no parent FK;
+4. operational table — infrastructure or module-local event policy.
+
+This addendum corrects identified stale names and omissions but does not claim every FK has been exhaustively machine-verified. A further row-by-row reconciliation remains required before audit closure.
+
+### 8.4 XOR and target registry decision
+
+Use PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 as the current candidate enforcement design. One authoritative scientific_profile_slot per canonical entity; family/kind CHECK; profile ID unique; deferred cross-table trigger validates exactly one matching subtype, Knowledge Core node type and profile association. Transaction-scoped lock plus unique slot key prevents concurrent double assignment. Exact implementation waits for ADR-009.
+
+Each polymorphic consumer field uses a finite allowlist, owner resolver, snapshot/version check and fail-closed behavior. Arbitrary polymorphic targets are forbidden.
+
+### 8.5 Outbox/inbox
+
+Producer-local outbox row and aggregate mutation commit in the same local transaction. Consumer-local inbox dedup key and local effect commit together. At-least-once delivery; idempotent consumer; no distributed transaction or exactly-once claim. Remove centralized ops ownership; ops retains only infrastructure records.
