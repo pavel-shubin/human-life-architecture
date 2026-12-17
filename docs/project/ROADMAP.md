@@ -74,3 +74,8 @@
 ## Контрольная точка этапа 3 — enforcement и consistency, 2026-12-17
 
 Создан PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; физическая модель 0.3.0; FK matrix 0.3.0; ER coverage 0.1.0. Статически сопоставлены 59 FK-marked columns; три overview ER views содержат 22/90 таблиц. Аудит 0.3.0 остаётся Draft / review required; PM-AUD-001/002/003/005/006/008/009/012 частично адресованы, PM-AUD-007 документарно закрыт, PM-AUD-010 deferred, PM-AUD-011 Open. Этап 3 In Progress; DDL/миграции не создавались.
+
+
+## Контрольная точка этапа 3 — четвёртый цикл, 2026-12-17
+
+Созданы первые Draft-артефакты для provenance/lifecycle reconciliation, field-specific typed reference registry и event/Outbox/Inbox inventory. Сверка provenance/lifecycle пока выполнена на уровне 12 модулей, а не каждого aggregate/table. Typed allowlists и event contracts остаются кандидатными и требуют разрешения открытых вопросов и owner/contract review. PHYSICAL_MODEL_AUDIT.md 0.5.0 — NOT PASSED; PM-AUD-002/005/009 partially addressed, PM-AUD-012 remains open/partial (22/90 tables in overview diagrams; complete relationship registry and renderer validation pending). Этап 3 In Progress. ADR-009/ADR-005 Open; LDM-OPEN-011 privacy/legal gate remains. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки.
