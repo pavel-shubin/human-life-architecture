@@ -4,7 +4,7 @@
 **Версия:** 0.7.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — fifth-cycle static review; NOT PASSED; owner acceptance not requested  
-**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.1.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.4.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
 
