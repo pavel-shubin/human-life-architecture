@@ -187,3 +187,7 @@ GitLab create-file API вернул успешные ответы для трё�
 - Каталог ENTITY_CATALOG.md зафиксирован 1.0.0 Baseline.
 - Создан `LOGICAL_DATA_MODEL.md` 0.1.0 Draft, включая 3 ER diagrams, агрегаты/границы, cardinalities, identity/integrity, versioning, provenance/audit, visibility/ACL и transaction orchestration.
 - Логическая модель не принята; LDM-OPEN-001..013 и аудит остаются следующими задачами. SQL/DDL/migrations не создавались.
+
+### Итоговый read-back — 2026-12-17
+
+После обновления повторно прочитаны из GitLab `main` 10 документов: ENTITY_CATALOG, DATA_MODEL_AUDIT, LOGICAL_DATA_MODEL, MODULE_CONTRACTS, PROJECT_STATE, HANDOFF, ROADMAP, BACKLOG, WORK_LOG, CHAT_LOG — read-back 10/10. Структурная проверка каталога: 101/101 строк имеют класс K/D/V/R/P; 0 duplicate IDs; 13/13 таблиц содержат Class header; O-03 отсутствует. LOGICAL_DATA_MODEL: 13 разделов, 3 Mermaid ER diagrams, 13 явных Open items. Этап 3 остаётся In Progress; логическая модель — Draft, не принята.
