@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 0.4.1  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-17  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
-**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.5.0  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.3.0.
+**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.6.0  
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.2.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 Draft; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.3.0.
 
 ## 1. Итог аудита
 
@@ -34,7 +34,7 @@
 | PM-AUD-002 | High | Partially addressed | Final per-field target-kind allowlists reconciled with FRs, MODULE_CONTRACTS, workflows and IAM permissions; contract test matrix |
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
-| PM-AUD-005 | High | Partially addressed | PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 now covers all 90 ER registry rows; underlying provenance envelopes, transition ledgers, version snapshots and merge-consumer commands remain unresolved; retention/erasure remains privacy/legal gate |
+| PM-AUD-005 | High | Partially addressed | PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.3.0 retains 90/90 table-level coverage; PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 proposes the integrated envelope, owner-local transition ledgers, merge protocol, typed-reference impact and version contracts. Source physical inventory/dictionary mapping and owner approval remain incomplete; retention/erasure remains privacy/legal gate |
 | PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
 | PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
@@ -121,3 +121,12 @@ LDM-OPEN-011 remains Deferred. No retention periods or erasure behavior are inve
 ## 12. Exact source-to-registry verification — 2026-12-17
 
 PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 records a static comparison of 87/87 domain table IDs and exact field-list text between PHYSICAL_DATA_MODEL.md 0.5.0 and PHYSICAL_ER_REGISTRY.md 0.2.0, plus the three ops-owned registry tables. The reconciliation matrix matches all 90 unique registry IDs with zero missing, extra or duplicate rows. PM-AUD-005 remains Partially Addressed because the actual provenance/history/version/merge model gaps remain. Overall review remains NOT PASSED.
+
+
+## 13. Corrective design review — 2026-12-17
+
+The six-area corrective proposal is now documented in `PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 and cross-referenced by PDM 0.6.0, dictionary 0.2.0, lifecycle reconciliation 0.3.0, typed-reference registry 0.2.0 and event contracts 0.2.0.
+
+The proposal provides a coherent design baseline but does not yet establish an accepted physical model. The source inventory still requires explicit owner-local transition/provenance/merge fields and structure mapping, followed by registry reconciliation. PM-AUD-005 remains Partially Addressed. PM-AUD-002 and PM-AUD-009 remain partial; all other findings retain their prior disposition. Overall result remains **NOT PASSED**; no owner acceptance package issued.
+
+No DDL, database/runtime tests, event transport, concurrency tests or renderer checks were performed. ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred.
