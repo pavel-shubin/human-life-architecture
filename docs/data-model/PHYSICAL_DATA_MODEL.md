@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -416,3 +416,13 @@ The detailed constraint and transaction design is in PHYSICAL_ENFORCEMENT_DESIGN
 - Outbox is producer-module-owned; inbox deduplication is consumer-module-owned. Aggregate mutation and outbox insertion share one local transaction; consumer inbox marker and local effect share one consumer transaction. Delivery is at-least-once with idempotent handling, not exactly-once.
 - ops is not the owner of domain outbox/inbox. It retains migration_history, backup_catalog and health_snapshot. Module-local event tables exist only where an event contract requires them.
 - No SQL/DDL/migrations or database tests were created.
+
+
+## 18. ER registry cross-reference — 2026-12-17
+
+The owner approved three compact thematic ER overview views plus an exhaustive static registry. See:
+- `PHYSICAL_ER_VIEWS.md` 0.2.0 for the three overview diagrams;
+- `PHYSICAL_ER_COVERAGE.md` 0.2.0 for coverage semantics;
+- `PHYSICAL_ER_REGISTRY.md` 0.1.0 for the complete 90-table inventory, local-FK relationship rows and field-specific typed-reference crosswalk.
+
+The registry is derived from this candidate inventory and supporting matrices; it is not executable DDL or a database catalog export. The 22/90 diagram node count is intentional overview scope; the registry enumerates 90/90 tables. FK column/member reconciliation and Mermaid renderer validation remain open. ADR-009 remains Open; no SQL/DDL/migrations are authorized.
