@@ -1,9 +1,9 @@
 # AZH — логический словарь данных
 
 **Документ:** AZH-DATA-DICTIONARY  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — логический словарь, не физическая схема  
+**Статус:** Updated logical dictionary — owner decisions incorporated — логический словарь, не физическая схема  
 **Основание:** ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; LOGICAL_DATA_MODEL.md 0.2.0 (после внесения audit corrections).
 
 ## 1. Назначение
@@ -229,3 +229,82 @@ Exact enum codes and localized labels are physical/contract design tasks; no enu
 - LDM-OPEN-013: Evidence atomic/composite semantics — requires owner decision.
 - Privacy/legal retention periods, legal bases and erasure exceptions — deferred policy gate; no periods invented.
 - ADR-005 content representation, ADR-009 technology stack, ADR-010 identity provider/session/MFA details, ADR-011 search engine and ADR-013 numeric SLO/RPO/RTO remain Open as already accepted.
+
+
+## 7. Подтверждённые научные структуры и атрибуты (2026-12-17)
+
+Этот раздел является нормативным дополнением к предыдущим словарным записям. Владельцем подтверждены LDM-OPEN-001/003/013.
+
+### 7.1 Claim/Hypothesis Profile (Scientific Apparatus; K-04 reference)
+
+| Атрибут | Обязательность | Семантика / ограничение |
+|---|---|---|
+| profile_id | Required | Stable ID профиля |
+| knowledge_entity_id | Required | Ровно одна K-04 из Knowledge Core |
+| subtype | Required | Claim XOR Hypothesis; один профиль на K-04 |
+| profile_version | Required | Монотонная версия; история классификации сохраняется |
+| recorded_at | Required | Время регистрации версии |
+| rationale/provenance | Required by applicable change | Обоснование и происхождение утверждения/классификации |
+
+### 7.2 Argument Record и Argument Component
+
+| Сущность / атрибут | Обязательность | Семантика / ограничение |
+|---|---|---|
+| Argument Record | Required | Научная запись Scientific Apparatus; может ссылаться на K-08 profile |
+| component_id | Required | Stable identity компонента |
+| argument_id | Required | Ровно один Argument Record |
+| ordinal | Required | Порядок; уникален внутри Argument |
+| role | Required | Premise или Conclusion |
+| claim_profile_ref | Required | Ровно один K-04 Claim/Hypothesis profile |
+| rationale | Required | Контекст роли компонента |
+| provenance | Required | Источник/происхождение компонента |
+| completeness | Required | draft/incomplete либо complete |
+| complete invariant | Conditional | Для complete: минимум одна Premise и одна Conclusion |
+
+### 7.3 Evidence Record, Evidence Component и Assessment
+
+| Сущность / атрибут | Обязательность | Семантика / ограничение |
+|---|---|---|
+| Evidence Record | Required | Одна assessable unit; Scientific Apparatus |
+| evidence_id | Required | Stable ID записи |
+| knowledge_entity_ref | Optional | Если задана, ровно одна canonical K-08 |
+| Evidence Component | Optional 0..N | Упорядоченная часть составного Evidence |
+| component_id / ordinal | Required when component exists | Stable ID; ordinal уникален внутри Evidence |
+| component_role | Required when component exists | Тип/роль части в контексте Evidence |
+| component_provenance | Required when component exists | Независимая provenance компонента |
+| source_locator | Optional | Typed locator на источник/издание/фрагмент |
+| Evidence Assessment | Optional 0..N | Неизменяемая оценка с method/version, assessor, time, rationale |
+| assessment_scope | Required | whole_evidence либо конкретный component_id |
+
+### 7.4 Evidence–Claim Association
+
+| Атрибут | Обязательность | Семантика / ограничение |
+|---|---|---|
+| association_id | Required | Stable ID |
+| evidence_id | Required | Ровно одна Evidence Record |
+| claim_profile_id | Required | Ровно один K-04 Claim/Hypothesis profile |
+| influence_kind | Required | supports / challenges / qualifies |
+| rationale | Required | Обоснование связи |
+| provenance | Required | Источники/происхождение связи |
+| recorded_at | Required | Время фиксации |
+| valid_time_scope | Optional | Только при предметно заданном периоде применимости |
+| association_version | Required | Изменения создают новую версию |
+
+### 7.5 Ограничения целостности
+
+- K-04 допускает максимум один профиль суммарно: Claim XOR Hypothesis.
+- Complete Argument содержит не менее одной Premise и одной Conclusion; ordinal компонентов уникален в рамках Argument.
+- Argument Component адресует ровно один K-04 profile.
+- Evidence Component принадлежит ровно одному Evidence Record; ordinal уникален в пределах родительской записи.
+- Evidence Assessment адресует либо Evidence целиком, либо ровно один принадлежащий ему component.
+- Evidence–Claim Association адресует ровно одну Evidence Record и ровно один K-04 profile.
+- Все изменения компонентов, association и assessments сохраняют version/provenance history.
+- Эти структуры принадлежат Scientific Apparatus и не создают новые graph node types или relation groups.
+
+## 8. Статус открытых решений
+
+- LDM-OPEN-001 — Resolved (owner confirmed 2026-12-17).
+- LDM-OPEN-003 — Resolved (owner confirmed 2026-12-17).
+- LDM-OPEN-013 — Resolved (owner confirmed 2026-12-17).
+- LDM-OPEN-011 privacy/legal retention policy — Deferred with mandatory gate; сроки и legal basis не выдумываются.
+- ADR-005, ADR-009, ADR-010, ADR-011, ADR-013 остаются Open в рамках ранее принятых архитектурных решений.
