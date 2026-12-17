@@ -1,0 +1,70 @@
+# AZH — отчёт повторного аудита физической модели
+
+**Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
+**Версия:** 0.1.0  
+**Дата:** 2026-12-17  
+**Статус:** Review complete — NOT PASSED; owner acceptance package not issued  
+**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.3.0  
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.3.0.
+
+## 1. Итог аудита
+
+**Результат: NOT PASSED.** Физическая модель заметно детализирована, но ещё не готова к отдельной приёмке владельцем. Этот отчёт не является acceptance package и не разрешает создавать SQL/DDL/миграции.
+
+## 2. Проверенные факты и результаты
+
+| Проверка | Результат | Ограничение |
+|---|---|---|
+| Candidate table inventory | 90 таблиц в 12 доменных схемах + ops | 90 — текущие candidate rows, не реализованная схема |
+| Catalog mapping | 101/101 | Документарное сопоставление; не runtime |
+| FR/NFR traceability | 25/25 FR, 20/20 NFR | Physical candidate mapping, не тестовое evidence |
+| FK-marked columns | 59 уникальных полей/ссылок отмечены в physical inventory | 57 обычных FK колонок + 2 составные self-FK; матрица содержит соответствующие простые/составные правила и дополнительные typed refs; DB enforcement не проверен |
+| FK behavior matrix | Обновлена до 0.3.0 | Candidate ON DELETE/UPDATE/deferrability; database-specific semantics не проверены |
+| K-04/K-08 XOR | Slot + deferred validation + transaction lock design documented | Нет DDL, trigger implementation или concurrency test |
+| Typed references | Field-specific allowlist/resolver/fail-closed pattern documented | Конечные target-kind values требуют reconciliation с контрактами и permissions matrix |
+| Event atomicity | Producer-local outbox / consumer-local inbox design documented | Конкретные event contracts и producer/consumer module inventory не завершены |
+| ER view coverage | 22/90 table nodes represented; 68 omitted | Views обзорные, не полная ER-схема; Mermaid renderer не запускался |
+| Index-to-query mapping | Candidate query families mapped | Нет workload, EXPLAIN или benchmark evidence |
+
+## 3. Disposition PM-AUD-001..012
+
+| Finding | Severity | Current disposition | Gate to close |
+|---|---|---|---|
+| PM-AUD-001 | High | Partially addressed | После ADR-009 — executable cross-table constraint/trigger design, race-safe DB test; ensure slot/profile lifecycle semantics |
+| PM-AUD-002 | High | Partially addressed | Final per-field target-kind allowlists reconciled with FRs, MODULE_CONTRACTS, workflows and IAM permissions; contract test matrix |
+| PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
+| PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
+| PM-AUD-005 | High | Partially addressed | Row-by-row provenance/lifecycle/version/alias/merge reconciliation across all owning aggregates; retention/erasure remains privacy/legal gate |
+| PM-AUD-006 | Medium | Partially addressed | Static FK inventory matrix present; final DB-engine behavior and all FK action/deferrability tests remain |
+| PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
+| PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
+| PM-AUD-009 | Medium | Partially addressed | Enumerate real event contracts and exact producer/consumer modules; specify retries, replay, poison-message handling and event schema evolution |
+| PM-AUD-010 | Medium | Deferred gate | Privacy/legal policy and workload baseline before retention, erasure, partitioning and TTL decisions |
+| PM-AUD-011 | Medium | Open | Complete ADR-005 content format comparison and round-trip/editor/migration evidence |
+| PM-AUD-012 | Medium | Partially addressed | Decide whether to expand ER views to 90/90 or accept compact views plus authoritative inventory; run Mermaid renderer and validate all edges/cardinalities |
+
+## 4. Blocking findings
+
+The model cannot pass while high-severity findings PM-AUD-001, PM-AUD-002, PM-AUD-003 and PM-AUD-005 remain partial. PM-AUD-009 and PM-AUD-012 also need explicit closure or accepted bounded disposition. PM-AUD-010 and PM-AUD-011 remain governed by separate decision gates; they must not be silently waived.
+
+## 5. Owner decisions required (only if design work cannot resolve)
+
+No new owner decision is requested in this report. In particular, the 22/90 diagram coverage is reported as a gap, not converted into an assumed preference for compact diagrams. If the team cannot produce complete ER views without obscuring readability, present the explicit alternative (full ER set vs compact domain views plus canonical machine-readable inventory) for owner decision.
+
+## 6. Acceptance and implementation gate
+
+- Physical model status: Draft / review required.
+- Audit result: NOT PASSED.
+- Owner acceptance: not requested; acceptance package not issued.
+- SQL/DDL/migrations: prohibited until audit Passed and owner explicitly accepts the physical model.
+- ADR-009 remains Open; PostgreSQL is still a candidate.
+- ADR-005 remains Open; canonical content format is not selected.
+- LDM-OPEN-011 privacy/legal retention/erasure gate remains deferred.
+
+## 7. Tests not performed
+
+No SQL compilation, database installation, migration, Mermaid rendering, EXPLAIN, workload benchmark, concurrent transaction test, penetration test, WCAG audit or restore drill was performed. No such evidence is claimed.
+
+## 8. Change log
+
+- 0.1.0 — repeat static audit after dictionary, FK matrix, enforcement design, FR/NFR traceability and ER coverage artifacts; verdict NOT PASSED.
