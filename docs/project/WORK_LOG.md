@@ -255,3 +255,12 @@ GitLab create-file API вернул успешные ответы для трё�
 - PHYSICAL_MODEL_AUDIT.md updated to 0.3.0; overall status Draft / review required.
 - No Mermaid renderer, SQL/DDL, migrations, DB, EXPLAIN, concurrency, security or performance tests run.
 - Stage 3 remains In Progress.
+
+
+## 2026-12-17 — Повторный аудит физической модели (NOT PASSED)
+
+- Создан PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0.
+- PHYSICAL_MODEL_AUDIT.md обновлён до 0.4.0 с итогом NOT PASSED.
+- PM-AUD-004 и PM-AUD-007 закрыты только на документарном уровне; PM-AUD-001/002/003/005 остаются High/partially addressed; PM-AUD-009/012 не закрыты; PM-AUD-010 deferred; PM-AUD-011 Open.
+- Пакет owner acceptance не создан/не выдан, approval не запрашивался.
+- Этап 3 In Progress. SQL/DDL/migrations не создавались.
