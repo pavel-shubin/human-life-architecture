@@ -79,3 +79,18 @@
 - Создан `docs/data-model/ENTITY_CATALOG.md` версии 0.1.0 Draft.
 - Следующие задачи: сверить каталог с 25 FR/20 NFR и 12 module contracts; устранить неоднозначности Knowledge Entity/Claim/Source/Argument/Evidence/Citation; уточнить aggregate boundaries и ownership; затем подготовить логическую ER-модель.
 - Физические таблицы, SQL и миграции не создавать до завершения логического моделирования и проверки.
+
+
+## Этап 3 — аудит каталога и ownership
+
+| ID | Задача | Приоритет | Статус |
+|---|---|---|---|
+| AZH-DM-001 | Проверить ENTITY_CATALOG против 25 FR | High | Done — 17 Covered, 8 Partial; findings в DATA_MODEL_AUDIT.md |
+| AZH-DM-002 | Проверить ENTITY_CATALOG против 20 NFR | High | Done — 7 Covered, 6 Partial, 7 Cross-cutting |
+| AZH-DM-003 | Сверить ownership с 12 module contracts | High | Done — выявлены несогласованности DM-AUD-002..007 |
+| AZH-DM-004 | Назначить каждой каталожной записи класс K/D/V/R/P | High | Open — DM-AUD-001 |
+| AZH-DM-005 | Устранить Source / Claim / Argument / Evidence identity ambiguities | High | Open — DM-AUD-004..005 |
+| AZH-DM-006 | Устранить audit/provenance/reference-data ownership conflicts | High | Open — DM-AUD-003, 006, 007 |
+| AZH-DM-007 | Уточнить visibility, route и operational boundaries | Medium | Open — DM-AUD-008 |
+| AZH-DM-008 | Повторить FR/NFR и ownership audit; принять каталог 1.0.0 | High | Blocked by AZH-DM-004..007 |
+| AZH-DM-009 | Создать LOGICAL_DATA_MODEL.md после прохождения аудита | High | Blocked by AZH-DM-008 |
