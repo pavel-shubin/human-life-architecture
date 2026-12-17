@@ -336,3 +336,16 @@ GitLab create-file API вернул успешные ответы для трё�
 - Обновлены PDM 0.6.0, physical dictionary 0.2.0, lifecycle reconciliation 0.3.0, typed-reference registry 0.2.0, event contracts 0.2.0, physical audit 1.0.0, review report 0.5.0, PROJECT_STATE 1.1.4, HANDOFF 1.1.4, BACKLOG 1.0.10, ROADMAP 1.0.10 и CHAT_LOG.
 - Результат: proposal согласован по внутренней структуре документов, но не принят владельцем; PM-AUD-005 remains Partially Addressed; PM-AUD-002/009 remain partial; overall audit NOT PASSED.
 - Ограничения: не обновлён полностью authoritative table/field inventory и 90+ ER registry crosswalk; не выполнены DB/runtime/renderer/concurrency/event transport tests. SQL/DDL/migrations не создавались. ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred.
+
+## 2026-12-17 — Owner approval CD-OPEN-001..010 and corrective inventory materialization
+
+- Пользователь явно одобрил предложенные принципы CD-OPEN-001..010 ответом «да».
+- PHYSICAL_CORRECTIVE_DESIGN.md обновлён до 0.2.0: все десять принципов помечены Accepted; остальные TR/EVT/ADR/privacy gates сохранены.
+- PHYSICAL_DATA_MODEL.md 0.7.0: добавлены 12 module-local state_transition ledgers, knowledge.entity_resolution, knowledge.merge_consumer_status; расширен merge_operation; добавлены owner operation/provenance/version overlays.
+- PHYSICAL_DATA_DICTIONARY.md 0.3.0: описаны поля, nullability, семантика и кандидатные constraints для переходов и merge.
+- PHYSICAL_ER_REGISTRY.md 0.3.0 и PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0 получили 14 новых candidate table rows; ожидаемый total 104.
+- PHYSICAL_ER_COVERAGE.md 0.4.0 отражает 22/104 обзорных узла; compact-view policy сохранена.
+- PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0 и PHYSICAL_EVENT_CONTRACTS.md 0.3.0 обновлены с учётом принятых правил, но TR-OPEN-001..008 и EVT-OPEN-001..008 не закрыты.
+- PHYSICAL_MODEL_AUDIT.md 1.1.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.6.0 остаются NOT PASSED; PM-AUD-005 Partially Addressed.
+- Статически проверено наличие всех 14 новых table IDs в PDM, ER registry и lifecycle addenda. Это не полная 104-row/field-list equality; exact reconciliation ещё предстоит.
+- Не выполнялись DB/DDL/migration, renderer, runtime, concurrency, security, event transport tests. SQL/DDL/migrations не создавались. ADR-005/009/010 Open; LDM-OPEN-011 Deferred.
