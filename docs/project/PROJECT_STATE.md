@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.0.2  
+**Версия документа:** 1.0.3  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; каталог принят; логическая модель 0.3.0 и аудит 0.3.0 Passed; пакет логической модели Ready for owner acceptance |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.1.0 Draft (PostgreSQL candidate); physical audit Draft with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -134,3 +134,8 @@ Privacy/legal retention periods, legal basis и erasure exceptions не опре
 Проверка ограничена документарной/статической согласованностью. Mermaid renderer не запускался; DB/runtime/security/WCAG tests не выполнялись. SQL/DDL/physical schema/migrations не создавались.
 
 **Текущий gate:** ожидается отдельная явная приёмка логической модели владельцем. Физическую модель до этого не начинать.
+
+
+## 12. Приёмка логической модели и физический кандидат — 2026-12-17
+
+Логическая модель 0.3.0 явно принята владельцем; LOGICAL_MODEL_ACCEPTANCE.md 0.4.0, LMA-ACC-13 Accepted. Созданы PHYSICAL_DATA_MODEL.md 0.1.0 и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. PostgreSQL — только кандидат, ADR-009 Open. Начальный физический аудит перечисляет PM-AUD-001..012. Этап 3 In Progress. Следующий цикл: физический словарь, mapping 101 записей каталога, целостность typed refs и subtype XOR, FK/delete matrix, FR/NFR traceability, ER views, index-query map, повторный аудит. SQL/DDL/миграции не создавались. Privacy/legal gate LDM-OPEN-011 сохраняется.
