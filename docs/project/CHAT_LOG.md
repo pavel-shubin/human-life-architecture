@@ -161,3 +161,10 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Повторный аудит физической модели завершён без приёмки
 
 Повторный статический аудит завершён с verdict NOT PASSED. Создан PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.4.0. Высокие PM-AUD-001/002/003/005 остаются частично открытыми. Пакет приёмки не выпускается, approval не запрашивается. SQL/DDL/migrations не создавались; этап 3 In Progress.
+
+
+## 2026-12-17 — Четвёртый цикл физической модели
+
+Пользователь подтвердил порядок следующего цикла: (1) построчная сверка provenance/lifecycle/aliases/merge/versioning; (2) конечные allowlists полиморфных ссылок; (3) события и Outbox/Inbox producer/consumer; (4) ER-представление; (5) заключительный аудит PM-AUD-001–012. Пользователь отдельно подтвердил: этап 3 остаётся In Progress; ADR-009 и ADR-005 Open; privacy/legal gate не снят; к SQL/DDL нельзя переходить до Passed audit и отдельной явной приёмки физической модели.
+
+В ходе сессии созданы три Draft-артефакта: PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.1.0 (первичный охват 12 модулей, но не все агрегаты построчно), PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 (candidate allowlists, TR-OPEN-001..008), PHYSICAL_EVENT_CONTRACTS.md 0.1.0 (candidate event producers/consumers, EVT-OPEN-001..008). PHYSICAL_MODEL_AUDIT.md обновлён до 0.5.0 и сохраняет NOT PASSED. Ни один gate не закрыт; SQL/DDL/migrations не создавались.
