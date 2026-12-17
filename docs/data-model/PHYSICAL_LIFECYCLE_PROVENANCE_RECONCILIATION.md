@@ -1,7 +1,7 @@
 # AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
-**Версия:** 0.2.0  
+**Версия:** 0.2.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — static table-level reconciliation; corrective design and owner review remain  
 **Источники:** PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0.
@@ -237,3 +237,14 @@ Next corrective work:
 7. Re-audit PM-AUD-005. Overall physical audit remains NOT PASSED.
 
 **DDL gate unchanged:** ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; physical model not accepted. SQL/DDL/migrations remain prohibited.
+
+
+## 9. Source-to-registry verification — 2026-12-17
+
+A separate static comparison was run after the table matrix was written:
+- PHYSICAL_DATA_MODEL.md 0.5.0 contains exactly 87 domain table inventory rows across the 12 domain schemas.
+- PHYSICAL_ER_REGISTRY.md 0.2.0 contains the same 87 domain table IDs and the same field-list text for every row: 87/87 exact field-list matches, 0 missing, 0 extra, 0 field mismatches.
+- The ER registry adds exactly three ops-owned physical tables: ops.migration_history, ops.backup_catalog and ops.health_snapshot. Conditional producer-local outbox and consumer-local inbox patterns are not fixed ops tables.
+- PHYSICAL_ER_REGISTRY.md contains 90 unique table IDs; this reconciliation contains 90 unique table rows; missing rows = 0, extra rows = 0, duplicate IDs = 0.
+
+This confirms source-to-registry coverage and field-list alignment at documentary level. It does not validate DDL, database catalog, FK enforcement or runtime behavior.
