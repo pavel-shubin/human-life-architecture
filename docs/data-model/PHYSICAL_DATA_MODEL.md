@@ -430,8 +430,8 @@ The registry is derived from this candidate inventory and supporting matrices; i
 
 ## 19. FK column-level reconciliation — 2026-12-17
 
-A strict comparison against PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 identified a naming inconsistency in the Evidence assessment component reference. The physical inventory used `component_ref`, while PHYSICAL_DATA_DICTIONARY.md and the composite FK definition used `component_id`. The canonical local column name is now `component_id`, nullable for whole-Evidence scope and required for component scope. It participates in composite FK `(component_id,evidence_id) → evidence_component(id,evidence_id)`.
+A strict comparison against PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 identified a naming inconsistency in the Evidence assessment component reference. The physical inventory used `component_ref`, while PHYSICAL_DATA_DICTIONARY.md and the composite FK definition used `component_id`. The canonical local column name is now `component_id`, nullable for whole-Evidence scope and required for component scope. It participates in composite FK `(component_id,evidence_id) → evidence_component(id,evidence_id)`.
 
-The reconciled inventory has 60 distinct local-FK child columns. This includes the three PK/FK columns, two self-FK columns, and the conditional `science.evidence_assessment.component_id`. Composite FK members are counted as column memberships, not additional physical columns. See `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0 for the complete crosswalk.
+The reconciled inventory has 60 distinct local-FK child columns. This includes the three PK/FK columns, two self-FK columns, and the conditional `science.evidence_assessment.component_id`. Composite FK members are counted as column memberships, not additional physical columns. See `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1 for the complete crosswalk.
 
 This is a candidate-model/documentation correction only. ADR-009 remains Open; no SQL/DDL/migrations or database execution.
