@@ -439,11 +439,11 @@ This is a candidate-model/documentation correction only. ADR-009 remains Open; n
 
 ## 20. Corrective design — provenance, lifecycle, merge and versioning
 
-`PHYSICAL_CORRECTIVE_DESIGN.md` 0.1.0 is the integrated design proposal for the common logical operation context, owner-local transition history, Knowledge Core merge protocol, typed-reference reconciliation, immutable version/snapshot contracts and event alignment. It is Draft pending owner review; it does not select the final DB engine or authorize DDL.
+`PHYSICAL_CORRECTIVE_DESIGN.md` 0.2.0 records owner approval of CD-OPEN-001..010. The approved principles are materialized in this inventory addendum §21: twelve owner-local transition ledgers, Knowledge Core entity resolution and merge-consumer status, extended merge operation fields, and operation/provenance/version overlays. This is still a candidate physical model; it does not select the final DB engine or authorize DDL.
 
 The logical envelope is a value object/contract, not a global table. Transition history remains module-local and aggregate-owner controlled; Administration & Audit remains the canonical audit sink, not the owner of domain history. Knowledge Core merge is a durable, idempotent owner command with pinned source/target versions, explicit impact manifest and consumer reconciliation. Historical cross-module references and snapshots are never silently rewritten. Current mutable references may change only through their owning module command and a new version.
 
-The existing table inventory is not yet fully amended to materialize all accepted transition/provenance/merge structures. The corrective design therefore does not close PM-AUD-005. PostgreSQL remains a candidate (ADR-009 Open); ADR-005 and LDM-OPEN-011 remain Open/Deferred. No SQL/DDL/migrations are created.
+The inventory now includes the 14 approved corrective structures and is statically reconciled 104/104 against the ER registry and lifecycle matrix. PM-AUD-005 remains Partially Addressed because aggregate-specific state machines, provenance applicability, typed/event contracts and runtime enforcement still require work. PostgreSQL remains a candidate (ADR-009 Open); ADR-005 and LDM-OPEN-011 remain Open/Deferred. No SQL/DDL/migrations are created.
 
 ## 21. Owner-approved corrective structures — inventory addendum (2026-12-17)
 
