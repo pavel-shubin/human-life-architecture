@@ -3,8 +3,8 @@
 **Документ:** AZH-STAGE-02-ACCEPTANCE  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-17  
-**Статус:** Ready for owner acceptance  
-**Решение владельца:** Ожидается. Этап 2 не считается принятым до явного подтверждения.
+**Статус:** Accepted — 2026-12-17  
+**Решение владельца:** Принято. Пользователь подтвердил: «Да, принимаю».
 
 ## 1. Предмет приёмки
 
@@ -56,7 +56,7 @@
 | A2-07 Owner decisions and ADR statuses | Passed — document review | OWNER_DECISIONS; ADR/README |
 | A2-08 Audit findings disposition | Passed — repeat audit | ARCHITECTURE_AUDIT |
 | A2-09 Project docs and links consistency | Passed — read-back/static check | HANDOFF; PROJECT_STATE; BACKLOG; ROADMAP; architecture links |
-| A2-10 Explicit owner acceptance | Pending | Requires owner decision |
+| A2-10 Explicit owner acceptance | Passed | Explicit owner acceptance received 2026-12-17 |
 
 ## 5. Остаточные ограничения и открытые решения
 
@@ -86,10 +86,10 @@
 
 ## 7. Решение владельца
 
-**Ожидается явная формулировка:** «Принимаю этап 2» либо перечень замечаний/условий возврата.
+**Решение владельца:** «Да, принимаю» — получено 2026-12-17. Этап 2 принят.
 
 До получения решения:
-- этап 2 остаётся Ready for owner acceptance;
-- этап 3 не активируется;
-- production implementation не начинается.
+- этап 2 имеет статус Accepted;
+- активирован этап 3 «Модель данных»;
+- production implementation по-прежнему не начинается до завершения необходимого проектирования и соответствующих проверок.
 
