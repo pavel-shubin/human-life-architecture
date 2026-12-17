@@ -286,3 +286,16 @@ GitLab create-file API вернул успешные ответы для трё�
 - Эти числа не совпадают напрямую с прежней формулировкой о 59 FK-marked columns; единицы подсчёта (FK columns, composite members, relationship rows) требуют column-level reconciliation. Ранее заявленное 59/59 не считать окончательно доказанным.
 - PHYSICAL_MODEL_AUDIT.md обновлён до 0.6.0; PM-AUD-006 остаётся Partially Addressed, overall NOT PASSED.
 - Никакие DDL/DB/FK tests не выполнялись.
+
+
+## 2026-12-17 — Пятый цикл: компактные ER views и исчерпывающий реестр
+
+- Пользователь согласовал подход: сохранить три компактных тематических ER views и обеспечить полноту отдельным исчерпывающим реестром таблиц и связей.
+- Создан PHYSICAL_ER_REGISTRY.md 0.1.0 на основе PHYSICAL_DATA_MODEL.md 0.3.0, PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 и PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0.
+- Реестр включает 90/90 candidate tables, 60 local-FK candidate relationship rows, 40 field-specific typed-reference contracts и 9 typed/no-direct-FK matrix crosswalk rows.
+- Статические проверки после read-back: 90 уникальных schema.table IDs; 60 FK row IDs; 40 typed-reference row IDs; дубликатов нет. Классы таблиц: 41 local-FK-bearing, 17 typed-ref-only, 9 both, 23 root/registry/projection/independent (сумма 90).
+- PHYSICAL_ER_COVERAGE.md обновлён до 0.2.0; 22/90 диаграммных узлов сохранены как намеренное ограничение обзорных представлений, реестр обеспечивает 90/90 inventory coverage.
+- PHYSICAL_ER_VIEWS.md обновлён до 0.2.0; PHYSICAL_MODEL_AUDIT.md до 0.7.0; PHYSICAL_MODEL_REVIEW_REPORT.md до 0.2.0. Все изменения прочитаны обратно из GitLab main.
+- PM-AUD-012 Partially Addressed на документарном уровне; Mermaid renderer validation не выполнена.
+- PM-AUD-006 остаётся Partially Addressed: 60 relationship rows не сопоставлены по членам составных FK с прежним счётчиком 59 FK-marked columns.
+- Общий аудит NOT PASSED; owner acceptance не запрашивалась. ADR-009/ADR-005 Open, LDM-OPEN-011 deferred. SQL/DDL/migrations и runtime tests не выполнялись.
