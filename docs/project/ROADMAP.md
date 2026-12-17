@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.6  
+**Версия:** 1.0.7  
 **Дата:** 2026-12-17
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -87,3 +87,8 @@
 ## Контрольная точка этапа 3 — ER registry, 2026-12-17
 
 Владелец согласовал компактные тематические ER views + исчерпывающий реестр. Создан PHYSICAL_ER_REGISTRY.md 0.1.0: 90/90 candidate tables, 60 local-FK relationship rows, 40 field-specific typed-reference contracts, 9 typed/no-direct-FK crosswalk rows. 22/90 diagram nodes remain intentional overview coverage; full static table inventory is 90/90. Static uniqueness checks passed (90 table IDs, 60 FK row IDs, 40 typed-reference IDs). PHYSICAL_ER_COVERAGE.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.2.0; PHYSICAL_MODEL_AUDIT.md 0.7.0 — NOT PASSED. PM-AUD-012 Partially Addressed; Mermaid renderer validation pending. PM-AUD-006 Partially Addressed; 60 relationship rows vs historical 59 FK-marked columns need column/member reconciliation. Этап 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
+
+
+## Контрольная точка этапа 3 — FK column-level reconciliation, 2026-12-17
+
+Завершена статическая сверка локальных FK между physical inventory и integrity matrix. Реестр: 60 constraints (57 simple + 3 composite), 63 column memberships, 60 distinct child columns. После раскрытия composite members множества столбцов inventory и matrix совпадают: 0 missing, 0 extra, 0 duplicate. Исправлено имя `science.evidence_assessment.component_id` (nullable composite FK) в PHYSICAL_DATA_MODEL.md 0.5.0. Создан PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.0. PM-AUD-006 addressed at static/documentary level; engine-specific DB/DDL validation remains open. PHYSICAL_MODEL_AUDIT.md 0.8.0 — NOT PASSED. Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
