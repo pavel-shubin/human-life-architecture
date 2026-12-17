@@ -83,4 +83,4 @@ ADR-016 Accepted. Приняты 12 модулей, ownership и contracts; 9 т
 
 Создан docs/architecture/STAGE_02_ACCEPTANCE.md — Ready for owner acceptance. Проверка read-back и структурная проверка: 25/25 FR и 20/20 NFR имеют строки трассировки; 12 модулей, 12 DEC и 16 ADR присутствуют; внутренних Markdown-ссылок в проверенном архитектурном комплекте с ошибками не обнаружено; дублирующиеся заголовки в проверенных документах не обнаружены.
 
-**Текущий статус этапа 2:** Ready for owner acceptance. Этап не Accepted до явного ответа владельца. Этап 3 и production implementation не начинать.
+**Историческая запись:** на момент подготовки пакета этап 2 имел статус Ready for owner acceptance. Владелец принял этап 2 2026-12-17; актуальный статус — Accepted. Этап 3 активирован. Production implementation не начиналась.
