@@ -568,3 +568,44 @@ Deployment topology, network exposure, runtime count, background worker strategy
 ### Ограничения статуса
 
 Принятие DEC-01..DEC-12 не утверждает предварительный стек, конкретный формат контента, поисковый движок, identity provider, hosting provider или численные эксплуатационные цели. Программирование не начинать до завершения и приёмки этапа 2.
+
+
+## 22. Детализирующие архитектурные документы
+
+Эта спецификация является верхнеуровневым архитектурным документом. Нормативные детали вынесены в связанные документы, которые читаются совместно:
+
+- [MODULE_CONTRACTS.md](MODULE_CONTRACTS.md) — ownership, commands/queries, зависимости, инварианты, запрещённые операции и межмодульные транзакции.
+- [DOMAIN_MODEL.md](DOMAIN_MODEL.md) — словарь, семантика узлов/отношений, концептуальная ER-модель, cardinalities, версии и provenance.
+- [WORKFLOWS.md](WORKFLOWS.md) — редакционные состояния/права, ZIP-import, graph projections, search indexing и AI suggestion sequences.
+- [SECURITY_DEPLOYMENT.md](SECURITY_DEPLOYMENT.md) — deployment profiles, trust boundaries, threat model, data classification и security controls.
+- [REQUIREMENTS.md](REQUIREMENTS.md) — функциональные и нефункциональные требования.
+- [TRACEABILITY.md](TRACEABILITY.md) — построчная трассировка требований к владельцам, этапам и evidence.
+- [QUALITY_AND_ACCEPTANCE.md](QUALITY_AND_ACCEPTANCE.md) — методы проверки, критерии этапа 2 и разделение design/runtime evidence.
+- [ADR/README.md](ADR/README.md) — архитектурные решения и открытые технические детали.
+
+## 23. Сводная архитектура после решений владельца
+
+### 23.1 Модули и ownership
+
+Приняты 12 логических модулей одного модульного монолита: Identity & Access; Knowledge Core; Content Management; Epistemic & Scientific Apparatus; Graph & Relations; Editorial Workflow; Import & Data Quality; Search & Discovery; Learning; AI Assistance; Public Experience; Administration & Audit. Каждый модуль владеет своими данными и инвариантами. Межмодульное взаимодействие — только через явные application contracts; прямой доступ к чужим таблицам и циклические зависимости запрещены.
+
+### 23.2 Канонические данные и проекции
+
+PostgreSQL остаётся утверждённым единым источником истины графа/relations. Физическая схема и выбор дополнительных технологий не утверждены этим принципом. Канонический контент хранится в одном версионируемом источнике; HTML, graph views, search index и public read models являются производными и перестраиваемыми. Формат контента остаётся Open до сравнительной проверки.
+
+### 23.3 Публичная цель и локальная начальная среда
+
+Целевая модель — публичная научно-образовательная платформа с защищёнными административной и редакционной зонами. Для разработки и ранней эксплуатации допустимо локальное размещение; local profile loopback-only by default. Публичный deployment должен быть достижим без фундаментального изменения доменной архитектуры. Hosting provider и точная инфраструктура остаются Open.
+
+### 23.4 Потоки и системные инварианты
+
+- Publication: frozen revision → review/decision → authorized publish → audit → public projection.
+- Import: quarantine → inspect/validate → staging → preview → explicit approval → idempotent apply → reconciliation/report; import never publishes.
+- Search: canonical commit → versioned index projection; ACL/visibility applied to results, snippets and facets; index rebuildable.
+- Graph: ordinary/discussion/evidence modes are projections of one relation model; nine node filters available.
+- AI: permission-filtered minimal context → allowlisted provider only when enabled → suggestion/provenance → human acceptance → normal owning-module command; no direct DB access.
+- Public surface exposes only published read models; uncertainty about authorization fails closed.
+
+### 23.5 Граница этапа 2
+
+Этап 2 определяет архитектуру и проверяемые требования, но не создаёт production implementation, физическую схему БД или окончательный технологический стек. Реализация начинается только после повторного аудита и явной приёмки этапа 2 владельцем.
