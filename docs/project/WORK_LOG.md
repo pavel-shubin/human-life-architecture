@@ -191,3 +191,14 @@ GitLab create-file API вернул успешные ответы для трё�
 ### Итоговый read-back — 2026-12-17
 
 После обновления повторно прочитаны из GitLab `main` 10 документов: ENTITY_CATALOG, DATA_MODEL_AUDIT, LOGICAL_DATA_MODEL, MODULE_CONTRACTS, PROJECT_STATE, HANDOFF, ROADMAP, BACKLOG, WORK_LOG, CHAT_LOG — read-back 10/10. Структурная проверка каталога: 101/101 строк имеют класс K/D/V/R/P; 0 duplicate IDs; 13/13 таблиц содержат Class header; O-03 отсутствует. LOGICAL_DATA_MODEL: 13 разделов, 3 Mermaid ER diagrams, 13 явных Open items. Этап 3 остаётся In Progress; логическая модель — Draft, не принята.
+
+## 2026-12-17 — Аудит и корректировка логической модели данных
+
+- Прочитаны актуальные документы GitLab main: HANDOFF, PROJECT_STATE, LOGICAL_DATA_MODEL 0.1.0, DATA_MODEL_AUDIT 0.2.0, ENTITY_CATALOG 1.0.0, MODULE_CONTRACTS 1.0.1, REQUIREMENTS, TRACEABILITY, QUALITY_AND_ACCEPTANCE и OWNER_DECISIONS.
+- Сверены 12 module ownership boundaries, 25 FR и 20 NFR; сохранены 9 типов узлов и 8 групп отношений.
+- Создан LOGICAL_MODEL_AUDIT.md 0.2.0: Conditional Pass; LMA-001..014 получили corrective dispositions, LDM-OPEN-001/003/013 требуют решения владельца.
+- LOGICAL_DATA_MODEL.md обновлён до 0.2.0: уточнены профили K-04/K-08, Citation, editorial snapshot, Actor Reference, Grant XOR, Content hierarchy, Media Asset, Localization, Learning Progress, temporal model, uniqueness и privacy gate; добавлены исправленные ER views.
+- Создан DATA_DICTIONARY.md 0.1.0 с логическими атрибутами, связями и инвариантами по 12 модулям.
+- Создан LOGICAL_MODEL_ACCEPTANCE.md 0.2.0 с критериями, evidence и owner decision register.
+- SQL/DDL/индексы/миграции и физическая схема не создавались. Mermaid renderer не запускался; диаграммы проверены статически.
+- Следующий шаг — получить подтверждение владельца по LDM-OPEN-001, LDM-OPEN-003, LDM-OPEN-013; затем обновить артефакты, выполнить read-back и завершить пакет приёмки логической модели.
