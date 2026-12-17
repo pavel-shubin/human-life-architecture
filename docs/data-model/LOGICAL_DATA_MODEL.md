@@ -305,7 +305,7 @@ erDiagram
 
 Audit Event is append-only and records actions across modules; the diagram does not imply that modules own or write to Administration & Audit storage directly. Import and AI use owning-module commands/contracts.
 
-## 6. Cross-module reference map
+## 5. Cross-module reference map
 
 | Consumer | Reference | Owning module | Access rule |
 |---|---|---|---|
