@@ -1,10 +1,10 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
-**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.4.0  
+**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.5.0  
 **Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0; PHYSICAL_MODEL_AUDIT.md 0.3.0.
 
 ## 1. Итог аудита
@@ -85,3 +85,20 @@ Verified registry counts:
 The three overview diagrams still show 22/90 nodes by design. This is not a claim that 68 tables are absent from the model: they are enumerated in the exhaustive registry. Mermaid rendering, database catalog comparison, SQL compilation and FK-column/member reconciliation were not performed. In particular, 60 relationship rows are not directly comparable to the historical 59 FK-marked columns until composite FK members and PK/FK semantics are expanded.
 
 PM-AUD-012 is Partially Addressed at documentary level. PM-AUD-006 remains Partially Addressed. Overall verdict remains **NOT PASSED**; no owner acceptance package is issued.
+
+
+## 10. Sixth-cycle FK column-level reconciliation — 2026-12-17
+
+PM-AUD-006 disposition updated to **Addressed at static/documentary reconciliation level**.
+
+Evidence: `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0, read back from GitLab main:
+- 60 local FK constraints (57 simple + 3 composite);
+- 63 column memberships across constraints;
+- 60 distinct physical FK child columns;
+- 60 distinct expanded matrix child columns;
+- no missing, extra or duplicate child-column declarations;
+- PK/FK, self-FK, nullable FK and shared composite members are itemized.
+
+A naming mismatch was corrected: the physical inventory now uses `science.evidence_assessment.component_id` (nullable composite FK) consistently with the data dictionary and matrix. The previous 59 count omitted this explicitly modeled composite member.
+
+No database catalog, DDL compilation, DB engine or runtime tests were performed. Engine-specific validation remains pending ADR-009. Overall physical-model review remains **NOT PASSED** due to other findings and open gates; no owner acceptance package is issued.
