@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.3  
+**Версия:** 1.0.4  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -152,3 +152,13 @@
 
 
 Второй цикл физической модели: создана PHYSICAL_TRACEABILITY.md (25/25 FR, 20/20 NFR), PHYSICAL_INTEGRITY_MATRIX.md (candidate local FK behavior and composite constraints), PHYSICAL_ER_VIEWS.md (Mermaid source + index-to-query map). PM-AUD-007 закрыт на уровне документарного mapping; PM-AUD-006/008/012 частично адресованы. Mermaid renderer, DB и workload tests не выполнялись.
+
+
+## Третий цикл физической модели — 2026-12-17
+
+- AZH-DM-021: In Progress — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 задаёт slot XOR и typed target resolver pattern; финальные allowlists и DB tests остаются.
+- AZH-DM-022: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 сверена со всеми 59 FK-marked columns; DB-engine-specific enforcement и final root-index strategy остаются.
+- AZH-DM-023: In Progress — PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0 показывает 22/90 table nodes в обзорных ER views; 68 таблиц пока не визуализированы.
+- AZH-DM-024: Blocked — PM-AUD-001..012 не закрыты; audit 0.3.0 Draft / review required.
+- Event atomicity: producer-local outbox + consumer-local inbox design описан; event contracts и module placement inventory требуют уточнения.
+- SQL/DDL/migrations не создавались.
