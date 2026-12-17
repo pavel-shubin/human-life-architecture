@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.4  
+**Версия:** 1.0.5  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -162,3 +162,11 @@
 - AZH-DM-024: Blocked — PM-AUD-001..012 не закрыты; audit 0.3.0 Draft / review required.
 - Event atomicity: producer-local outbox + consumer-local inbox design описан; event contracts и module placement inventory требуют уточнения.
 - SQL/DDL/migrations не создавались.
+
+
+## Повторный аудит физической модели — 2026-12-17
+
+- AZH-DM-024: Blocked — PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0 verdict NOT PASSED; owner acceptance package not issued.
+- Blocking high findings PM-AUD-001/002/003/005 remain partially addressed.
+- PM-AUD-009 and PM-AUD-012 require further closure; PM-AUD-010 deferred; PM-AUD-011 open.
+- No SQL/DDL/migrations until Passed audit + explicit owner acceptance.
