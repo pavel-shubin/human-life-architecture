@@ -1,10 +1,10 @@
 # AZH — исчерпывающий реестр ER-объектов и связей
 
 **Документ:** AZH-PHYSICAL-ER-REGISTRY  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — exhaustive static inventory assembled from current candidate model; not DB-verified  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.4.0; PHYSICAL_INTEGRITY_MATRIX.md 0.4.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; MODULE_CONTRACTS.md 1.0.1.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.4.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; MODULE_CONTRACTS.md 1.0.1.
 
 ## 1. Принятое представление
 
@@ -19,7 +19,7 @@
 
 ## 2. Полный реестр кандидатных таблиц
 
-Итого: **90/90** таблиц из PHYSICAL_DATA_MODEL.md 0.3.0. Условные module-local outbox/inbox structures не включены в 90, поскольку их создание зависит от утверждённых event contracts; ops migration_history, backup_catalog и health_snapshot включены.
+Итого: **90/90** таблиц из PHYSICAL_DATA_MODEL.md 0.5.0. Условные module-local outbox/inbox structures не включены в 90, поскольку их создание зависит от утверждённых event contracts; ops migration_history, backup_catalog и health_snapshot включены.
 
 | Table | Owning module | Reference class | Candidate key/reference summary |
 |---|---|---|---|
@@ -58,7 +58,7 @@
 | science.evidence_record | Epistemic & Scientific Apparatus | Typed refs, no local FK identified | id, knowledge_entity_ref nullable (K-08 ref), evidence_kind, scope_text, version_no |
 | science.evidence_component | Epistemic & Scientific Apparatus | Local FK-bearing | id, evidence_id FK, ordinal, role_code, description, provenance_payload, locator_payload |
 | science.evidence_claim_association | Epistemic & Scientific Apparatus | Local FK + typed refs | id, evidence_id FK, claim_profile_ref, influence_kind, rationale, provenance_payload, recorded_at, valid_from/to, version_no |
-| science.evidence_assessment | Epistemic & Scientific Apparatus | Local FK-bearing | id, evidence_id FK, method_version_ref, scope_kind, component_ref nullable, assessor_actor, result_payload, rationale, assessed_at |
+| science.evidence_assessment | Epistemic & Scientific Apparatus | Local FK-bearing | id, evidence_id FK, method_version_ref, scope_kind, component_id nullable composite FK, assessor_actor, result_payload, rationale, assessed_at |
 | science.source_profile | Epistemic & Scientific Apparatus | Root / registry / projection / independent | id, source_entity_ref (K-07), source_role, classification, profile_version |
 | science.citation | Epistemic & Scientific Apparatus | Typed refs, no local FK identified | id, source_entity_ref (K-07), target_kind, target_ref, target_snapshot_ref, context, recorded_at |
 | science.source_locator | Epistemic & Scientific Apparatus | Local FK-bearing | id, citation_id FK, locator_kind, locator_value, edition_ref, ordinal |
@@ -271,3 +271,9 @@
 ## 9. Change log
 
 - 0.1.0 — accepted compact ER-view approach; assembled all 90 candidate tables, 60 local-FK relationship rows, field-specific typed reference contracts and integrity-matrix typed-reference crosswalk.
+
+## 10. FK column-level crosswalk
+
+See `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0 for the complete 60-column inventory-to-matrix crosswalk. The canonical Evidence assessment field is `science.evidence_assessment.component_id` (nullable, conditionally required), participating in composite FK `(component_id,evidence_id)` to `evidence_component(id,evidence_id)`.
+
+The matrix has 60 local FK constraint rows (57 simple, 3 composite), representing 63 column memberships and 60 distinct physical child columns. The expanded matrix column set equals the physical inventory column set: 0 missing, 0 extra. This is static documentary reconciliation only; no database catalog or DDL validation.
