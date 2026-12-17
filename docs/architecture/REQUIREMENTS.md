@@ -1,96 +1,70 @@
 # AZH — архитектурные требования
 
-**Документ:** AZH-ARCH-REQ  
-**Версия:** 0.1.0-draft  
-**Дата:** 2026-12-17  
-**Статус:** Рабочий каталог требований этапа 2
+**Документ:** AZH-ARCH-REQ · **Версия:** 1.0.0 · **Дата:** 2026-12-17  
+**Статус:** Базовый каталог требований этапа 2; статусы решений согласованы с DEC-01..DEC-12.
 
-Статусы: Approved = принцип утверждён владельцем; Proposed = требование сформулировано в текущем проекте и ожидает аудита/приёмки; Open = требуется уточнение. Проверка требований и их трассировка обязательны. Численные цели не назначаются без исходных данных.
+Статусы: **Approved** — прямо утверждённый принцип/ограничение; **Proposed** — архитектурное требование, подлежащее проверке и приёмке этапа 2; **Open** — конкретный вариант/значение намеренно отложено. Approved principle не означает, что реализация уже существует.
 
 ## 1. Функциональные требования
 
-| ID | Требование | Критерий проверки | Статус |
-|---|---|---|---|
-| FR-001 | Каждая каноническая сущность имеет устойчивый уникальный ID | ID не меняется при переименовании/перемещении; внешние ссылки не зависят от заголовка | Approved principle |
-| FR-002 | Единая база знаний — канонический реестр сущностей | Каноническая identity разрешается через единый реестр; дубликаты выявляются и рассматриваются явно; производные представления не являются источником истины | Approved principle |
-| FR-003 | Поддержать девять типов узлов | Все девять типов доступны для фильтрации и корректной типизации | Approved |
-| FR-004 | Поддержать восемь групп отношений | Справочник содержит утверждённые группы и расширяемые конкретные типы | Approved |
-| FR-005 | Администраторский интерфейс расширяет типы отношений без изменения кода | Уполномоченный редактор создаёт/деактивирует тип, система валидирует допустимые концы | Approved |
-| FR-006 | Отношение хранит основание и происхождение | Для опубликованной интерпретационной связи доступно rationale и provenance | Approved |
-| FR-007 | Различать противоречие, альтернативное объяснение и комплементарность | Три семантики имеют различимые типы и представление | Approved |
-| FR-008 | Обычный, дискуссионный и доказательный графы строятся из одной модели | Один relation dataset порождает разные фильтруемые проекции | Approved |
-| FR-009 | Поддержать версии сущностей и отношений | Изменения создают историю; доступна проверка предыдущей версии | Approved principle |
-| FR-010 | Поддержать дедупликацию | Система показывает кандидатов и сохраняет решение о merge/keep separate | Approved principle |
-| FR-011 | Контент проходит редакционный цикл | Переходы статусов разрешены только при соответствующих permissions и условиях | Approved principle |
-| FR-012 | Публичная публикация отделена от черновика | Анонимный запрос не возвращает черновые/закрытые данные, включая search facets | Proposed |
-| FR-013 | ZIP-импорт имеет preview и отчёт | До применения видны counts, conflicts, warnings и errors | Proposed |
-| FR-014 | Импорт не создаёт бесконтрольных дубликатов при повторе | Повторный пакет распознаётся по fingerprint/import identity | Proposed |
-| FR-015 | Единый поиск охватывает разрешённый контент и сущности | Результаты фильтруются по типам, статусам и permissions | Proposed |
-| FR-016 | Пользователь фильтрует типы узлов на графе | Каждый из девяти типов можно независимо включать/выключать | Approved |
-| FR-017 | ИИ формирует предложения, но не публикует автономно | Без подтверждения человека нет изменения канонических данных и публикации | Approved |
-| FR-018 | Административные и редакционные действия журналируются | Для критических действий есть actor, action, target, time и outcome | Proposed |
-| FR-019 | Содержимое хранится канонически, а форматы являются проекциями | HTML/поисковая проекция не расходятся с источником после rebuild | Proposed |
-| FR-020 | Поддержать обучение и маршруты | Учебный маршрут с шагами, связями и состоянием прохождения | Scope approved; detail Open |
+| ID | Требование | Владелец | Этап реализации | Критерий проверки | Статус |
+|---|---|---|---|---|---|
+| FR-001 | Каждая каноническая сущность имеет стабильный уникальный ID | Knowledge Core | 3, 5 | Rename/move не меняет ID; URL не зависит от title | Approved principle |
+| FR-002 | Единый канонический реестр сущностей | Knowledge Core | 3, 5 | Identity разрешается централизованно; duplicates требуют решения | Approved principle |
+| FR-003 | Поддержать девять утверждённых типов узлов | Knowledge Core | 3, 8 | Все девять типов валидируются и доступны для фильтрации | Approved |
+| FR-004 | Поддержать восемь групп отношений | Graph & Relations | 3, 8 | Каждое отношение ссылается на зарегистрированный тип и группу | Approved |
+| FR-005 | Расширять конкретные типы отношений через административный справочник без изменения кода | Administration & Audit; Graph & Relations | 5, 8 | Authorized editor adds/deactivates type; endpoint rules validated | Approved |
+| FR-006 | Сохранять основания и provenance отношений/интерпретаций | Graph & Relations; Scientific Apparatus | 7, 8 | Published interpretive relation exposes author, rationale and source where applicable | Approved |
+| FR-007 | Различать прямое противоречие, альтернативное объяснение и комплементарность | Scientific Apparatus; Graph & Relations | 7, 8 | Семантики имеют разные controlled relation types/representations | Approved |
+| FR-008 | Строить обычный, дискуссионный и доказательный графы из одной модели | Graph & Relations | 8 | Одна каноническая relation set даёт разные проекции | Approved |
+| FR-009 | Версионировать сущности и отношения | Knowledge Core; Graph & Relations | 3, 8 | Изменение создаёт историю; предыдущая версия доступна согласно policy | Approved principle |
+| FR-010 | Поддержать контролируемую дедупликацию | Knowledge Core | 3, 5 | Candidate duplicates показаны; merge только после подтверждения и audit | Approved principle |
+| FR-011 | Контент проходит редакционный цикл | Editorial Workflow | 9 | State transitions разрешены только при соответствующих permissions и условиях | Approved principle |
+| FR-012 | Публичная публикация отделена от draft/review | Public Experience; Editorial Workflow; Identity & Access | 5, 9, 12 | Anonymous requests, search, facets, cache и graph не раскрывают private state | Proposed |
+| FR-013 | ZIP-импорт имеет quarantine, validation, staging, preview, explicit approval и отчёт | Import & Data Quality | 10 | До apply видны counts/conflicts/errors; apply требует явного permission | Approved process direction |
+| FR-014 | Повтор импорта безопасен и идемпотентен; partial failure восстанавливаем | Import & Data Quality | 10 | Fingerprint и operation IDs исключают тихой повтор; reconciliation фиксирует partial apply | Approved process direction |
+| FR-015 | Единый поиск охватывает разрешённый контент и сущности | Search & Discovery | 11 | Поиск по типам/статусам; ACL фильтрация; reindex/deindex работают | Proposed |
+| FR-016 | Пользователь фильтрует все девять типов узлов | Graph & Relations; Public Experience | 8, 12 | Каждый тип независимо включается/выключается | Approved |
+| FR-017 | ИИ создаёт предложения, но не публикует и не изменяет канонические данные автономно | AI Assistance | 14 | Без human acceptance нет canonical write/publication | Approved |
+| FR-018 | Административные, редакционные и научные действия аудируются | Administration & Audit | 5, 9, 14 | Critical event содержит actor, action, target, time, outcome и reason | Proposed |
+| FR-019 | Контент имеет один канонический версионируемый источник; представления производны | Content Management | 3, 6 | Rebuild reproduces HTML/search view from same revision; round-trip test | Approved principle |
+| FR-020 | Поддержать образовательные маршруты и прогресс | Learning | 13 | Path contains ordered steps and user-scoped progress | Approved scope; details Proposed |
+| FR-021 | Управлять доступом на уровне действия, ресурса, состояния и назначения | Identity & Access | 5 | Server-side authorization; deny-by-default; negative tests | Proposed |
+| FR-022 | Разделить технические и научно-редакционные полномочия | Identity & Access; Editorial Workflow | 5, 9 | System administrator cannot publish without separate editorial grant | Approved principle |
+| FR-023 | Поддержать correction, retraction, withdrawal и emergency unpublish с историей | Editorial Workflow | 9 | Transitions require permissions, reason and audit; old revision remains traceable | Proposed |
+| FR-024 | Public Experience supports stable routes, direct URLs and browser history | Public Experience | 5, 12 | Direct open, refresh, back/forward, not-found and canonical entity resolution | Proposed |
+| FR-025 | Все AI suggestions сохраняют provenance и human decision | AI Assistance; Administration & Audit | 14 | Suggestion links context/source/model/scenario and accept/reject actor | Approved principle |
 
 ## 2. Нефункциональные требования
 
-| ID | Область | Требование / критерий | Статус |
-|---|---|---|---|
-| NFR-001 | Архитектура | Модульный монолит; границы модулей и зависимости документированы | Approved |
-| NFR-002 | Целостность | Сущности, отношения и версии сохраняют ссылочную целостность | Proposed |
-| NFR-003 | Безопасность | Deny-by-default и server-side authorization для защищённых операций | Proposed |
-| NFR-004 | Изоляция | Черновики и редакционные материалы не раскрываются публичными API, индексами и кэшами | Proposed |
-| NFR-005 | Импорт | Архивы обрабатываются с лимитами, карантином и защитой путей | Proposed |
-| NFR-006 | Аудит | Критические операции имеют неизменяемый/защищённый audit trail | Proposed |
-| NFR-007 | Доступность | Граф имеет не-визуальный альтернативный способ исследования | Proposed |
-| NFR-008 | Доступность | Клавиатурное управление, видимый фокус, reflow, labels и ошибки доступны | Proposed |
-| NFR-009 | Производительность | Целевые latency/throughput устанавливаются после workload baseline | Open |
-| NFR-010 | Масштабирование | Начальная архитектура остаётся модульным монолитом; разделение только по ADR и измеримому основанию | Approved principle |
-| NFR-011 | Восстановление | Backup/restore и RPO/RTO определены и проверены до запуска | Proposed |
-| NFR-012 | Наблюдаемость | Health, structured logs, metrics и ошибки ключевых потоков доступны операторам | Proposed |
-| NFR-013 | Переносимость | Конфигурация и зависимости документированы; перенос не зависит от локальных абсолютных путей | Proposed |
-| NFR-014 | Приватность | Передача данных внешним AI-провайдерам выключена до отдельного решения | Proposed |
-| NFR-015 | Качество данных | Import, merge, publication и relation changes имеют provenance | Proposed |
+| ID | Область | Требование / критерий | Владелец | Этап | Статус |
+|---|---|---|---|---|---|
+| NFR-001 | Архитектура | Модульный монолит с 12 логическими модулями и документированными границами | Architecture governance | 2, 5 | Approved |
+| NFR-002 | Целостность | Сущности, relations, revisions и citations сохраняют ссылочную целостность | Knowledge Core; Content; Graph | 3, 15 | Proposed |
+| NFR-003 | Безопасность | Deny-by-default и server-side authorization | Identity & Access | 5, 15 | Proposed |
+| NFR-004 | Изоляция | Draft/review/private данные не раскрываются public API, search, facets, cache, export | Public Experience; Search; Editorial | 5, 11, 12, 15 | Proposed |
+| NFR-005 | Импорт | Quarantine, archive limits, safe paths, validation и staging | Import & Data Quality | 10, 15 | Approved process direction |
+| NFR-006 | Аудит | Privileged operations имеют защищённый append-oriented audit trail | Administration & Audit | 5, 15 | Proposed |
+| NFR-007 | Доступность | Целевой стандарт WCAG 2.2 AA; граф имеет list/table alternative | Public Experience; Graph | 5, 8, 12, 15 | Approved |
+| NFR-008 | Доступность | Keyboard operation, visible focus, semantics/labels, contrast, reflow, error handling | Public Experience | 5, 12, 15 | Proposed |
+| NFR-009 | Производительность | Latency/throughput targets устанавливаются после workload baseline | Infrastructure & Operations | 4, 15 | Open numeric targets |
+| NFR-010 | Масштабирование | Стартовый deployment — модульный монолит; service split только по ADR и измеримому основанию | Architecture governance | 4, 5 | Approved principle |
+| NFR-011 | Восстановление | Backup/restore, RPO/RTO определены и практически проверены до запуска | Infrastructure & Operations | 4, 15, 16 | Proposed; numeric targets Open |
+| NFR-012 | Наблюдаемость | Health, structured logs, metrics, errors and projection lag доступны операторам | Infrastructure & Operations | 4, 15 | Proposed |
+| NFR-013 | Переносимость | Local profile переносим; конфигурация не зависит от абсолютных локальных путей | Infrastructure & Operations | 4, 15 | Proposed |
+| NFR-014 | Приватность/ИИ | Внешняя передача данных ИИ выключена по умолчанию и возможна только по allowlist | AI Assistance; Identity & Access | 14, 15 | Approved |
+| NFR-015 | Качество данных | Import, merge, publication и relation changes имеют provenance | Knowledge Core; Import; Editorial; Graph | 3, 7, 9, 10 | Proposed |
+| NFR-016 | Развёртывание | Цель — публичная платформа; разработка/ранняя эксплуатация могут быть локальными | Infrastructure; Identity; Public Experience | 4, 12, 16 | Approved |
+| NFR-017 | Сетевые границы | Local profile loopback-only by default; privileged endpoints never exposed as public surface | Infrastructure & Operations | 4, 15 | Proposed |
+| NFR-018 | Проекции | Search/graph/HTML/public read models rebuildable and version-aware | Search; Graph; Content | 6, 8, 11 | Proposed |
+| NFR-019 | AI security | Model has no direct DB access; tool calls inherit user permissions; human approval before write | AI Assistance; Identity & Access | 14, 15 | Approved |
+| NFR-020 | Качество архитектуры | Межмодульные зависимости и contract invariants проверяются автоматизированными architecture/contract tests | Architecture governance | 5, 15 | Proposed |
 
-## 3. Открытые количественные параметры
+## 3. Открытые количественные и технические параметры
 
-Не установлены и требуют владельческого решения/измерения:
-- ожидаемые MAU/DAU и одновременные сессии;
-- число сущностей, отношений, документов и медиа;
-- размер ZIP-пакета и ограничения распаковки;
-- p50/p95/p99 latency для поиска, страниц и графовых запросов;
-- время индексации и импорта;
-- доступность и окна обслуживания;
-- RPO/RTO и глубина хранения backup;
-- срок хранения audit events и персональных данных;
-- языки поиска и требования к морфологии;
-- целевой WCAG уровень;
-- целевая ресурсная среда и network exposure.
+Не установлены: MAU/DAU и concurrent sessions; число entities/relations/documents/media; ZIP limits; p50/p95/p99 latency; throughput; index lag; availability/maintenance windows; численные RPO/RTO; audit retention; exact search languages/morphology/ranking; hosting/identity provider; конкретный content format; окончательный technology stack. Численные значения определяются после workload baseline и отдельной проверки.
 
-## 4. Трассировка к этапам
+## 4. Проверка и стадии
 
-- Этап 2: уточнить определения, границы, критерии, ADR и открытые вопросы.
-- Этап 3: FR-001..010, FR-019 и NFR-002 — доменная и физическая модель.
-- Этап 4: NFR-009, NFR-011..013 — инфраструктура и эксплуатационные параметры.
-- Этап 5: NFR-001, NFR-003, NFR-006 — каркас, безопасность и audit.
-- Этапы 6–14: функциональные требования соответствующих модулей.
-- Этап 15: тестовые доказательства всех принятых требований.
-- Этап 16: production readiness и итоговая приёмка.
+Этап 2 утверждает требования, архитектурные владельцы, методики и evidence. Этап 3 фиксирует физическую модель и ID/version invariants. Этап 4 — инфраструктуру, deployment, backup, observability и baseline. Этап 5 — core, authorization, audit и module enforcement. Этапы 6–14 реализуют функциональные области. Этап 15 даёт системное runtime evidence. Этап 16 — production readiness и запуск.
 
-
-## Дополнение 2026-12-17 — принятые архитектурные ограничения
-
-Следующие требования отражают решения владельца DEC-01..DEC-12 и должны быть включены в проверяемую трассировку:
-
-- **ARCH-MOD-01:** система реализуется как модульный монолит с 12 принятыми логическими модулями; каждый модуль владеет своими данными и инвариантами.
-- **ARCH-MOD-02:** межмодульное взаимодействие выполняется через явные application contracts; прямое чтение/изменение таблиц другого модуля и циклические зависимости запрещены.
-- **ARCH-KNOW-01:** сохраняются девять утверждённых типов узлов и восемь групп отношений; новые верхнеуровневые типы требуют отдельного решения владельца.
-- **ARCH-CONT-01:** контент имеет один канонический источник и историю версий; представления HTML/search являются производными. Конкретный формат остаётся открытым.
-- **ARCH-DEP-01:** целевой режим — публичная платформа с защищёнными административной и редакционной зонами; локальный deployment допустим на этапах разработки и ранней эксплуатации.
-- **ARCH-SEC-01:** локальная инсталляция не публикуется в Интернет по умолчанию; публичный deployment должен отделять публичную поверхность от привилегированных функций.
-- **ARCH-EDIT-01:** техническое администрирование не предоставляет автоматически полномочий научной публикации; публикация требует назначенной роли и аудируемого решения.
-- **ARCH-QUAL-01:** целевой стандарт доступности — WCAG 2.2 AA, включая клавиатурное управление и альтернативное представление графа.
-- **ARCH-AI-01:** внешняя передача данных ИИ запрещена по умолчанию до allowlist; ИИ действует через ограниченные инструменты, не имеет прямого доступа к БД и не публикует автономно.
-- **ARCH-IMP-01:** ZIP-импорт использует quarantine, validation, staging, preview, explicit approval, apply и audit/report; повторная обработка и восстановление должны быть безопасными и проверяемыми.
-- **ARCH-SEARCH-01:** поисковый индекс является производным и восстанавливаемым; PostgreSQL FTS не выбран окончательно до тестирования.
-- **ARCH-OPS-01:** SLO/RPO/RTO определяются после измерения baseline; backup/restore подлежит практической проверке.
