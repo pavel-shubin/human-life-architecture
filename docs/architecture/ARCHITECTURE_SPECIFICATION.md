@@ -1,9 +1,9 @@
 # AZH — целевая архитектурная спецификация
 
 **Документ:** AZH-ARCH-SPEC  
-**Версия:** 0.1.0-draft  
+**Версия:** 1.0.0  
 **Дата:** 2026-12-17  
-**Статус:** Рабочий архитектурный baseline этапа 2; не принят владельцем  
+**Статус:** Архитектурная спецификация для повторного аудита; решения DEC-01..DEC-12 приняты, этап 2 ожидает аудита и приёмки  
 **Проект:** Архитектура человеческой жизни (AZH)
 
 > Статусы утверждения: **Approved** — явно утверждено владельцем; **Proposed** — проектное предложение этой спецификации; **Open** — требуется проверка или решение. Этот документ не разрешает начинать программную реализацию.
@@ -122,26 +122,28 @@ Next.js, React, TypeScript, PostgreSQL, Markdown/JSON, PostgreSQL Full-Text Sear
 
 Зависимости направлены внутрь: Presentation → Application → Domain; Infrastructure реализует порты/контракты, определённые внутренними слоями. Domain не зависит от UI, SQL-драйвера, конкретного AI-провайдера или графового рендерера.
 
-## 6. Предлагаемые границы доменных модулей
+## 6. Принятые границы доменных модулей
 
-Границы ниже — **Proposed decomposition**, подлежащая архитектурному аудиту и утверждению. Это логические модули одного приложения, не микросервисы.
+**Статус:** Accepted по DEC-01 и DEC-02, ADR-016.
 
-| Модуль | Ответственность | Основные данные/понятия |
+Приняты 12 логических модулей одного модульного монолита. Это не отдельные deployable services.
+
+| № | Модуль | Владение и ответственность |
 |---|---|---|
-| Identity & Access | Пользователи, роли, permissions, сессии | User, Role, Permission, Membership |
-| Knowledge Core | Канонические сущности, ID, версии, дедупликация | KnowledgeEntity, EntityVersion, Identifier |
-| Content Management | Книги, главы, статьи, редакционные форматы | Book, Chapter, Article, ContentRevision |
-| Epistemic & Scientific Apparatus | Утверждения, гипотезы, аргументы, доказательства, источники и эпистемические характеристики | Claim, Hypothesis, Argument, Evidence, Source |
-| Graph & Relations | Универсальные типизированные отношения, проверка типов и графовые представления | Relation, RelationType, RelationGroup |
-| Editorial Workflow | Назначения, рецензирование, согласование, публикация | Submission, Review, EditorialDecision |
-| Import & Data Quality | ZIP-пакеты, маппинг, staging, validation, deduplication, отчёт импорта | ImportJob, ImportItem, ImportIssue |
-| Search & Discovery | Индексация, полнотекстовый поиск, фильтры и фасеты | SearchDocument, SearchIndex |
-| Learning | Учебные маршруты, подборки и прогресс | LearningPath, LearningStep, Progress |
-| AI Assistance | Предложения, извлечение, классификация, суммаризация с подтверждением человека | AIJob, Suggestion, Provenance |
-| Public Experience | Публичная навигация, страницы, поиск и визуализация | Read models / view models |
-| Administration & Audit | Справочники, конфигурация, журнал действий и аудита | Taxonomy, AuditEvent, SystemSetting |
+| 1 | Identity & Access | Пользователи, роли, permissions, memberships, sessions, grants |
+| 2 | Knowledge Core | Канонические identity, стабильные ID, type registry, aliases, lifecycle, duplicate/merge records |
+| 3 | Content Management | Книги, главы, статьи, каноническое тело контента, metadata и revisions |
+| 4 | Epistemic & Scientific Apparatus | Claims/hypotheses, arguments, evidence, sources, citations, epistemic metadata и rationale |
+| 5 | Graph & Relations | Relations, relation type registry/groups, endpoint validation, versions и graph projections |
+| 6 | Editorial Workflow | Submissions, assignments, reviews, editorial decisions и publication lifecycle |
+| 7 | Import & Data Quality | Import jobs, manifests, quarantine, staging, validation, reconciliation и reports |
+| 8 | Search & Discovery | Search documents/index, query/ranking configuration, indexing jobs и index health |
+| 9 | Learning | Learning paths, steps, curation и user-scoped progress |
+| 10 | AI Assistance | AI jobs, tool invocations, suggestions, allowlist references и AI provenance |
+| 11 | Public Experience | Публичные read models, navigation, public pages, accessible graph/search views |
+| 12 | Administration & Audit | Audit events, governed settings, taxonomy administration и audit access |
 
-Каждый модуль владеет своими правилами и операциями. Другие модули не должны напрямую изменять его таблицы или обходить application/domain API. Точные границы таблиц и контрактов — этап 3/5.
+Каждый модуль владеет своими данными и инвариантами. Прямой cross-module table access и циклические зависимости запрещены. Межмодульные операции выполняются через application contracts; read models и индексы — производные. Подробные контракты: MODULE_CONTRACTS.md. Infrastructure & Operations — сквозная техническая ответственность/слой, а не тринадцатый доменный модуль.
 
 ## 7. Каноническая модель знаний — концептуальный уровень
 
