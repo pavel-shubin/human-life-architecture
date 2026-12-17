@@ -1,10 +1,10 @@
 # AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
-**Версия:** 0.4.0  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — static table-level reconciliation; corrective design and owner review remain  
-**Источники:** PHYSICAL_ER_REGISTRY.md 0.3.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0.
+**Источники:** PHYSICAL_ER_REGISTRY.md 0.4.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0.
 
 ## 1. Результат и границы
 
@@ -284,6 +284,19 @@ CD-OPEN-001..010 Accepted by owner. Fourteen additional structures were added to
 | `knowledge.entity_resolution` | Knowledge Core | Actor, merge_operation_id, recorded_at and source/target pinned versions via merge operation. | Append-only canonical resolution history; active resolution projection per source; no direct unmerge. | resolution_version monotonic per source; exact merge operation pinned. | Authoritative source→target redirect; distinct from entity_alias, external_identifier and public_route_alias. |
 | `knowledge.merge_consumer_status` | Knowledge Core | merge_operation_id, registry_version, consumer identity/family, acknowledgement operation and timestamps. | Current orchestration status; every status change also recorded in knowledge.state_transition. | Stores consumer resulting aggregate version as opaque receipt; no ownership of consumer snapshots. | Tracks terminal disposition per mandatory consumer/reference family; does not rewrite consumer refs. |
 
-**Static inventory delta:** 14/14 corrective structures are present in PDM §21 and ER registry §11; 12 transition ledgers + 2 Knowledge Core merge-support tables. Prior baseline: 90 tables. Current target: 104 tables. This is an exact-name/documentary crosswalk checkpoint; field-list equality, full 104-row reconciliation and module-contract validation must still be run. Do not claim 104/104 fully reconciled until those checks complete.
+**Static inventory delta:** 14/14 corrective structures are present in PDM §21, ER registry §11 and this matrix. A subsequent exact comparison confirms 104/104 schema.table IDs across PDM, ER registry and lifecycle matrix (missing=0, extra=0, duplicate=0), plus 104/104 exact field-list matches where the PDM exposes a field list (90 prior + 14 corrective). Do not claim 104/104 fully reconciled until those checks complete.
 
 **Disposition:** owner design decisions accepted; PM-AUD-005 remains Partially Addressed pending exact 104-row/field reconciliation, full per-aggregate state machine and typed/event contract crosswalk. No DB/runtime tests or DDL.
+
+
+## 11. Exact 104-row reconciliation result — 2026-12-17
+
+Static comparison completed after the 14 corrective structures were added:
+- PDM candidate inventory: 104 unique schema.table IDs.
+- ER registry: 104 unique schema.table IDs.
+- Lifecycle/provenance matrix: 104 unique schema.table IDs.
+- PDM ↔ ER registry IDs: 104/104 exact; missing=0, extra=0, duplicate=0.
+- PDM ↔ lifecycle matrix IDs: 104/104 exact; missing=0, extra=0, duplicate=0.
+- PDM ↔ ER registry field-list equality: 90/90 prior entries + 14/14 corrective entries = 104/104 exact; mismatch=0.
+
+This closes the table-level and field-list reconciliation subtask for PM-AUD-005. It does not close the full finding. Still required: state-machine transition tables/allowed transitions per aggregate, operation/provenance required/optional matrix by record family, lifecycle/merge eligibility and resolver contract tests, final typed-reference allowlists, exact event producer/consumer payload schemas and audit/recovery semantics, privacy/legal policy gates, and a repeat physical audit. No DB catalog, DDL, migration or runtime validation was performed.
