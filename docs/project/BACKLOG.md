@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.8  
+**Версия:** 1.0.9  
 **Дата:** 2026-12-17
 
 ## Этап 1 — аудит проекта
@@ -176,7 +176,7 @@
 
 - AZH-DM-021: In Progress — создан PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 с field-specific candidate allowlists; TR-OPEN-001..008 остаются открытыми, final approval отсутствует.
 - AZH-DM-022: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 содержит статическую сверку 59 FK-marked columns; machine-generated exhaustive verification и DB-specific enforcement остаются.
-- AZH-DM-023: In Progress — PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0 covers 90/90 ER registry rows; PHYSICAL_EVENT_CONTRACTS.md 0.1.0 remains candidate; ER overview remains 22/90 by owner-approved compact design, full registry coverage 90/90; Mermaid renderer validation pending.
+- AZH-DM-023: In Progress — PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 covers 90/90 ER registry rows; PHYSICAL_EVENT_CONTRACTS.md 0.1.0 remains candidate; ER overview remains 22/90 by owner-approved compact design, full registry coverage 90/90; Mermaid renderer validation pending.
 - AZH-DM-024: Blocked — PHYSICAL_MODEL_AUDIT.md 0.5.0 remains NOT PASSED; no acceptance package.
 - LPR-001..008, TR-OPEN-001..008 and EVT-OPEN-001..008 are tracked in the new review artifacts.
 - Stage 3 remains In Progress. ADR-009/ADR-005 remain Open; LDM-OPEN-011 remains deferred.
@@ -207,7 +207,10 @@
 
 ## Седьмой цикл — lifecycle/provenance row coverage, 2026-12-17
 
-- AZH-DM-025: Table-level provenance/lifecycle/versioning/alias-merge reconciliation coverage complete for 90/90 PHYSICAL_ER_REGISTRY entries; artifact PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.0.
+- AZH-DM-025: Table-level provenance/lifecycle/versioning/alias-merge reconciliation coverage complete for 90/90 PHYSICAL_ER_REGISTRY entries; artifact PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1.
 - This does not close PM-AUD-005. Remaining corrective design: shared owner-local operation/history envelope; complete state-transition ledgers; immutable version/snapshot scope; canonical alias/external identifier/public route resolver history; idempotent merge reconciliation commands per consumer.
-- PM-AUD-005 remains Partially Addressed; PHYSICAL_MODEL_AUDIT.md 0.9.0 and review report 0.4.0 remain NOT PASSED.
+- PM-AUD-005 remains Partially Addressed; PHYSICAL_MODEL_AUDIT.md 0.9.1 and review report 0.4.1 remain NOT PASSED.
 - ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; no SQL/DDL/migrations.
+
+
+- Дополнительная проверка AZH-DM-025: 87/87 domain table IDs и field lists совпадают между physical inventory и ER registry; 3 ops-owned tables дополняют реестр до 90; lifecycle reconciliation 90/90, missing/extra/duplicate = 0. PM-AUD-005 всё ещё Partially Addressed.
