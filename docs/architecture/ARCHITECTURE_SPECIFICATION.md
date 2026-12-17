@@ -526,6 +526,9 @@ Deployment topology, network exposure, runtime count, background worker strategy
 - `docs/audit/STAGE_01_ACCEPTANCE.md`
 - `docs/architecture/REQUIREMENTS.md`
 - `docs/architecture/TRACEABILITY.md` — матрица требований, модулей, findings и этапов.
+- `docs/architecture/MODULE_CONTRACTS.md` — Proposed ownership, contracts, dependencies and prohibited cross-module access.
+- `docs/architecture/ARCHITECTURE_AUDIT.md` — результаты первичного аудита и открытые findings.
+- `docs/architecture/OWNER_DECISIONS.md` — решения, ожидающие владельца.
 - `docs/architecture/ADR/README.md`
 
 ---
