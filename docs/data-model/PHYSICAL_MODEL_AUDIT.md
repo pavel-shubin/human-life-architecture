@@ -1,9 +1,9 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 0.4.0  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-17  
-**Статус:** Draft — repeat static audit complete; NOT PASSED; owner acceptance not requested  
+**Статус:** Draft — fourth-cycle static review; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.1.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
 
 ## 1. Итог
@@ -154,3 +154,19 @@ Updated dispositions: PM-AUD-001/002/003/005 remain Partially addressed; PM-AUD-
 Подготовлен `PHYSICAL_MODEL_REVIEW_REPORT.md` 0.1.0. Итог: **NOT PASSED**. Высокие замечания PM-AUD-001/002/003/005 остаются частично адресованными. PM-AUD-009 и PM-AUD-012 требуют дальнейшей детализации/проверки; PM-AUD-010 deferred, PM-AUD-011 Open. PM-AUD-004 закрыт на уровне mapping 101/101, PM-AUD-007 закрыт на уровне documentary traceability 25 FR/20 NFR.
 
 Физическая модель не готова к owner acceptance. Пакет приёмки не выпускается и у владельца не запрашивается. SQL/DDL/migrations не разрешены. ADR-009 и ADR-005 остаются Open; LDM-OPEN-011 остаётся privacy/legal gate.
+
+
+## 10. Fourth-cycle review — 2026-12-17
+
+Added three review artifacts:
+- PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.1.0 — first-pass module-by-module reconciliation across all 12 modules. It identifies eight cross-cutting findings LPR-001..008. This is not yet a row-by-row reconciliation of every aggregate/table; PM-AUD-005 remains Partially Addressed.
+- PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 — field-specific candidate target sets and eight unresolved contract decisions TR-OPEN-001..008. The registry is not Approved; PM-AUD-002 remains Partially Addressed.
+- PHYSICAL_EVENT_CONTRACTS.md 0.1.0 — candidate event envelope, producer/consumer inventory and module-local outbox/inbox placement. Exact event schemas and producer/consumer edges remain unapproved; PM-AUD-009 remains Partially Addressed.
+
+Updated review notes:
+- PM-AUD-005: first-pass coverage across 12 module owners exists, but aggregate/table-level provenance fields, lifecycle transition ledgers, version scope and merge impact matrix remain incomplete. Privacy/legal retention stays deferred.
+- PM-AUD-002: finite per-field candidate sets are now explicit; TR-OPEN-001..008, exact permissions/visibility rules and contract tests remain.
+- PM-AUD-009: candidate event producers/consumers are enumerated; exact command-to-event mapping, payload schemas, sync/async edge decisions, audit durability and retry/replay policy remain open.
+- PM-AUD-012: existing evidence remains 22/90 table nodes in three overview diagrams; no complete machine-readable relationship inventory or renderer validation has yet been established.
+
+No changes to ADR-009, ADR-005 or LDM-OPEN-011. No SQL/DDL/migrations, database, Mermaid renderer, event transport, contract tests or runtime tests were run. Overall verdict remains **NOT PASSED**. No physical-model acceptance package is issued and no owner approval is requested.
