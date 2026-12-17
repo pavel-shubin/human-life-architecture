@@ -38,8 +38,8 @@
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
 - `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
-- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.5.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
-- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.1.0 Draft; 101/101 catalog mappings.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.6.0 Draft; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.2.0 Draft; 101/101 catalog mappings.
 - `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns; seven duplicate rows removed; 69 unique relationship/reference rows, column-level reconciliation complete: 60 constraints, 63 memberships, 60 distinct columns.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
@@ -49,8 +49,11 @@
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.1.0 Draft; candidate allowlists, TR-OPEN-001..008.
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.1.0 Draft; candidate event inventory, EVT-OPEN-001..008.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.2.0 Draft; 90 tables, 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 0.9.1 Draft, **NOT PASSED**; PM-AUD-005 table-level coverage 90/90, underlying design gaps remain; owner acceptance not requested.
-- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.4.1, NOT PASSED.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.0.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.5.0, NOT PASSED.
+- `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` — 0.1.0 Draft; owner review pending.
+- `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.2.0 Draft; TR-OPEN-001..008 remain.
+- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.2.0 Draft; EVT-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.1; 60/60 distinct child columns reconciled, 0 missing/extra.
 
 ## Архитектурные документы
@@ -73,7 +76,7 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Логическая модель 0.3.0 принята владельцем 2026-12-17; LOGICAL_MODEL_ACCEPTANCE.md обновлён до 0.4.0. Создана PHYSICAL_DATA_MODEL.md 0.1.0 (PostgreSQL candidate; ADR-009 Open) и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. Следующий шаг — устранить PM-AUD-001..012, подготовить физический словарь, матрицы ограничений/трассировки и повторный аудит. SQL/DDL/миграции не создавать до Passed audit и отдельной приёмки физической модели.
+Логическая модель 0.3.0 принята владельцем; этап 3 активен. Текущий рабочий артефакт — PHYSICAL_CORRECTIVE_DESIGN.md 0.1.0 Draft. Следующий шаг: owner review CD-OPEN-001..010, фиксация принятых решений, материализация согласованных полей/owner-local структур в PHYSICAL_DATA_MODEL и PHYSICAL_DATA_DICTIONARY, затем синхронизация ER registry, typed-reference/event contracts и повторная проверка PM-AUD-005. Не создавать SQL/DDL/миграции до Passed audit и отдельной явной приёмки физической модели.
 
 ## Ограничения достоверности
 
