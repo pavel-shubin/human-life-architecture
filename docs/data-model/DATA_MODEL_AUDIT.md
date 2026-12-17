@@ -4,7 +4,7 @@
 **Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Passed — каталог 0.2.0 согласован с требованиями и контрактами на уровне инвентаризации; разрешён переход к логической модели  
-**Проверяемые документы:** `ENTITY_CATALOG.md` 0.2.0; `REQUIREMENTS.md` 1.0.0; `TRACEABILITY.md` 1.0.0; `MODULE_CONTRACTS.md` 1.0.0; `DOMAIN_MODEL.md` 1.0.0.
+**Проверяемые документы:** `ENTITY_CATALOG.md` 1.0.0; `REQUIREMENTS.md` 1.0.0; `TRACEABILITY.md` 1.0.0; `MODULE_CONTRACTS.md` 1.0.0; `DOMAIN_MODEL.md` 1.0.0.
 
 ## 1. Итог повторной проверки
 
