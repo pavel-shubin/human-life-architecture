@@ -7,7 +7,7 @@
 
 ## 1. Результат сверки
 
-Сверка выполнена по 104 кандидатным таблицам в PHYSICAL_DATA_MODEL.md 0.7.0 и трём Mermaid ER views в PHYSICAL_ER_VIEWS.md 0.1.0.
+Сверка выполнена по 104 кандидатным таблицам в PHYSICAL_DATA_MODEL.md 0.7.0 и трём Mermaid ER views в PHYSICAL_ER_VIEWS.md 0.3.0.
 
 - Кандидатных таблиц: **104** (90 исходных + 14 corrective structures).
 - Таблиц, явно представленных узлами ER views: **22**.
@@ -155,4 +155,4 @@ This is documentary/static evidence only. Mermaid rendering and database/DDL val
 
 ## 8. Owner-approved corrective inventory coverage — 2026-12-17
 
-PHYSICAL_DATA_MODEL.md 0.7.0 adds 14 owner-approved corrective structures: 12 module-local state_transition ledgers and 2 Knowledge Core merge-support tables. The overview diagrams remain intentionally compact at 22 nodes; current expected inventory is 104 tables, of which 82 are not separate diagram nodes. PHYSICAL_ER_REGISTRY.md 0.3.0 and PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.4.0 carry the 14-row addendum. Mermaid renderer remains unrun; no claim of diagram completeness or rendering validation is made.
+PHYSICAL_DATA_MODEL.md 0.7.0 adds 14 owner-approved corrective structures: 12 module-local state_transition ledgers and 2 Knowledge Core merge-support tables. The overview diagrams remain intentionally compact at 22 nodes; current expected inventory is 104 tables, of which 82 are not separate diagram nodes. PHYSICAL_ER_REGISTRY.md 0.4.0 and PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.5.0 carry the 14-row addendum. Mermaid renderer remains unrun; no claim of diagram completeness or rendering validation is made.
