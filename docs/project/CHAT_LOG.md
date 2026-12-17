@@ -173,3 +173,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Дополнительная проверка FK matrix
 
 В процессе подготовки ER relationship inventory выполнена повторная дедупликация PHYSICAL_INTEGRITY_MATRIX.md. Найдены семь повторных строк (argument_component.argument_id, evidence_claim_association.evidence_id, relation.relation_type_id, learning_step.path_id, ai_tool_invocation.job_id, ai_suggestion.job_id, ai_review_outcome.suggestion_id); дубли удалены, документ обновлён до 0.4.0. Осталось 69 уникальных relationship/reference rows, включая 60 local-FK candidate rows и 9 typed/no-direct-FK rows. Это не совпадает напрямую с прежним счётчиком 59 FK-marked columns; требуется column-level reconciliation. PHYSICAL_MODEL_AUDIT.md обновлён до 0.6.0, PM-AUD-006 остаётся partially addressed, audit NOT PASSED.
+
+
+## 2026-12-17 — Решение владельца по ER-представлению
+
+Пользователь согласовал систему из трёх компактных тематических ER views и исчерпывающего реестра таблиц/связей. Создан PHYSICAL_ER_REGISTRY.md 0.1.0: 90/90 candidate tables, 60 local-FK candidate relationship rows, 40 field-specific typed-reference contracts, 9 typed/no-direct-FK matrix crosswalk rows. PHYSICAL_ER_COVERAGE.md 0.2.0 и PHYSICAL_ER_VIEWS.md 0.2.0 фиксируют, что 22/90 node coverage в overview diagrams является намеренным, а полный статический inventory представлен в реестре. Статически проверены уникальность 90 table IDs, 60 FK row IDs и 40 typed-reference IDs. PM-AUD-012 остаётся Partially Addressed до Mermaid rendering и дальнейшей проверки; PM-AUD-006 остаётся Partially Addressed до column-level reconciliation. PHYSICAL_MODEL_AUDIT.md 0.7.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.2.0 сохраняют NOT PASSED. SQL/DDL/migrations не создавались.
