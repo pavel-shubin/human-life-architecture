@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.0  
+**Версия документа:** 1.1.1  
 **Дата актуализации:** 2026-12-17  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -198,7 +198,7 @@ PHYSICAL_MODEL_AUDIT.md 0.4.0 и PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0: **NOT PA
 |---|---:|---|
 | PHYSICAL_DATA_MODEL.md | 0.3.0 | Draft — PostgreSQL candidate, ADR-009 Open |
 | PHYSICAL_DATA_DICTIONARY.md | 0.1.0 | Draft — 101/101 catalog mappings |
-| PHYSICAL_INTEGRITY_MATRIX.md | 0.4.0 | Draft — 7 duplicate rows removed; 69 unique relationship/reference rows; FK column count reconciliation open |
+| PHYSICAL_INTEGRITY_MATRIX.md | 0.5.0 | Draft — 7 duplicate rows removed; 69 unique relationship/reference rows; FK column count reconciliation open |
 | PHYSICAL_ENFORCEMENT_DESIGN.md | 0.1.0 | Draft |
 | PHYSICAL_TRACEABILITY.md | 0.1.0 | Draft — 25/25 FR, 20/20 NFR |
 | PHYSICAL_ER_VIEWS.md | 0.1.0 | Draft — 3 overview diagrams |
@@ -231,11 +231,11 @@ PHYSICAL_INTEGRITY_MATRIX.md 0.4.0: удалены семь дублирующи
 
 | Артефакт | Версия | Состояние |
 |---|---:|---|
-| PHYSICAL_ER_VIEWS.md | 0.2.0 | Draft — 3 compact overview diagrams |
-| PHYSICAL_ER_COVERAGE.md | 0.2.0 | Draft — 22/90 diagram nodes are intentional; full inventory crosswalk is 90/90 |
-| PHYSICAL_ER_REGISTRY.md | 0.1.0 | Draft — 90 tables, 60 local-FK relationship rows, 40 typed-reference contracts, 9 matrix crosswalk rows |
-| PHYSICAL_MODEL_AUDIT.md | 0.7.0 | NOT PASSED |
-| PHYSICAL_MODEL_REVIEW_REPORT.md | 0.2.0 | NOT PASSED |
+| PHYSICAL_ER_VIEWS.md | 0.3.0 | Draft — 3 compact overview diagrams |
+| PHYSICAL_ER_COVERAGE.md | 0.3.0 | Draft — 22/90 diagram nodes are intentional; full inventory crosswalk is 90/90 |
+| PHYSICAL_ER_REGISTRY.md | 0.2.0 | Draft — 90 tables, 60 local-FK relationship rows, 40 typed-reference contracts, 9 matrix crosswalk rows |
+| PHYSICAL_MODEL_AUDIT.md | 0.8.0 | NOT PASSED |
+| PHYSICAL_MODEL_REVIEW_REPORT.md | 0.3.0 | NOT PASSED |
 
 Статическая проверка реестра:
 - 90 unique schema.table IDs;
@@ -251,3 +251,17 @@ PHYSICAL_INTEGRITY_MATRIX.md 0.4.0: удалены семь дублирующи
 - PM-AUD-012 Partially Addressed, not Passed; PM-AUD-006 Partially Addressed.
 - PM-AUD-002/005/009 and other prior open findings remain as previously documented.
 - Stage 3 In Progress. ADR-009/ADR-005 Open; LDM-OPEN-011 deferred. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
+
+
+## 20. Шестой цикл — FK column-level reconciliation, 2026-12-17
+
+Создан `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.0. Результат статической сверки:
+- 60 local FK constraints: 57 simple + 3 composite;
+- 63 column memberships;
+- 60 distinct FK child columns in physical inventory;
+- 60 distinct child columns after matrix composite expansion;
+- 0 missing, 0 extra, 0 duplicate FK column declarations.
+
+Выявлено и исправлено несоответствие имени поля Evidence assessment: `component_ref` в physical inventory против `component_id` в dictionary и composite FK. PHYSICAL_DATA_MODEL.md обновлён до 0.5.0; поле `component_id` теперь явно отмечено как nullable composite FK.
+
+PM-AUD-006 addressed at static/documentary reconciliation level. Это не DB/DDL validation: ADR-009 Open; engine-specific FK actions/deferrability, compilation and runtime tests remain open. PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.2.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.3.0; PHYSICAL_MODEL_AUDIT.md 0.8.0; PHYSICAL_MODEL_REVIEW_REPORT.md 0.3.0. Overall audit NOT PASSED; Stage 3 In Progress; ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
