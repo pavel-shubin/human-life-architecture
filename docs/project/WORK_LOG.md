@@ -359,3 +359,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - Обновлены ER registry, lifecycle reconciliation, physical audit 1.2.0, review report 0.7.0, PROJECT_STATE 1.1.5, HANDOFF 1.1.6, BACKLOG 1.0.12 и ROADMAP 1.0.12.
 - Результат: документарная сверка inventory/fields закрыта; PM-AUD-005 остаётся Partially Addressed по state-machine, provenance applicability, resolver, typed/event и runtime enforcement gaps. Overall audit NOT PASSED.
 - Никаких SQL/DDL/migrations и runtime/DB tests не выполнялось.
+
+
+## 2026-12-18 — Aggregate lifecycle state-machine matrix
+
+- В начале сессии прочитаны HANDOFF.md → PROJECT_STATE.md → ROADMAP.md и связанные physical/module/workflow specifications; подтверждены Stage 3 In Progress, PM-AUD-005 Partially Addressed, physical audit NOT PASSED, запрет DDL.
+- Создан `docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.1.0 Draft: candidate states and legal transitions for all aggregate kinds in 12 modules; logical capability keys, guards, actor/reason/decision, snapshots, versions, idempotency, terminality/reversibility, provenance and contract-test criteria.
+- Обновлены PDM 0.8.0, physical dictionary 0.4.0, lifecycle/provenance reconciliation 0.6.0, event contracts 0.4.0, physical audit 1.3.0, PROJECT_STATE 1.1.6, HANDOFF 1.1.7, BACKLOG 1.0.13 and ROADMAP 1.0.13.
+- PM-AUD-005 remains Partially Addressed; no owner approval requested. State machine names/permissions/events are Draft candidates; ADR-010, TR-OPEN, EVT-OPEN and LDM-OPEN-011 remain open/deferred.
+- Inventory unchanged: 104 candidate tables, including 12 owner-local state_transition ledgers and 14 corrective structures. No SQL/DDL/migrations or runtime tests.
+- Next: strict aggregate/state/transition crosswalk with physical dictionary and workflows; resolve ambiguities; derive contract tests; then repeat audit.
