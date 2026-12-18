@@ -398,3 +398,12 @@ GitLab create-file API вернул успешные ответы для трё�
 - Синхронизированы PDM 0.11.0, dictionary 0.6.0, lifecycle state machines 0.3.0, crosswalk 0.3.0, typed reference registry 0.4.0, event contracts 0.6.0, MODULE_CONTRACTS 1.0.2, WORKFLOWS 1.0.1, audit 1.5.0, review report 0.9.0 и project registers.
 - LSM-XW-002 addressed at design level. Остались IAM-02-OPEN-06 (superseded/retired policy effect), TR-OPEN-004 service-principal identity and EVT-OPEN-006 implementation boundary. PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED.
 - Только documentary/static updates; no SQL/DDL/migrations, runtime or contract tests.
+
+
+## 2026-12-18 — IAM-02-OPEN-06 accepted; IAM-03 design started
+
+- Пользователь принял вариант A для Superseded/Retired: Superseded запрещает новые назначения, но сохраняет действующие назначения точной версии; Retired немедленно отключает политику для всех запросов и требует fail-closed до явной замены или отзыва. IAM-02-OPEN-06 закрыт на уровне owner decision; ADR-018 и IAM_ACCESS_CONTROL_MODEL.md 0.3.0 синхронизированы.
+- Синхронизированы PDM 0.12.0, physical dictionary 0.7.0, lifecycle state machines 0.4.0, lifecycle crosswalk 0.4.0, physical audit 1.6.0 и review report 1.0.0. LSM-XW-002 addressed at design level. TR-OPEN-004, EVT-OPEN-006 and ADR-010 remain separate gates.
+- Создан IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0 Draft. В нём описаны раздельные aggregate transitions для старого Compromised→Revoked и нового ∅→PendingVerification, proposed shared operation/correlation identity и пять owner decisions IAM-03-OPEN-01..05.
+- LSM-XW-003 остаётся Open до решений владельца. Предложения IAM-03 не приняты автоматически. Project state/handoff/backlog обновлены и read-back verified.
+- Только документарные изменения; no SQL/DDL/migrations, runtime code or tests. Physical audit remains NOT PASSED; PM-AUD-005 Partially Addressed.
