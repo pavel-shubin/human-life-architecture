@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.32  
+**Версия документа:** 1.1.33  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.9.4 NOT PASSED; P-07 active — ADR-005 corpus run 002 and SQLite behavior probe executed; independent gates remain open |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.9.6 NOT PASSED; P-07 active — ADR-005 corpus run 002 and SQLite behavior probe executed; independent gates remain open |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -520,3 +520,14 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - SQLite 3.46.1 in-memory synthetic probe: 8/8 engine behavior checks Pass. This is not AZH full-schema validation and does not select SQLite. ADR-009/P07-G07 remain Open.
 - Gate closures: none. Authorization matrix/resolver, full DB constraints, PostgreSQL comparison, event gates, workload/ACL, Mermaid and privacy/legal evidence remain outstanding.
 - Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress; physical acceptance not prepared. No production SQL/DDL/migrations.
+
+
+## P-07.3 parallel workstreams checkpoint — 2026-12-18
+
+- ADR-005: F-02..F-06 × A/B/C run 002 = 15/15 round-trips Pass, 51 assertions, 0 failures. Harness, pinned requirements, README and machine results committed. PM-AUD-011 Partially Addressed; ADR-005 Open.
+- ADR-009/P07-G07: SQLite 3.46.1 isolated in-memory probe = 8/8 selected engine behavior checks Pass. No full AZH DB validation or PostgreSQL comparison; ADR-009 Open.
+- ADR-010/P07-G03: pure-function probe of accepted IAM-02 invariants = 23/23 Pass. No complete permissions matrix/runtime authorization boundary; ADR-010 Open.
+- EVT/P07-G05: documentary reconciliation created. 31 event names/141 producer-consumer assignments remain candidates; 306 lifecycle event applicability values remain NotApplicable; EVT-OPEN-001..008 Open.
+- ADR-011/P07-G04: workload/ACL benchmark protocol created; no benchmark, dataset baseline or numeric target executed/selected.
+- LDM-OPEN-011 remains Deferred; no legal review or policy closure.
+- P07_EVIDENCE_GATE_REGISTER 0.4.4; PHYSICAL_MODEL_AUDIT 1.9.6 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.11 NOT PASSED. No gate closed; Stage 3 In Progress; physical acceptance not prepared; no SQL/DDL/migrations.
