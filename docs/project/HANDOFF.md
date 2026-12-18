@@ -38,15 +38,16 @@
 - `PHYSICAL_DATA_MODEL.md` 0.18.9 Draft; 104 candidate tables; PostgreSQL candidate only, ADR-009 Open.
 - `PHYSICAL_DATA_DICTIONARY.md` 0.13.7 Draft; 101/101 catalog mappings.
 - `PHYSICAL_ER_REGISTRY.md` 0.4.2 Draft; 104/104 table IDs; 31 field-specific typed-reference entries.
-- `PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` 0.7.2 Draft; 90 base + 14 corrective IDs; 104/104 total.
+- `PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` 0.7.2 Draft; 104/104 candidate IDs.
 - `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.10.8 Draft; 50 aggregate kinds, 306 normalized transition codes.
 - `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.11.10 Draft; 50/50 aggregate suites; future CTs are not assumed executed.
 - `PHYSICAL_TYPED_REFERENCE_REGISTRY.md` 0.4.5 Draft; 31 field entries; owner decisions accepted at design level; resolver tests remain open.
 - `PHYSICAL_EVENT_CONTRACTS.md` 1.1.6 Draft; 31 candidate event names, 141 candidate producer/consumer assignments; EVT-OPEN-001..008 remain.
-- `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.1 Draft; conditional event/outbox atomicity; no executable DDL.
+- `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.3 Draft; conditional event/outbox atomicity; no executable DDL.
 - `PHYSICAL_INTEGRITY_MATRIX.md` 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns.
 - `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1; 60/60 distinct child columns reconciled statically.
 - `PHYSICAL_MODEL_AUDIT.md` 1.9.4 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.9 **NOT PASSED**; owner acceptance not requested.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.4.2; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite probe evidence recorded.
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
 - `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
@@ -70,14 +71,12 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-P-06 финальная нормализация физической модели находится в работе. Статически подтверждены: 104/104 candidate table IDs (90 base + 14 corrective); 101/101 catalog mappings; 12/12 owner-local ledgers; 50/50 aggregate kinds; 296 transition edges; 31 typed-reference fields; 31 candidate event names and 141 candidate consumer assignments; 79 future CT identifiers. Пять transition-code ambiguities и TR-OPEN-001..008 остаются на owner decision; EVT-OPEN-001..008 остаются отдельными gates. Будущие contract tests не запускались.
+P-07.3 active. ADR-005 corpus run 002 completed: F-02..F-06 × A/B/C = 15/15 round-trips Pass, 51 assertions, zero failures. Option A preserves the exact Markdown body with constrained YAML metadata; F-03 covers nested paragraph structure. F-01 remains excluded pending provenance/permission. ADR-005 remains Open pending broader grammar, security/fuzz, migration/backward-compatibility and editorial ergonomics evidence.
 
-В GitLab обновлены PDM 0.18.5, dictionary 0.13.5, ER registry 0.4.1, provenance reconciliation 0.7.2, lifecycle state machines 0.10.5, crosswalk 0.11.6, typed references 0.4.2, event contracts 1.1.5, enforcement design 0.1.1, audit 1.8.5 и review 1.2.5. Project state/roadmap/backlog синхронизируются в рамках текущей сессии.
+SQLite 3.46.1 isolated in-memory probe passed 8/8 synthetic engine-behavior checks. This does not validate the full AZH candidate model and does not select SQLite. Continue P-07.3 with independent DB, authorization/resolver, event, workload/ACL, Mermaid and privacy/legal workstreams. Keep all owner-decision boundaries intact.
 
-**Следующий шаг:** единый owner decision package по пяти неоднозначным transition-code случаям и TR-OPEN-001..008; затем per-transition field profiles, event/legal gate disposition и повторный аудит PM-AUD-001..012. Audit currently NOT PASSED; Stage 3 In Progress. Physical-model acceptance package не готовить до Passed audit.
+Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress. Physical-model acceptance package is not ready. SQL/DDL/migrations remain prohibited until Passed audit and separate explicit owner acceptance.
 
-ADR-005, ADR-009, ADR-010, EVT-OPEN-001..008, TR-OPEN-001..008 и LDM-OPEN-011 остаются открытыми/отложенными по своим границам. SQL/DDL/migrations и production implementation запрещены до успешного физического аудита и отдельной явной приёмки владельцем.
- 
 ## Ограничения достоверности
 
 - Полные оригинальные тексты пяти утверждённых архитектурных пакетов не обнаружены в текущем дереве; использовать только подтверждённое содержание и не называть реконструкцию оригиналом.
