@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.29  
+**Версия:** 1.3.30  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -46,8 +46,8 @@
 - `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.3 Draft; conditional event/outbox atomicity; no executable DDL.
 - `PHYSICAL_INTEGRITY_MATRIX.md` 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns.
 - `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1; 60/60 distinct child columns reconciled statically.
-- `PHYSICAL_MODEL_AUDIT.md` 1.10.0 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.15 **NOT PASSED**; owner acceptance not requested.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.4.7; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
+- `PHYSICAL_MODEL_AUDIT.md` 1.11.1 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.25 **NOT PASSED**; owner acceptance not requested.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.5.8; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
 - `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
@@ -71,11 +71,19 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-P-07.5 unified execution package active. ADR-005 corpus run 002 completed: F-02..F-06 × A/B/C = 15/15 round-trips Pass, 51 assertions, zero failures. Option A preserves the exact Markdown body with constrained YAML metadata; F-03 covers nested paragraph structure. F-01 remains excluded pending provenance/permission. ADR-005 remains Open pending broader grammar, security/fuzz, migration/backward-compatibility and editorial ergonomics evidence.
+**P-07.5 Unified Evidence Closure & Physical Model Re-Audit — Active.** Six workstreams are coordinated; independent evidence and owner-decision gates remain separate.
 
-SQLite 3.46.1 isolated in-memory probe passed 8/8 synthetic engine-behavior checks. This does not validate the full AZH candidate model and does not select SQLite. Continue P-07.3 with independent DB, authorization/resolver, event, workload/ACL, Mermaid and privacy/legal workstreams. Keep all owner-decision boundaries intact.
+Latest confirmed evidence:
+- **WS-1 ADR-005:** corpus run 002 = 15/15 A/B/C synthetic fixture round-trips; parser/sanitizer component probe = 29/29; bounded deterministic component probe = 420/420. The 420 checks are not serializer-linked, renderer-integrated or XSS certification. F-01 excluded; A/B/C not selected; ADR-005 0.4.2 Open.
+- **WS-2 resolver:** 8/31 fields exercised through generic owner-adapter test doubles, 100/100 assertions Pass; remaining 23 fields blocked from this subset; production resolvers unverified.
+- **WS-3 IAM:** accepted baseline 23/23 plus supplementary boundary 12/12 = 35/35 pure-function checks Pass after test-double correction. ADR-010 full matrix, IdP/session/MFA, COI/SoD, emergency access and runtime enforcement remain Open.
+- **WS-4 events:** owner decision batch prepared; 31 candidate event families / 141 candidate producer-consumer assignments. EVT-OPEN-001..008 remain Open; no schemas/edges approved.
+- **WS-5 workload/ACL:** parameterized synthetic corpus smoke 19/19 Pass. Not a representative workload baseline, performance benchmark, EXPLAIN or SLO.
+- **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6. PostgreSQL binaries/server/client/drivers, Docker/Podman and Mermaid CLI unavailable; full DB validation, cross-engine comparison and renderer execution blocked.
+- LDM-OPEN-011 remains Deferred; no qualified legal review or privacy/retention/erasure policy.
+- Current audit 1.11.1 and review report 1.2.25 remain **NOT PASSED**. Stage 3 In Progress; physical model not accepted; no SQL/DDL/migrations.
 
-Physical audit 1.10.4 remains NOT PASSED; Stage 3 In Progress. Physical-model acceptance package is not ready. SQL/DDL/migrations remain prohibited until Passed audit and separate explicit owner acceptance.
+Next: continue remaining serializer-linked ADR-005 tests, expand resolver coverage only where exact approved policy exists, continue IAM test-double corrections within accepted contracts, complete workload corpus/ACL oracle coverage, and keep database/renderer/legal blockers explicit. Prepare one consolidated owner decision batch after executable independent work is complete. Do not infer unresolved policy or close gates without evidence.
 
 ## Ограничения достоверности
 
@@ -409,8 +417,8 @@ Current state: P07_EVIDENCE_GATE_REGISTER 0.4.4; ADR-005 fixture manifest 0.4.0;
 
 Additional P-07.3 artifacts:
 - `P07_IAM_INVARIANT_PROBE.md` 0.1.0; pure-function accepted IAM-02 checks 23/23 Pass, but no complete permission matrix or runtime authorization boundary.
-- `P07_EVENT_GATE_RECONCILIATION.md` 0.1.0; EVT-OPEN-001..008 remain Open; 31 candidate events / 141 candidate consumer assignments; all 306 lifecycle event applicability values remain NotApplicable.
-- `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` 0.1.0; workload and ACL scenarios specified, no benchmark run or numeric targets selected.
+- `P07_EVENT_GATE_RECONCILIATION.md` 0.1.1; EVT-OPEN-001..008 remain Open; 31 candidate events / 141 candidate consumer assignments; all 306 lifecycle event applicability values remain NotApplicable.
+- `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` 0.1.2; workload and ACL scenarios specified, no benchmark run or numeric targets selected.
 - `P07_SQLITE_CONSTRAINT_PROBE.md` 0.1.0; SQLite 3.46.1 synthetic probe 8/8 Pass; no full AZH schema or PostgreSQL comparison.
 
 
@@ -426,7 +434,7 @@ Additional P-07.3 artifacts:
 
 ## P-07.3 ADR-005 supplementary test checkpoint — 2026-12-18
 
-ADR-005 0.4.1 now records supplementary parser/sanitizer probe 29/29 (16 parser edge samples, 12 hostile HTML/URL cases, 1 SafeLoader rejection). Harness source/result/report are committed. This is not serializer-linked security/fuzz/migration evidence. Continue with property/fuzz tests, metadata/schema validation and serializer round-trip extension; preserve F-01 exclusion pending provenance/permission. Current gate register 0.5.0; physical audit 1.10.3 NOT PASSED; review 1.2.17 NOT PASSED. Resolver test plan covers 31 fields/20 vectors but has not been executed. SQLite extended probe 6/6; PostgreSQL unavailable. No gate closed; Stage 3 In Progress; no DDL/SQL/migrations or physical acceptance.
+ADR-005 0.4.2 now records supplementary parser/sanitizer probe 29/29 (16 parser edge samples, 12 hostile HTML/URL cases, 1 SafeLoader rejection). Harness source/result/report are committed. This is not serializer-linked security/fuzz/migration evidence. Continue with property/fuzz tests, metadata/schema validation and serializer round-trip extension; preserve F-01 exclusion pending provenance/permission. Current gate register 0.5.0; physical audit 1.10.3 NOT PASSED; review 1.2.17 NOT PASSED. Resolver test plan covers 31 fields/20 vectors but has not been executed. SQLite extended probe 6/6; PostgreSQL unavailable. No gate closed; Stage 3 In Progress; no DDL/SQL/migrations or physical acceptance.
 
 
 ## ## P-07.5 — единый пакет исполнения и точка продолжения
