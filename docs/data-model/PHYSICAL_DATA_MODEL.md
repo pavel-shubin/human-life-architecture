@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.18.8  
+**Версия:** 0.18.9  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -795,3 +795,7 @@ These decisions close the owner-decision portion of TR-OPEN-001..008 at design l
 ## 31. P-06 typed-reference consistency follow-up — 2026-12-18
 
 The owner-approved target-kind policies in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11 are synchronized with PHYSICAL_ER_REGISTRY.md §4 and PHYSICAL_ENFORCEMENT_DESIGN.md §2. TR-OPEN-001..008 are no longer open owner decisions. The 31 owner resolver implementations, authorization/visibility enforcement and executable contract tests remain independent evidence gates. Service principals remain excluded pending IAM-owned identity registry. No physical structure or DDL is added.
+
+## 32. ADR-005 decision package reference — 2026-12-18
+
+The decision framework and candidate comparison for canonical content representation are maintained in [ADR-005-CANONICAL-CONTENT-REPRESENTATION.md](../architecture/ADR/ADR-005-CANONICAL-CONTENT-REPRESENTATION.md) 0.1.0. It is a proposal only. `content_body.payload` remains format-neutral; no option is selected, no serializer/round-trip evidence is claimed, and no physical payload type or DDL is authorized.
