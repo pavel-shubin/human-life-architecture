@@ -458,3 +458,12 @@ Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and 
 - Event inventory: 31 candidate events, 141 candidate producer/consumer assignments; EVT-OPEN-001..008 остаются открытыми. Outbox insertion is conditional on an explicitly approved event edge.
 - Future tests: 79 unique CT identifiers (50 aggregate + 29 cross-cutting/extension), all criteria-only and not executed.
 - Физический аудит 1.8.5 остаётся NOT PASSED; этап 3 In Progress; физическая модель не принята. SQL/DDL/migrations и runtime tests не создавались.
+
+## P-06 owner decisions and repeat audit — 2026-12-18
+
+- Owner accepted all 13 recommended decisions A: five transition-code normalizations and eight typed-reference policies.
+- Normalized lifecycle registry: 306 stable codes across 50 aggregate kinds; per-transition applicability profiles complete 306/306 for eight envelope dimensions.
+- TR-OPEN-001..008 owner decisions resolved at design level; 31 field-specific typed-reference rows unchanged. Resolver implementation and tests remain open.
+- Event inventory remains 31 candidate names / 141 candidate consumer assignments; EVT-OPEN-001..008 remain open; event applicability is NotApplicable for all current codes pending explicit edge approval.
+- Repeat audit: NOT PASSED. PM-AUD-001/002/003/005/008/009/012 Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-004/006/007 Addressed at documentary level.
+- Stage 3 remains In Progress. ADR-005/009/010, ADR-011 workload baseline, LDM-OPEN-011, Mermaid/DB/runtime/test evidence remain open. No SQL/DDL/migrations or physical-model acceptance.
