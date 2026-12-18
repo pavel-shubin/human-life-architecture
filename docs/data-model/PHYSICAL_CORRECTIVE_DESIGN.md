@@ -1,7 +1,7 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.7.1  
+**Версия:** 0.7.2  
 **Дата:** 2026-12-18  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
@@ -446,3 +446,9 @@ Owner accepted LSM-XW-011..013, option A throughout. Existing Editorial-owned ag
 - Emergency unpublish is a distinct privileged Editorial operation with immediate fail-closed visibility suppression, reason, actor, timestamp, operation identity, durable audit and mandatory post-incident editorial review. It never auto-republishes. Exact capability key remains ADR-010; synchronous event/cache boundary remains EVT-OPEN-006.
 
 No new table, column, global attempt/appeal registry, global history store or cross-module FK is approved. Mapping appeal outcome, review cycle/snapshot linkage, attempt lineage and post-review obligation to existing owner-local fields/mechanisms is a required field-level reconciliation task before physical materialization. This is design-only; no DDL, migration or runtime tests.
+
+## 13. P-03 Import & Data Quality corrective contract
+
+All five P-03 owner decisions are accepted, option A throughout. Import retry preserves the same job/operation identity and resumes from the last confirmed checkpoint; confirmed owner operations are not replayed and only unconfirmed idempotent commands may retry with the original key. Cancel/reject is allowed only before Applying; after the boundary a stop request halts new dispatch and requires reconciliation, not global rollback. Each owner persists its own durable receipt; Import stores only reconciliation summaries and never writes foreign data. Staging recovery requires matching owner evidence, with same-key retry only after confirmed no-effect. Reported requires final accounted results, no unresolved reconciliation/conflicts, exact package/preview binding and a complete immutable report.
+
+No new tables/columns, central receipt registry, cross-module FK or event schema is approved. Exact receipt evidence/field mapping remains open. LSM-XW-014 is addressed at design level only; physical audit NOT PASSED and no DDL/migration/runtime test is authorized.
