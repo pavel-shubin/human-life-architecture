@@ -1,6 +1,6 @@
 # ADR-018 — IAM-02: прямые назначения, политики и области доступа
 
-**Статус:** Accepted by owner — 2026-12-18 (IAM-02-OPEN-01..05). IAM-02-OPEN-06 remains Open.  
+**Статус:** Accepted by owner — 2026-12-18 (IAM-02-OPEN-01..06).  
 **Область:** Identity & Access; grants, policy versions, assignments and scope
 
 ## Контекст
@@ -16,17 +16,19 @@
 5. Deny overrides allow. Every applicable mandatory policy constraint must pass. Priority may order evaluation/explanation but cannot override deny.
 6. policy_assignment applies constraints to matching requests and never grants a role or permission.
 7. Grant revocation, account/session disablement and validity expiry are synchronously enforced at the authorization boundary. Asynchronous events only invalidate downstream caches/projections and are not the security boundary.
+8. `Superseded` prevents new assignments but existing active assignments pinned to that exact policy version continue to apply.
+9. `Retired` immediately disables the policy version for all requests, including existing active assignments. Authorization fails closed until assignments are explicitly replaced with an eligible version or revoked. No automatic version migration/reassignment is permitted.
 
 ## Residual decisions and limits
 
-- IAM-02-OPEN-06: effect of Superseded/Retired policy versions on already-active assignments remains open.
+- IAM-02-OPEN-06 is closed by the owner decision above.
 - TR-OPEN-004: service-principal identity/resolver remains open; scope taxonomy portion is resolved.
 - Exact capability-to-role/scope matrix, delegation, COI, emergency access, MFA/step-up and event implementation boundary remain open.
 - These are design decisions only. No SQL/DDL/migrations, runtime tests or physical-model acceptance are authorized.
 
 ## Consequences
 
-Physical field contracts distinguish direct grants from policy assignments; exact versions and scopes are explicit; authorization is evaluated fail-closed on every protected request; asynchronous invalidation cannot preserve revoked access. Future contract tests are specified but not executed.
+Physical field contracts distinguish direct grants from policy assignments; exact versions and scopes are explicit; authorization is evaluated fail-closed on every protected request; asynchronous invalidation cannot preserve revoked access. Superseded versions preserve existing exact-version assignments; Retired versions immediately disable them. Future contract tests are specified but not executed.
 
 ## Related documents
 
