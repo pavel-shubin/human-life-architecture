@@ -4,7 +4,7 @@
 **Версия:** 0.1.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — static source-to-matrix reconciliation; no database/DDL execution  
-**Источники:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0.
+**Источники:** PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.13.7.
 
 ## 1. Итог сверки
 
