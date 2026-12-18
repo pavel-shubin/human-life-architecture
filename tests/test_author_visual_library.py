@@ -18,8 +18,9 @@ class AuthorVisualLibraryTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / "prototype/v0.6.1/content/authors/author-images.json"
         manifest = avl.load_manifest(path)
         self.assertEqual([], avl.validate_manifest(manifest))
-        self.assertEqual(15, len(manifest["assets"]))
+        self.assertEqual(20, len(manifest["assets"]))
         self.assertEqual(10, len({asset["author_id"] for asset in manifest["assets"]}))
+        self.assertEqual(5, sum(asset["image_type"] == "ai_reconstruction" for asset in manifest["assets"]))
 
     def test_ai_reconstruction_requires_explicit_disclosure_and_generation_provenance(self):
         asset = {
