@@ -252,3 +252,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-18 — IAM-03: все пять решений владельца приняты
 
 Пользователь ответил «принимаю всё» на пять предложений IAM-03. Это зафиксировано как явная приёмка всех пяти решений, не как приёмка физической модели или разрешение на DDL. Утверждены: атомарная локальная IAM-транзакция двух отдельных old/new credential transitions после внешнего provision; проверка нового credential через proof-of-control и закрытие при окончательном отказе/expiry; воздействие только на exact compromised credential; отзыв всех активных пользовательских сессий с синхронным IAM enforcement; поддержка нескольких Active credentials одного kind и адресная ротация. Изменения внесены в IAM_CREDENTIAL_ROTATION_MODEL 0.2.0 и связанные физические спецификации. LSM-XW-003 addressed at design level; PM-AUD-005 remains Partially Addressed; overall audit NOT PASSED. DDL/migrations/runtime implementation/tests не создавались.
+
+
+## 2026-12-18 — LSM-XW-004: Knowledge Entity lifecycle variant C
+
+Пользователь выбрал вариант C. Принят lifecycle enum knowledge_entity: Active, Protected, Retired, Merged; Retiring отражается только в retire_operation. Зафиксированы guards защиты/снятия защиты, операция-обусловленная блокировка на время retire, атомарное завершение Active→Retired с retired_at, атомарный merge source Active→Merged вместе с entity_resolution, ограничения canonical target и resolver contract. Решение синхронизировано в пяти физических спецификациях и проектных регистрах. LSM-XW-004 закрыт на уровне design reconciliation; LSM-XW-006 остаётся отдельным открытым вопросом. Это не приёмка физической модели и не разрешение на DDL; runtime/tests не выполнялись.
