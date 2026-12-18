@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.13.3  
+**Версия:** 0.13.4  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.3; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.5.
@@ -535,3 +535,13 @@ Receipt metadata must be mapped to already-approved owner-local records during f
 - Governance completion is receipt-driven from the domain owner. Unknown result remains NeedsReconciliation; safe retry uses the original idempotency key. audit_event is append-only.
 
 No field additions or physical storage mapping are approved by this addendum. No new tables/columns or event schemas.
+
+## 4.14 P-05 cross-cutting field semantics
+
+- Transition envelope fields are governed per transition code, not by a blanket all-fields-required rule. Actor, aggregate identity, transition code and occurrence/recording time are mandatory. operation_id is mandatory for side-effecting/retryable/orchestrated commands; correlation_id for multi-step/cross-module flows; causation_id for causally derived transitions.
+- reason_code/text, decision_ref and context_snapshot_ref are conditional. The final transition registry must mark each field Required/Optional/NotApplicable per code. A missing Required value rejects the command; NotApplicable is omitted rather than filled with a fabricated default.
+- aggregate_version_after belongs to mutable owner aggregates with a monotonic version owner. Immutable facts use stable fact identity and revision/snapshot. Derived projections use their own generation/build identity plus source watermark.
+- Typed reference fields require a field-specific target-kind allowlist and owner resolver. Generic G-REF is notation only, not permission to accept arbitrary target kinds. Resolver failure, stale/wrong target or authorization uncertainty fails closed.
+- Event emission is separately declared per transition code and approved producer/consumer edge. No universal event-per-transition rule is implied.
+- Privacy minimization applies to transition context, event payload, audit and snapshots. No retention duration, erasure or legal-hold semantics are assigned; LDM-OPEN-011 remains deferred.
+- These semantics do not add or imply physical columns. Existing field inventory remains unchanged pending P-06 field-level reconciliation.
