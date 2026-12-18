@@ -4,7 +4,7 @@
 **Версия:** 0.7.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.12.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.2.
 
 ## 1. Назначение и ограничения
 
