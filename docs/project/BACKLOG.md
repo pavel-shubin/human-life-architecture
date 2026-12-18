@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.19  
+**Версия:** 1.0.20  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -306,3 +306,15 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] LSM-XW-005 — alias/external_identifier/duplicate_candidate state, uniqueness and verification contracts.
 - [ ] LSM-XW-006 — merge/retire operation states, mandatory consumer receipts, Failed recovery and completion guards.
 - [ ] После 3A повторить field-level reconciliation и disposition соответствующих audit findings; общий physical audit остаётся NOT PASSED. No DDL/migrations.
+
+
+
+## 2026-12-18 — LSM-XW-005 accepted; LSM-XW-006 next
+
+- [x] Owner accepted entity_alias lifecycle/uniqueness: PendingReview, Active, Rejected, Retired; deterministic namespace-specific normalization; Active uniqueness namespace+normalized_value+locale; terminal rejection/retirement.
+- [x] Owner accepted external_identifier lifecycle/uniqueness: PendingVerification, Active, Rejected, Revoked; provider-scoped uniqueness where guaranteed, reservation across pending/active, evidence-backed verification, ambiguity fail-closed.
+- [x] Owner accepted duplicate_candidate lifecycle: Open, UnderReview, Confirmed, Dismissed, Superseded; canonical pair, one non-terminal candidate per pair, pinned evidence/versions; Confirmed does not authorize merge.
+- [x] Updated PDM 0.15.0, dictionary 0.10.0, lifecycle state machines 0.7.0, crosswalk 0.7.0, corrective design 0.4.0; CT-KNOW-02..04 future criteria added, not executed.
+- [ ] LSM-XW-006 — define merge/retire operation state machines, mandatory consumer receipts, completion gates, retry/recovery and idempotency.
+- [ ] Reconcile physical fields (normalization version, provider uniqueness scope, evidence snapshot, successor link) before adding any fields to the 104-table inventory.
+- [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
