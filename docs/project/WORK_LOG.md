@@ -389,3 +389,12 @@ GitLab create-file API вернул успешные ответы для трё�
 - Все пять изменённых файлов повторно прочитаны из GitLab main; read-back exact-match passed.
 - Подготовлен IAM_ACCESS_CONTROL_MODEL.md 0.1.0 Draft для IAM-02. Разделены direct grants, policy definitions and policy assignments; сформированы IAM-02-OPEN-01..05. Owner approval pending; LSM-XW-002 остаётся Open.
 - SQL/DDL/migrations/runtime tests не выполнялись; physical audit остаётся NOT PASSED.
+
+
+## 2026-12-18 — IAM-02 owner decisions accepted and synchronized
+
+- Пользователь принял все пять решений IAM-02: exact role/permission/policy version pinning; конечные scopes global/module/resource; valid_from inclusive, valid_until exclusive, NULL upper bound; отсутствие неявного IAM side effect от доменного workflow approval; deny-overrides-allow и обязательность всех применимых ограничений.
+- Создан ADR-018; ADR index обновлён. IAM_ACCESS_CONTROL_MODEL.md 0.2.0 переведён в design baseline с owner decisions accepted.
+- Синхронизированы PDM 0.11.0, dictionary 0.6.0, lifecycle state machines 0.3.0, crosswalk 0.3.0, typed reference registry 0.4.0, event contracts 0.6.0, MODULE_CONTRACTS 1.0.2, WORKFLOWS 1.0.1, audit 1.5.0, review report 0.9.0 и project registers.
+- LSM-XW-002 addressed at design level. Остались IAM-02-OPEN-06 (superseded/retired policy effect), TR-OPEN-004 service-principal identity and EVT-OPEN-006 implementation boundary. PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED.
+- Только documentary/static updates; no SQL/DDL/migrations, runtime or contract tests.
