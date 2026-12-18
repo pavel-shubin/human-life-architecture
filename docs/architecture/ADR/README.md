@@ -1,6 +1,6 @@
 # AZH — реестр архитектурных решений (ADR)
 
-**Версия:** 1.0.0  
+**Версия:** 1.1.0  
 **Дата:** 2026-12-17
 
 ADR отделяют решения владельца от технических предложений. Accepted означает подтверждённое решение в указанной области; детали, прямо отложенные до последующих этапов, сохраняют Proposed/Open статус.
@@ -82,6 +82,20 @@ ADR-001..008 сохраняют утверждённые принципы и sco
 **Альтернативы:** единая административная роль с полным доступом; только грубая RBAC без resource checks; scoped permissions с separation of duties. Принят последний подход.
 
 **Последствия:** требуется явная permissions matrix, проверка конфликтов интересов, аудит выдачи прав и negative authorization tests. Провайдер идентификации, MFA и session model выбираются после threat model и deployment profile.
+
+## ADR-017 — Версионируемые каталоги ролей и разрешений
+
+**Статус:** Accepted by owner — 2026-12-18.
+
+**Контекст:** физическая модель содержала `iam.role` и `iam.permission` со state-полями, но без lifecycle aggregate allowlist. Необходимо различить изменение конфигурации полномочий и lifecycle пользовательских назначений.
+
+**Решение:** `iam.role` и `iam.permission` являются версионируемыми configuration reference catalogs, а не самостоятельными lifecycle aggregates. Stable `code` идентифицирует логическую запись; каждая версия — отдельная неизменяемая запись с `(code, version_no)`. Конфигурационные состояния Draft/Active/Deprecated/Retired управляют пригодностью версии и не образуют state machine агрегата. Для каждого code одновременно активна не более одной версии. Изменение роли, включая состав разрешений, создаёт новую версию роли. Состав `role_permission` привязан к конкретной версии роли и точным версиям разрешений; не допускается неявное следование latest. Исторические версии сохраняются. Deprecated/Retired версии не используются для новых назначений, но остаются разрешимыми для истории и аудита. `access_grant` отдельно фиксирует target version; отзыв grant — отдельная команда.
+
+**Альтернативы:** неизменяемые словари без версий; самостоятельные lifecycle aggregates ролей/permissions; выбранная версия — versioned configuration catalogs.
+
+**Последствия:** role/permission исключены из `iam.state_transition` aggregate_kind allowlist. Требуются immutable version records, controlled activation, audit trail, explicit grant version pinning and contract tests. Это решение не выбирает identity provider и не завершает permissions matrix, scopes, delegation, MFA или policy semantics.
+
+**Связанные документы:** PHYSICAL_DATA_MODEL.md §4.1/§21.1; PHYSICAL_DATA_DICTIONARY.md I-03/I-04; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md LSM-XW-001; ADR-010.
 
 ## ADR-011 — Поисковый движок
 
