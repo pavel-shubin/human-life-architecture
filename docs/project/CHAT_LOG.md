@@ -362,3 +362,12 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 ## 2026-12-18 — ADR-005 synthetic fixture set created
 
 Созданы F-02..F-06, read-back пройден; F-05 JSON syntax validated. F-04 проверяет отдельное хранение Markdown editorial source и native HTML original. F-01 остаётся условной из-за необходимости подтвердить provenance/разрешение. Сравнительные сериализаторы и round-trip tests ещё не запускались.
+
+
+## 2026-12-18 — Утверждение P-07 и первый evidence run
+
+Пользователь утвердил P-07 как единый пакет закрытия всех независимых evidence gates, с сохранением запрета на закрытие этапа 3 без успешного аудита и отдельной приёмки физической модели. Подготовлен P07_EVIDENCE_GATE_REGISTER.md; в нём gates разделены по владельцам, критериям и зависимостям.
+
+Первый ограниченный ADR-005 prototype run: B/C прошли round-trip одной синтетической semantic-модели; текущий A prototype теряет link syntax и вложенную структуру. Это не выбор формата и не закрытие ADR-005. Фикстуры F-02..F-06 отдельно проверены на синтаксис/границы, F-01 не использована без подтверждения provenance/permission. Результат зафиксирован в ADR-005_COMPARISON_RUN_001.md.
+
+В первичной readiness-проверке не обнаружены docker, psql и Mermaid CLI; следовательно, DB constraints и Mermaid rendering не запускались. Выявлен version/source-reference drift в физических спецификациях. ADR-009/010/011, EVT-OPEN-001..008 и LDM-OPEN-011 остаются открытыми/отложенными; Stage 3 In Progress; physical audit NOT PASSED; no SQL/DDL/migrations.
