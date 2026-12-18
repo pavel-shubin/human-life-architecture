@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.13.5  
+**Версия:** 0.13.6  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.6.
@@ -553,3 +553,9 @@ No field additions or physical storage mapping are approved by this addendum. No
 - Field applicability for lifecycle transition context is deterministic by transition code. The common base fields and conditional operation/correlation/causation/reason/decision/snapshot fields follow PDM §28 and LSM §18; exact per-code profiles remain a P-06 owner-review item.
 - No retention duration, erasure, anonymization or legal-hold rule is introduced. LDM-OPEN-011 remains blocking for personal-data lifecycle implementation.
 - This is documentary mapping only. No DDL, database catalog, runtime or executable test evidence is claimed.
+
+## 4.16 P-06 — accepted owner decisions and transition profile mapping
+
+All 13 P-06 recommendations A were accepted on 2026-12-18. The normalized transition-code registry and complete per-code Required/Optional/NotApplicable field matrix are authoritative in PHYSICAL_LIFECYCLE_STATE_MACHINES.md §20 (306 codes / 50 aggregate kinds). This dictionary does not duplicate the matrix and does not add physical fields.
+
+TR-OPEN-001..008 owner policy decisions are resolved at design level in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11. The 31 field-specific reference rows remain unchanged; resolver behavior, authorization/visibility checks and executable evidence remain gates. No new table, column, FK, event schema or retention rule is approved. LDM-OPEN-011 remains open.
