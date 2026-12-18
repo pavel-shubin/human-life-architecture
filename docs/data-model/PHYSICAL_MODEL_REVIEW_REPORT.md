@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.0.0  
+**Версия:** 1.1.0  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.12.0  
@@ -34,7 +34,7 @@
 | PM-AUD-002 | High | Partially addressed | Final per-field target-kind allowlists reconciled with FRs, MODULE_CONTRACTS, workflows and IAM permissions; contract test matrix |
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
-| PM-AUD-005 | High | Partially addressed | 104/104 inventory and field lists reconciled; 50/50 aggregate coverage; IAM-01/02 field semantics, scopes/version/validity, and Superseded/Retired policy behavior are addressed at design level (ADR-017/018; PDM 0.12.0; dictionary 0.7.0; crosswalk 0.4.0). IAM-03 credential rotation/LSM-XW-003 remains open alongside other lifecycle/provenance, capability matrix, service-principal, typed/event, privacy/retention and runtime/DB gates. |
+| PM-AUD-005 | High | Partially addressed | 104/104 inventory and field lists reconciled; 50/50 aggregate coverage; IAM-01/02 field semantics, scopes/version/validity, and Superseded/Retired policy behavior are addressed at design level (ADR-017/018; PDM 0.12.0; dictionary 0.7.0; crosswalk 0.4.0). IAM-03/LSM-XW-003 is addressed at design level by owner-approved IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; provider-specific provisioning/proof contracts and runtime enforcement remain unverified. Other lifecycle/provenance, capability matrix, service-principal, typed/event, privacy/retention and runtime/DB gates remain. |
 | PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
 | PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
@@ -150,3 +150,8 @@ This is a static/documentary pass only. PM-AUD-005 remains Partially Addressed b
 Reviewed PDM 0.9.0, physical dictionary 0.4.0, module contracts 1.0.1, workflows 1.0.0, lifecycle state machines 0.2.0 and crosswalk/test matrix 0.1.0. Structural match: 12/12 module allowlists and 50/50 aggregate kinds; inventory remains 104 candidate tables. The crosswalk records 25 unresolved semantic/field/workflow findings and defines 50 aggregate-level plus 16 cross-cutting future contract-test suites.
 
 PM-AUD-005 remains Partially Addressed. No executable tests, DB/runtime validation or owner acceptance occurred. Overall review remains NOT PASSED; no SQL/DDL/migrations are authorized.
+
+
+## 17. IAM-03 owner decisions accepted — 2026-12-18
+
+The owner accepted all five IAM-03 decisions. IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 and the PDM/dictionary/lifecycle/crosswalk/event artifacts record: atomic paired old/new credential transitions in one local IAM transaction after external provisioning; PendingVerification proof/failure rules; exact-credential compromise scope; revoke-all-active-sessions for the affected user with synchronous IAM enforcement; and multiple Active credentials per kind with exact-ID rotation. LSM-XW-003 is addressed at design level only. PM-AUD-005 remains Partially Addressed and overall physical audit remains NOT PASSED. No DDL, migrations, runtime code or tests are authorized or claimed.
