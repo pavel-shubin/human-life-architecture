@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.26  
+**Версия:** 1.0.27  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -230,4 +230,4 @@ SQLite 3.46.1 in-memory synthetic constraint probe: 8/8 selected engine-behavior
 
 ADR-010 accepted-invariant probe: 23/23 pure-function checks passed; full permission matrix/runtime boundary remain open. Event gate reconciliation created; EVT-OPEN-001..008 remain Open, 31 candidate events/141 candidate consumer assignments and 306 NotApplicable transition profiles unchanged. Workload/ACL benchmark protocol created; no benchmark run. LDM-OPEN-011 remains Deferred.
 
-Physical audit 1.9.8 and review report 1.2.13 remain NOT PASSED. Stage 3 In Progress; no independent gate closed; no SQL/DDL/migrations or physical-model acceptance.
+Physical audit 1.9.9 and review report 1.2.14 remain NOT PASSED. Stage 3 In Progress; no independent gate closed; no SQL/DDL/migrations or physical-model acceptance.
