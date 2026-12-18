@@ -3,7 +3,8 @@
 **Date:** 2026-12-19  
 **Repository:** pavel-shubin/human-life-architecture  
 **Branch:** main  
-**Commit:** 62f4858a6ec7a36d21e26678ad5f0bfc7ff08eee
+**Latest commit:** ed7aef79a0f412445860b5b5553d1e306d575178
+**Initial harness commit:** 62f4858a6ec7a36d21e26678ad5f0bfc7ff08eee
 
 ## Implemented in repository
 
@@ -29,3 +30,10 @@ All independent gates remain Open. Physical model audit remains NOT PASSED; Stag
 ## Resumption condition
 
 Complete GitLab account identity verification, trigger a pipeline for the current main commit, inspect job traces and machine-readable artifacts, fix any failures, then synchronize the audit and registers and perform read-back of every changed document.
+
+
+## Checkpoint 002 amendment — machine-result persistence
+
+- Follow-up commit `ed7aef79a0f412445860b5b5553d1e306d575178` updates the resolver, IAM and workload/ACL probes to write machine-readable JSON on execution: `typed-resolver-run-002.json`, `iam-boundary-run-002.json`, and `workload-acl-run-002.json`. The CI artifact list now retains these outputs alongside serializer-linked and resolver-policy-boundary results.
+- This is an artifact-persistence improvement only. No probe has executed; the GitLab push pipeline `3219826874` again failed before job creation (zero jobs). Identity verification remains the execution blocker.
+- Latest repository HEAD: `ed7aef79a0f412445860b5b5553d1e306d575178`. All independent gates remain Open; no results are promoted.

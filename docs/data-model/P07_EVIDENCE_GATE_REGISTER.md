@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.6.0  
+**Версия:** 0.6.1  
 **Дата:** 2026-12-19  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -316,3 +316,12 @@ Created P07_OWNER_DECISION_BATCH.md 0.1.0 consolidating OD-01..OD-08: ADR-005 fo
 - ADR-005, resolver, IAM, workload/ACL and all other independent gates remain Open. Physical audit remains NOT PASSED; Stage 3 In Progress. No owner decision, production schema, SQL/DDL or migration was created.
 
 **Gate disposition:** P07-G01..G12 remain Open. New ADR-005 and resolver probes are committed but not executed. Existing 8/31 resolver, IAM 35/35 and workload/ACL 19/19 results remain historical, unchanged evidence. No gate is closed by CI configuration or script presence.
+
+
+## Checkpoint 002 amendment — machine-result persistence
+
+- Follow-up commit `ed7aef79a0f412445860b5b5553d1e306d575178` updates the resolver, IAM and workload/ACL probes to write machine-readable JSON on execution: `typed-resolver-run-002.json`, `iam-boundary-run-002.json`, and `workload-acl-run-002.json`. The CI artifact list now retains these outputs alongside serializer-linked and resolver-policy-boundary results.
+- This is an artifact-persistence improvement only. No probe has executed; the GitLab push pipeline `3219826874` again failed before job creation (zero jobs). Identity verification remains the execution blocker.
+- Latest repository HEAD: `ed7aef79a0f412445860b5b5553d1e306d575178`. All independent gates remain Open; no results are promoted.
+
+Machine output files are configured for the next permitted CI run; their existence in the repository is not asserted until the job executes. Gate status unchanged.
