@@ -293,10 +293,10 @@ Owner-approved CD-OPEN-001..010 are materialized as 14 additional candidate tabl
 | `knowledge.entity_resolution` | Knowledge Core | resolution_id, source_entity_id, target_entity_id, merge_operation_id, resolution_version, resolution_state, activated_at, recorded_at, actor_kind, actor_ref | Local FKs to Knowledge Core entities/merge operation; source != target; UNIQUE(source_entity_id,resolution_version); at most one active resolution per source; append-only history; resolver enforces same-type and cycle safety. | Immutable source→target canonical resolution history; distinct from entity_alias, external_identifier and public_route_alias. |
 | `knowledge.merge_consumer_status` | Knowledge Core | merge_operation_id, consumer_module, reference_family, registry_version, status, disposition, acknowledgement_operation_id, resulting_aggregate_ref, resulting_aggregate_version, last_error_code, updated_at | PK/unique(merge_operation_id,consumer_module,reference_family); Knowledge Core orchestration metadata only; status changes also recorded in knowledge.state_transition. | Current orchestration receipt/status per merge operation, consumer module and typed-reference family; no consumer data writes. |
 
-Each state_transition ledger has the common field contract in PHYSICAL_DATA_DICTIONARY.md §12.1 and a finite module-specific aggregate_kind allowlist in PHYSICAL_DATA_MODEL.md §21.1. The two Knowledge Core tables have detailed fields in dictionary §12.2. The total candidate inventory is now 104 tables (90 prior + 14 corrective structures). This addendum is a static source crosswalk; exact source-to-registry reconciliation is pending verification.
+Each state_transition ledger has the common field contract in PHYSICAL_DATA_DICTIONARY.md §12.1 and a finite module-specific aggregate_kind allowlist in PHYSICAL_DATA_MODEL.md §21.1. The two Knowledge Core tables have detailed fields in dictionary §12.2. The total candidate inventory is now 104 tables (90 prior + 14 corrective structures). This addendum is a static source crosswalk; P-06 exact source-to-registry ID and field-summary verification is recorded in §§12–13.
 
 
-## 12. Exact 104-table source-to-registry reconciliation — 2026-12-17
+## 12. Exact 104-table source-to-registry reconciliation — verified 2026-12-18
 
 A static parser compared the candidate physical inventory against the ER registry and lifecycle/provenance matrix:
 - PDM inventory: 90 prior entries (87 domain + 3 ops) + 14 corrective structures = 104 unique schema.table IDs.
