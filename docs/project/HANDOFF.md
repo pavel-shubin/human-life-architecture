@@ -703,3 +703,13 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Манифест изображений 1.2.0 содержит 16 источников Public Domain/CC0 и 16 привязок к авторам. Для не подтверждённых портретов остаются инициалы; не подменять их изображениями с несовместимыми лицензиями.
 - Итоговый кодовый commit: [2fb3cc6](https://github.com/shubinlabs/human-life-architecture/commit/2fb3cc674edca64450d69d1fac1e0f368b90db8d). GitHub Pages deployment для SHA `2fb3cc6` завершён успешно (run [50409562166](https://github.com/shubinlabs/human-life-architecture/actions/runs/50409562166), artifact `17276367121`); environment URL https://shubinlabs.github.io/human-life-architecture/. Внешний fetch страницы не удался, поэтому визуальная проверка галереи/всплывающих карточек остаётся на ручной приёмке владельца.
 - Stage 3 остаётся In Progress; physical model Draft; physical audit NOT PASSED. UI-прототип не изменяет эти статусы.
+
+
+
+## 2026-12-19 — Главная: компактная высота первого экрана
+
+- По обратной связи владельца уменьшена высота hero-блока главной: desktop/tablet ограничен viewport-aware высотой с компактными внутренними отступами и уменьшенной иллюстрацией; мобильная версия сохраняет естественную высоту, но уменьшает карточки статей и кликабельную обложку, чтобы сократить вертикальный стек без обрезания содержимого.
+- Сохранены обе карточки доступных статей, переход с обложки к оглавлению книги 01, адаптивность и keyboard focus states.
+- CSS cache key повышен до `20261219-7`.
+- Изменения кода в ветке `chat-fixes/homepage-hero-viewport-fit-v2`: CSS commit `ef7efa809ece5ebfaef7fc04204378290261ea8f`; HTML/cache-key commit `3b2948668980b357f736b34747df2f47e0599c2f`. PR/checks/deployment ожидаются; не считать исправление опубликованным до успешных проверок и Pages deployment.
+- Это корректировка UI-прототипа и не меняет Stage 3: In Progress; physical model Draft; physical audit NOT PASSED; independent evidence gates remain as recorded.
