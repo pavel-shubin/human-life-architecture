@@ -389,3 +389,8 @@ The owner-decision part of TR-OPEN-001..008 is closed at design level. The finit
 ## P-06 follow-up — ADR-005 decision package prepared — 2026-12-18
 
 A decision framework has been added at docs/architecture/ADR/ADR-005-CANONICAL-CONTENT-REPRESENTATION.md 0.1.0. It compares Markdown canonical payload, structured JSON block tree and hybrid canonical envelope, defines acceptance criteria and identifies the unresolved scope of ARTICLE_CONTENT_POLICY.md. This is documentary preparation only: no option is selected, no serializer or round-trip test has been executed, and PM-AUD-011 remains Open. Owner decision and measured implementation evidence are still required.
+
+
+## ADR-005 scope decision update — 2026-12-18
+
+The owner accepted Option D for `ARTICLE_CONTENT_POLICY.md`: its separate Markdown source-file rule applies to every article admitted to the canonical editorial corpus, irrespective of origin, and excludes raw external source files, arbitrary user messages/comments/discussions, technical records, metadata and structured data. Non-Markdown originals must be retained and must not be replaced by Markdown conversion. The scope ambiguity is resolved; **PM-AUD-011 remains Open** because no candidate serializer, fixture round-trip, safe-rendering, deterministic serialization or migration evidence has been executed, and no canonical format has been selected. The ADR-005 comparison corpus and protocol must now test the policy boundary explicitly. This owner decision does not close ADR-005 or authorize payload-type changes/DDL.
