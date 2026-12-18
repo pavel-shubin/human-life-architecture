@@ -52,18 +52,33 @@ function renderHomePage() {
         <p>Открытая библиотека, которая помогает лучше понимать человека, осмыслять собственную жизнь и видеть связи между личным и общим.</p>
         <div class="hero-actions">
           <button class="primary-button" data-page="library" type="button">Перейти к книгам <span aria-hidden="true">→</span></button>
-          <button class="secondary-button" data-article="01-02" type="button">Читать статью <span aria-hidden="true">↗</span></button>
-          <span class="hero-note">Доступна для чтения: «Человек в системе научного и философского знания» · около 18 минут</span>
         </div>
+        <section class="home-articles" aria-labelledby="homeArticlesTitle">
+          <div class="home-articles-heading">
+            <span class="page-kicker" id="homeArticlesTitle">ДОСТУПНЫЕ СТАТЬИ</span>
+            <span class="home-articles-caption">Книга 01 · Глава 01</span>
+          </div>
+          <div class="home-articles-grid">
+            ${chapterArticles.filter((article) => ['01-01', '01-02'].includes(article.id)).map((article) => `
+              <button class="home-article-card" data-article="${article.id}" type="button">
+                <span class="home-article-index">СТАТЬЯ ${article.id}</span>
+                <strong>${escapeHtml(article.title)}</strong>
+                <span class="home-article-description">${escapeHtml(article.description)}</span>
+                <span class="home-article-open">Открыть статью <span aria-hidden="true">↗</span></span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-art-orbit hero-art-orbit-one"></div>
-        <div class="hero-art-orbit hero-art-orbit-two"></div>
-        <div class="hero-art-card">
+      <div class="hero-art">
+        <div class="hero-art-orbit hero-art-orbit-one" aria-hidden="true"></div>
+        <div class="hero-art-orbit hero-art-orbit-two" aria-hidden="true"></div>
+        <button class="hero-art-card hero-art-link" data-book="01" type="button" aria-label="Открыть содержание книги 01 «Философия человеческой жизни»">
           <span class="art-card-index">КНИГА · 01</span>
-          <span class="art-card-glyph">А</span>
+          <span class="art-card-glyph" aria-hidden="true">А</span>
           <span class="art-card-caption">ЧЕЛОВЕК<br>ЖИЗНЬ · ОБЩЕСТВО</span>
-        </div>
+          <span class="hero-art-hint">Содержание книги <span aria-hidden="true">↗</span></span>
+        </button>
       </div>
       <div class="hero-bottomline"><span>Понимать человека</span><span>Осмыслять жизнь</span><span>Создавать будущее</span></div>
     </section>
