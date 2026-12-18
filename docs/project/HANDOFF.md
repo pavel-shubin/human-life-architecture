@@ -51,7 +51,9 @@
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
 - `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
-- P07_OWNER_DECISION_BATCH.md 0.1.1 — consolidated owner review OD-01..OD-08; no new decision assumed.\n\n## P-07.5 текущие evidence-артефакты
+- P07_OWNER_DECISION_BATCH.md 0.1.1 — consolidated owner review OD-01..OD-08; no new decision assumed.
+
+## P-07.5 текущие evidence-артефакты
 
 - `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.7 — единый execution envelope; шесть потоков.
 - `P07_EVIDENCE_GATE_REGISTER.md` 0.6.2 — все независимые gates; ни один не закрыт.
