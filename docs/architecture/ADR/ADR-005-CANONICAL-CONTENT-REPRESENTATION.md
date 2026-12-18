@@ -1,9 +1,9 @@
 # ADR-005 — Canonical Content Representation
 
 **Document:** AZH-ADR-005  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-18  
-**Status:** Proposed — owner decision required; no format selected  
+**Status:** Proposed — article-policy scope accepted; canonical format decision and evidence pending  
 **Decision owner:** Project owner
 
 ## 1. Context
