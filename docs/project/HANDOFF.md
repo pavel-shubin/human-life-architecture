@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.1.8  
+**Версия:** 1.1.9  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -14,7 +14,7 @@
 - Этап 2 «Архитектурная спецификация» — **Accepted 2026-12-17**; явная приёмка владельца получена.
 - Этап 3 «Модель данных» — **In Progress**; логическая модель принята, физическая модель Draft и не прошла аудит.
 - Все решения владельца DEC-01..DEC-12 — **Accepted**.
-- ADR-016 — **Accepted**.
+- ADR-016 и ADR-017 — **Accepted**; ADR-017 фиксирует versioned role/permission catalogs (не lifecycle aggregates).
 - Программирование production-системы не начиналось. Этап 2 принят; этап 3 активен.
 
 ## Принятые архитектурные ограничения
@@ -256,3 +256,13 @@ PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 синхронизиро�
 - PDM 0.9.0; lifecycle matrix 0.2.0; lifecycle reconciliation 0.7.0; event contracts 0.5.0; physical audit 1.4.0.
 - PM-AUD-005 remains Partially Addressed; overall audit NOT PASSED. No tests executed, no DDL/migrations.
 - Next: resolve the 25 crosswalk findings in dependency order, obtain explicit owner decisions where required, then freeze state/transition registry and derive executable test vectors. ADR-010, TR/EVT open items and LDM-OPEN-011 remain gates.
+
+
+## Текущий рабочий блок — IAM-02
+
+- IAM-01 принят: вариант B. См. docs/architecture/ADR/ADR-017-IAM-VERSIONED-ROLE-PERMISSION-CATALOGS.md.
+- PDM 0.10.0; physical dictionary 0.5.0; lifecycle crosswalk 0.2.0. LSM-XW-001 addressed at design level.
+- IAM-02 Draft: docs/data-model/IAM_ACCESS_CONTROL_MODEL.md 0.1.0. Owner decisions IAM-02-OPEN-01..05 ожидают подтверждения. LSM-XW-002 не закрывать до решения.
+- Предложение разделяет access_grant (выдаёт role/permission) и policy_assignment (применяет policy); exact version pinning, scopes, validity, policy combination semantics требуют подтверждения.
+- После подтверждения синхронизировать PDM, dictionary, state machines, crosswalk, event/typed-reference contracts; затем IAM-03 credential rotation.
+- Physical audit NOT PASSED; SQL/DDL/migrations запрещены до Passed audit + отдельной явной приёмки.
