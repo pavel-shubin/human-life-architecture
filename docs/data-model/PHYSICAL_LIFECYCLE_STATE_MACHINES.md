@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.12.0; PHYSICAL_DATA_DICTIONARY.md 0.7.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.6.0.
@@ -103,7 +103,7 @@
 
 | Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
 |---|---|---|---|
-| knowledge_entity | Active, Protected, Retiring, Retired, Merged | register ∅→Active; protect Active→Protected; unprotect Protected→Active; begin_retire Active/Protected→Retiring; complete_retire Retiring→Retired; merge_source Active→Merged | knowledge.entity.create/edit/retire/merge; G-AUTH/G-OWNER/G-VERSION/G-POLICY; fixed K-01..K-09 type registry; stable ID immutable; merge eligibility fails closed for published, retracted, protected, legally held or policy-unclear entities. |
+| knowledge_entity | Active, Protected, Retired, Merged | register ∅→Active; protect Active→Protected; unprotect Protected→Active; retire Active→Retired only when retire_operation completes; merge_source Active→Merged atomically with active entity_resolution | knowledge.entity.create/edit/retire/merge; G-AUTH/G-OWNER/G-VERSION/G-POLICY/G-IDEMP; fixed K-01..K-09 registry; stable ID immutable. Protected blocks merge/retire until its imposing authority releases protection and all independent holds clear. Retire in-flight lock is derived from retire_operation Applying/NeedsReconciliation, not an entity state. Retired/Merged terminal; no direct restore/unmerge. Merge requires distinct same-type entities, canonical Active target, no cycle, and same-local-transaction resolution activation.
 | entity_alias | PendingReview, Active, Rejected, Retired | propose ∅→PendingReview; approve→Active; reject→Rejected; retire Active→Retired | knowledge.entity.edit/resolve; G-AUTH/G-REF/G-VERSION; no ambiguous collision; distinct from external identifier and public route alias. |
 | external_identifier | PendingVerification, Active, Rejected, Revoked | register ∅→PendingVerification; verify→Active; reject→Rejected; revoke Active→Revoked | knowledge.entity.edit/resolve; G-AUTH/G-VERSION; namespace/provider uniqueness and ownership evidence required; no implicit merge. |
 | duplicate_candidate | Open, UnderReview, Confirmed, Dismissed, Superseded | detect ∅→Open; review Open→UnderReview; confirm UnderReview→Confirmed; dismiss Open/UnderReview→Dismissed; supersede Open/UnderReview→Superseded | knowledge.entity.resolve; G-AUTH/G-REF/G-SNAPSHOT/G-VERSION; comparison evidence pinned; Confirmed is not a merge command. |
@@ -111,7 +111,14 @@
 | retire_operation | Proposed, Approved, Applying, NeedsReconciliation, Completed, Rejected, Cancelled | propose ∅→Proposed; approve→Approved; apply→Applying; partial→NeedsReconciliation; resume→Applying; complete→Completed; reject/cancel before apply | knowledge.entity.retire; G-AUTH/G-SOD/G-SNAPSHOT/G-POLICY; reason, impact, legal/hold checks; historical IDs remain resolvable; no physical erase. |
 | merge_consumer_status | Pending, Processing, Terminal, Blocked, Failed | begin Pending→Processing; acknowledge Processing→Terminal; block Pending/Processing→Blocked; fail Processing→Failed; retry Failed/Blocked→Processing | Knowledge Core orchestration only; G-OWNER/G-VERSION/G-IDEMP; registry family must be pinned; terminal disposition = Preserved, RetargetedInNewVersion, ReviewRequired, Invalidated or NotApplicableApproved; no consumer-owned writes. |
 
-**Инварианты:** requested entity ID and resolved canonical ID returned separately; resolution history append-only and cycle-free. Alias, external identifier and public route alias are distinct. Consumer retargets only through its own command, new version and provenance.
+**Инварианты (LSM-XW-004 owner decision):**
+- Canonical entity states are exactly Active, Protected, Retired, Merged. Retiring is not an entity state; retire_operation is the sole source of retirement progress.
+- Protected is non-destructive protection. While effective, it blocks entity mutation, merge and retirement; unprotect requires release by the imposing authority. No hold override is implied.
+- Retire operation Applying/NeedsReconciliation creates an operation-derived mutation lock while entity remains Active. Completion atomically records Active→Retired, retire_operation completion and retired_at; the precise operation/receipt state machine remains LSM-XW-006.
+- Merge atomically records source Active→Merged and activates entity_resolution; target must be canonical Active, same node type by default, and not Protected/Retired/Merged. Redirects are acyclic; no direct unmerge.
+- retired_at is non-NULL iff Retired. Merged resolution is never represented as alias or retired_at.
+- Resolver returns requested ID and canonical resolved ID separately, plus source lifecycle/resolution status and resolution version. Historical reads remain subject to authorization/privacy; new references to retired/merged sources are rejected or resolved only by field-specific owner contracts.
+- Alias, external identifier and public route alias remain distinct. Consumer retargets only through its own command, new version and provenance.
 
 ### 3.3 Content Management — content
 
