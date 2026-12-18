@@ -1,10 +1,10 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.5.0  
+**Версия:** 1.6.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
-**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; PHYSICAL_DATA_MODEL.md 0.11.0; PHYSICAL_DATA_DICTIONARY.md 0.6.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.6.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.3.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.3.0; IAM_ACCESS_CONTROL_MODEL.md 0.2.0; ADR-017 and ADR-018.
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; PHYSICAL_DATA_MODEL.md 0.12.0; PHYSICAL_DATA_DICTIONARY.md 0.7.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.6.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.4.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.4.0; IAM_ACCESS_CONTROL_MODEL.md 0.3.0; IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0; ADR-017 and ADR-018.
 
 ## 1. Итог
 
@@ -289,4 +289,4 @@ New evidence:
 
 **PM-AUD-005 remains Partially Addressed.** Structural aggregate coverage is complete, but semantic and field-level reconciliation is not. High-impact unresolved items no longer include the IAM role/permission lifecycle omission (LSM-XW-001) or the core grant/policy field/scope/version/validity semantics (LSM-XW-002), which are addressed at design level by owner-approved ADR-017/018. Residual IAM items remain: capability/role/scope authorization matrix, service-principal identity, policy supersession/retirement effect (IAM-02-OPEN-06), exact synchronous event/cache boundary (EVT-OPEN-006), and credential rotation spanning two aggregates; Knowledge lifecycle/merge state coupling; media scan/rights dimension conflation; scientific association mapping; editorial return-to-author, appeal outcomes, emergency unpublish and republish; import retry/reconciliation edges; search config/job retry; AI job edge enumeration; public projection requeue; admin governance recovery; plus capability policy, typed-reference allowlists, event edges, per-aggregate version/provenance fields and privacy/legal gates.
 
-The crosswalk is documentary evidence only. IAM-01 and IAM-02 decisions improve field/semantic coverage but do not establish executable permission rules, DB constraints, resolver correctness, event delivery, transaction/concurrency behavior or runtime correctness. IAM-02-OPEN-06, TR-OPEN-004 and EVT-OPEN-006 remain open. No tests have been executed. No SQL/DDL/migrations are created or authorized. Overall physical audit remains **NOT PASSED**; owner acceptance is not requested.
+The crosswalk is documentary evidence only. IAM-01 and IAM-02 decisions improve field/semantic coverage but do not establish executable permission rules, DB constraints, resolver correctness, event delivery, transaction/concurrency behavior or runtime correctness. TR-OPEN-004 and EVT-OPEN-006 remain open. IAM-03/LSM-XW-003 credential rotation remains under design. No tests have been executed. No SQL/DDL/migrations are created or authorized. Overall physical audit remains **NOT PASSED**; owner acceptance is not requested.
