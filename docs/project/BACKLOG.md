@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.51  
+**Версия:** 1.0.52  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -590,4 +590,4 @@ The isolated IAM-02 evaluator/test double was corrected to fail closed on unknow
 
 ## P-07.5 WS-5 workload/ACL correctness smoke — 2026-12-18
 
-Parameterized synthetic generator and ACL oracle executed: 40 entities, 50 relations, 100 search documents, 8 users, seed 20261218; corpus SHA-256 `107c6692a587af80efb84b10265f321ef43069377912f16dd1a8d4422b385d17`; 19/19 correctness assertions Pass. Public results enforce the five approved source kinds and current + Published + Public; protected access delegates to explicit owner-boundary allow. This is correctness smoke only, not workload baseline, performance benchmark, EXPLAIN or SLO. ADR-011 Open; PM-AUD-008 Partially Addressed.
+Parameterized synthetic generator and ACL oracle executed: 40 entities, 50 relations, 100 search documents, 8 users, seed 20261218; corpus SHA-256 `fdf059bc610fdbbd4bab483f9fd9f0b222be2099da5d77e4b492c90e6e8cee5b`; 19/19 correctness assertions Pass. Public results enforce the five approved source kinds and current + Published + Public; protected access delegates to explicit owner-boundary allow. This is correctness smoke only, not workload baseline, performance benchmark, EXPLAIN or SLO. ADR-011 Open; PM-AUD-008 Partially Addressed.
