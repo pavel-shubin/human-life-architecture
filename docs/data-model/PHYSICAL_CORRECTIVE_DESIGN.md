@@ -1,7 +1,7 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.6.0  
+**Версия:** 0.7.0  
 **Дата:** 2026-12-18  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
@@ -427,3 +427,9 @@ Owner selected contextual availability (option A). The former single media_asset
 - content_asset_reference activation and serving evaluate its actual usage_role/context. No automatic blanket cascade or rewrite of frozen revision. Serving/render/publication rechecks availability; owner modules invalidate/rebuild projections.
 
 No new tables, columns, or context-registry physical schema are approved by this decision. Existing media_asset candidate fields rights_state/scan_state are semantically superseded by rights_status/scan_status; availability_state is a derived contextual result, not a global stored column; lifecycle_state narrows to Active/Retired. Exact evidence/version/context field mapping requires field-level reconciliation before physical materialization. Future CT-CONT-03/04 defined; not executed. LSM-XW-007 Addressed at design level only.
+
+## 11. P-01 corrective design — content, science and graph (2026-12-18)
+
+Owner-approved A decisions: (1) Frozen belongs only to content_revision, immutable/no thaw; correction creates new revision; one active line per content+locale; exact snapshot token pins revision/version/checksum/locale/reference manifest; Editorial alone controls unpublish/retract. (2) Scientific lifecycle, epistemic/evidence/consensus and Editorial publication are independent; Argument Complete is structural Premise+Conclusion only; Evidence assessment is separate/versioned; Evidence–Claim association is independent and pins both endpoints; Source Verified is identity/provenance only, no trust score. (3) Fixed eight relation groups; taxonomy changes require owner decision/new version; Graph sole owner; relation type semantic versions immutable; deprecation/retirement blocks new use without mass rewriting.
+
+No new tables/columns, branch registry, trust score, global assessment registry or taxonomy store approved. Reconcile snapshot/lineage, association/assessment scope and taxonomy version pins before materialization. No DDL/migrations.
