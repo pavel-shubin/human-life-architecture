@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.18.6  
+**Версия:** 0.18.7  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -747,7 +747,7 @@ Owner accepted all six recommended P-05 decisions A on 2026-12-18. This section 
 - Every reference field must resolve through its field-specific allowlist: permitted target_kind(s), owning module/resolver, exact identity/version or snapshot semantics, and lifecycle, visibility and authorization guards.
 - Resolver validation is performed by the target owner. Unknown kind, wrong subtype, unresolved or stale target, ambiguous identity, unavailable resolver or insufficient permission fails closed.
 - Historical references retain requested identity and event-time snapshot. Canonical resolution may be returned separately; consumer storage is never silently rewritten. Current mutable references change only through the owning module command with new version/provenance.
-- Candidate registry rows do not become approved allowlists by inclusion in this common contract. TR-OPEN-001..008 remain open until each field-specific owner decision and test evidence is complete.
+- Candidate registry rows do not become approved allowlists by inclusion in this common contract. TR-OPEN-001..008 owner policy decisions were accepted in P-06 §30; owner resolver implementation and contract-test evidence remain open.
 
 ### 28.4 Event and consumer-edge contract (LSM-XW-023)
 - Event production is opt-in and declared per transition/event/producer/consumer edge. Each edge states whether delivery is synchronous or asynchronous, the purpose, minimum payload, schema version and consumer-side validation.
