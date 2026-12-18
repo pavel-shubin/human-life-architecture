@@ -1,6 +1,6 @@
 # AZH — ADR-005 content-format comparison fixture manifest
 
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — fixture/test design plus limited isolated prototype run 001; canonical format remains unselected  
 **Связанные решения:** ADR-005; ARTICLE_CONTENT_POLICY.md (Option D accepted)
@@ -94,3 +94,7 @@ F-04 is explicitly a dual-artifact accepted-article case: the Markdown editorial
 ## 9. Isolated prototype run 001 — 2026-12-18
 
 See [ADR-005_COMPARISON_RUN_001.md](ADR-005_COMPARISON_RUN_001.md). One synthetic semantic document was passed through A/B/C prototype serializers. B and C preserved the tested object; A lost Markdown link syntax and nested paragraph structure. This is a concrete defect in the current A prototype, not a final rejection of the Markdown option. Limited tests do not establish production readiness or close PM-AUD-011. The actual F-02..F-06 files were syntax/boundary inspected separately but not all processed through A/B/C.
+
+## 10. Fixture syntax checks and limited comparison run — 2026-12-18
+
+F-02/F-03/F-04 YAML front matter and Markdown bodies parsed with PyYAML 6.0.3 and Mistune 3.2.1; F-05 JSON parsed; F-06 quarantine marker checked; F-04 native HTML local read-only copy checksum stability checked. These are syntax/boundary checks only. A/B/C serializer execution over the complete F-02..F-06 corpus remains outstanding. One synthetic semantic model was run through a temporary prototype harness: B/C passed; A lost a Markdown link and nested paragraph. Full evidence and limitations: ADR-005_COMPARISON_RUN_001.md 0.2.0. F-01 remains excluded pending provenance/permission.
