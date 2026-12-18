@@ -24,3 +24,12 @@
 - Work branch created from the verified Package 0 main commit.
 - This file is an execution kickoff record, not evidence that tests or runtime validation have passed.
 - Next action: execute queue item 1 and attach reproducible evidence; update this record and the shared evidence index.
+
+
+## Evidence checkpoint 001 — typed-reference field coverage (2026-12-19)
+
+- Workflow: [HLA Package 2 typed-reference coverage](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399357207), successful on commit `79bb660ed321ec01f61fbc94df0cd58b512148ab`.
+- Reconciled **31/31** field-specific registry rows against the authoritative typed-reference registry. The generated JSON/Markdown matrix is retained as Actions artifact `hla-package-02-1`.
+- Existing synthetic test-double evidence remains **100/100 assertions across 8/31 fields**; the remaining **23/31 fields are explicitly blocked**. No production owner adapter is verified by this checkpoint.
+- This run is a static registry/evidence reconciliation, not an execution of resolver or authorization behavior. It does not complete the action × resource × scope × subject × state × context matrix, SoD/COI, emergency access, revocation races, audit persistence or runtime enforcement.
+- Disposition: IN_PROGRESS. ADR-010, P07-G03 and P07-G09 remain Open/Partially Addressed; no new permission policy or resolver scope inferred.
