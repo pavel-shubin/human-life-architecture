@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.71  
+**Версия документа:** 1.1.72  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -774,3 +774,12 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 - Скорректированы сетка и вертикальное выравнивание hero, карточки статей, состояния hover/focus и мобильная компоновка; обложка остаётся видимой и кликабельной на узких экранах. CSS cache key уже был `20261219-6` в исходном main и сохранён.
 - Изменения в ветке `fix/home-article-discovery-and-cover-link`. Подготовка PR и проверки выполняются; до merge и Pages deployment не считать опубликованными. Визуальная приёмка на реальном устройстве остаётся отдельной проверкой владельца.
 - Изменение относится только к прототипу; статус Stage 3, физической модели и evidence gates не меняется.
+
+
+## 2026-12-19 — PR #27 merged and GitHub Pages published
+
+- Пользователь одобрил пакетное изменение главной страницы; PR [#27](https://github.com/shubinlabs/human-life-architecture/pull/27) успешно влит в `main` merge commit `0a8748725416ed819b402e1bde4787c9febff082`.
+- GitHub Actions на merge SHA: Mermaid validation run [50408971138](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971138) (при последней проверке ещё выполнялся); evidence checks run [50408971145](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971145) — SUCCESS; Pages deploy run [50408971182](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971182) — SUCCESS, все шаги deploy завершены успешно.
+- Pages artifact `github-pages` ID `17275069137`, 116,968 bytes. Архив artifact был скачан и проверен: содержит `index.html`, `styles.css`, `src/ui/renderers.js`, `src/app.js`, article data и markdown для `01-01` и `01-02`; renderer содержит карточки статей и `data-book="01"`, CSS — стили карточек и интерактивной обложки.
+- GitHub Pages deployment job сообщил `Reported success!` и environment URL https://shubinlabs.github.io/human-life-architecture/ . Прямой внешний браузерный fetch через доступный web-инструмент вернул Internal Error; следовательно, успешная публикация и содержимое опубликованного артефакта подтверждены, но живое визуальное отображение на стороне браузера пользователя не подтверждено. Требуется пользовательская визуальная приёмка (обновить страницу без кеша и проверить обе статьи и обложку).
+- В `main` выполнен read-back renderer и CSS: изменения PR присутствуют. Этап 3, физическая модель и evidence gates по смыслу UI-задачи не меняются.
