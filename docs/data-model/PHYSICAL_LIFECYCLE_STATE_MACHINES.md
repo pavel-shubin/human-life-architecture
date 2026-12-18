@@ -4,7 +4,7 @@
 **Версия:** 0.10.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
-**Основание:** MODULE_CONTRACTS.md 1.0.3; WORKFLOWS.md 1.0.2; PHYSICAL_DATA_MODEL.md 0.18.1; PHYSICAL_DATA_DICTIONARY.md 0.13.1; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.1.
+**Основание:** MODULE_CONTRACTS.md 1.0.5; WORKFLOWS.md 1.0.4; PHYSICAL_DATA_MODEL.md 0.18.3; PHYSICAL_DATA_DICTIONARY.md 0.13.3; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.3.
 
 ## 1. Назначение и границы
 
