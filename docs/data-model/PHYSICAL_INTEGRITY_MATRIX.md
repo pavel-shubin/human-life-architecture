@@ -4,7 +4,7 @@
 **Версия:** 0.5.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate relational policy; not executable DDL  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.6.
 
 ## 1. Общая политика
 
