@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.10.0  
+**Версия:** 0.11.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
@@ -273,3 +273,13 @@ Owner selected option A: availability is evaluated for a specific use context, n
 |---|---|---|---|
 | CT-CONT-03 | `content.media_asset` | Independent dimension transitions; checksum/scanner-policy binding; immutable scan result; rights evidence/version/scope; terminal rights decision and new-version reconsideration; only current Passed; context-specific decision; purpose required; finite context/policy registry; Available/Restricted/Pending/Unavailable precedence; hard deny beats Pending; restricted conditions enforced; no context leakage/cache cross-use; dependency-change cache invalidation; immediate rights revoke; threat/changed bytes behavior; missing/corrupt storage; Retired unavailable; no global persisted availability field. | Future design suite; no runtime/DB tests executed; physical evidence/context field mapping remains unverified. |
 | CT-CONT-04 | `content.content_asset_reference` | Activation validates usage_role and exact context; asset eligibility does not imply reference permission; serving re-evaluates; scan/rights change does not silently rewrite reference state; explicit invalidation provenance; frozen revision history preserved; projection invalidation/rebuild by owner; publication/render fail closed. | Future design suite; no runtime/DB tests executed. |
+
+## 15. P-01 decision crosswalk — LSM-XW-008..010 (2026-12-18)
+
+| Finding | Owner decision | Disposition | Future suites |
+|---|---|---|---|
+| LSM-XW-008 | A: revision-owned immutable Frozen, no thaw, new revision correction, one working line, Editorial owns withdrawal | Addressed at design level; snapshot/lineage field mapping open | CT-CONT-05..08 |
+| LSM-XW-009 | A: separate scientific lifecycle/epistemic/evidence/consensus/editorial; structural-only Complete; independent Evidence–Claim; identity-only Verified | Addressed at design level; association/assessment field mapping open | CT-SCI-01..05 |
+| LSM-XW-010 | A: fixed eight groups; Graph ownership; immutable type versions; non-cascading deprecation | Addressed at design level; taxonomy version pin mapping open | CT-GRAPH-01..04 |
+
+Freeze token must commit before consumers rely on Frozen; consumers pin exact versions; retirement is not editorial unpublish; scientific associations pin both endpoints; no truth inference; Graph owns taxonomy; relation semantics never mutate in place. Future suites are not executed and do not close PM-AUD-005 or the overall audit.
