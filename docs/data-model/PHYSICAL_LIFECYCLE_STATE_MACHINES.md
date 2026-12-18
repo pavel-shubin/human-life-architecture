@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.10.1  
+**Версия:** 0.10.2  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.3; WORKFLOWS.md 1.0.2; PHYSICAL_DATA_MODEL.md 0.18.1; PHYSICAL_DATA_DICTIONARY.md 0.13.1; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.1.
@@ -171,14 +171,14 @@
 
 | Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
 |---|---|---|---|
-| import_job | Received, Quarantined, Inspecting, Validating, Staged, PreviewReady, AwaitingApproval, Applying, Applied, Reported, Rejected, FailedRetryable, FailedTerminal, Cancelled, NeedsReconciliation | receive ∅→Received; quarantine→Quarantined; inspect→Inspecting; validate→Validating; stage→Staged; preview→PreviewReady; request_approval→AwaitingApproval; apply→Applying; applied→Applied; report→Reported; reject/cancel before apply; retry FailedRetryable→safe prior stage; partial apply→NeedsReconciliation; resume→Applying; terminal failure→FailedTerminal | ingest.archive.receive/inspect/validate/stage/approve_apply/reconcile/cancel; G-AUTH/G-QUARANTINE/G-SNAPSHOT/G-VERSION/G-IDEMP; immutable fingerprint/manifest; approval bound to exact package+preview; any package/staging change invalidates approval; importer calls owner commands, never writes owner tables. |
+| import_job | Received, Quarantined, Inspecting, Validating, Staged, PreviewReady, AwaitingApproval, Applying, Applied, Reported, Rejected, FailedRetryable, FailedTerminal, Cancelled, NeedsReconciliation | receive ∅→Received; quarantine→Quarantined; inspect→Inspecting; validate→Validating; stage→Staged; preview→PreviewReady; request_approval→AwaitingApproval; apply→Applying; applied→Applied; report→Reported; cancel/reject only before Applying; retry resumes same job/operation from last confirmed checkpoint; partial/uncertain apply→NeedsReconciliation; resume after reconciliation; terminal failure→FailedTerminal | ingest.archive.receive/inspect/validate/stage/approve_apply/reconcile/cancel; G-AUTH/G-QUARANTINE/G-SNAPSHOT/G-VERSION/G-IDEMP; exact approval/fingerprint; stable owner idempotency keys; owner-local durable receipts; no cross-module writes; final Reported gate. |
 | quarantine_object | Quarantined, Inspecting, Cleared, Rejected, Expired | receive ∅→Quarantined; inspect→Inspecting; clear→Cleared; reject→Rejected; expire Quarantined/Inspecting/Cleared→Expired under approved policy | ingest.archive.inspect; G-AUTH/G-QUARANTINE/G-POLICY; path traversal, symlink escape, special files, MIME/size/decompression checks; no scanner does not mean Cleared. |
-| staging_record | Staged, Validated, Conflict, Approved, Applying, Applied, Skipped, Failed, ReconciliationRequired | create ∅→Staged; validate→Validated; conflict→Conflict; resolve Conflict→Validated or Skipped; approve→Approved; apply→Applying; complete→Applied; skip→Skipped; fail→Failed; reconcile→ReconciliationRequired | ingest.stage/approve_apply/reconcile; G-AUTH/G-SNAPSHOT/G-REF/G-IDEMP; target owner and typed refs validated; explicit create/update/skip/conflict disposition; no direct writes. |
+| staging_record | Staged, Validated, Conflict, Approved, Applying, Applied, Skipped, Failed, ReconciliationRequired | create ∅→Staged; validate→Validated; conflict→Conflict; resolve Conflict→Validated or Skipped; approve→Approved; apply→Applying; confirmed owner receipt→Applied/Skipped; uncertain effect→ReconciliationRequired; confirmed no-effect→same-key retry | ingest.stage/approve_apply/reconcile; G-AUTH/G-SNAPSHOT/G-REF/G-IDEMP; matching owner receipt required to resolve; unknown/mismatched receipt stays unresolved; no manual Applied override; no direct writes. |
 | import_preview | Building, Ready, Invalidated, Superseded | build ∅→Building; ready→Ready; invalidate Ready→Invalidated; supersede Ready/Invalidated→Superseded | ingest.validate/stage; G-OWNER/G-SNAPSHOT/G-VERSION; immutable fingerprint, staging snapshot, counts and warnings; mutation invalidates approval. |
 | import_approval | Pending, Approved, Revoked, Expired, Consumed | request ∅→Pending; approve→Approved; revoke Approved→Revoked; expire Pending/Approved→Expired; consume Approved→Consumed | ingest.approve_apply; G-AUTH/G-SOD/G-SNAPSHOT/G-POLICY; approver authorized and distinct from uploader where policy requires; exact preview checksum; one-time consumption. |
 | data_quality_issue | Open, Triaged, RemediationPlanned, Resolved, AcceptedRisk, Reopened | detect ∅→Open; triage→Triaged; plan→RemediationPlanned; resolve Triaged/RemediationPlanned→Resolved; accept_risk→AcceptedRisk; reopen Resolved/AcceptedRisk→Reopened | ingest.reconcile; G-AUTH/G-REF/G-VERSION; evidence/severity rationale; AcceptedRisk requires designated approver and review policy. |
 
-**Инварианты:** partial apply never becomes Applied/Reported until reconciliation accounts for all owner operations. Retry only unconfirmed idempotent operations. No global rollback or autonomous publication.
+**Инварианты:** partial apply never becomes Applied/Reported until reconciliation accounts for all owner operations. Retry only unconfirmed idempotent operations with the original key. Cancel/reject only before Applying. Owner-local receipts are authoritative; no global rollback or autonomous publication. Reported requires complete final accounting.
 
 ### 3.8 Search & Discovery — search
 
@@ -498,3 +498,30 @@ No tests, runtime/database/renderer/concurrency evidence executed.
 - CT-EDIT-09 emergency unpublish capability/SoD/reason/audit, immediate fail-closed public visibility, mandatory post-review and no automatic republish; technical administrator cannot gain editorial permission.
 - Shared CT-X: stale-version, authorization, idempotency/replay, immutable snapshot, provenance, COI, event invalidation and consumer projection reconciliation.
 No contract, runtime, database, concurrency, security or projection tests have been executed by this design update.
+
+## 17. P-03 Import & Data Quality — accepted transition guards
+
+Owner accepted P03-01..05, option A throughout. The following rules refine the candidate matrix in §3.7 and supersede its shorthand phrases “reject/cancel before apply”, “retry safe prior stage” and “resume Applying”.
+
+### 17.1 import_job
+
+- Pre-apply states (Received, Quarantined, Inspecting, Validating, Staged, PreviewReady, AwaitingApproval) may transition to Cancelled or Rejected only while no owner apply command has been dispatched and before entering Applying. Both outcomes are terminal.
+- AwaitingApproval → Applying requires valid, unconsumed approval pinned to the exact package fingerprint and preview/staging snapshot.
+- Once Applying is entered, Cancelled and Rejected are forbidden. An operator stop request prevents further dispatch and routes the job to NeedsReconciliation; already dispatched/in-flight commands are not assumed cancelled.
+- Retry/resume retains the same import_job_id and operation_id, continues from the last durably confirmed checkpoint, and never replays an owner operation with a confirmed receipt. An unconfirmed command may be retried only with the same idempotency key and unchanged payload, target and snapshot.
+- Partial/unknown application transitions Applying → NeedsReconciliation. The job can resume applying only after every in-flight/uncertain command has been reconciled and remaining commands are safe to dispatch. Applied requires all dispatched commands to be accounted for.
+- Applied → Reported requires the final reporting gate in §17.4. FailedTerminal is terminal; recovery after terminal failure, if semantically needed, is a separate approved operation and not a reset of this job.
+
+### 17.2 staging_record and owner receipts
+
+Applying → ReconciliationRequired is required whenever the owner effect is uncertain. A matching durable owner receipt with Applied resolves to Applied; a final approved Skipped receipt resolves to Skipped. If the owner confirms no effect, the same command may be retried using the same idempotency key; the staging record remains under reconciliation until the retry outcome is confirmed. Unknown, missing, mismatched, conflicting or stale receipts do not resolve the record. Rejected, Conflict and NeedsReview require explicit resolution and evidence before a final disposition. No operator may manually assert Applied without owner evidence. Receipt/history facts are append-only.
+
+### 17.3 Owner-local receipt boundary
+
+Each owner module durably records its own receipt/disposition (Applied, Skipped, Rejected, Conflict, NeedsReview, NotApplicableApproved) in its own persistence boundary. Import & Data Quality consumes the receipt through the owner command/response contract or an explicitly approved asynchronous delivery path and records its own reconciliation summary. No central receipt registry and no cross-module persistence writes are introduced.
+
+### 17.4 Reported gate
+
+Reported requires: (1) every staging record has a final accounted disposition; (2) every dispatched owner command has a matching durable owner receipt or explicit NotApplicableApproved; (3) no unresolved reconciliation item or open conflict remains; (4) package fingerprint and approved preview snapshot still match; (5) immutable report snapshot includes totals, failures/skips/conflicts, warnings, target mappings and provenance. Final Skipped and Failed outcomes are allowed when explicit and included in the report. Reported never means that every record was successfully applied.
+
+Future tests: CT-ING-01..06 plus shared idempotency, local atomicity, owner-boundary and recovery suites. None executed.
