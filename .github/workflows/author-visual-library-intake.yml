@@ -41,5 +41,7 @@ jobs:
           git add assets/author-visual-library prototype/v0.6.1/assets/author-visual-library prototype/v0.6.1/content/authors/author-images.json
           if ! git diff --cached --quiet; then
             git commit -m "assets(author-visual-library): acquire and process cleared historical portraits [skip ci]"
-            git push origin docs/author-visual-library-1.0
+            git fetch origin docs/author-visual-library-1.0
+            git rebase FETCH_HEAD
+            git push origin HEAD:docs/author-visual-library-1.0
           fi
