@@ -212,3 +212,8 @@ Repeat review confirms documentary baselines: 104/104 candidate table IDs, 14/14
 ## ADR-005 scope decision update — 2026-12-18
 
 Owner approved Option D for ARTICLE_CONTENT_POLICY.md. The Markdown source-file rule covers all articles admitted to the canonical editorial corpus regardless of origin; it does not extend by default to raw external files, arbitrary messages/comments, technical records, metadata or structured data. Native non-Markdown originals are retained. This resolves the scope question but does not select Markdown, JSON or hybrid as canonical representation. PM-AUD-011 remains Open pending isolated serializer, semantic round-trip, safe-rendering, deterministic serialization and migration evidence. No tests or implementation are claimed.
+
+
+## ADR-005 fixture artifacts — 2026-12-18
+
+Synthetic fixtures F-02..F-06 were created and read back from GitLab; F-05 JSON syntax validation passed. F-04 pairs a Markdown editorial source with a separately retained native HTML original. F-01 remains conditional pending provenance/permission confirmation. This confirms fixture artifact presence and one JSON parse only, not serializer behavior or round-trip correctness. ADR-005 and PM-AUD-011 remain Open.
