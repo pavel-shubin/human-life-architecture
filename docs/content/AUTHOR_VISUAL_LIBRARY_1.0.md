@@ -136,3 +136,10 @@ The implementation package is maintained in `docs/content/author-visual-library/
 The pipeline is fail-closed: an asset cannot be processed until its manifest explicitly records cleared rights, verified acquisition, permission for derivatives and processing, and a rights-evidence reference. The current ten-record manifest has not yet been upgraded with those approvals; all originals remain unacquired and all local SHA-256 values remain null. No permission request or paid licence purchase is represented as completed.
 
 A GitLab CI validation job has been added. Its actual execution and logs must be reviewed before any test result is reported. The package remains a Draft and does not authorise UI integration or changes to the canonical/physical data model.
+
+
+## 13. Institutional rights-routing update
+
+The rights documentation now includes official contact routing for ARAN, Canadian Museum of History, IAS Archives Center, World Phenomenology Institute, Net-Film and UCL Special Collections. This does not constitute permission. In particular, UCL's published Special Collections guidance says reuse/distribution requires written permission; IAS warns that physical/digital archival custody does not automatically transfer third-party copyright; Canadian Museum of History distinguishes museum-owned and third-party materials. Darwin, Geertz and Boas therefore retain item-specific rights gates pending direct confirmation.
+
+The derivative pipeline now embeds a clean EXIF rights/provenance block in WebP outputs (credit, creator where known, licence, source URL) and avoids copying source device/location metadata. Tests cover the required metadata. GitLab CI has not executed because GitLab account identity verification is required to run CI jobs.

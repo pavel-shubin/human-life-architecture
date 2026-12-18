@@ -565,3 +565,7 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 
 - GitLab CI pipeline creation was attempted and rejected with HTTP 400: identity verification is required to run CI jobs. Job configuration exists, but no CI tests have executed. Owner action: complete GitLab identity verification, then rerun pipeline for `docs/author-visual-library-1.0`.
 - Created execution tracker GitLab Work item #1: https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1 (12 checklist items; no paid purchase or UI/model change authorised).
+
+
+- Added official contact routing and source-policy findings to rights documentation (ARAN, Canadian Museum of History, IAS Archives Center, World Phenomenology Institute, Net-Film, UCL Special Collections). These findings are not rights grants. UCL's published guidance requires written permission for reuse of Special Collections images, so Darwin's UCL source record remains a direct verification gate; IAS states archive custody does not automatically convey third-party copyright; Canadian Museum guidance distinguishes museum-owned and third-party content.
+- Enhanced image processing to embed a clean EXIF attribution/rights block (credit, creator where known, licence and source URL) without copying device/location metadata; test coverage added. CI execution remains blocked until GitLab identity verification is completed. No emails sent, no image binaries acquired, no paid licence purchased.

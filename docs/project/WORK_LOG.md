@@ -662,3 +662,8 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 
 - CI execution attempt: GitLab rejected pipeline creation with HTTP 400 because identity verification is required before CI jobs can run. The validation job is configured but not executed; tests remain unverified. Owner action required in GitLab account to complete identity verification, then rerun branch pipeline.
 - Created tracking task [HLA Author Visual Library 1.0 — rights clearance and controlled asset acquisition](https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1) (#1) with 12 execution checklist items and explicit no-purchase/no-UI-change constraints.
+
+
+- Rights contact research added official routing contacts for ARAN, Canadian Museum of History, IAS Archives Center, World Phenomenology Institute, Net-Film and UCL Special Collections. Important refinement: UCL states Special Collections images require written permission for reuse; verify Darwin's UCL item directly despite Commons PD/PDM claim. IAS notes archival custody does not automatically convey third-party copyright. Canadian Museum differentiates museum-owned material from third-party and requires written permission for commercial reproduction. These are routing/policy findings, not permissions.
+- Updated rights plan and permission request directory. No emails sent; sender identity/reply-to not confirmed.
+- Asset derivative pipeline was strengthened to embed a clean EXIF rights/provenance block (credit, creator where known, licence, source URL) while avoiding copying device/location metadata. Test updated to verify those tags. CI remains unexecuted due GitLab identity verification requirement.

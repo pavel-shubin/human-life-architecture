@@ -464,3 +464,6 @@ Continue with CI execution and defect correction, then rights requests and alter
 
 
 CI validation is configured but GitLab blocked pipeline creation because identity verification is required before CI jobs can run. Do not claim tests passed. Owner must complete GitLab identity verification and rerun the branch pipeline. Tracking task: [Work item #1](https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1).
+
+
+Official contact routing and institutional rights guidance have been added to `PERMISSION_REQUESTS.md` and `RIGHTS_CLEARANCE_PLAN.md`. UCL Special Collections reuse requires written permission; IAS warns that archival custody does not necessarily include third-party copyright; Canadian Museum of History differentiates museum-owned and third-party rights. No requests have been sent. Derivative pipeline now embeds clean EXIF attribution/rights metadata; its tests are written but CI remains blocked by GitLab identity verification. Continue by resolving sender mailbox/identity, sending requests, and executing CI after verification.
