@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.3.2  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -105,3 +105,11 @@ ADR/README.md was confirmed as the authoritative registry for ADR-009/010/011; t
 ## P-07.3 ADR-005 fixture syntax extension — 2026-12-18
 
 F-02/F-03/F-04 YAML front matter and Markdown bodies parsed; F-05 JSON parsed; F-06 quarantine marker checked; F-04 native HTML local-copy checksum stability checked. These are syntax/boundary checks, not serializer round-trips. Run record updated to ADR-005_COMPARISON_RUN_001.md 0.2.0; fixture manifest 0.3.0. PM-AUD-011 remains Open.
+
+## P-07.2 readiness and preliminary workstream artifacts — 2026-12-18
+
+- ADR-009/ADR-011: created P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0 from official PostgreSQL/SQLite documentation. PostgreSQL and SQLite remain candidates; no engine or search product selected; no database execution/benchmark available.
+- ADR-010: created P07_IAM_CAPABILITY_INVENTORY.md 0.1.0 by extracting the existing candidate capability families and 12 module command boundaries. Exact action→capability→role/scope matrix remains unapproved/incomplete; no role mappings invented; runtime tests not executed.
+- LDM-OPEN-011: created P07_PRIVACY_DATA_INVENTORY.md 0.1.0 mapping potential data classes/locations and legal questions. This is not legal review or retention policy; LDM-OPEN-011 remains Deferred.
+- ADR-005: run report 0.2.0 and fixture manifest 0.3.0 include syntax checks and limited A/B/C prototype results. PM-AUD-011 remains Open.
+- No independent gate is closed by these preparation artifacts.
