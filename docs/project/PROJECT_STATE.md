@@ -481,3 +481,12 @@ Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and 
 - Создан `docs/architecture/ADR/ADR-005-CANONICAL-CONTENT-REPRESENTATION.md` 0.1.0: сравнение Markdown, JSON block tree и hybrid envelope; acceptance criteria и round-trip evidence plan.
 - ADR-005 остаётся OPEN: owner decision не принят, serializers и round-trip tests не реализованы/не запускались. Требуется подтвердить область действия ARTICLE_CONTENT_POLICY.md (весь платформенный контент или только проектные статьи).
 - PDM 0.18.9 ссылается на proposal; payload physical type remains unresolved. PM-AUD-011 Open. Этап 3 In Progress; audit NOT PASSED; no DDL/SQL/migrations.
+
+
+## ADR-005 scope decision — 2026-12-18 (latest)
+
+- Владелец утвердил Option D: правило отдельного Markdown-файла действует для каждой статьи, принятой в канонический редакционный корпус AZH, независимо от происхождения.
+- Исключены необработанные внешние исходники, произвольные сообщения/комментарии/обсуждения, технические записи, метаданные и структурированные данные. Нативный не-Markdown оригинал сохраняется и не заменяется конвертацией.
+- Не выбран вариант канонического представления A/B/C. ADR-005 остаётся Open; PM-AUD-011 Open до serializer/round-trip/safe-rendering/deterministic/migration evidence.
+- Следующий evidence gate: подготовить fixture manifest и test protocol для AZH-authored/imported/external editorial articles, non-Markdown source originals и non-article content; затем выполнить изолированное сравнение A/B/C. Результаты тестов пока отсутствуют.
+- Физический аудит остаётся NOT PASSED; этап 3 In Progress. ADR-009/010/011, EVT-OPEN-001..008, LDM-OPEN-011 и DB/runtime/Mermaid/workload gates независимы. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки физической модели.
