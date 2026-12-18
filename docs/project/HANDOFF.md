@@ -50,6 +50,7 @@
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.5.0 Draft; transition-to-event alignment added; owner-approved transition/merge principles applied; EVT-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.4.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
 - `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.4.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` — 0.1.0 Draft; 50/50 aggregate crosswalk, 25 findings, 50 aggregate + 16 cross-cutting future test suites.
 - `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.7.0, NOT PASSED.
 - `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` — 0.2.0; CD-OPEN-001..010 Accepted by owner.
 - `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.1; 60/60 distinct child columns reconciled, 0 missing/extra.
