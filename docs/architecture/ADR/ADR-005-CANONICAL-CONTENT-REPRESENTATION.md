@@ -1,9 +1,9 @@
 # ADR-005 — Canonical Content Representation
 
 **Document:** AZH-ADR-005  
-**Version:** 0.2.0  
+**Version:** 0.3.0  
 **Date:** 2026-12-18  
-**Status:** Proposed — article-policy scope accepted; canonical format decision and evidence pending  
+**Status:** Proposed — article-policy scope accepted; limited prototype evidence available; canonical format decision pending  
 **Decision owner:** Project owner
 
 ## 1. Context
@@ -90,7 +90,7 @@ No option is selected by this ADR. The recommendation is not approval and does n
 
 ## 7. Current disposition
 
-**ADR-005 remains OPEN.** No serializer was implemented or tested; no round-trip evidence exists; no physical payload type is selected. This ADR records the decision framework only. ADR-009, privacy/legal LDM-OPEN-011, authorization and event gates remain independent.
+**ADR-005 remains OPEN.** A limited isolated prototype run now exists (ADR-005_COMPARISON_RUN_001.md): B/C passed one synthetic round-trip; the current A prototype lost link and nested-block semantics. Corpus-wide fixture execution, robust parser/serializer implementation, security/migration compatibility and human review evidence remain incomplete. No physical payload type is selected. ADR-009, privacy/legal LDM-OPEN-011, authorization and event gates remain independent.
 
 No SQL, DDL, migrations, production code or physical-model acceptance are authorized by this proposal.
 
@@ -109,3 +109,8 @@ Fixture manifest and test protocol: `docs/data-model/ADR-005_CONTENT_FORMAT_TEST
 
 
 The Option D rule requires a separate Markdown editorial-source file for every article admitted to the corpus. If the native source is non-Markdown, retain that original as an additional source artifact; the Markdown editorial representation does not overwrite or replace it. F-04 in the fixture manifest exercises this exact dual-artifact case.
+
+
+## 10. Isolated prototype comparison — 2026-12-18
+
+Run 001 provides limited executable evidence on one synthetic logical document. Candidate B (JSON block tree) and C (hybrid envelope) round-tripped the tested model; candidate A (Markdown + constrained metadata) did not preserve a Markdown link and a nested paragraph in the prototype. This result identifies a repair requirement for A and is not sufficient to select B or C. F-02..F-06 were inspected and parsed/boundary-checked separately, but not executed as a full corpus through all three candidates. F-01 remains excluded pending provenance/permission. The canonical format remains unselected; PM-AUD-011 remains Open; no production payload type, SQL, DDL or migration is authorized.
