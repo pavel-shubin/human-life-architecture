@@ -1,7 +1,7 @@
 # AZH — реестр типизированных межмодульных ссылок
 
 **Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
-**Версия:** 0.4.0  
+**Версия:** 0.4.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — owner-approved merge principles applied; final field allowlists and contract review remain open  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0.
@@ -101,3 +101,11 @@ This crosswalk does not resolve TR-OPEN-001..008 or approve final target allowli
 CD-OPEN-002 and CD-OPEN-004 are Accepted by owner. Merge compatibility defaults to exact same node_type K-01..K-09; cross-type merges are prohibited unless a separately reviewed compatibility rule is approved. No consumer reference is automatically retargeted. Historical refs and snapshots remain immutable. A current mutable reference may be changed only by its owning module command, with authorization, lifecycle/type/visibility validation, a new aggregate version and provenance/transition history. Knowledge Core resolution may return requested and canonical IDs separately; it does not rewrite consumer storage.
 
 Merge eligibility fails closed for published, retracted, protected, legally held or policy-unclear entities (CD-OPEN-008). Unresolved semantics require review/reconciliation. Search/Public projections are invalidated/rebuilt; AI suggestions are revalidated; Editorial/Science/Learning historical snapshots remain pinned. These owner decisions do not close TR-OPEN-001..008: exact field-specific target-kind sets, permission matrices and per-field applicability remain pending contract reconciliation. PM-AUD-002 remains Partially Addressed.
+
+## 9. P-05 — field-specific resolver contract
+
+Owner accepted the P-05 common typed-reference rules (LSM-XW-022), option A. For every field the final registry row must declare: field identity; allowed target_kind set; target owner and resolver; requested identity semantics; exact version/snapshot requirement; lifecycle eligibility; visibility rule; authorization capability/scope; missing/ambiguous/stale/timeout behavior; historical-reference behavior; and future test IDs.
+
+Resolver execution belongs to the target-owning module. Unknown kind, wrong subtype, absent or ambiguous target, stale snapshot, owner timeout/unavailability, policy uncertainty or insufficient permission fails closed. A resolver may return requested identity and canonical identity separately after merge; it must not mutate consumer references. Historical references and snapshots remain pinned. Current mutable reference changes require the consumer owner command, authorization, a new version and provenance evidence.
+
+This common contract does not approve any candidate allowlist. TR-OPEN-001..008 remain open, including service-principal identity (TR-OPEN-004), until exact field-level owner decisions, cross-document reconciliation and contract tests are complete. PM-AUD-002 is not closed by this addendum; no new field/table or cross-module FK is approved.
