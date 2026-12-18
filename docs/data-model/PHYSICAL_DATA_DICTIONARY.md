@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.7.0  
+**Версия:** 0.8.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.12.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.2.
@@ -417,6 +417,17 @@ Aggregate-specific state values and transition codes are defined in [PHYSICAL_LI
 The dictionary's common ledger fields remain unchanged. Candidate state vocabularies, permission keys and transition codes are Draft; no finite executable CHECK values or DDL are asserted until owner review, ADR-010 and contract reconciliation are complete. Immutable facts remain append-only and do not receive artificial lifecycle states.
 
 
-### 4.6 IAM-03 credential-reference field contract — draft scope
+### 4.6 IAM-03 credential-reference field contract — owner-accepted design
 
-`iam.credential_reference` stores only an opaque reference to secret material held by an external secret manager. It must not store passwords, API keys, tokens, private keys, recovery codes, one-time codes or secret-bearing provider responses. The current field inventory (`id`, `user_id`, `credential_kind`, `secret_ref`, `status_code`) is insufficient to fully specify rotation: version/sequence, provider identity, verification metadata, supersession link, operation correlation and active-credential selection semantics require IAM-03 owner review. Do not add these fields to the canonical model until approved. A compromised credential must not return to Active. Rotation is not one cross-aggregate state transition: old credential `Compromised → Revoked` and new credential `∅ → PendingVerification` are separate owner-local transitions. LSM-XW-003 remains open pending IAM-03 decisions.
+`iam.credential_reference` stores only an opaque reference to secret material held by an external secret manager. It must not store passwords, API keys, tokens, private keys, recovery codes, one-time codes or secret-bearing provider responses. The current field inventory (`id`, `user_id`, `credential_kind`, `secret_ref`, `status_code`) is insufficient to fully specify rotation: version/sequence, provider identity, verification metadata, supersession link and provider-specific retry metadata are not approved as fields by IAM-03. The accepted design uses existing stable credential ID plus operation/correlation identifiers in the owner-local transition history; no new field is added without a separate field-level requirement. A compromised credential must not return to Active. Rotation is not one cross-aggregate state transition: old credential `Compromised → Revoked` and new credential `∅ → PendingVerification` are separate owner-local transitions. IAM-03-OPEN-01..05 are accepted; LSM-XW-003 is addressed at design level, subject to full contract reconciliation.
+
+
+### 4.7 IAM-03 accepted field and lifecycle semantics — 2026-12-18
+
+- Existing `credential_reference` fields remain unchanged: `id`, `user_id`, `credential_kind`, `secret_ref`, `status_code`. The accepted owner decision does not authorize speculative columns for provider, sequence, supersession or retry counters.
+- Multiple Active credentials of the same `credential_kind` are valid. Commands address the exact `credential_reference.id`; sibling credentials are unaffected by rotation.
+- `secret_ref` is opaque and points to external secret storage. No secret bytes, tokens, private keys, recovery/one-time codes or secret-bearing provider responses may be persisted in any IAM field, transition snapshot, audit, log or event payload.
+- Rotation creates separate old/new aggregate transitions in `iam.state_transition`, in one local IAM transaction after external provisioning; the two facts share operation/correlation identity. No global rotation table, distributed transaction or new event is implied.
+- Confirmed compromise revokes all active `iam.user_session` records for the affected user; this is an owner-local IAM operation and does not require a session-to-credential relationship.
+- Pending verification is not eligible for authentication. Transient verification errors do not transition the credential; definitive failure/expiry closes it as Revoked with reason code. Retry uses a new credential aggregate.
+- Provider-specific credential-kind allowlist, proof protocol, challenge TTL/retry limits and secret-manager recovery contract remain undefined until their respective decisions/contracts are completed.
