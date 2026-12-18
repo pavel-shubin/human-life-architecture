@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 1.1.2  
+**Версия:** 1.1.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -234,3 +234,13 @@ The accepted P-03 contract preserves the existing event boundary; it does not ap
 - The Import module emits its own job/reconciliation state only after its local commit. Owner modules remain the sole producers of their canonical domain change facts.
 
 No new event schema or delivery guarantee is approved. EVT-OPEN-001..008 remain open; in particular exact asynchronous transport/cache/visibility guarantees are not changed by P-03.
+
+## P-04 event/recovery contract refinement
+
+- Search source-change and ACL/visibility invalidation signals remain advisory inputs; Search pins source/config/visibility watermarks and rejects stale/out-of-order results. Job resume emits no duplicate canonical event for already confirmed work. Config rollback is a new version activation event, not a mutation of a Superseded version.
+- Learning path version/state changes cause consumers to re-evaluate eligibility for the exact path version. No event implies a cascade update to learning_step lifecycle or mutation/deletion of learner progress history.
+- AI job events and provider/tool invocation outcomes are distinct facts. Invocation result evidence is owner-local; unknown outcomes require reconciliation before retry. No event authorizes canonical domain writes or bypasses human approval.
+- Public projection build completion is attempt/version-specific. A stale/invalidated attempt cannot replace a newer current projection. Visibility-restrictive changes must invalidate serving synchronously at the enforcement boundary; exact cache/transport guarantees remain EVT-OPEN-006.
+- Administration governance completion is driven by the owner module's durable receipt, not by Admin's dispatch acknowledgement. Unknown outcomes remain reconcilable; same-key retry is idempotent. audit_event remains append-only.
+
+No new event schema or delivery guarantee is approved. Existing outbox/inbox ownership and at-least-once semantics remain unchanged; EVT-OPEN-001..008 stay open.
