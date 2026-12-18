@@ -1,7 +1,7 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.4.0  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-18  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
@@ -395,3 +395,19 @@ These guards are a documentary design baseline. Exact permission-to-role mapping
 Owner accepted the proposed state/uniqueness model for entity_alias, external_identifier and duplicate_candidate. The contracts and future tests are normative at design level as recorded in PDM §21.5, dictionary §4.8, lifecycle state machines §11 and crosswalk §12. They preserve canonical entity identity, separate public routing, prohibit implicit merge, preserve terminal history and require fail-closed handling of collisions/ambiguous resolution.
 
 No additional table is approved. Do not silently add physical columns for alias normalization version, provider uniqueness scope, evidence snapshot or supersedes_candidate_id. Reconcile each field against the 104-table inventory and owner module contracts before physical materialization. No DDL, migration or test execution is authorized or claimed.
+
+
+
+## 9. LSM-XW-006 — accepted operation recovery and owner-local receipt contract (2026-12-18)
+
+Owner accepted: (A) use the common owner-local durable receipt principle for retirement, with no dedicated retire receipt table; (A) Failed is terminal, recoverable work stays in NeedsReconciliation, and post-Failed correction requires compensation.
+
+Merge and retire operations share the state vocabulary Proposed, Approved, Applying, NeedsReconciliation, Completed, Rejected, Cancelled, Failed, with explicit legal edges in the lifecycle state-machine registry. NeedsReconciliation is the only recovery state for partial/uncertain effects. Transient failures, unavailable consumers, timeouts and unknown commit outcomes must not be classified as Failed. Failed is allowed only after controlled reconciliation proves terminal unrecoverability and records safe reason/evidence. No Failed→Applying transition exists.
+
+Every mandatory consumer/reference family in the pinned impact manifest must produce a durable receipt from its own module. Receipt disposition is Preserved, RetargetedInNewVersion, ReviewRequired, Invalidated or NotApplicableApproved. ReviewRequired requires a separately tracked owner-assigned obligation; NotApplicableApproved requires explicit authorized decision evidence. Missing, stale, ambiguous, Blocked or Failed receipt is nonterminal. Consumer writes its own effect, inbox marker and receipt atomically; Knowledge Core validates receipt and owns orchestration only. Existing owner-local reconciliation/inbox/aggregate-history mechanisms are used; no dedicated retire receipt table, shared/global receipt table or new table is introduced. Exact physical field placement remains subject to field-level reconciliation.
+
+Merge completion requires atomic source merge/resolution plus all mandatory receipts or explicit owner-approved exceptions. Retirement completion requires all mandatory receipts, no effective protection/independent hold, and a single Knowledge Core transaction that sets entity Active→Retired, retired_at and retire_operation Completed with transition/version/provenance. In-flight Applying/NeedsReconciliation locks the entity while its lifecycle remains Active.
+
+Stable operation_id + same payload is idempotent; same ID + different payload is rejected. Consumer acknowledgement IDs are idempotent. Producer aggregate + transition/version + outbox and consumer inbox marker + local effect + receipt are each atomic within their own local transaction. Delivery is at-least-once; no distributed transaction/exactly-once claim. Retry from NeedsReconciliation revalidates current versions/authorization and processes only missing/retryable effects. Cancel is permitted only before any consumer effect may have committed. After Failed or Completed, correction uses a new compensating operation; history and receipts remain immutable.
+
+Future suites CT-KNOW-05..07 are expanded in the lifecycle state-machine and crosswalk documents. This closes LSM-XW-006 at design level only; no DDL, runtime behavior or tests are claimed. EVT-OPEN-001..008, TR-OPEN-001..008, ADR-009/010 and LDM-OPEN-011 remain separate gates.
