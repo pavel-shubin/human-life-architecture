@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.4.0  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -158,3 +158,10 @@ Rules:
 - IAM revocation remains synchronously enforced at the authorization boundary; asynchronous events only invalidate downstream projections/caches.
 
 EVT-OPEN-001..008 remain open. The lifecycle matrix does not approve event schemas, transport, retries, replay, retention or durable audit failure behavior. PM-AUD-009 remains Partially Addressed.
+
+
+## 12. Lifecycle crosswalk constraints — 2026-12-18
+
+The aggregate crosswalk in `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0 identified unresolved transition/event prerequisites. No event mapping is promoted to approved by that review. In particular, transition codes must first be normalized for editorial return-to-author/appeal/emergency publication, import retry/reconciliation, merge/retire completion, AI job/provider/tool outcomes and projection rebuild attempts.
+
+EVT-OPEN-001..008 remain open. Events remain opt-in per approved producer/consumer contract; no event is inferred solely from a state transition. No transport, payload schema, retry policy or runtime delivery test is approved by this update.
