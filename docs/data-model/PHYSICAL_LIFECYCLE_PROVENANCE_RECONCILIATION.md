@@ -1,7 +1,7 @@
 # AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
-**Версия:** 0.7.0  
+**Версия:** 0.7.1  
 **Дата:** 2026-12-18  
 **Статус:** Draft — 104-row static reconciliation complete; per-aggregate semantics and full audit remain  
 **Источники:** PHYSICAL_ER_REGISTRY.md 0.4.0; PHYSICAL_DATA_MODEL.md 0.9.0; PHYSICAL_DATA_DICTIONARY.md 0.4.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.5.0.
@@ -316,3 +316,13 @@ Coverage is a documentary candidate matrix, not implementation proof. State-tran
 See `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0. All 50 aggregate kinds in the 12 PDM owner-local allowlists are structurally represented in `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.2.0. The strict dictionary/module-contract/workflow review records 25 unresolved findings. Table inventory and field-list reconciliation remain unchanged; aggregate state-field completeness is not proven by the 104-table inventory comparison.
 
 PM-AUD-005 remains Partially Addressed. Do not treat aggregate count equality as semantic or runtime validation.
+
+## 10. P-05 — version/provenance and cross-cutting reconciliation rules
+
+Owner accepted P-05-01..06, option A throughout. For each mutable aggregate, the owning module is the sole authority for monotonic aggregate_version and expected-version checks; a committed transition records the resulting version. Immutable facts retain stable fact identity and revision rather than receiving an artificial lifecycle version. Child records pin exact parent version/snapshot when their meaning depends on it. Derived projections carry their own generation/build identity and authoritative source watermark.
+
+Event schema version, aggregate version, immutable fact revision and source snapshot version are distinct. A version value from one dimension cannot stand in for another. Historical snapshots are not rewritten; any current retarget/rebinding requires an owner command and new provenance/transition evidence.
+
+The common transition envelope uses deterministic per-code applicability: operation_id for side effects/retries/orchestration; correlation_id for multi-step/cross-module flows; causation_id for causal derivation; reason/decision/snapshot refs only when the transition class requires them. Required/Optional/NotApplicable is declared in the transition registry. Exact field mapping for all aggregate kinds remains a P-06 task.
+
+Privacy boundary: this reconciliation does not invent retention periods, erasure/anonymization or legal-hold rules. Operational expiry is distinct from personal-data retention. Minimize personal data in transition snapshots, events and audit; secrets are excluded. LDM-OPEN-011 remains deferred. No new fields/tables are approved.
