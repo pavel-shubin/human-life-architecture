@@ -505,3 +505,8 @@ User confirmed that the project must be called **HLA**. Legacy `прежнее �
 ## 2026-12-19 — Завершение синхронизации и read-back
 
 Завершены пункты синхронизации после GitHub Actions run 13: обновлены P-07 evidence register 0.6.2, execution package 0.1.7, physical audit 1.11.3 и review report 1.2.27; HANDOFF, PROJECT_STATE, ROADMAP, WORK_LOG и CHAT_LOG прочитаны обратно из GitHub. Исправлено уточнение количества gates: P07-G01..G11, все остаются Open/Deferred по своим условиям. Следующие действия — оставшиеся независимые evidence workstreams и integrated audit; физический аудит NOT PASSED, Stage 3 In Progress, no SQL/DDL/migrations or physical acceptance.
+
+
+## 2026-12-19 — Правка первого экрана главной страницы
+
+Пользователь попросил изменить порядок наложения рисунка первой книги и тонкой декоративной полосы внизу полноэкранного блока: книга должна перекрывать полосу. В `prototype/v0.6.1/styles.css` поднят слой `.hero-art` выше `.hero-bottomline` (`z-index: 3` против `2`). Правка записана в канонический GitHub-репозиторий; браузерная визуальная проверка не выполнялась.
