@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.35  
+**Версия документа:** 1.1.36  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -530,4 +530,4 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - EVT/P07-G05: documentary reconciliation created. 31 event names/141 producer-consumer assignments remain candidates; 306 lifecycle event applicability values remain NotApplicable; EVT-OPEN-001..008 Open.
 - ADR-011/P07-G04: workload/ACL benchmark protocol created; no benchmark, dataset baseline or numeric target executed/selected.
 - LDM-OPEN-011 remains Deferred; no legal review or policy closure.
-- P07_EVIDENCE_GATE_REGISTER 0.4.5; PHYSICAL_MODEL_AUDIT 1.9.9 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.14 NOT PASSED. No gate closed; Stage 3 In Progress; physical acceptance not prepared; no SQL/DDL/migrations.
+- P07_EVIDENCE_GATE_REGISTER 0.4.6; PHYSICAL_MODEL_AUDIT 1.9.9 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.14 NOT PASSED. No gate closed; Stage 3 In Progress; physical acceptance not prepared; no SQL/DDL/migrations.
