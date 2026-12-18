@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.4  
+**Версия:** 1.2.5  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
-**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.3  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.3; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.8.3; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.4; IAM_ACCESS_CONTROL_MODEL.md 0.3.0; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-018.
+**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.5  
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.8.5; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.6; IAM_ACCESS_CONTROL_MODEL.md 0.3.1; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-018.
 
 ## 1. Итог аудита
 
@@ -31,17 +31,17 @@
 | Finding | Severity | Current disposition | Gate to close |
 |---|---|---|---|
 | PM-AUD-001 | High | Partially addressed | После ADR-009 — executable cross-table constraint/trigger design, race-safe DB test; ensure slot/profile lifecycle semantics |
-| PM-AUD-002 | High | Partially addressed | Final per-field target-kind allowlists reconciled with FRs, MODULE_CONTRACTS, workflows and IAM permissions; contract test matrix |
+| PM-AUD-002 | High | Partially addressed | 31 candidate typed-reference fields are reconciled; owner decisions TR-OPEN-001..008, final target-kind allowlists and resolver tests remain. |
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
-| PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
-| PM-AUD-005 | High | Partially addressed | 104/104 inventory and field lists reconciled; 50/50 aggregate coverage; IAM-01/02/03 field semantics, scopes/version/validity, Superseded/Retired policy behavior and credential-rotation lifecycle are addressed at design level (ADR-017/018; PDM 0.13.0; dictionary 0.8.0; crosswalk 0.5.0). IAM-03/LSM-XW-003 is addressed at design level by owner-approved IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; provider-specific provisioning/proof contracts and runtime enforcement remain unverified. Other lifecycle/provenance, capability matrix, service-principal, typed/event, privacy/retention and runtime/DB gates remain. |
+| PM-AUD-004 | High | Addressed at mapping level | 101/101 Entity Catalog IDs map in PHYSICAL_DATA_DICTIONARY.md 0.13.5; re-open if catalog changes. |
+| PM-AUD-005 | High | Partially addressed | 104/104 table IDs and 14/14 corrective fields reconcile; 50/50 aggregate kinds and 296 transition edges are cross-checked. Five transition-code ambiguities, per-code field profiles, per-aggregate provenance, typed-reference and event gates remain. |
 | PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
 | PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
-| PM-AUD-009 | Medium | Partially addressed | Enumerate real event contracts and exact producer/consumer modules; specify retries, replay, poison-message handling and event schema evolution |
+| PM-AUD-009 | Medium | Partially addressed | 31 candidate event names and 141 candidate consumer assignments inventoried; EVT-OPEN-001..008 remain for exact schemas/edges, durable audit and transport/replay. Event/outbox is opt-in only. |
 | PM-AUD-010 | Medium | Deferred gate | Privacy/legal policy and workload baseline before retention, erasure, partitioning and TTL decisions |
 | PM-AUD-011 | Medium | Open | Complete ADR-005 content format comparison and round-trip/editor/migration evidence |
-| PM-AUD-012 | Medium | Partially addressed | Compact views remain 22/104 by approved approach; run Mermaid renderer and validate all edges/cardinalities |
+| PM-AUD-012 | Medium | Partially addressed | Exhaustive registry covers 104/104; compact views remain 22/104 by approved approach; Mermaid renderer and DB relationship validation remain unrun. |
 
 ## 4. Blocking findings
 
@@ -185,3 +185,19 @@ Future contract-test criteria are specified, not executed. Field-level mapping a
 All six P-05 decisions were accepted by the owner, option A throughout. The six cross-cutting findings are addressed at design level only. The synchronized contract defines per-transition field applicability, owner-boundary authorization and deny/SoD/COI/emergency guards, field-specific typed-reference resolution and fail-closed behavior, explicit event-edge allowlists, version/provenance ownership and privacy minimization without inventing retention policy.
 
 Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011. Per-aggregate field mapping and executable/runtime/DB evidence remain outstanding. PM-AUD-005 remains Partially Addressed; overall audit NOT PASSED; Stage 3 In Progress. No SQL/DDL/migrations or tests were executed.
+
+## 21. P-06 final reconciliation review — 2026-12-18
+
+Static read-back verifies:
+- 104/104 candidate table IDs across PDM, ER Registry and lifecycle/provenance reconciliation (90 base + 14 corrective); 14/14 corrective field lists exact.
+- Seven stale base key/reference summaries were synchronized in ER Registry to the current PDM inventory.
+- 101/101 catalog IDs map in the physical dictionary.
+- 12/12 owner-local ledgers and 50/50 aggregate kinds match across PDM, lifecycle state machines, crosswalk and aggregate test suites.
+- 296 lifecycle transition edges are present; five transition-code ambiguities remain.
+- 31 field-specific typed-reference entries are reconciled; eight TR-OPEN decisions remain.
+- 31 candidate event names and 141 candidate consumer assignments are listed; eight EVT-OPEN decisions remain.
+- 79 unique future contract-test IDs exist (50 aggregate + 29 cross-cutting/extension). None were executed.
+
+The earlier ER Registry statement of 40 typed-reference contracts was a counting error: it included a malformed header/open-question block. Correct field count is 31 (TR-001..031); TR-OPEN-001..008 are separate policy gates.
+
+**Review verdict remains NOT PASSED.** PM-AUD-001/002/003/005 remain Partially Addressed; PM-AUD-009/012 remain Partially Addressed; PM-AUD-010 is Deferred and PM-AUD-011 remains Open. No owner acceptance package is issued. No DDL/SQL/migrations, Mermaid rendering, database catalog validation, runtime or executable tests were performed. Stage 3 remains In Progress.
