@@ -1,0 +1,54 @@
+name: HLA Mermaid validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - main
+      - 'stage-**'
+      - 'chat-fixes/**'
+      - 'maintenance/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hla-mermaid-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-mermaid:
+    name: Render repository Mermaid diagrams
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install pinned Mermaid CLI
+        run: npm install --global @mermaid-js/mermaid-cli@11.4.2
+
+      - name: Render every fenced Mermaid block
+        env:
+          MERMAID_OUTPUT_DIR: ${{ runner.temp }}/hla-mermaid-rendered
+        run: python scripts/validate_mermaid.py
+
+      - name: Upload rendered SVG artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hla-mermaid-rendered-${{ github.run_number }}
+          path: ${{ runner.temp }}/hla-mermaid-rendered/*.svg
+          if-no-files-found: warn
+          retention-days: 14
