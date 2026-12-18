@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.17  
+**Версия документа:** 1.1.18  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -418,3 +418,9 @@ Owner accepted all eleven P-02 decisions, option A throughout. LSM-XW-011..013 a
 Accepted semantics: canonical submission codes; ChangesRequested return from triage/review; same submission identity with a new review cycle and exact frozen snapshot on resubmission; immutable Uphold/ReopenReview/Remand appeal outcomes; one publication_schedule aggregate per attempt with retries as new identities; explicit republish with a new publication event/snapshot; emergency unpublish with durable audit and mandatory post-review. No new tables/columns approved; appeal outcome, cycle/snapshot, attempt lineage and post-review physical mapping remain open.
 
 ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002 and LDM-OPEN-011 remain open/deferred. PM-AUD-005 Partially Addressed; physical audit NOT PASSED; Stage 3 In Progress; ADR-009 Open; no DDL/SQL/migrations or runtime tests. Next package: P-03 Import (LSM-XW-014).
+
+
+
+## 21. P-03 decision checkpoint — 2026-12-18
+
+P03-01 accepted: retry resumes the same import_job_id and operation_id from the last confirmed checkpoint. Completed owner operations are not replayed; only unconfirmed idempotent commands may be retried. Partial application remains NeedsReconciliation pending receipt reconciliation. This is one accepted decision only; P03-02..05 remain pending. LSM-XW-014 is still Open; no final P-03 contract synchronization or finding closure yet. No DDL/SQL/migrations/tests. Stage 3 In Progress; physical audit NOT PASSED.
