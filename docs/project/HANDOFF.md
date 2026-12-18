@@ -1,8 +1,9 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.43  
+**Версия:** 1.3.44  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
+**Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
 
 ## Обязательный протокол
 
@@ -12,7 +13,7 @@
 
 - Этап 1 «Аудит проекта» — **Accepted 2026-12-17** с сохранёнными ограничениями и findings.
 - Этап 2 «Архитектурная спецификация» — **Accepted 2026-12-17**; явная приёмка владельца получена.
-- Этап 3 «Модель данных» — **In Progress**; logical model Accepted; P-01..P-06 owner decisions приняты и синхронизированы на design level; P-07 active. Physical model Draft; physical audit 1.11.3 NOT PASSED.
+- Этап 3 «Модель данных» — **In Progress**; logical model Accepted; P-01..P-06 owner decisions приняты и синхронизированы на design level; P-07 active. Physical model Draft; physical audit 1.11.5 NOT PASSED.
 - Все решения владельца DEC-01..DEC-12 — **Accepted**.
 - ADR-016, ADR-017 и ADR-018 — **Accepted**; ADR-017 фиксирует versioned role/permission catalogs, ADR-018 — IAM-02-OPEN-01..06, включая Superseded/Retired semantics.
 - Программирование production-системы не начиналось. Этап 2 принят; этап 3 активен.
@@ -46,8 +47,8 @@
 - `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.3 Draft; conditional event/outbox atomicity; no executable DDL.
 - `PHYSICAL_INTEGRITY_MATRIX.md` 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns.
 - `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1; 60/60 distinct child columns reconciled statically.
-- `PHYSICAL_MODEL_AUDIT.md` 1.11.3 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.27 **NOT PASSED**; owner acceptance not requested.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.6.2; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
+- `PHYSICAL_MODEL_AUDIT.md` 1.11.5 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.29 **NOT PASSED**; owner acceptance not requested.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.6.3; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
 - `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
@@ -55,16 +56,16 @@
 
 ## P-07.5 текущие evidence-артефакты
 
-- `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.7 — единый execution envelope; шесть потоков.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.6.2 — все независимые gates; ни один не закрыт.
+- `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.8 — единый execution envelope; шесть потоков.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.6.3 — все независимые gates; ни один не закрыт.
 - `P07_5_EXECUTION_CHECKPOINT_003.md` — GitHub Actions run 13, artifact read-back и evidence limits.
 - WS-1: corpus 51 assertions; component 420/420; parser/security 29/29; serializer-linked renderer/sanitizer 87/87; ADR-005 0.4.2 remains Open.
 - WS-2: `P07_TYPED_REFERENCE_RESOLVER_TESTDOUBLE_PROBE.md`; 8/31 fields, 100/100 test-double assertions; resolver policy boundary 88/88; 23 fields blocked.
 - WS-3: `P07_IAM_BOUNDARY_PROBE.md` (initial 8/12 fail retained) and `P07_IAM_BOUNDARY_PROBE_002.md` (baseline 23/23 + boundary 12/12 Pass); test-double only.
 - WS-4: `P07_EVENT_OWNER_DECISION_BATCH.md` 0.1.2; 31 candidate events / 141 candidate edges; EVT-OPEN-001..008 Open.
 - WS-5: `P07_WORKLOAD_ACL_CORRECTNESS_001.md`; 19/19 correctness assertions; no performance baseline.
-- WS-6: SQLite probes 8/8 + 6/6; PostgreSQL and Mermaid rendering unavailable.
-- Physical audit `PHYSICAL_MODEL_AUDIT.md` 1.11.3 and review report 1.2.27 — **NOT PASSED**.
+- WS-6: SQLite probes 8/8 + 6/6; Mermaid rendering passed 9/9; PostgreSQL full-model validation and cross-engine comparison remain blocked.
+- Physical audit `PHYSICAL_MODEL_AUDIT.md` 1.11.5 and review report 1.2.29 — **NOT PASSED**.
 
 ## Архитектурные документы
 
@@ -96,9 +97,9 @@ Latest confirmed evidence:
 - **WS-5 workload/ACL:** parameterized synthetic corpus smoke 19/19 Pass. Not a representative workload baseline, performance benchmark, EXPLAIN or SLO.
 - **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6. PostgreSQL binaries/server/client/drivers, Docker/Podman and Mermaid CLI unavailable; full DB validation, cross-engine comparison and renderer execution blocked.
 - LDM-OPEN-011 remains Deferred; no qualified legal review or privacy/retention/erasure policy.
-- Current audit 1.11.3 and review report 1.2.27 remain **NOT PASSED**. Stage 3 In Progress; physical model not accepted; no SQL/DDL/migrations.
+- Current audit 1.11.5 and review report 1.2.29 remain **NOT PASSED**. Stage 3 In Progress; physical model not accepted; no SQL/DDL/migrations.
 
-Next: continue the independent blocked workstreams — PostgreSQL/full-model constraints, Mermaid rendering, production owner resolver/full IAM matrix, exact event owner decisions, approved workload baseline and privacy/legal review. Then perform integrated PM-AUD-001..012 re-audit. P-07.5 checkpoint 003 records the successful GitHub Actions execution and the focused delta review. Do not infer unresolved policy or close gates without evidence.
+Next: continue the independent blocked workstreams — PostgreSQL/full-model constraints, production owner resolver/full IAM matrix, exact event owner decisions, approved workload baseline and privacy/legal review. Then perform integrated PM-AUD-001..012 re-audit. P-07.5 checkpoint 003 records the successful GitHub Actions execution and the focused delta review. Do not infer unresolved policy or close gates without evidence.
 
 ## Ограничения достоверности
 
