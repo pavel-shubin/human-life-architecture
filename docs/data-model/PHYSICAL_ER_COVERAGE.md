@@ -1,6 +1,6 @@
-# AZH — сверка покрытия физических ER views
+# HLA — сверка покрытия физических ER views
 
-**Документ:** AZH-PHYSICAL-ER-COVERAGE  
+**Документ:** HLA-PHYSICAL-ER-COVERAGE  
 **Версия:** 0.4.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — compact-view decision accepted; exhaustive static registry assembled; Mermaid renderer not run

@@ -1,6 +1,6 @@
-# AZH — построчная сверка FK по отдельным столбцам
+# HLA — построчная сверка FK по отдельным столбцам
 
-**Документ:** AZH-PHYSICAL-FK-COLUMN-RECONCILIATION  
+**Документ:** HLA-PHYSICAL-FK-COLUMN-RECONCILIATION  
 **Версия:** 0.1.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — static source-to-matrix reconciliation; no database/DDL execution  

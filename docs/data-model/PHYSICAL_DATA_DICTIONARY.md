@@ -1,6 +1,6 @@
-# AZH — физический словарь данных и mapping каталога
+# HLA — физический словарь данных и mapping каталога
 
-**Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
+**Документ:** HLA-PHYSICAL-DATA-DICTIONARY  
 **Версия:** 0.13.7  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  

@@ -1,6 +1,6 @@
-# AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
+# HLA — сверка lifecycle-агрегатов и матрица будущих contract tests
 
-**Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
+**Документ:** HLA-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
 **Версия:** 0.11.10  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.

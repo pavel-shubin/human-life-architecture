@@ -1,6 +1,6 @@
-# AZH — физические ER views и index-to-query map
+# HLA — физические ER views и index-to-query map
 
-**Документ:** AZH-PHYSICAL-ER-VIEWS  
+**Документ:** HLA-PHYSICAL-ER-VIEWS  
 **Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — Mermaid source and candidate query/index mapping; renderer/DB not executed  

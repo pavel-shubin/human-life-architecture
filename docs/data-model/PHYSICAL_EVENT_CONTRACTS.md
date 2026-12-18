@@ -1,6 +1,6 @@
-# AZH — каталог доменных событий и Outbox/Inbox contracts
+# HLA — каталог доменных событий и Outbox/Inbox contracts
 
-**Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
+**Документ:** HLA-PHYSICAL-EVENT-CONTRACTS  
 **Версия:** 1.1.6  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
