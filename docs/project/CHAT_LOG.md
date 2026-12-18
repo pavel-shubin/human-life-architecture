@@ -591,3 +591,13 @@ User confirmed that the project must be called **HLA**. Legacy `прежнее �
 ## 2026-12-19 — Публикация справочника авторов
 
 Итоговый SHA `2fb3cc674edca64450d69d1fac1e0f368b90db8d` опубликован GitHub Pages: run `50409562166` SUCCESS, artifact `17276367121`, environment URL https://shubinlabs.github.io/human-life-architecture/. Проверка кода в GitHub read-back: 43 уникальные карточки, все 39 ссылок статьи 01.2 разрешаются, 16 источников изображений записаны в манифесте 1.2.0. Evidence checks run `50409562357` SUCCESS. Mermaid validation run `50409562552` был отменён на установке CLI и не проверял JavaScript-прототип. Web-инструмент не смог загрузить опубликованную страницу, поэтому пользовательская визуальная проверка галереи и портретов остаётся открытой. Статус Stage 3 не менялся.
+
+
+
+## 2026-12-19 — Главная: компактная высота первого экрана
+
+- По обратной связи владельца уменьшена высота hero-блока главной: desktop/tablet ограничен viewport-aware высотой с компактными внутренними отступами и уменьшенной иллюстрацией; мобильная версия сохраняет естественную высоту, но уменьшает карточки статей и кликабельную обложку, чтобы сократить вертикальный стек без обрезания содержимого.
+- Сохранены обе карточки доступных статей, переход с обложки к оглавлению книги 01, адаптивность и keyboard focus states.
+- CSS cache key повышен до `20261219-7`.
+- Изменения кода в ветке `chat-fixes/homepage-hero-viewport-fit-v2`: CSS commit `ef7efa809ece5ebfaef7fc04204378290261ea8f`; HTML/cache-key commit `3b2948668980b357f736b34747df2f47e0599c2f`. PR/checks/deployment ожидаются; не считать исправление опубликованным до успешных проверок и Pages deployment.
+- Это корректировка UI-прототипа и не меняет Stage 3: In Progress; physical model Draft; physical audit NOT PASSED; independent evidence gates remain as recorded.
