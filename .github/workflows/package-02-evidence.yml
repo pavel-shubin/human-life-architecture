@@ -1,0 +1,25 @@
+name: HLA Package 2 typed-reference coverage
+on:
+  push:
+    branches: [stage-03/package-02-identity-authorization]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-02:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Reconcile typed-reference registry
+        run: python docs/data-model/p07-resolver/package02_field_coverage.py
+      - name: Upload coverage evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: hla-package-02-${{ github.run_number }}
+          path: |
+            docs/data-model/p07-resolver/package02-field-coverage.json
+            docs/data-model/p07-resolver/PACKAGE-02-FIELD-COVERAGE.md
+          if-no-files-found: error
