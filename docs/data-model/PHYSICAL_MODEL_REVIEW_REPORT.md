@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.6  
+**Версия:** 1.2.7  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.5  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.8.5; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.6; IAM_ACCESS_CONTROL_MODEL.md 0.3.1; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-018.
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.8.9; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.6; IAM_ACCESS_CONTROL_MODEL.md 0.3.1; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-018.
 
 ## 1. Итог аудита
 
@@ -209,7 +209,7 @@ Owner accepted all 13 recommended P-06 decisions A. The five ambiguous transitio
 Repeat review confirms documentary baselines: 104/104 candidate table IDs, 14/14 corrective fields, 101/101 catalog mappings and 50/50 aggregate kinds. Audit remains NOT PASSED because independent DB-engine, resolver/runtime, executable test, event transport/schema, workload, content-format and privacy/legal gates remain. PM-AUD-001/002/003/005/008/009/012 are Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open. No SQL/DDL/migrations or physical-model acceptance.
 
 
-## ADR-005 scope decision update — 2026-12-18
+## ADR-005 scope decision and fixture evidence update — 2026-12-18
 
 Owner approved Option D for ARTICLE_CONTENT_POLICY.md. The Markdown source-file rule covers all articles admitted to the canonical editorial corpus regardless of origin; it does not extend by default to raw external files, arbitrary messages/comments, technical records, metadata or structured data. Native non-Markdown originals are retained. This resolves the scope question but does not select Markdown, JSON or hybrid as canonical representation. PM-AUD-011 remains Open pending isolated serializer, semantic round-trip, safe-rendering, deterministic serialization and migration evidence. No tests or implementation are claimed.
 
