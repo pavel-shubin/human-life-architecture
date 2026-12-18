@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.19  
+**Версия:** 1.2.20  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
@@ -300,3 +300,12 @@ The remaining P-07 evidence activities are now coordinated under `P07_UNIFIED_EX
 - WS-2 resolver test doubles, WS-3 additional IAM boundary tests, WS-4 owner event decision reconciliation and WS-5 corpus/ACL oracle implementation remain to execute.
 - No owner decision, event schema/edge, role/capability mapping, workload baseline, legal policy, engine or content format was inferred.
 - No gate closed. Physical audit remains **NOT PASSED**; Stage 3 remains **In Progress**. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## P-07.5 WS-3 supplementary IAM boundary probe — 2026-12-18
+
+- Added `p07-iam-probes/iam_boundary_probe.py`, `iam-boundary-run.json` and `P07_IAM_BOUNDARY_PROBE.md`.
+- Re-executed supplementary boundary vectors against the existing isolated pure-function evaluator: **8/12 Pass, 4 Fail**.
+- Fail-open defects found in the test double: unknown policy state ignored; empty applicable-policy set allows; expired policy filtered out but still allows; malformed global policy scope ignored but still allows.
+- These are defects in the isolated evaluator/test double, not evidence of a production authorization bypass. They expose insufficient coverage in the earlier 23/23 probe and must be corrected against accepted IAM-02 fail-closed rules before rerun.
+- ADR-010 and PM-AUD-002 remain Open/Partially Addressed. No role/capability mapping, IdP/session/MFA, COI/SoD or emergency-access policy inferred. No production implementation or schema change.
