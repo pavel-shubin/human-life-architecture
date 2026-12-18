@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.46  
+**Версия:** 1.0.47  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -534,3 +534,16 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Execute supplementary Markdown parser edge corpus (16/16), hostile HTML/URL sanitizer matrix (12/12), and PyYAML SafeLoader constructor rejection (1/1); total 29/29 component checks Pass.
 - [ ] Extend these tests into the A/B/C serializer harness, add property/fuzz tests and malformed metadata/schema/version matrix.
 - [ ] Add long migration/backward-compatibility chain and editorial diff/merge ergonomics study; keep F-01 excluded pending provenance/permission.
+
+
+## ## P-07.5 unified execution package — consolidated backlog
+
+- [ ] WS-1 ADR-005: serializer-linked property/fuzz, malformed metadata, hostile-content/rendering, deterministic round-trip, migration/backward-compatibility and editorial ergonomics evidence.
+- [ ] WS-2 Resolver: implement test doubles for approved finite field policies; execute applicable vectors across all 31 registry fields; preserve blocked candidate-only policies.
+- [ ] WS-3 IAM: extend executable tests for accepted IAM-02 invariants; prepare owner decision batch for unresolved action/capability/role/scope, COI/SoD, emergency access and IdP/session/MFA.
+- [ ] WS-4 Events: reconcile EVT-OPEN-001..008 to owner commands/transitions and exact edges; obtain approvals before schemas/subscriptions or failure/replay execution.
+- [ ] WS-5 Workload/ACL: build parameterized synthetic corpus and correctness/ACL oracles; benchmark only after owner-approved volume/concurrency and pinned engine.
+- [ ] WS-6 DB/ER: execute full DB constraint/relationship validation when PostgreSQL is available; run pinned Mermaid renderer and reconcile diagram coverage.
+- [ ] Consolidate all actionable owner decisions into one decision batch while retaining independent choices.
+- [ ] Synchronize all evidence/specs, read back, and run integrated physical-model re-audit; keep corrective P-07.5.x iterations in this package until Passed or explicitly blocked.
+- [ ] Only after Passed audit prepare separate physical-model acceptance; no SQL/DDL/migrations before explicit acceptance.
