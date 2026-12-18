@@ -480,5 +480,5 @@ GitLab create-file API вернул успешные ответы для трё�
 - Addressed LSM-XW-011..013 at design level: canonical submission codes and ChangesRequested return/resubmission cycle; immutable Uphold/ReopenReview/Remand appeal outcomes; one publication_schedule identity per attempt, new identity on retry, explicit republish event/snapshot, emergency unpublish with durable audit and mandatory post-review.
 - Updated PDM 0.18.1 §26; dictionary 0.13.1 §4.12; lifecycle state machines 0.10.1 §16; crosswalk 0.11.1 §16; corrective design 0.7.1 §12; event contracts 1.1.1 §16; WORKFLOWS 1.0.2 §1.6; MODULE_CONTRACTS 1.0.3.
 - Updated PHYSICAL_MODEL_AUDIT 1.8.1 and PHYSICAL_MODEL_REVIEW_REPORT 1.2.1 without changing NOT PASSED verdict; added future CT-EDIT-05..09, not executed.
-- Updated PROJECT_STATE 1.1.17, HANDOFF 1.2.9, BACKLOG 1.0.24 and CHAT_LOG. Read-back verification pending in this log entry.
+- Updated PROJECT_STATE 1.1.17, HANDOFF 1.2.9, BACKLOG 1.0.24 and CHAT_LOG. Subsequent read-back confirmed the updated sections, versions and P-02 markers across all affected documents.
 - No new tables/columns, DDL, SQL, migrations, runtime code or tests. Field mapping remains open; PM-AUD-005 Partially Addressed; Stage 3 In Progress; physical audit NOT PASSED.
