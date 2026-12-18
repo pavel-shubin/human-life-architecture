@@ -1,4 +1,4 @@
-# AZH — ADR-005 parser and sanitizer supplementary probe
+# HLA — ADR-005 parser and sanitizer supplementary probe
 
 **Version:** 0.1.0  
 **Date:** 2026-12-18  

@@ -1,6 +1,6 @@
-# AZH — логический словарь данных
+# HLA — логический словарь данных
 
-**Документ:** AZH-DATA-DICTIONARY  
+**Документ:** HLA-DATA-DICTIONARY  
 **Версия:** 0.2.0  
 **Дата:** 2026-12-17  
 **Статус:** Updated logical dictionary — owner decisions incorporated — логический словарь, не физическая схема  

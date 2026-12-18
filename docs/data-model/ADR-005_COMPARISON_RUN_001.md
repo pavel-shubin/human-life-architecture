@@ -1,4 +1,4 @@
-# AZH — ADR-005 isolated serializer comparison, run 001
+# HLA — ADR-005 isolated serializer comparison, run 001
 
 **Version:** 0.2.0  
 **Date:** 2026-12-18  

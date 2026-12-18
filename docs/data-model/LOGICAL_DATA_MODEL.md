@@ -1,6 +1,6 @@
-# AZH — логическая модель данных
+# HLA — логическая модель данных
 
-**Документ:** AZH-LOGICAL-DATA-MODEL  
+**Документ:** HLA-LOGICAL-DATA-MODEL  
 **Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Ready for owner acceptance — решения владельца LDM-OPEN-001/003/013 зафиксированы; документарный повторный аудит Passed  
@@ -384,7 +384,7 @@ The following constraints are baseline candidates; any deviation requires ration
 - Editorial transitions are explicit; publication/correction/retraction events reference exact versions.
 - Import previews are immutable snapshots; any change to package/staging invalidates approval.
 - AI suggestions and human decisions are retained with provenance and actor.
-- Valid time (when a claim/relation is considered true/applicable) and transaction time (when AZH recorded it) are distinct concepts. Exact bitemporal requirements and granularity remain Open for domain validation.
+- Valid time (when a claim/relation is considered true/applicable) and transaction time (when HLA recorded it) are distinct concepts. Exact bitemporal requirements and granularity remain Open for domain validation.
 - Retention markers and tombstones are owned by the data-owning aggregate; retention policy approval is governance, not cross-module write authority.
 
 ## 9. Transaction and consistency boundaries
