@@ -1,6 +1,6 @@
 # AZH — доменные процессы и последовательности
 
-**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.4 · **Дата:** 2026-12-17  
+**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.5 · **Дата:** 2026-12-17  
 **Статус:** Архитектурная спецификация этапа 2.
 
 ## 1. Редакционный процесс
@@ -265,3 +265,9 @@ Projection and sitemap rebuilds are new attempts/versions. Stale, invalidated, f
 
 ### 7.5 Administration
 A governance request is Executed only after a matching durable receipt from the owning domain module. Unknown outcome requires reconciliation; retry after confirmed no effect reuses the original idempotency key. Explicit owner terminal failure is terminal. audit_event remains append-only; domain settings remain outside the admin_setting allowlist.
+
+## 8. Cross-cutting lifecycle enforcement (P-05)
+
+All workflows apply deterministic per-transition field applicability, owner-boundary authorization, field-specific typed-reference resolution, explicit event-edge allowlists, owner-controlled version/provenance and privacy minimization. The detailed normative design is in PHYSICAL_DATA_MODEL.md §28 and PHYSICAL_LIFECYCLE_STATE_MACHINES.md §18.
+
+A workflow must not infer an event from a state transition, use generic references as unrestricted polymorphic links, treat dispatch/transport acknowledgement as owner execution, or use a cached permission as authority after revocation/expiry. Unknown resolver or invocation outcomes fail closed and enter the relevant reconciliation path. Historical snapshots remain pinned. No workflow defines personal-data retention, erasure or legal-hold behavior without LDM-OPEN-011 approval.
