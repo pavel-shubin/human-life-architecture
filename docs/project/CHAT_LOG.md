@@ -557,3 +557,8 @@ User confirmed that the project must be called **HLA**. Legacy `прежнее �
 - GitHub Pages deployment: [run 50406216027](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216027) — SUCCESS. HLA evidence checks: [run 50406216074](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216074) — SUCCESS.
 - Scope note: image files are currently served from Wikimedia's direct static image host rather than mirrored into the Git repository; this avoids the previous Commons page/redirect URLs but leaves image delivery dependent on Wikimedia availability. Visual rendering on the live page still needs owner confirmation.
 - This prototype update does not change Stage 3 status, physical-model audit status, or any Stage 3 evidence gate.
+
+
+## 2026-12-19 — Merge PR #23 и конфликт с обновлённым main
+
+Пользователь разрешил merge PR #23 и поручил проверить Pages deployment и публикацию. Первая попытка merge отклонена GitHub из-за merge conflicts: `main` успел получить более свежие изменения галереи портретов. Принято решение сохранить их и перенести CTA «Читать статью» на актуальный main renderer, а журналы дополнить на базе свежих версий main. После синхронизации — повторные проверки, merge и контроль публикации.
