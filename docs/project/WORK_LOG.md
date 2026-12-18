@@ -490,3 +490,12 @@ GitLab create-file API вернул успешные ответы для трё�
 - Owner accepted P03-01 option A: retry resumes the existing import_job, preserving import_job_id and operation_id, from the last confirmed checkpoint.
 - Completed owner operations are not replayed; only unconfirmed idempotent owner commands may be retried using stable idempotency keys. Partial application remains NeedsReconciliation until outcomes are reconciled.
 - P03-02..05 remain pending. No final contract synchronization, LSM-XW-014 closure, DDL, SQL, migrations or executable tests at this checkpoint.
+
+## 2026-12-18 — P-03 owner acceptance and contract synchronization
+
+- Owner accepted P03-03, P03-04 and P03-05 as one combined package, option A throughout; together with previously accepted P03-01 and P03-02, all five P-03 decisions are accepted.
+- Defined stable retry/resume identity/checkpoint; pre-Applying cancellation/rejection boundary; owner-local durable receipts; receipt-based staging recovery; final Reported completion gate.
+- Synchronized PDM 0.18.2, dictionary 0.13.2, lifecycle 0.10.2, crosswalk 0.11.3, corrective design 0.7.2, event contracts 1.1.2, WORKFLOWS 1.0.3 and MODULE_CONTRACTS 1.0.4.
+- Updated audit 1.8.2 and review report 1.2.2 without changing NOT PASSED; future CT-ING-01..06 defined, not executed.
+- Updated PROJECT_STATE 1.1.19, HANDOFF 1.3.1 and BACKLOG 1.0.26. Read-back and cross-document consistency checks pending this synchronization pass.
+- No new tables/columns, central receipt registry, cross-module FK, event schema, SQL, DDL, migrations, runtime code or executable tests. LSM-XW-014 addressed at design level only; owner receipt field mapping remains open. PM-AUD-005 Partially Addressed; Stage 3 In Progress; physical audit NOT PASSED.
