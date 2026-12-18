@@ -493,3 +493,5 @@ Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and 
 
 - Создан `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0: F-01..F-06, семантические критерии и 10 assertions для A/B/C. F-01 — найденная статья прототипа, её provenance/разрешение требуют подтверждения; F-02..F-06 — синтетические фикстуры, ещё не созданы. Это test design, не результат тестирования.
 - Корневой `ARTICLE_CONTENT_POLICY.md` определён как нормативный; копия в `prototype/v0.6.1/` — исторический снимок прототипа.
+
+- Синтетические F-02..F-06 созданы в `docs/data-model/fixtures/adr005/` и прочитаны обратно из GitLab; F-05 прошла JSON parse. F-04 содержит Markdown editorial source и отдельный native HTML original. F-01 ожидает подтверждения provenance/разрешения. Это проверка артефактов, не serializer/round-trip tests.
