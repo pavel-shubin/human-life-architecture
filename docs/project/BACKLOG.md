@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.43  
+**Версия:** 1.0.44  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -507,3 +507,15 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Complete owner-approved action × capability × role × scope matrix and real resolver/security tests.
 - [ ] Obtain approved workload/data scale assumptions and execute repeatable DB/search/ACL benchmarks.
 - [ ] Resolve EVT owner contracts and execute event failure/replay tests after exact edges are approved.
+
+
+## P-07.3 / P-07.4 checkpoint — 2026-12-18
+
+- [x] Execute additional SQLite synthetic probes: hierarchy cycle guard, deferred NO ACTION vs immediate RESTRICT, two-writer contention, FTS5 Cyrillic exact-token smoke, savepoint rollback (6/6 Pass); preserve limitation that this is not AZH full-schema validation.
+- [ ] Execute PostgreSQL comparison and full AZH-specific DB constraint/relationship tests when isolated PostgreSQL environment is available.
+- [ ] Extend ADR-005 parser grammar, property/fuzz, hostile-content, malformed metadata and long migration/backward-compatibility tests; F-01 remains excluded pending provenance/permission.
+- [ ] Build and execute field-specific typed-reference resolver/authorization conformance tests for all 31 registry rows, retaining owner-approved finite allowlists and fail-closed rules; do not invent unresolved contracts.
+- [ ] Continue EVT-OPEN-001..008 owner-command/transition reconciliation; no event schemas or producer/consumer edges without approval.
+- [ ] Obtain owner-approved workload volumes/concurrency before generating benchmark corpus or selecting numeric SLOs; then execute DB/search/ACL benchmarks.
+- [ ] Run Mermaid renderer/ER coverage validation when a pinned renderer is available.
+- [ ] Obtain qualified legal review and explicit owner policy for LDM-OPEN-011.
