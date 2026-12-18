@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.10  
+**Версия:** 1.2.11  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.9.4; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.9.6; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
 
 ## 1. Итог аудита
 
@@ -234,3 +234,12 @@ ADR-005 corpus run 002 passed 15/15 synthetic A/B/C fixture round-trips across F
 SQLite 3.46.1 in-memory synthetic probe passed 8/8 selected engine behavior checks. This does not validate the complete AZH physical candidate, all FK constraints, hierarchy cycles, concurrency/merge semantics or PostgreSQL. ADR-009 and P07-G07 remain Open.
 
 Overall physical audit remains **NOT PASSED**. This report is not an acceptance package. Stage 3 remains In Progress; no SQL/DDL/migrations and no physical-model acceptance.
+
+
+## P-07.3 additional workstream checkpoint — 2026-12-18
+
+- ADR-010: 23/23 pure-function checks of accepted IAM-02 invariants passed. This does not constitute the complete permission matrix or runtime authorization boundary; ADR-010 remains Open and PM-AUD-002 remains Partially Addressed.
+- Event gates: created documentary reconciliation for EVT-OPEN-001..008. 31 event names / 141 consumer assignments remain candidates; 306 lifecycle event applicability values remain NotApplicable. No schema/edge approved; PM-AUD-009 remains Partially Addressed.
+- ADR-011: created workload/ACL benchmark protocol. No benchmark or numeric target executed/selected; PM-AUD-008 remains Partially Addressed.
+- LDM-OPEN-011 remains Deferred pending qualified legal review and explicit owner-approved policy.
+- Overall physical audit remains NOT PASSED. This report is not an acceptance package.
