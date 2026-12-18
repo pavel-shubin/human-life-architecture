@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.1  
+**Версия:** 1.2.2  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.1  
@@ -167,3 +167,9 @@ Owner accepted all eleven P-01 decisions, option A throughout. Content freeze is
 Owner accepted all eleven P-02 decisions, option A throughout. LSM-XW-011..013 are addressed at design level in PDM 0.18.1 §26, dictionary 0.13.1 §4.12, lifecycle state machines 0.10.1 §16, crosswalk 0.11.1 §16, corrective design 0.7.1 §12, event contracts 1.1.1 §16, WORKFLOWS 1.0.2 §1.6 and MODULE_CONTRACTS 1.0.3. Future CT-EDIT-05..09 are specified, not executed.
 
 No new tables/columns or DDL are approved. Field-level reconciliation remains for appeal outcome representation, review-cycle/snapshot linkage, attempt lineage and emergency-review obligation. ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002 and LDM-OPEN-011 remain open/deferred. PM-AUD-005 remains Partially Addressed; overall review and physical audit remain NOT PASSED. No runtime/DB/security/concurrency tests were performed.
+
+## 20. P-03 owner decision review — design-level only
+
+All five P-03 decisions were accepted by the owner, option A throughout. The import contract now consistently specifies stable retry/resume identity and checkpoint, pre-Applying cancellation/rejection only, owner-local durable receipts, receipt-based ReconciliationRequired recovery and a gated immutable Reported outcome. Cross-document read-back is required before considering this checkpoint synchronized.
+
+Future CT-ING-01..06 are specified, not executed. LSM-XW-014 is addressed at design level only, not runtime or database enforcement. Owner receipt field mapping and physical audit evidence remain outstanding. PM-AUD-005 remains Partially Addressed; overall review/audit remains NOT PASSED. No DDL, SQL, migrations, runtime implementation or tests are authorized or claimed.
