@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.55  
+**Версия документа:** 1.1.56  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (HLA) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.2 NOT PASSED; review report 1.2.26 NOT PASSED; P-07.5 unified execution package active — six coordinated workstreams; independent gates remain open |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.3 NOT PASSED; review report 1.2.27 NOT PASSED; P-07.5 unified execution package 0.1.7 active; P-07 evidence register 0.6.2 — six coordinated workstreams; independent gates remain open |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitHub | shubinlabs/human-life-architecture; main; документы обновляются с read-back |
@@ -58,20 +58,20 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-**Текущий пакет:** P-07.5 Unified Evidence Closure & Physical Model Re-Audit — Active; consolidated owner decision batch P07_OWNER_DECISION_BATCH.md 0.1.1 prepared, not approved. Все шесть потоков координируются в одном пакете; независимые evidence gates и owner decisions сохраняются.
+**Текущий пакет:** P-07.5 Unified Evidence Closure & Physical Model Re-Audit — Active; package 0.1.7; evidence register 0.6.2; checkpoint 003 recorded; consolidated owner decision batch P07_OWNER_DECISION_BATCH.md 0.1.1 prepared, not approved. Все шесть потоков координируются в одном пакете; независимые evidence gates и owner decisions сохраняются.
 
 Последние подтверждённые результаты:
-- **WS-1 ADR-005:** corpus run 002 — 15/15 A/B/C synthetic round-trips; parser/sanitizer probe — 29/29; bounded deterministic component probe — 420/420. Последний probe не связан с A/B/C serializers, не проверяет renderer integration и не является XSS certification. F-01 excluded; format A/B/C not selected; ADR-005 0.4.2 Open.
-- **WS-2 typed references:** 8/31 fields executed through generic owner-adapter test doubles, 100/100 assertions Pass; 23 fields remain blocked from this subset; production owner resolvers unverified.
+- **WS-1 ADR-005:** corpus run 002 — 15/15 A/B/C synthetic round-trips / 51 assertions; parser/security — 29/29; component probe — 420/420; serializer-linked renderer/sanitizer probe — 87/87. Это ограниченные synthetic проверки, не fuzz suite и не XSS certification. F-01 excluded; format A/B/C not selected; ADR-005 0.4.2 Open.
+- **WS-2 typed references:** 8/31 fields executed through generic owner-adapter test doubles, 100/100 Pass; resolver policy boundary 88/88; 23 fields remain blocked; production owner resolvers unverified.
 - **WS-3 IAM:** baseline 23/23 + supplementary boundary 12/12 = 35/35 pure-function checks Pass after correction of test-double fail-open behavior. ADR-010 full matrix and runtime enforcement remain open.
 - **WS-4 events:** consolidated owner decision batch prepared for 31 candidate event families / 141 candidate producer-consumer assignments; EVT-OPEN-001..008 remain Open; no schemas/edges approved.
 - **WS-5 workload/ACL:** parameterized synthetic corpus correctness smoke 19/19 Pass. No workload baseline, performance benchmark, EXPLAIN or SLO.
 - **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6; PostgreSQL/container runtime/drivers and Mermaid CLI unavailable. PostgreSQL full-model validation, cross-engine comparison and Mermaid render remain blocked.
 - **LDM-OPEN-011:** Deferred; no qualified legal review or owner-approved privacy/retention/erasure policy.
 
-**Аудит:** PHYSICAL_MODEL_AUDIT.md 1.11.2 — NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.26 — NOT PASSED. PM-AUD-002 remains Partially Addressed; PM-AUD-008 remains Partially Addressed; PM-AUD-009 remains Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Partially Addressed; PM-AUD-012 remains Partially Addressed. No gate closed. Stage 3 In Progress; physical model Draft and not accepted. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
+**Аудит:** PHYSICAL_MODEL_AUDIT.md 1.11.3 — NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.27 — NOT PASSED. PM-AUD-002 remains Partially Addressed; PM-AUD-008 remains Partially Addressed; PM-AUD-009 remains Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Partially Addressed; PM-AUD-012 remains Partially Addressed. No gate closed. Stage 3 In Progress; physical model Draft and not accepted. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
 
-**Ближайшая работа:** continue remaining executable work within WS-1..WS-5; keep PostgreSQL/Mermaid/legal blockers explicit; prepare a consolidated owner-decision package when all independent evidence work is ready. Do not infer new tables/columns, content format, engine, permissions, event schemas/edges, workload targets or legal policy.
+**Ближайшая работа:** continue independent blocked workstreams; perform integrated PM-AUD-001..012 re-audit only after current executable evidence is reconciled and blockers are dispositioned. Current evidence delta is recorded in P07_5_EXECUTION_CHECKPOINT_003.md. Do not infer new tables/columns, content format, engine, permissions, event schemas/edges, workload targets or legal policy.
 
 ## 7. Результат первого шага этапа 3 — каталог сущностей
 
@@ -670,3 +670,12 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - Scope limits remain: synthetic fixtures and test doubles only; no production resolver/runtime authorization, complete permissions matrix, DB engine/full schema, event approvals, performance baseline, privacy/legal policy or XSS certification. 23 typed-reference fields remain blocked. No evidence gate is closed by this CI run; physical audit remains NOT PASSED; Stage 3 remains In Progress; no SQL/DDL/migrations.
 - Branch metadata reports protected=false for both branches. Configure main branch protection/ruleset and required status checks as a repository administration task.
 - GitLab remains historical/archival; GitHub is the canonical development and CI/CD platform.
+
+
+## 16. P-07.5 evidence delta — 2026-12-19
+
+- GitHub Actions run 13 completed successfully: https://github.com/shubinlabs/human-life-architecture/actions/runs/50388991634. Artifact hla-p07-evidence-13 (ID 17267243520) was downloaded and read back; six machine-readable JSON reports verified.
+- Results: ADR-005 corpus 51 assertions; component 420/420; parser/security 29/29; serializer-linked 87/87; typed resolver 100/100 for 8/31 fields; resolver policy boundary 88/88; IAM 23/23 + 12/12; workload/ACL 19/19.
+- P07_EVIDENCE_GATE_REGISTER.md 0.6.2; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.7; P07_5_EXECUTION_CHECKPOINT_003.md created.
+- Focused evidence delta review updated PHYSICAL_MODEL_AUDIT.md 1.11.3 and PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.27. PM-AUD-002, PM-AUD-008 and PM-AUD-011 remain Partially Addressed. No independent gate closed.
+- Scope remains synthetic/test-double only. 23 typed-reference fields remain blocked; full IAM matrix, production owner resolvers, DB engine/full schema, event transport, benchmark/SLO, privacy/legal and Mermaid render remain open. Physical audit NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations or physical acceptance.
