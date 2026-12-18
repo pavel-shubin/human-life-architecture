@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.18.3  
+**Версия:** 0.18.4  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -723,3 +723,50 @@ Owner decision: all five P-04 recommendations A accepted. These are design-level
 - Administration: governance execution is delegated to the owning module and is confirmed only by that module's durable receipt. A matching applied receipt completes the request; confirmed no-effect may be retried with the same idempotency key; unknown/mismatched outcomes remain NeedsReconciliation. Rejected is terminal; terminal owner failure is not silently retried. audit_event remains append-only.
 
 No new tables, columns, global receipt registry, cross-module FK, event schema or direct cross-module write is approved. Physical mapping of invocation outcomes, build attempts and receipts remains subject to field-level reconciliation.
+
+## 28. P-05 — cross-cutting lifecycle contracts
+
+Owner accepted all six recommended P-05 decisions A on 2026-12-18. This section establishes design rules only; it does not approve new tables, columns, event schemas, permissions or runtime behavior.
+
+### 28.1 Common transition envelope and deterministic field applicability (LSM-XW-020)
+- Every transition record identifies its owner-local aggregate (aggregate_kind, stable aggregate_ref), transition code, actor kind/ref, occurrence/recording timestamps and resulting aggregate version or the approved immutable-fact identity/revision.
+- operation_id is required for commands with side effects, retries, multi-step work or reconciliation. It is the stable idempotency identity; same identity plus same canonical payload returns the existing outcome, while changed payload is an idempotency conflict.
+- correlation_id is required when a transition participates in a multi-step workflow or cross-module orchestration. causation_id is required when the transition is derived from a specific command/event/transition; it is absent only when there is no causal predecessor.
+- reason_code/text, decision_ref, and context_snapshot_ref are conditional by transition class. The authoritative transition registry must declare each as Required, Optional or NotApplicable for every transition code; terminal, privileged, exception, merge/retire/revoke/retract transitions require an explicit reason; formal adjudication requires decision_ref; snapshot-bound decisions require exact snapshot reference.
+- Event applicability is independently declared for each transition code as Required, Conditional or None. No event is inferred merely because a transition exists.
+- No null/default placeholder may conceal a missing required value. Conditional NotApplicable values are omitted, not fabricated.
+
+### 28.2 Authorization boundary (LSM-XW-021)
+- Every protected command is authorized server-side at the owning module boundary against action, capability, principal, exact resource, resource lifecycle/visibility, assignment validity and scope.
+- Default is deny; any applicable deny overrides allow; all mandatory constraints must pass. Cached effective permissions are advisory and cannot override revocation, expiry, policy retirement or current resource-state checks.
+- Self-grant, self-escalation and self-approval are prohibited. Separation of Duties and Conflict of Interest are explicit guards for sensitive workflows; the requester/beneficiary cannot approve their own privileged outcome.
+- Emergency access is a distinct, time-bounded, reasoned and audited grant requiring step-up authentication and post-use review. Technical administration does not imply domain authority.
+- Exact action-to-capability-to-role/scope assignments, delegation and identity-provider/MFA policy remain subject to ADR-010. Candidate capability labels are not production permissions.
+
+### 28.3 Typed inter-module references (LSM-XW-022)
+- Every reference field must resolve through its field-specific allowlist: permitted target_kind(s), owning module/resolver, exact identity/version or snapshot semantics, and lifecycle, visibility and authorization guards.
+- Resolver validation is performed by the target owner. Unknown kind, wrong subtype, unresolved or stale target, ambiguous identity, unavailable resolver or insufficient permission fails closed.
+- Historical references retain requested identity and event-time snapshot. Canonical resolution may be returned separately; consumer storage is never silently rewritten. Current mutable references change only through the owning module command with new version/provenance.
+- Candidate registry rows do not become approved allowlists by inclusion in this common contract. TR-OPEN-001..008 remain open until each field-specific owner decision and test evidence is complete.
+
+### 28.4 Event and consumer-edge contract (LSM-XW-023)
+- Event production is opt-in and declared per transition/event/producer/consumer edge. Each edge states whether delivery is synchronous or asynchronous, the purpose, minimum payload, schema version and consumer-side validation.
+- A transition without an approved event edge emits no domain event. A consumer is not entitled to subscribe merely because an event is technically available.
+- Event payloads carry stable identity and only the minimum data needed; consumers re-resolve current authorization and visibility at their enforcement boundary.
+- Existing producer-local outbox and consumer-local inbox/effect atomicity, at-least-once delivery and idempotent replay remain design constraints where an approved async edge exists. No exactly-once or distributed transaction guarantee is implied.
+- Exact names, schemas, edges, ordering, replay, retries, poison handling, durable audit failure and synchronous invalidation remain under EVT-OPEN-001..008 and infrastructure review.
+
+### 28.5 Version and provenance ownership (LSM-XW-024)
+- Each mutable aggregate has one owning module responsible for monotonic aggregate_version and expected-version concurrency checks. A committed state transition records aggregate_version_after.
+- Immutable facts use their stable fact ID and approved revision/snapshot identity; do not invent a mutable aggregate version for an immutable fact.
+- Child records pin the exact parent version/snapshot when their meaning depends on it. Historical snapshots are immutable; latest substitution is forbidden for historical decisions.
+- Derived projections own a generation/build identity and source watermark; a projection is current only when its source and visibility watermarks match the authoritative source.
+- Event schema version, aggregate version, fact revision and source snapshot version are distinct dimensions and must not be conflated. Per-aggregate field mapping and increment rules remain subject to P-06 reconciliation.
+
+### 28.6 Privacy, retention and legal hold boundary (LSM-XW-025)
+- No retention duration, erasure deadline, anonymization rule, legal-hold rule or exception is inferred or introduced by this contract. LDM-OPEN-011 remains a blocking privacy/legal gate.
+- Operational expiry (for example, quarantine or temporary workflow expiry) is distinct from personal-data retention and legal deletion.
+- Events, audit records, transition contexts and snapshots must minimize personal data and exclude secrets. Append-only integrity does not itself authorize indefinite personal-data retention.
+- Any future erasure/retention exception must be explicitly grounded in approved privacy/legal policy and mapped to affected aggregates, projections, backups and audit records.
+
+No new physical structure, event schema, cross-module FK or direct cross-module write is approved. These rules require field-level mapping and future contract tests; they do not constitute physical-model acceptance.
