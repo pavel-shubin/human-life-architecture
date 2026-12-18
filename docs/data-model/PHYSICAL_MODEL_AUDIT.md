@@ -35,7 +35,7 @@
 
 | ID | Severity | Finding | Required action |
 |---|---|---|---|
-| PM-AUD-001 | High | K-04/K-08 XOR requires cross-table subtype integrity; slot pattern needs exact relational constraint | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 specifies authoritative slot, family/kind CHECK, deferred cross-table validation and concurrency lock; DB-engine-specific enforcement/tests remain |
+| PM-AUD-001 | High | K-04/K-08 XOR requires cross-table subtype integrity; slot pattern needs exact relational constraint | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1 specifies authoritative slot, family/kind CHECK, deferred cross-table validation and concurrency lock; DB-engine-specific enforcement/tests remain |
 | PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Partially addressed — 31 field-specific candidate references are aligned across Typed Reference Registry and ER Registry; eight TR-OPEN-001..008 owner decisions, final allowlists and resolver contract tests remain open. Fail-closed rules are normative; no production allowlist is approved. |
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; DB-specific root index/cycle strategy remains |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Addressed at documentary mapping level — PHYSICAL_DATA_DICTIONARY.md 0.13.5 maps all 101/101 Entity Catalog IDs; re-open only if catalog or mapping changes. |
