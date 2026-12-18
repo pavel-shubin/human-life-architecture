@@ -37,7 +37,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      HLA_PG_DSN: postgresql://hla_test:h la_test_only@localhost:5432/hla_test
+      HLA_PG_DSN: postgresql://hla_test:hla_test_only@localhost:5432/hla_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
