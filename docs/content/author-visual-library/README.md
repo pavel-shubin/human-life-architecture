@@ -1,6 +1,6 @@
 # HLA Author Visual Library 1.0 — Working Package
 
-This directory contains research, policy, acquisition, processing, validation, integration and acceptance controls for authentic historical portraits and separately disclosed AI reconstructions.
+This directory contains research, policy, acquisition, processing, validation, integration and acceptance controls for authentic historical portraits and separately disclosed AI reconstructions. Five AI reconstruction records have been added for Boas, Vygotsky, Cassirer, Leontiev and Rubinstein; each is visibly labelled and stored as an original SVG illustration.
 
 ## Documents
 
