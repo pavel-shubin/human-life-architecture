@@ -1,6 +1,6 @@
 # AZH — доменные процессы и последовательности
 
-**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.2 · **Дата:** 2026-12-17  
+**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.3 · **Дата:** 2026-12-17  
 **Статус:** Архитектурная спецификация этапа 2.
 
 ## 1. Редакционный процесс
@@ -235,3 +235,16 @@ This section records the owner-approved resolution of LSM-XW-011..013 and is nor
 **Emergency unpublish.** A dedicated privileged Editorial capability immediately suppresses public visibility, with reason, actor, timestamp, operation identity and durable audit evidence. A mandatory post-incident editorial review follows and must reach a separately recorded outcome. Emergency unpublish does not automatically republish. System administrators may isolate a service technically but do not receive editorial permission by implication. Public serving fails closed if canonical suppression cannot be confirmed; exact synchronous cache/event behavior remains an open technical contract (EVT-OPEN-006).
 
 All reviews, decisions and publications pin exact immutable submission/content snapshots. Public, Search, Graph and Learning consume committed Editorial events and own their projections. Physical field mapping and exact capability keys remain open gates; no new tables/columns are approved by this workflow addendum.
+
+### 2.5 P-03 owner-approved apply, cancellation and reconciliation contract
+
+The owner accepted all five P-03 decisions, option A throughout.
+
+1. Retry/resume: resume the same import_job with the same import_job_id and operation_id, from the last durable confirmed checkpoint. Do not replay a command with a confirmed owner receipt. Retry only an unconfirmed command with its original idempotency key and unchanged payload, target and snapshot.
+2. Before Applying: the operator may cancel or reject only before the first apply command is dispatched and before entering Applying; these outcomes are terminal.
+3. After Applying: cancellation/rejection is forbidden. A stop request halts additional command dispatch and enters NeedsReconciliation; already dispatched/in-flight owner commands must be reconciled. There is no global rollback. Compensation, if needed, is a separate owner-authorized domain operation.
+4. Receipts: every owning module records its durable receipt locally. Supported dispositions are Applied, Skipped, Rejected, Conflict, NeedsReview, NotApplicableApproved. Import consumes the owner receipt and stores its own reconciliation summary; it never writes to owner tables and no central receipt registry is created.
+5. Staging recovery: ReconciliationRequired is cleared only by a matching owner receipt or a safe same-key retry after the owner confirms no effect. Unknown/mismatched outcomes remain unresolved; no manual Applied override.
+6. Reporting: Reported is reached only after every staging record and dispatched owner command has a final accounted disposition, no open reconciliation/conflict remains, exact package/preview binding is verified, and the immutable report includes applied/skipped/failed/conflicted outcomes, warnings, mappings and provenance. Skipped/Failed may be final and reportable when explicitly accounted.
+
+The importer's operation and report do not imply publication. No new tables, columns, events or cross-module persistence permissions are approved. Physical receipt-field mapping remains subject to field-level reconciliation.
