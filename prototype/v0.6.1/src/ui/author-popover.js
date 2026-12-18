@@ -61,7 +61,25 @@ export class AuthorPopover {
     getElement('popoverTradition').textContent = author.tradition;
     getElement('popoverBio').textContent = author.biography;
     getElement('popoverRelatedBooks').textContent = author.relatedBooks;
-    getElement('popoverPortrait').textContent = author.initials;
+    const portrait = getElement('popoverPortrait');
+    portrait.replaceChildren();
+    if (author.portrait?.src) {
+      const image = document.createElement('img');
+      image.src = author.portrait.src;
+      image.alt = `${author.name} — ${author.portrait.label || 'портрет'}`;
+      image.loading = 'lazy';
+      portrait.append(image);
+      if (author.portrait.type === 'ai_reconstruction') {
+        const disclosure = document.createElement('span');
+        disclosure.className = 'portrait-disclosure';
+        disclosure.textContent = 'AI-реконструкция';
+        portrait.append(disclosure);
+      }
+    } else {
+      const initials = document.createElement('span');
+      initials.textContent = author.initials;
+      portrait.append(initials);
+    }
 
     this.renderList(getElement('popoverIdeas'), author.ideas);
     this.renderList(getElement('popoverWorks'), author.works);
