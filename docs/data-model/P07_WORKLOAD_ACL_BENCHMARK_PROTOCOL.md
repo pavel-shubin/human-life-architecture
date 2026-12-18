@@ -1,6 +1,6 @@
 # AZH — P-07 workload and ACL benchmark protocol
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-18  
 **Status:** Protocol draft only — no workload baseline, DB engine or search engine selected  
 **Related gates:** ADR-011, ADR-009, ADR-010, P07-G04, PM-AUD-008, NFR-009
@@ -86,3 +86,12 @@ For each candidate engine/search configuration:
 - Numeric SLO/p95/p99 thresholds and dataset scale require explicit owner decision after expected-use baseline.
 - PM-AUD-008 remains Partially Addressed; P07-G04 remains Open.
 - No benchmark was executed by this protocol; no index, engine, schema or numeric SLO is selected.
+
+
+## P-07.5 WS-5 workload/ACL correctness smoke — 2026-12-18
+
+- Added parameterized synthetic generator `p07-workload/synthetic_workload_generator.py`, machine result `workload-acl-run-001.json` and report `P07_WORKLOAD_ACL_CORRECTNESS_001.md`.
+- Executed with explicit smoke parameters: 40 entities, 50 relations, 100 search documents, 8 users, seed 20261218; Python 3.13.5; no DB/search engine.
+- Deterministic corpus SHA-256: `107c6692a587af80efb84b10265f321ef43069377912f16dd1a8d4422b385d17`.
+- ACL correctness: **19/19 Pass**. Public serving requires one of the five owner-approved source kinds plus current + Published + Public state. Draft/retracted/private/restricted/stale/unknown/malformed cases deny. Protected access requires explicit owner-boundary allow; no role/capability mapping is modeled.
+- This is a bounded correctness smoke only, not a representative workload baseline, benchmark, EXPLAIN or SLO. No engine selected; ADR-011 remains Open; PM-AUD-008 remains Partially Addressed.
