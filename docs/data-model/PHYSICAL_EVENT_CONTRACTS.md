@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -42,7 +42,7 @@ Event payloads must not carry secrets, credentials, unrestricted personal data o
 | Producer module | Candidate event contract | Aggregate / atomic write | Candidate consumers | Purpose / notes |
 |---|---|---|---|---|
 | Identity & Access | iam.account.status_changed | user_account + state history + outbox | Editorial, Search, Public, Learning, AI, Import | Re-evaluate access; deindex/restrict where required. Exact privacy-safe payload. |
-| Identity & Access | iam.permission.grant_changed | access_grant / policy_assignment + outbox | Editorial, Search, Public, Learning, AI, Import, Administration & Audit | Permission revocation/grant invalidation; consumers must fail closed. |
+| Identity & Access | iam.permission.grant_changed | access_grant / policy_assignment + outbox | Editorial, Search, Public, Learning, AI, Import, Administration & Audit | Async invalidation/re-evaluation signal only; it is never the authorization enforcement boundary. Exact event schema/edge remains open. |
 | Identity & Access | iam.session.revoked | user_session + outbox | Application/session gateway, Administration & Audit | Immediate subsequent request denial; may be handled synchronously rather than broad domain fan-out. |
 | Knowledge Core | knowledge.entity.registered | knowledge_entity + initial entity_version + outbox | Content, Science, Graph, Editorial, Import, Search, Learning, AI, Public | Canonical identity available. |
 | Knowledge Core | knowledge.entity.versioned | entity_version + entity lifecycle metadata + outbox | Content, Science, Graph, Editorial, Search, Learning, AI, Public | Stable ID with new canonical version; exact consumers depend on changed fields. |
@@ -117,6 +117,14 @@ Outbox/inbox tables are not to be added mechanically to all modules. Final place
 | EVT-OPEN-006 | IAM revocation propagation and synchronous enforcement boundary | Async propagation alone may leave stale authorization. |
 | EVT-OPEN-007 | Retry/backoff/poison queue/retention/partitioning values | Require operations baseline and privacy/legal review. |
 | EVT-OPEN-008 | Transport ordering guarantees and replay mechanism | Must be selected after ADR-009 and infrastructure design. |
+
+### 3.1 IAM-02 authorization and invalidation boundary — owner decision 2026-12-18
+
+- Grant revocation, account/session disablement and validity expiry are enforced synchronously at the Identity & Access authorization boundary for every subsequent protected request.
+- Outbox events and downstream cache/projection invalidation are asynchronous optimization/notification mechanisms only; delayed delivery MUST NOT preserve authorization.
+- Consumers re-check current authorization for each protected operation. Cached effective permissions are advisory and cannot override current grant, policy, assignment, account, session, resource lifecycle or visibility state.
+- Domain workflow approval does not create an IAM grant/assignment. Only explicit IAM owner commands mutate IAM-owned aggregates.
+- This owner decision narrows the security invariant but does not close EVT-OPEN-006: exact synchronous request boundary, cache consistency strategy, event payloads, producer/consumer edges, ordering and failure/recovery semantics still require implementation-level contract and verification.
 
 ## 7. Audit disposition
 
