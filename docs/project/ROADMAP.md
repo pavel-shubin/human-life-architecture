@@ -1,6 +1,6 @@
 # HLA — дорожная карта и контроль этапов
 
-**Версия:** 1.0.44  
+**Версия:** 1.0.45  
 **Дата:** 2026-12-19
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -303,3 +303,13 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 ## P-07.5 evidence delta — 2026-12-19
 
 GitHub Actions run 13 успешно завершён; machine artifact скачан и проверен. P07_5_EXECUTION_CHECKPOINT_003.md фиксирует точные результаты и ограничения. P07_EVIDENCE_GATE_REGISTER 0.6.2 и execution package 0.1.7 синхронизированы. Фокусный delta review обновил PM-AUD-002/008/011, сохранив Partially Addressed и общий verdict NOT PASSED. Следующая работа: PostgreSQL/full-model constraint evidence, Mermaid rendering, production owner resolver/full IAM matrix, exact event decisions, approved workload baseline и privacy/legal review; затем интегрированный аудит всех PM-AUD-001..012. Никаких gate closures, SQL/DDL/migrations или physical acceptance.
+
+
+## GitHub branch governance — 2026-12-19
+
+- Canonical GitHub account login: shubinlabs (same account previously named pavel-shubin; account ID 52544144). Canonical repository: https://github.com/shubinlabs/human-life-architecture; public site: https://shubinlabs.github.io/human-life-architecture/.
+- Each stage/work package is developed in its own stage-<number>/<work-package> branch based on main.
+- Independent corrections from parallel chats use separate chat-fixes/<topic> branches based on the active stage branch and PR back into that stage branch. Independent project-wide corrections use a separate chat-fixes/<topic> based on main and PR into main; maintenance changes use maintenance/<topic>.
+- A completed stage is integrated into main only through a Pull Request after applicable checks, audit, read-back and acceptance. No direct working commits to main.
+- GitHub currently reports branch protection disabled; enabling a ruleset for main and required status checks is still pending and must not be represented as already enforced.
+- Initial active Stage 3 task branch: stage-03/mermaid-er-audit.
