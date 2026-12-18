@@ -2,7 +2,7 @@
 
 **Версия документа:** 1.1.54  
 **Дата актуализации:** 2026-12-19  
-**Репозиторий:** pavel-shubin/human-life-architecture  
+**Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
 
 ## 1. Статус
@@ -15,7 +15,7 @@
 | Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.2 NOT PASSED; review report 1.2.26 NOT PASSED; P-07.5 unified execution package active — six coordinated workstreams; independent gates remain open |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
-| GitLab | main; документы обновляются с read-back |
+| GitHub | shubinlabs/human-life-architecture; main; документы обновляются с read-back |
 
 ## 2. Принятые решения владельца
 
@@ -647,3 +647,13 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - Canonical project name: **HLA — Human Life Architecture**.
 - Current searchable text, project-facing identifiers and references use HLA across both active repository branches.
 - Historical Git commits and the binary preview ZIP remain archival artifacts; neither was rewritten. Project stage and evidence status are unchanged.
+
+
+## 14. Переход на GitHub — 2026-12-19
+
+- Канонический репозиторий разработки: https://github.com/shubinlabs/human-life-architecture (Public), default branch main.
+- Подтверждены ветки main и docs/author-visual-library-1.0; main содержит перенесённую Git-историю и последующие GitHub-коммиты.
+- GitHub Pages deployment workflow: run 1 завершён успешно, все основные шаги Pass.
+- P-07.5 evidence workflow добавлен: .github/workflows/evidence.yml, commit 38e3ba2017c99a6f5cb69e4b49366a4e5e70484d. Первый запуск ещё выполняется; runtime evidence не обновлять до read-back результатов и artifacts.
+- Обе ветки на момент проверки имели protected=false. Настройка защиты main и требуемых status checks остаётся эксплуатационной задачей.
+- GitLab CI остаётся историческим; GitHub Actions становится единственным активным CI/CD контуром после подтверждения нового evidence run.
