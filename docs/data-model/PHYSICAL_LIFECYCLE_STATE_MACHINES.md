@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.10.6  
+**Версия:** 0.10.7  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5.
@@ -658,7 +658,7 @@ This index verifies structural coverage of all 50 aggregate kinds and all 296 tr
 
 ## 20. P-06 — owner-approved transition normalization and per-transition field profiles
 
-Owner decision recorded 2026-12-18: all five transition-code recommendations A are accepted. The five ambiguous groups are normalized as follows:
+This section supersedes the pre-decision transition inventory in §19. Owner decision recorded 2026-12-18: all five transition-code recommendations A are accepted. The five ambiguous groups are normalized as follows:
 
 | Aggregate | Stable transition code | Exact edge / semantics |
 |---|---|---|
