@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.4.6  
+**Версия:** 0.4.7  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -89,7 +89,7 @@ This inventory supersedes no normative model or owner decision.
 - P-07.3 execution: **Started**; ADR-005 synthetic prototype run 001 and separate F-02..F-06 syntax/boundary checks recorded. Full corpus A/B/C comparison remains outstanding; current A prototype has a known semantic-loss defect.
 - Executed checks: one synthetic model, 12 harness assertions (including explicit detection of A's known defect); separate fixture syntax/boundary checks. These do not close any independent gate.
 - Gate closures: **None**.
-- Physical audit: **1.9.9 — NOT PASSED**.
+- Physical audit: **1.10.0 — NOT PASSED**.
 - Stage 3: **In Progress**.
 - Physical-model acceptance: **Not prepared / not requested**.
 - SQL/DDL/migrations: **Not created; prohibited until Passed audit and separate explicit owner acceptance**.
@@ -185,7 +185,7 @@ Current source-reference headers were synchronized and read back for the physica
 
 ## P-07.3 final session synchronization — 2026-12-18
 
-Current source references: ADR-005 0.3.0; fixture manifest 0.4.0; comparison run 002 0.1.0; IAM access model 0.3.3; event contracts 1.1.6; lifecycle state machines 0.10.8; physical model 0.18.9; audit 1.9.9 NOT PASSED; review report 1.2.14 NOT PASSED.
+Current source references: ADR-005 0.3.0; fixture manifest 0.4.0; comparison run 002 0.1.0; IAM access model 0.3.3; event contracts 1.1.6; lifecycle state machines 0.10.8; physical model 0.18.9; audit 1.10.0 NOT PASSED; review report 1.2.15 NOT PASSED.
 
 Executed evidence this session:
 - ADR-005: 15/15 synthetic A/B/C round-trips, 51 assertions, 0 failures.
