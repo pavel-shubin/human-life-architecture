@@ -808,3 +808,12 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 ## 2026-12-19 — Homepage article discovery and book-cover navigation
 
 Implemented on `fix/home-article-discovery-and-cover-link`: replaced the single hard-coded article CTA with two compact entry cards for the readable chapter-01 articles (`01-01` and `01-02`); each uses the existing article navigation handler. The hero book illustration is now a keyboard-accessible `data-book="01"` control that opens book 01's contents. Added responsive layout, hover/focus states and corrected cover alignment. The stylesheet cache key was already `20261219-6` on main, so it was retained. PR/checks/Pages deployment are pending; do not mark as published before merge and deployment. No Stage 3 or evidence-gate status changed.
+
+
+## 2026-12-19 — PR #27 merged and GitHub Pages published
+
+- Пользователь одобрил пакетное изменение главной страницы; PR [#27](https://github.com/shubinlabs/human-life-architecture/pull/27) успешно влит в `main` merge commit `0a8748725416ed819b402e1bde4787c9febff082`.
+- GitHub Actions на merge SHA: Mermaid validation run [50408971138](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971138) (при последней проверке ещё выполнялся); evidence checks run [50408971145](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971145) — SUCCESS; Pages deploy run [50408971182](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971182) — SUCCESS, все шаги deploy завершены успешно.
+- Pages artifact `github-pages` ID `17275069137`, 116,968 bytes. Архив artifact был скачан и проверен: содержит `index.html`, `styles.css`, `src/ui/renderers.js`, `src/app.js`, article data и markdown для `01-01` и `01-02`; renderer содержит карточки статей и `data-book="01"`, CSS — стили карточек и интерактивной обложки.
+- GitHub Pages deployment job сообщил `Reported success!` и environment URL https://shubinlabs.github.io/human-life-architecture/ . Прямой внешний браузерный fetch через доступный web-инструмент вернул Internal Error; следовательно, успешная публикация и содержимое опубликованного артефакта подтверждены, но живое визуальное отображение на стороне браузера пользователя не подтверждено. Требуется пользовательская визуальная приёмка (обновить страницу без кеша и проверить обе статьи и обложку).
+- В `main` выполнен read-back renderer и CSS: изменения PR присутствуют. Этап 3, физическая модель и evidence gates по смыслу UI-задачи не меняются.
