@@ -74,7 +74,7 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Логическая модель 0.3.0 принята владельцем; этап 3 активен. CD-OPEN-001..010 Accepted by owner 2026-12-17. Текущий baseline: PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PDM 0.7.0; dictionary 0.3.0; ER registry 0.3.0; lifecycle reconciliation 0.4.0. Следующий шаг: state-machine/provenance/typed/event detail, then PM-AUD-005 and full physical audit re-review. Не создавать SQL/DDL/миграции до Passed audit и отдельной явной приёмки физической модели.
+Логическая модель 0.3.0 принята владельцем; этап 3 активен. CD-OPEN-001..010 Accepted by owner 2026-12-17. Текущий baseline: PDM 0.8.0; physical dictionary 0.4.0; lifecycle state machines 0.1.0 Draft; lifecycle reconciliation 0.6.0; typed-reference registry 0.3.0; event contracts 0.4.0; physical audit 1.3.0 NOT PASSED. Следующий шаг: crosswalk всех aggregate kinds/states/transitions с physical dictionary, module contracts и workflows; затем уточнить TR/EVT mappings и повторить PM-AUD-005 review. Не создавать SQL/DDL/миграции до Passed audit и отдельной явной приёмки физической модели.
 
 ## Ограничения достоверности
 
