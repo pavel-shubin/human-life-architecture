@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.7.0  
+**Версия:** 1.8.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; PHYSICAL_DATA_MODEL.md 0.13.0; PHYSICAL_DATA_DICTIONARY.md 0.8.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.8.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.5.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.5.0; IAM_ACCESS_CONTROL_MODEL.md 0.3.0; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017 and ADR-018.
@@ -297,3 +297,7 @@ The crosswalk is documentary evidence only. IAM-01 and IAM-02 decisions improve 
 IAM-03-OPEN-01..05 are Accepted by owner and reconciled in the design artifacts. LSM-XW-003 is therefore **Addressed at design level**, not passed as an executable control. This reduces one semantic lifecycle gap within PM-AUD-005 but does not close PM-AUD-005: remaining aggregate lifecycle findings, field/provenance contracts, final typed-reference allowlists, event producer/consumer schemas and recovery semantics, ADR-010 capability policy, TR-OPEN-004, EVT-OPEN-006, privacy/legal gate LDM-OPEN-011, database-specific enforcement and runtime evidence remain.
 
 Overall physical model audit remains **NOT PASSED**. No SQL/DDL/migrations, DB tests, contract tests, runtime/security/concurrency/performance tests were created or executed. No owner acceptance of the physical model is requested or implied.
+
+## 14. P-01 design checkpoint — 2026-12-18
+
+LSM-XW-008..010 Addressed at design level after owner acceptance of all eleven A decisions. PDM 0.18.0, dictionary 0.13.0, lifecycle 0.10.0, crosswalk 0.11.0, corrective design 0.7.0 and events 1.1.0 record the contracts. CT-CONT-05..08, CT-SCI-01..05 and CT-GRAPH-01..04 specified, not executed. Snapshot/lineage, association/assessment and taxonomy-version field mapping open; no new tables/columns approved. PM-AUD-005 remains partially addressed; TR-OPEN-004, EVT-OPEN-006, ADR-010, LDM-OPEN-011, ADR-005/009 and runtime/DB evidence remain open. Overall audit NOT PASSED; no DDL/SQL/migrations authorized; no physical-model acceptance.
