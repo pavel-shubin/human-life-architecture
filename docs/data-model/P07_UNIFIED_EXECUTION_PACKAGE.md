@@ -1,6 +1,6 @@
 # HLA — P-07.5 Unified Evidence Closure & Physical Model Re-Audit
 
-**Version:** 0.1.6  
+**Version:** 0.1.7  
 **Date:** 2026-12-19  
 **Status:** Prepared as one execution package; execution may proceed under the existing P-07 authorization  
 **Project:** Stage 3 — Physical Data Model  
@@ -286,3 +286,14 @@ Created P07_OWNER_DECISION_BATCH.md 0.1.0 consolidating OD-01..OD-08: ADR-005 fo
 - Follow-up commit `ed7aef79a0f412445860b5b5553d1e306d575178` updates the resolver, IAM and workload/ACL probes to write machine-readable JSON on execution: `typed-resolver-run-002.json`, `iam-boundary-run-002.json`, and `workload-acl-run-002.json`. The CI artifact list now retains these outputs alongside serializer-linked and resolver-policy-boundary results.
 - This is an artifact-persistence improvement only. No probe has executed; the GitLab push pipeline `3219826874` again failed before job creation (zero jobs). Identity verification remains the execution blocker.
 - Latest repository HEAD: `ed7aef79a0f412445860b5b5553d1e306d575178`. All independent gates remain Open; no results are promoted.
+
+
+## 9. P-07.5 execution checkpoint 003 — GitHub Actions, 2026-12-19
+
+The P-07.5 CI execution is now active on the canonical GitHub repository. Workflow .github/workflows/evidence.yml completed successfully in run 13 (https://github.com/shubinlabs/human-life-architecture/actions/runs/50388991634) at read-back HEAD 466bbb28ca2d83a1807a46db3871a4bb78f9b115. Artifact hla-p07-evidence-13 (ID 17267243520) was downloaded and inspected; it contains all six configured machine-readable JSON results.
+
+Results: ADR-005 corpus 51 assertions; component property 420/420; parser/security 29/29; serializer-linked A/B/C renderer/sanitizer 87/87; typed resolver test doubles 100/100 for 8/31 fields; resolver policy boundary 88/88; IAM supplementary 12/12 plus baseline 23/23; workload/ACL correctness 19/19. Runtime: Python 3.13.18, Mistune 3.2.1, Bleach 4.1.0 and PyYAML 6.0.3.
+
+The evidence is bounded synthetic, pure-function and test-double evidence. It does not validate production owner resolvers, the complete permission matrix, production database schema/engine, event transport, workload performance/SLOs, privacy/legal policy or XSS certification. Twenty-three typed-reference fields remain blocked. The evidence register now records the partial updates to P07-G01, G03, G04 and G09. No gate is closed; physical audit remains NOT PASSED; Stage 3 remains In Progress; no SQL/DDL/migrations or physical acceptance are authorized.
+
+The serializer-linked false-positive assertion and the import-time SystemExit in the typed resolver module were corrected before the successful run. See P07_5_EXECUTION_CHECKPOINT_003.md for commands, artifact contents, corrections and exact limitations.
