@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.16  
+**Версия:** 1.2.17  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
@@ -248,3 +248,8 @@ Overall physical audit remains **NOT PASSED**. This report is not an acceptance 
 ## P-07.3 / P-07.4 evidence update — 2026-12-18
 
 SQLite 3.46.1 extended synthetic probe passed 6/6 additional checks; this is engine-behavior evidence only, not AZH full-schema validation. PostgreSQL was unavailable. Typed-reference resolver test plan now covers 31/31 registry fields and defines 20 common vectors; this is design only, no resolver execution. ADR-009/010/011 and P07-G02/G03/G04/G07/G09 remain open as applicable. Overall review remains NOT PASSED; Stage 3 In Progress; no physical-model acceptance or SQL/DDL/migrations.
+
+
+## ADR-005 supplementary evidence update — 2026-12-18
+
+Parser/sanitizer component probe passed 29/29 (16 Markdown parser samples, 12 hostile HTML/URL sanitization cases, 1 PyYAML SafeLoader rejection). It does not constitute serializer round-trip, fuzz, comprehensive XSS or migration evidence. ADR-005 remains Open; physical audit remains NOT PASSED.
