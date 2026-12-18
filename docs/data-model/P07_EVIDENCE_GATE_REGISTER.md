@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.5.4  
+**Версия:** 0.5.5  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -272,3 +272,12 @@ The remaining P-07.3/P-07.4 work and dependent follow-up are consolidated into `
 - Combined pure-function harness result: **35/35 Pass**. Artifacts: `p07-iam-probes/iam_boundary_probe_run002.py`, `iam-boundary-run-002.json`, `P07_IAM_BOUNDARY_PROBE_002.md`.
 - The initial 8/12 failing run remains preserved as historical evidence. The correction applies only to the isolated test double, not production authorization.
 - ADR-010 remains Open: complete action × capability × role × scope matrix, IdP/session/MFA, COI/SoD, emergency access, owner resolver integration, persistence, cache invalidation and runtime/concurrency evidence remain outstanding. PM-AUD-002 remains Partially Addressed.
+
+
+## P-07.5 WS-5 workload/ACL correctness smoke — 2026-12-18
+
+- Added parameterized synthetic generator `p07-workload/synthetic_workload_generator.py`, machine result `workload-acl-run-001.json` and report `P07_WORKLOAD_ACL_CORRECTNESS_001.md`.
+- Executed with explicit smoke parameters: 40 entities, 50 relations, 100 search documents, 8 users, seed 20261218; Python 3.13.5; no DB/search engine.
+- Deterministic corpus SHA-256: `107c6692a587af80efb84b10265f321ef43069377912f16dd1a8d4422b385d17`.
+- ACL correctness: **19/19 Pass**. Public serving requires one of the five owner-approved source kinds plus current + Published + Public state. Draft/retracted/private/restricted/stale/unknown/malformed cases deny. Protected access requires explicit owner-boundary allow; no role/capability mapping is modeled.
+- This is a bounded correctness smoke only, not a representative workload baseline, benchmark, EXPLAIN or SLO. No engine selected; ADR-011 remains Open; PM-AUD-008 remains Partially Addressed.
