@@ -36,39 +36,41 @@ The current project state records Stage 3 (data model) as In Progress and produc
 
 | Author ID | Author | Candidate and provenance | Rights / licence | Status |
 |---|---|---|---|---|
-| `kant` | Иммануил Кант | Painted portrait c.1790; anonymous painter; Wikimedia Commons file page | Public domain; Commons page states PD in source country and US | Candidate; verify source-country details at asset intake |
-| `darwin` | Чарльз Дарвин | Photograph c.1854; Maull & Fox; source credited to UCL Digital Collection | Public domain | Candidate; strong high-resolution source |
-| `scheler` | Макс Шелер | Portrait published no later than 1939 in *De katholieke encyclopaedie*; author unknown | Commons states expired copyright in the EU for anonymous work; jurisdiction-limited | Candidate only for territories where PD status is confirmed; do not assume worldwide clearance |
-| `boas` | Франц Боас | Historical portrait file “FranzBoas.jpg”; Commons records public-domain status | Public domain in source country and US according to file page; creator/date need further archival confirmation | Candidate; provenance metadata incomplete |
-| `vygotsky` | Лев Выготский | Historical portrait; credited to The Vygotsky Project; image dated before 1934 | CC BY-SA 3.0 | Candidate; low resolution (225 × 321); find a better source before using as primary |
-| `cassirer` | Эрнст Кассирер | Historical portrait c.1935; Commons file page credits the Center for Advanced Research in Phenomenology (CARP) and links to the CARP gallery | Commons marks the file Public Domain / PDM and includes a US PD tag; verify the underlying source and jurisdictional basis at intake | Candidate; provenance is improved but photographer and original archive record remain incomplete |
-| `elias` | Норберт Элиас | Photograph dated 22 June 1987; Rob Bogaerts / Nationaal Archief; Wikimedia Commons | CC0 | Candidate; strong high-resolution source |
-| `leontiev` | Алексей Леонтьев | TASS / Net-Film photograph by Vladimir Musaelyan, dated 29 March 1963 | Commercial individual licence displayed at EUR 23; no licence acquired | Not cleared; do not use unless a licence is separately approved and purchased |
-| `rubinstein` | Сергей Рубинштейн | No sufficiently verified, reusable portrait located in this research pass | Not established | Open; keep initials/no portrait until a verified source is found |
-| `geertz` | Клиффорд Гирц | Institute for Advanced Study archive portrait by Linda Troeller, 1985 | CC BY 4.0; IAS owns copyright and licenses the image with attribution for research use | Candidate; follow IAS attribution and CC BY 4.0 requirements |
+| `kant` | Иммануил Кант | Painted portrait c.1790; anonymous, possibly Elisabeth von Stägemann / Anton Graff school; NDLA source; original 1,617 × 1,802 | Commons states PD in source country and US; faithful reproduction of a 2D PD artwork | Candidate; source and original URL verified; final territorial review at intake |
+| `darwin` | Чарльз Дарвин | Photograph c.1854; Henry Maull and John Fox (Maull & Fox); UCL Digital Collection item 18869; original 2,448 × 3,456 | Commons states PD in source country and US; PDM 1.0 | Candidate; source and original URL verified |
+| `scheler` | Макс Шелер | Anonymous drawing/portrait in *De katholieke encyclopaedie* (1933–1939); original 476 × 581 | Commons states EU anonymous-work term only; no US PD evidence | Blocked for US-facing publication pending separate rights clearance |
+| `boas` | Франц Боас | Photograph c.1915; Canadian Museum of History collection item 79-796; original 442 × 554 | Commons states PD in source country and US; verify museum source record and photographer/rights basis | Candidate; source institution identified, rights review open |
+| `vygotsky` | Лев Выготский | Portrait dated 1923; reproduced in Vygodskaya & Lifanova (1996); original 1,581 × 2,137 | Commons marks PD/PDM and includes US PD tag; verify original photographer/publication chain | Better-resolution candidate found; territorial/provenance review open |
+| `cassirer` | Эрнст Кассирер | Photograph c.1935; CARP credited by Commons; original 310 × 499 | Commons marks PD/PDM and US PD, but CARP's source statement is conditional (CARP property, PD, or permission); specific basis unclear | Blocked pending CARP rights/provenance confirmation; low resolution |
+| `elias` | Норберт Элиас | Photograph 22 June 1987; Rob Bogaerts/Anefo; Nationaal Archief inventory 2.24.01.05, item 934-0168; original 1,364 × 1,929 | CC0 1.0; rights holder's worldwide public-domain dedication | Rights candidate cleared; binary still not acquired; cropped derivative source relationship recorded |
+| `leontiev` | Алексей Леонтьев | Photograph by Vladimir Musaelyan/TASS, Moscow, 29 March 1963; 4,000 × 3,129 JPEG | Net-Film individual licence shown at EUR 23; no grant obtained | Blocked pending explicit budget approval and confirmation of licence scope |
+| `rubinstein` | Сергей Рубинштейн | Portrait image is exposed by the Archive of the Russian Academy of Sciences person record; personal file F.411, Op.4a, D.141 | Photographer/date/reuse rights not stated | Identity/source candidate found; permission required; do not copy or publish yet |
+| `geertz` | Клиффорд Гирц | Institute for Advanced Study archive portrait by Linda Troeller, 1985; repository provides JPEG and MD5 checksum | CC BY 4.0; IAS owns copyright and explicitly licenses with attribution | Rights candidate cleared; binary still not acquired; archive attribution required |
 
 ### Source pages
+
+Direct original-file URLs were resolved from the Commons file pages where available; these are provenance references, not evidence that HLA has downloaded or archived the bytes.
 
 - Kant: https://commons.wikimedia.org/wiki/File:Immanuel_Kant_portrait_c1790.jpg
 - Darwin: https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg
 - Scheler: https://commons.wikimedia.org/wiki/File:Max_Scheler.jpg
-- Boas: https://commons.wikimedia.org/wiki/File:FranzBoas.jpg
-- Vygotsky: https://commons.wikimedia.org/wiki/File:Lev_Vygotsky_1896-1934.jpg
-- Cassirer: https://commons.wikimedia.org/wiki/File:ErnstCassirer.jpg
+- Boas: https://commons.wikimedia.org/wiki/File:FranzBoas.jpg (Canadian Museum of History collection item 79-796)
+- Vygotsky (preferred research candidate): https://commons.wikimedia.org/wiki/File:Lev_Vygotsky.1923.png
+- Cassirer: https://commons.wikimedia.org/wiki/File:Ernst_Cassirer.jpg (CARP source; confirmation required)
 - Elias: https://commons.wikimedia.org/wiki/File:Norbert_Elias,_1987_(cropped).jpg
 - Leontiev: https://www.net-film.ru/en/photo-115128/
-- Rubinstein: no approved source yet
+- Rubinstein: https://isaran.ru/?guid=D5DFEF4D-A960-AF17-923C-6011872DA16F&q=ru/person (ARAN record; permission required)
 - Geertz: https://albert.ias.edu/entities/archivalmaterial/eefde79c-c0d9-4adb-a014-0abe3212610c
 
 ## 5. Editorial decision
 
-This research pass has not yet produced ten cleared primary portraits. The register intentionally distinguishes usable candidates from assets blocked by low resolution, incomplete provenance, jurisdictional restrictions, or unacquired commercial licences.
+This research pass has not yet produced ten acquired and approved primary portraits. It has resolved direct original-file URLs for several candidates and improved source attribution. The register distinguishes rights-cleared candidates from items still blocked by unresolved territorial rights, incomplete provenance, permission requirements, or an unacquired commercial licence. No binary files have been acquired in this execution environment.
 
 No “10 of 10 approved” claim is made. The initial shortlist is:
-- high-priority candidates: Kant, Darwin, Elias, Geertz;
-- candidates requiring further source/territory review: Scheler, Boas, Vygotsky;
-- candidate requiring provenance review: Cassirer;
-- blocked or not yet sourced: Leontiev (commercial licence not acquired), Rubinstein (no verified reusable source yet).
+- stronger rights candidates: Kant, Darwin, Elias, Geertz (source/rights records located; binaries still pending acquisition);
+- candidates requiring further source/territory review: Boas, Vygotsky;
+- blocked pending rights confirmation: Scheler (EU-only anonymous-work term) and Cassirer (CARP-specific rights basis unclear);
+- blocked pending action: Leontiev (EUR 23 individual licence not acquired); Rubinstein (ARAN portrait located, but permission required).
 
 ## 6. Metadata contract for each asset
 
@@ -114,6 +116,10 @@ The package can be marked **Ready for content integration** only when:
 
 The UI integration is a separate implementation task and must be followed by desktop/mobile, keyboard, accessibility, fallback, and regression checks.
 
+## 10. Asset acquisition execution note
+
+Direct image URLs and source metadata were resolved for Kant, Darwin, Scheler, Boas, Vygotsky (higher-resolution 1923 candidate), Cassirer, and Elias. The ARAN record exposes a Rubinstein portrait URL; the Net-Film/TASS record exposes Leontiev's commercial image and price; the IAS record identifies Geertz's archive JPEG and its MD5. However, this execution environment has no outbound network access from the repository/container workspace, so original binary downloads, derivative generation, SHA-256 checksums, and repository asset commits could not be performed. The manifest explicitly records `downloaded: false` and null SHA-256 values; no image is represented as acquired. Do not treat a source URL or web preview as an archived asset.
+
 ## 9. References
 
-Research evidence was checked against the individual Wikimedia Commons file pages, the Institute for Advanced Study archive record for Clifford Geertz, and the Net-Film/TASS licensing page for Alexei Leontiev. The file page, not a search-result thumbnail, is the controlling reference for each image's metadata and reuse terms.
+Research evidence was checked against the individual Wikimedia Commons file pages for Kant, Darwin, Scheler, Boas, Vygotsky and Cassirer; the Nationaal Archief record embedded in the Elias file page; the Institute for Advanced Study archive record for Geertz; the Net-Film/TASS licensing page for Leontiev; and the Archive of the Russian Academy of Sciences person record for Rubinstein. The original item/file page, not a search-result thumbnail, is the controlling reference for each image's metadata and reuse terms.
