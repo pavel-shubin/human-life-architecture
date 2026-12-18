@@ -7,5 +7,5 @@ create-pages:
     - cp -a prototype/v0.6.1/. public/
   pages:
     publish: public
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+  only:
+    - main
