@@ -390,3 +390,10 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 ## 2026-12-18 — P-07.3 IAM, event and workload/ACL
 
 Проведён ограниченный pure-function probe принятых IAM-02 инвариантов: 23/23 Pass; полный permission matrix и runtime authorization boundary остаются открытыми. Создана сверка EVT-OPEN-001..008; candidate events/edges не утверждались, все 306 event applicability остаются NotApplicable. Подготовлен workload/ACL benchmark protocol на основе query map; benchmark не запускался, численные цели не назначались. LDM-OPEN-011 остаётся Deferred. Audit 1.9.6 NOT PASSED, Stage 3 In Progress.
+
+
+## 2026-12-18 — P-07.3 итоговая синхронизация сессии
+
+P-07.3 продолжен по независимым направлениям. ADR-005: 15/15 synthetic round-trips, 51 assertions, 0 failures; Option A сохраняет исходный Markdown, F-03 включает nested paragraph. SQLite probe 8/8; IAM accepted-invariant probe 23/23. Созданы event gate reconciliation и workload/ACL protocol; event schemas/edges не утверждались, workload benchmark не выполнялся. Privacy inventory — только подготовка; LDM-OPEN-011 Deferred.
+
+Итоговые версии: gate register 0.4.5; physical audit 1.9.9 NOT PASSED; review report 1.2.14 NOT PASSED; PROJECT_STATE 1.1.35; HANDOFF 1.3.16; ROADMAP 1.0.27; BACKLOG 1.0.41. Ни один gate не закрыт; Stage 3 In Progress; no SQL/DDL/migrations; physical acceptance not prepared.
