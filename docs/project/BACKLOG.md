@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.21  
+**Версия:** 1.0.22  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -329,4 +329,16 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Defined merge/retire state edges, mandatory consumer/reference-family dispositions, completion gates, operation/ack idempotency, retry, cancellation and compensation.
 - [x] Expanded future CT-KNOW-05..07. Tests not executed; exact receipt field mapping remains subject to field-level reconciliation.
 - [ ] LSM-XW-007 — reconcile media asset scan status, rights status and derived availability; do not collapse independent dimensions without explicit contract.
+- [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
+
+
+
+## 2026-12-18 — LSM-XW-007 accepted; LSM-XW-008 next
+
+- [x] Owner selected contextual availability (A): evaluate availability for a specific typed use_context, not as a global media_asset flag.
+- [x] Separated scan_status, rights_status, asset lifecycle_state and derived availability_state; defined states, transitions, version/evidence binding and fail-closed precedence.
+- [x] Defined rights revocation, changed checksum/security threat, storage loss, content_asset_reference activation/serving and cache/projection invalidation behavior.
+- [x] Synchronized PDM 0.17.0, dictionary 0.12.0, lifecycle 0.9.0, crosswalk 0.10.0, corrective design 0.6.0 and event contracts 1.0.0.
+- [x] Expanded future CT-CONT-03/04; tests not executed. No new tables/columns/context-registry schema approved; field mapping remains open.
+- [ ] LSM-XW-008 — define content_item/content_revision freeze ownership, coupling, reopen/new revision/branch and retire/publication snapshot behavior.
 - [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
