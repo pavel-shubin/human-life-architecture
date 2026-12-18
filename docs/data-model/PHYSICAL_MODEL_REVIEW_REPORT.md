@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.17  
+**Версия:** 1.2.18  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
@@ -253,3 +253,8 @@ SQLite 3.46.1 extended synthetic probe passed 6/6 additional checks; this is eng
 ## ADR-005 supplementary evidence update — 2026-12-18
 
 Parser/sanitizer component probe passed 29/29 (16 Markdown parser samples, 12 hostile HTML/URL sanitization cases, 1 PyYAML SafeLoader rejection). It does not constitute serializer round-trip, fuzz, comprehensive XSS or migration evidence. ADR-005 remains Open; physical audit remains NOT PASSED.
+
+
+## ## P-07.5 unified execution package — 2026-12-18
+
+The remaining P-07 evidence activities are now coordinated under `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0. Six workstreams share a single execution and read-back cycle, but their evidence gates and owner approvals remain independent. This is a planning/scope consolidation only; no new test result or gate closure is implied. Review remains NOT PASSED; Stage 3 In Progress; physical acceptance not prepared.
