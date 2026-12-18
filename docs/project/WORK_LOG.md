@@ -499,3 +499,11 @@ GitLab create-file API вернул успешные ответы для трё�
 - Updated audit 1.8.2 and review report 1.2.2 without changing NOT PASSED; future CT-ING-01..06 defined, not executed.
 - Updated PROJECT_STATE 1.1.19, HANDOFF 1.3.1 and BACKLOG 1.0.26. Read-back and cross-document consistency checks completed successfully after synchronization.
 - No new tables/columns, central receipt registry, cross-module FK, event schema, SQL, DDL, migrations, runtime code or executable tests. LSM-XW-014 addressed at design level only; owner receipt field mapping remains open. PM-AUD-005 Partially Addressed; Stage 3 In Progress; physical audit NOT PASSED.
+
+## 2026-12-18 — P-04 accepted, designed and synchronized
+
+- Owner accepted P04-01..05, all recommended option A.
+- Specified Search same-job resume of unconfirmed work and immutable config rollback by new version; Learning path-version availability without step-state cascade and with progress preservation; finite AI job transition graph and independent provider/tool invocation outcome recovery; Public new projection build attempts, non-serving stale projections and guarded route reactivation; Administration receipt-driven owner execution, reconciliation and same-key retry with append-only audit.
+- Updated PDM 0.18.3, dictionary 0.13.3, lifecycle 0.10.3, crosswalk 0.11.4, event contracts 1.1.3, corrective design 0.7.3, WORKFLOWS 1.0.4, MODULE_CONTRACTS 1.0.5, audit 1.8.3 and review report 1.2.3.
+- LSM-XW-015..019 addressed at design level only. Future contract-test criteria specified, not executed. Physical field mapping/runtime evidence remain open; PM-AUD-005 Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress.
+- No new tables/columns, event schemas, central receipts registry, cross-module writes, SQL/DDL/migrations or executable tests.
