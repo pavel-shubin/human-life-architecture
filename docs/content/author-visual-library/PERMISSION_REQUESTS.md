@@ -127,3 +127,36 @@ Please also confirm the exact file resolution and whether the licence is granted
 Kind regards,  
 [Your name]  
 Human Life Architecture (HLA)
+
+
+## F. Verified first-contact directory (official institutional pages)
+
+Use the following public contacts as routing points only; they are not proof that the recipient owns the rights to a particular image.
+
+| Institution / case | Contact | Purpose / note |
+|---|---|---|
+| Archive of the Russian Academy of Sciences (ARAN) | archive_ran@mail.ru | General archive contact; ask to route to the person responsible for reproduction permissions and the Rubinstein personal file. |
+| Canadian Museum of History | permission@historymuseum.ca | Rights and reproductions; ask whether item 79-796 is museum-owned or third-party and whether commercial/web/derivative use requires a separate licence. |
+| Institute for Advanced Study, Shelby White and Leon Levy Archives Center | archives@ias.edu | Rights/copyright questions for the Geertz item; archive warns that ownership of the physical/digital object does not automatically convey third-party copyright. |
+| World Phenomenology Institute | office@phenomenology.org | General contact only; ask whether it is the appropriate rights/provenance contact for the CARP-attributed Cassirer image. |
+| Net-Film licensing | info@net-film.ru | Request written quote and exact licence terms for Leontiev/TASS photograph; no purchase without owner approval. |
+| UCL Special Collections | spec.coll@ucl.ac.uk | Ask about UCL item 18869, high-resolution original and permission to reuse; UCL's publication guidance says written permission is required for reuse of Special Collections images. |
+| UCL Copyright Advice | copyright@ucl.ac.uk | Rights-policy clarification where UCL Special Collections cannot identify the underlying rights holder. |
+
+Official routing references:
+- ARAN contacts: https://arran.ru/contacts
+- Canadian Museum rights and reproduction: https://www.historymuseum.ca/research-and-collections/request-a-reproduction and https://www.historymuseum.ca/copyright
+- IAS archive research and permissions: https://www.ias.edu/library/research-services and https://www.ias.edu/library/guide-permissions-and-copyright-special-collections
+- World Phenomenology Institute: https://phenomenology.org/contact
+- Net-Film licence and contact terms: https://www.net-film.ru/info/license/
+- UCL Special Collections publication guidance: https://www.ucl.ac.uk/library/collections/special-collections/about-us/photography-and-publication
+
+## G. Sending protocol
+
+Before sending:
+1. Confirm the sender identity, reply-to address, and HLA public/project URL to include.
+2. Attach or link the exact catalogue record and identify the image by object ID.
+3. Confirm whether the intended HLA use is non-commercial at launch and whether future commercial use should be requested as a separate option.
+4. Do not include sensitive personal details or private account information.
+5. Send one request per institution; archive the sent message and full reply in restricted storage.
+6. Do not treat an automated acknowledgement or silence as permission.

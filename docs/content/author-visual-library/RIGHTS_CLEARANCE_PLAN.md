@@ -55,3 +55,18 @@ A vague email such as “you may use the photo” is not sufficient if it does n
 ## Decision rule
 
 Set `rights_status=cleared` only when the evidence covers the actual planned use. Set `rights_status=blocked` for missing authority, unclear ownership, unresolved territorial status, or terms that do not cover required hosting/derivatives. Do not treat a platform upload, public accessibility, or a Commons mirror as a substitute for rights evidence.
+
+
+## Verified contact routing and source-policy refinements
+
+Official institutional guidance has been checked for the first permission round:
+- ARAN publishes `archive_ran@mail.ru` as its general contact.
+- Canadian Museum of History directs reproduction and licensing requests to `permission@historymuseum.ca`; its policy distinguishes general reuse of museum-produced materials from third-party material and restricts commercial reproduction without written permission. The specific Boas object must therefore be confirmed rather than presumed cleared.
+- IAS directs archive permission/copyright questions to the Shelby White and Leon Levy Archives Center. It explicitly warns that archive custody does not automatically convey copyright or third-party rights. The Geertz record's CC BY 4.0 statement must be reconciled with that item-specific rights guidance.
+- World Phenomenology Institute publishes `office@phenomenology.org`; this is a routing contact only, not confirmation that WPI/CARP owns the Cassirer portrait.
+- Net-Film publishes `info@net-film.ru` and its licence terms; Leontiev remains blocked pending written scope/price and owner approval.
+- UCL Special Collections publishes `spec.coll@ucl.ac.uk` for reproduction requests and states that Special Collections images may not be reused/distributed without written permission. Darwin's UCL source record should therefore be checked directly even though the Commons file page marks the image PD/PDM.
+
+Sources: ARAN contacts https://arran.ru/contacts; Canadian Museum rights https://www.historymuseum.ca/copyright and reproduction https://www.historymuseum.ca/research-and-collections/request-a-reproduction; IAS permissions https://www.ias.edu/library/guide-permissions-and-copyright-special-collections; WPI contact https://phenomenology.org/contact; Net-Film licence https://www.net-film.ru/info/license/; UCL publication guidance https://www.ucl.ac.uk/library/collections/special-collections/about-us/photography-and-publication.
+
+These contacts have not been emailed by this workstream. The sender identity and reply-to details must be confirmed before sending.
