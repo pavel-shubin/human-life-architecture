@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.5  
+**Версия:** 1.3.6  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -358,3 +358,7 @@ Five transition-code ambiguities remain: media_asset create/ingest; import_job p
 Owner accepted all 13 P-06 recommendations A. Synchronization completed for lifecycle codes, 306 per-transition field profiles, eight typed-reference allowlist decisions and project registers. Repeat audit is NOT PASSED. Continue by closing independent evidence gates: ADR-009 DB/constraint validation, ADR-005 content format/round-trip, ADR-010 authorization policy, ADR-011 workload/ACL benchmarks, EVT-OPEN-001..008 event contracts, LDM-OPEN-011 privacy/legal, resolver/runtime tests and Mermaid/DB relationship validation. Do not create SQL/DDL/migrations until audit Passed and separate explicit physical-model acceptance. Stage 3 remains In Progress.
 
 Read first: this HANDOFF.md and PROJECT_STATE.md; then use only the specification needed for the next evidence gate. P-06 decision set itself does not need to be re-approved.
+
+## Continuation after typed-reference cross-document cleanup — 2026-12-18
+
+Cross-document contradictions left by P-06 are being reconciled. Owner decisions TR-OPEN-001..008 are synchronized across Typed Reference Registry 0.4.5, ER Registry 0.4.2, Enforcement Design 0.1.3, Lifecycle State Machines 0.10.8, Crosswalk 0.11.10, IAM model 0.3.2, PDM 0.18.8 and Audit 1.8.7. Owner decisions are closed at design level; 31 resolver implementations, authorization/visibility verification and executable tests remain open. ADR-005/009/010/011, EVT-OPEN-001..008 and LDM-OPEN-011 remain separate gates. Next: finish static cross-document/read-back validation, then prepare evidence plan and proceed with gates that can be completed without new owner policy decisions. No DDL/SQL/migrations until audit Passed and separate physical-model acceptance.
