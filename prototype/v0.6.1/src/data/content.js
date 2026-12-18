@@ -197,6 +197,8 @@ export const chapterArticles = [
 export const authors = [
   {
     id: 'aristotle',
+    visualLibrary: true,
+    portrait: { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle.jpg?width=900', type: 'historical', label: 'Историческое изображение', source: 'https://commons.wikimedia.org/wiki/File:Aristotle.jpg', license: 'Public Domain Mark 1.0', description: 'Портрет из Iconographie Grecque, 1808; автор Visconti' },
     initials: 'АР',
     name: 'Аристотель',
     years: '384–322 до н. э.',
