@@ -508,9 +508,9 @@ Owner command transaction: authorize → validate → update aggregate/current p
 
 ### 21.5 Aggregate lifecycle state-machine cross-reference — 2026-12-18
 
-The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.1.0. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
+The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.3.0. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
 
-The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. Its capability names and transitions are Draft candidates; ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and owner review remain open. No DDL or migration is authorized.
+The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. IAM-02-OPEN-01..05 are accepted design constraints; IAM-02-OPEN-06, ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and other owner reviews remain open. Capability names and transitions remain Draft candidates. No DDL or migration is authorized.
 
 
 ### 21.6 Lifecycle crosswalk and future contract-test baseline — 2026-12-18
