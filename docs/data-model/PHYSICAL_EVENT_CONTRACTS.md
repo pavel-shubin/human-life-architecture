@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 1.1.5  
+**Версия:** 1.1.6  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.5; WORKFLOWS.md 1.0.4; PHYSICAL_DATA_MODEL.md 0.18.3; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -260,3 +260,7 @@ The candidate inventory contains **31 distinct event names** and **141 candidate
 EVT-OPEN-001..008 remain open. In particular, candidate consumer assignments do not imply authorization to subscribe, and event delivery never replaces synchronous owner-side authorization or owner command execution. Event applicability remains None unless and until a transition/event/producer/consumer edge is explicitly approved. Once approved, only that edge may cause a producer-local outbox insert; no universal event-per-transition rule applies.
 
 The 12 module outbox/inbox rows in §4 are placement candidates, not a decision to create tables. No new event schema, outbox/inbox table, transport, retry value, retention duration or cross-module write is approved by this reconciliation. LDM-OPEN-011 remains a separate privacy/legal gate.
+
+## P-06 transition profile alignment — 2026-12-18
+
+All 306 normalized lifecycle codes have an explicit event applicability value in PHYSICAL_LIFECYCLE_STATE_MACHINES.md §20.1. Every current value is NotApplicable because no event/producer/consumer edge has yet been explicitly approved. The 31 candidate event names and 141 candidate consumer assignments remain candidates only; EVT-OPEN-001..008 remain open. Event becomes Required/Conditional only after owner approval of the exact transition/event/producer/consumer edge and schema. No event schema or edge is approved by this update.
