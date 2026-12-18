@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.3.0.
@@ -314,3 +314,12 @@ For each aggregate kind and transition, future implementation tests must verify:
 **PM-AUD-005: Partially Addressed — candidate aggregate/state/transition coverage drafted; owner review, contract crosswalk, exact permissions, typed/event contracts, privacy/legal gate and implementation evidence remain. Общий физический аудит остаётся NOT PASSED.**
 
 SQL, DDL, migrations и production code не создавались и не разрешаются данным документом. Приёмка физической модели не запрашивается.
+
+
+## 10. Cross-document reconciliation checkpoint — 2026-12-18
+
+Detailed aggregate crosswalk and future contract-test design are maintained in [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.1.0. The crosswalk verifies 50/50 aggregate kinds against PDM §21.1 and records 25 explicit semantic/field/workflow findings (LSM-XW-001..025).
+
+The matrix remains a candidate baseline. Do not infer missing states or transitions from broad module commands. Where dictionary/workflow evidence is incomplete or contradictory, retain the finding and prohibit executable contract-test generation for that unresolved edge until an owner/module contract decision is recorded. Current high-impact examples include IAM roles/permissions and credential rotation, media scan-vs-rights state, editorial appeal outcomes and return-to-author, import reconciliation retries, AI job edges and public projection requeue.
+
+Future test-suite IDs and aggregate coverage are in the crosswalk document. They are acceptance criteria for future implementation, not executed tests. ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 remain open/deferred. Overall physical audit remains NOT PASSED.
