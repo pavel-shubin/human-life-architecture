@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.41  
+**Версия:** 1.3.42  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 
@@ -588,3 +588,14 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 ## 2026-12-19 — Визуальная правка главной страницы
 
 Первоначальная правка была опубликована через GitHub Pages, но пользователь не увидел результата. Усилено правило слоёв: `.hero { isolation: isolate; }`, `.hero-art { position: relative; z-index: 4; }`, `.hero-bottomline { z-index: 2; }`. В `index.html` добавлен cache-busting query `?v=20261219-2`. Новый deployment необходимо проверить.
+
+
+## P-07.5 WS-6 Mermaid rendering and ER coverage — 2026-12-19
+
+- GitHub Actions workflow: HLA Mermaid validation, run 16; run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50391986371; conclusion: success.
+- Pinned renderer: Mermaid CLI 11.4.2; GitHub-hosted Ubuntu/Node.js 22/Python 3.13; Puppeteer configured with no-sandbox flags for the hosted runner.
+- Rendered **9/9** fenced Mermaid blocks successfully: six architecture diagrams and three physical ER views. SVG artifact: hla-mermaid-rendered-16 (artifact ID 17268252467; 49,220 bytes), uploaded and available in the workflow run.
+- ER coverage check passed: 3 ER views, 56 relationship lines, 63 unique diagram entities, 104 registry tables, 63/63 exact entity-to-registry matches, 41 tables intentionally omitted from compact overview nodes.
+- Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
+- P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
+- PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
