@@ -940,7 +940,7 @@ export const authors = [
   {
     "id": "epictetus",
     "visualLibrary": true,
-    "portrait": { "src": "https://upload.wikimedia.org/wikipedia/commons/9/90/Epictetus.jpg", "type": "historical", "label": "Исторический портрет", "source": "https://commons.wikimedia.org/wiki/File:Epictetus.jpg", "license": "Public Domain Mark 1.0", "description": "Историческая художественная реконструкция Эпиктета; не прижизненное изображение." },
+    "portrait": { "src": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Epictetus_portrait_from_Les_Morales_de_Plutarque%2C_S%C3%A9n%C3%A8que%2C_Socrate_et_Epict%C3%A8te%2C_1653%2C_Indian_ink.png", "type": "historical", "label": "Исторический портрет", "source": "https://commons.wikimedia.org/wiki/File:Epictetus.jpg", "license": "Public Domain Mark 1.0", "description": "Историческая художественная реконструкция Эпиктета; не прижизненное изображение." },
     "initials": "ЭП",
     "name": "Эпиктет",
     "years": "ок. 50–ок. 135",
@@ -1045,7 +1045,7 @@ const authorPortraits = {
     "license": "Public Domain Mark 1.0"
   },
   "epictetus": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/9/90/Epictetus.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Epictetus_portrait_from_Les_Morales_de_Plutarque%2C_S%C3%A9n%C3%A8que%2C_Socrate_et_Epict%C3%A8te%2C_1653%2C_Indian_ink.png",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Epictetus.jpg",
