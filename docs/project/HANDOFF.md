@@ -387,13 +387,13 @@ Synthetic fixtures F-02..F-06 have been created under `docs/data-model/fixtures/
 
 ## P-07 — текущая точка передачи, 2026-12-18
 
-Владелец утвердил P-07 — комплексное закрытие независимых evidence gates одним пакетом. Первичная инвентаризация зафиксирована в docs/data-model/P07_EVIDENCE_GATE_REGISTER.md 0.2.0 (read-back пройден). Stage 3 остаётся In Progress; физический аудит 1.9.0 NOT PASSED; физическая модель Draft; никакой отдельной приёмки модели нет.
+Владелец утвердил P-07 — комплексное закрытие независимых evidence gates одним пакетом. Инвентаризация зафиксирована в docs/data-model/P07_EVIDENCE_GATE_REGISTER.md 0.4.1 (read-back пройден). Stage 3 остаётся In Progress; физический аудит 1.9.3 NOT PASSED; физическая модель Draft; никакой отдельной приёмки модели нет.
 
 ADR-005 run 001: docs/data-model/ADR-005_COMPARISON_RUN_001.md. Ограниченный synthetic prototype: B/C round-trip pass на одной модели; A prototype теряет Markdown link syntax и nested paragraph. F-02..F-06 прошли только отдельные syntax/boundary checks; full corpus serializer tests не выполнены; F-01 исключена до provenance/permission. ADR-005 и PM-AUD-011 Open.
 
-Среда: Python 3.13.5 / Node 22.16.0; PyYAML, Mistune, Bleach, pytest доступны. docker, psql, Mermaid CLI не обнаружены. Поэтому DB engine constraints, Mermaid render, workload/ACL benchmarks не выполнены. Version/source-reference drift выявлен между текущими PDM/dictionary/lifecycle и зависимыми документами; устранить до повторного аудита.
+Среда: Python 3.13.5 / Node 22.16.0; PyYAML, Mistune, Bleach, pytest доступны. docker, psql, Mermaid CLI не обнаружены. Поэтому DB engine constraints, Mermaid render, workload/ACL benchmarks не выполнены. Текущие source-reference headers физических артефактов и audit checked-artifact list синхронизированы/read-back; исторические dated sections остаются историческими.
 
-Следующий шаг: продолжить P-07.1 authoritative version/source inventory и P-07.2 readiness; затем исправить Option A serializer и выполнить corpus-wide A/B/C tests; параллельно подготовить независимые ADR-009/010/011 evidence, EVT edge disposition, resolver/security tests. LDM-OPEN-011 не закрывать без юридического основания и owner-approved policy. Никакого SQL/DDL/migrations до Passed audit и отдельной явной приёмки физической модели.
+Следующий шаг: продолжить P-07.3 — исправить Option A serializer и выполнить corpus-wide A/B/C tests; параллельно развивать DB constraint, full ADR-010 matrix/resolver, EVT edge, workload/ACL и privacy/legal evidence workstreams. LDM-OPEN-011 не закрывать без юридического основания и owner-approved policy. Никакого SQL/DDL/migrations до Passed audit и отдельной явной приёмки физической модели.
 
 P-07.1 update: ADR/README.md 1.2.1 is the authoritative ADR registry; ADR-009/010/011 are sections, not missing records. ADR-018 IAM-02-OPEN-06 stale Open status was corrected to Accepted. IAM_ACCESS_CONTROL_MODEL.md 0.3.3 now aligns IAM-03-OPEN-01..05 with accepted IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0. Current source-reference headers for the physical candidate chain were synchronized and read back. This does not close ADR-010 or any runtime evidence gate.
 
