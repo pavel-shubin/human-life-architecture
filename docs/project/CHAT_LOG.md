@@ -407,3 +407,8 @@ Read-back подтверждён для harness и run-results (15/15), SQLite p
 ## 2026-12-18 — ADR-005 normative record synchronized
 
 ADR-005 обновлён до 0.4.0 и включает run 002 (15/15 synthetic round-trips, 51 assertions, 0 failures) с ограничениями. Аудит обновлён до 1.10.0 NOT PASSED; review report 1.2.15 NOT PASSED; P-07 register 0.4.7; PROJECT_STATE 1.1.37; HANDOFF 1.3.18; ROADMAP 1.0.29; BACKLOG 1.0.43. Формат A/B/C не выбран, ADR-005 остаётся Open. No gates closed; Stage 3 In Progress.
+
+
+## P-07.3 SQLite extended probe — 2026-12-18
+
+Дополнительный SQLite probe: 6/6 synthetic checks Pass на SQLite 3.46.1; подтверждены cycle guard, NO ACTION/RESTRICT timing, single-writer contention, FTS5 exact Cyrillic token и savepoint rollback. PostgreSQL runtime недоступен; full model validation и engine choice не выполнены. ADR-009/011 остаются Open; physical audit NOT PASSED.
