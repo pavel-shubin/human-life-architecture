@@ -1,9 +1,9 @@
 # AZH — модель ротации учётных данных (IAM-03)
 
 **Документ:** AZH-IAM-CREDENTIAL-ROTATION-MODEL  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-18  
-**Статус:** Draft — proposed owner decisions pending; not approved for DDL
+**Статус:** Accepted design baseline — IAM-03 owner decisions accepted; not approved for DDL
 
 ## 1. Назначение и границы
 
@@ -67,4 +67,38 @@
 
 ## 7. Status
 
-IAM-03-OPEN-01..05 are proposals, not owner-approved decisions. LSM-XW-003 remains Open until the owner accepts/revises the rotation model and all dependent field/workflow contracts are reconciled. No SQL, DDL, migrations, runtime code or tests are authorized or claimed.
+IAM-03-OPEN-01..05 are Accepted by owner on 2026-12-18. LSM-XW-003 is addressed at design level subject to cross-document reconciliation. No SQL, DDL, migrations, runtime code or tests are authorized or claimed.
+
+
+## 8. Owner decisions — IAM-03 accepted (2026-12-18)
+
+The owner explicitly accepted all five proposed IAM-03 decisions. This is an accepted design contract; it does not authorize DDL, migrations, runtime implementation or claim test execution.
+
+| Decision | Accepted rule |
+|---|---|
+| IAM-03-OPEN-01 — atomicity | After successful external secret provisioning, one local IAM transaction records two separate owner-local transitions: old credential `Compromised → Revoked` and new credential `∅ → PendingVerification`. Both share `operation_id` and `correlation_id`; they remain separate aggregate facts. No distributed transaction is assumed. |
+| IAM-03-OPEN-02 — verification | `PendingVerification` cannot authenticate. Successful proof-of-control transitions it to `Active`. A transient verification failure does not change lifecycle state. Definitive provider/proof failure or challenge expiry transitions it to `Revoked` with a reason code. A retry creates a new credential aggregate. Retry limits and challenge TTL remain provider-specific. |
+| IAM-03-OPEN-03 — compromise scope | Rotation targets the exact compromised credential. Sibling credentials are not automatically changed or classified as compromised without a separate signal/decision. Every credential already in `Compromised` is immediately rejected for authentication. |
+| IAM-03-OPEN-04 — sessions | Confirmed compromise revokes all active sessions belonging to the affected user. Subsequent protected requests fail closed; re-authentication requires an eligible Active credential. This rule does not pretend that sessions are linked to individual credentials. |
+| IAM-03-OPEN-05 — multiplicity | Multiple Active credentials of the same kind are permitted. Rotation is addressed by exact credential ID and does not mutate sibling credentials. |
+
+### Preserved boundaries
+
+- `secret_ref` remains an opaque pointer to external secret storage. Secret material and secret-bearing provider responses are prohibited from IAM persistence, transition snapshots, audit, logs and event payloads.
+- External secret provisioning is idempotent by stable operation identity or safely reconcilable. If provisioning succeeds but the local IAM transaction fails, retry/reconciliation is required; orphan cleanup depends on a separately documented provider contract.
+- The old credential must already be `Compromised` for this compromised-rotation flow. Compromise immediately blocks authentication, before the final `Revoked` transition.
+- No additional event type is inferred from these decisions. Session revocation is synchronously enforced at the IAM authorization/session boundary; asynchronous downstream invalidation, if any, does not replace that enforcement.
+- Exact credential-kind allowlist, provider proof protocol, secret-manager contract, retry/TTL values, ADR-010 capability matrix, TR-OPEN-004 service-principal identity, EVT-OPEN-006 cache/event boundary and LDM-OPEN-011 privacy/legal retention remain separate work items.
+
+### Future contract tests — specified, not executed
+
+1. The old and new credential transitions commit together in one local IAM transaction or neither commits; they remain independently addressable and share operation/correlation identity.
+2. A failed local transaction after external provisioning is safely replayable/reconcilable without duplicate active replacement credentials or lost operation state.
+3. Compromised credentials are rejected immediately; only Compromised→Revoked is allowed for final compromised closure.
+4. PendingVerification never authenticates; valid proof alone permits Active; transient failures preserve state; definitive failure/expiry revokes with reason; retry uses a new aggregate.
+5. Compromise revokes all active sessions for the affected user and subsequent protected requests fail closed.
+6. Multiple Active credentials of one kind are supported; rotating one exact ID does not mutate siblings.
+7. Secret material never appears in database, history, audit, logs or event payloads.
+8. Idempotent replay returns the prior outcome; conflicting payload under the same operation identity is rejected.
+
+**Disposition:** IAM-03-OPEN-01..05 — Accepted by owner. LSM-XW-003 — Addressed at design level, subject to cross-document reconciliation.
