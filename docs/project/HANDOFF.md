@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.2.8  
+**Версия:** 1.2.9  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -319,3 +319,13 @@ LSM-XW-007 Addressed at design level. Владелец выбрал contextual a
 ## Текущая рабочая точка — после P-01 (2026-12-18)
 
 P-01 принят полностью: LSM-XW-008..010, все 11 решений — A. Синхронизированы PDM 0.18.0, dictionary 0.13.0, lifecycle 0.10.0, crosswalk 0.11.0, corrective design 0.7.0, events 1.1.0, audit 1.8.0, review 1.2.0 и проектные регистры. Read-back/сверка выполнены. Frozen только у content_revision, immutable/no thaw; correction=new revision; одна активная линия content+locale; exact freeze token; Editorial owns unpublish/retract. Scientific lifecycle отделён от epistemic/evidence/consensus/editorial; Complete структурный; Evidence–Claim независима; Source Verified identity/provenance only. Graph сохраняет фиксированную восьмёрку; Graph owns taxonomy; type versions immutable; deprecation не переписывает relations. CT-CONT-05..08, CT-SCI-01..05, CT-GRAPH-01..04 определены, не выполнялись. Новых таблиц/полей нет; field mapping открыт. Следующий пакет P-02: LSM-XW-011..013. Перед работой читать crosswalk, editorial sections PDM/dictionary/lifecycle, WORKFLOWS, MODULE_CONTRACTS и event contracts. DDL/migrations запрещены до Passed audit и отдельной приёмки.
+
+
+
+## Текущая рабочая точка — после P-02 (2026-12-18)
+
+P-02 принят полностью: LSM-XW-011..013, все 11 решений — A. Design contracts synchronized: PDM 0.18.1 §26; dictionary 0.13.1 §4.12; lifecycle 0.10.1 §16; crosswalk 0.11.1 §16; corrective design 0.7.1 §12; events 1.1.1 §16; WORKFLOWS 1.0.2 §1.6; MODULE_CONTRACTS 1.0.3. Future CT-EDIT-05..09 specified, not executed.
+
+Ключевые правила: canonical submission machine codes; return из triage/review через ChangesRequested; resubmission сохраняет submission ID, но создаёт новый review cycle и pin нового Frozen snapshot; appeal outcomes Uphold/ReopenReview/Remand immutable; один publication_schedule ID на attempt, retry — новый ID; republish создаёт новый publication_event/snapshot; emergency unpublish — отдельная привилегированная fail-closed операция с durable audit и mandatory post-review. Новых таблиц/колонок не утверждено. Field mapping outcome/cycle/snapshot/attempt/post-review остаётся открытым.
+
+Статический read-back и междокументная сверка выполнены для затронутых документов; no DDL/SQL/migrations/runtime tests. LSM-XW-011..013 Addressed at design level. PM-AUD-005 Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress. ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002, LDM-OPEN-011 remain open/deferred. Следующий пакет: P-03 Import (LSM-XW-014), затем P-04 (015–019), P-05 (020–025), P-06 final reconciliation/audit. DDL/migrations запрещены до Passed audit и отдельной приёмки.
