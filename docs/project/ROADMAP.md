@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.24  
+**Версия:** 1.0.25  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -224,3 +224,10 @@ P-07 checkpoint: gate register 0.4.1; physical audit 1.9.3 NOT PASSED; review re
 ADR-005 corpus run 002 completed: 15/15 A/B/C round-trips across synthetic F-02..F-06, 51 assertions, 0 failures. Option A prototype now preserves exact Markdown body; F-03 includes nested paragraph coverage. Reproducible harness and machine results committed. PM-AUD-011 Partially Addressed; ADR-005 remains Open.
 
 SQLite 3.46.1 in-memory synthetic constraint probe: 8/8 selected engine-behavior checks passed. This is not complete AZH DB validation; ADR-009 and P07-G07 remain Open. Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations or physical acceptance.
+
+
+## P-07.3 parallel workstreams checkpoint — 2026-12-18
+
+ADR-010 accepted-invariant probe: 23/23 pure-function checks passed; full permission matrix/runtime boundary remain open. Event gate reconciliation created; EVT-OPEN-001..008 remain Open, 31 candidate events/141 candidate consumer assignments and 306 NotApplicable transition profiles unchanged. Workload/ACL benchmark protocol created; no benchmark run. LDM-OPEN-011 remains Deferred.
+
+Physical audit 1.9.6 and review report 1.2.11 remain NOT PASSED. Stage 3 In Progress; no independent gate closed; no SQL/DDL/migrations or physical-model acceptance.
