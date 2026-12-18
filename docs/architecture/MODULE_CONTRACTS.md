@@ -1,6 +1,6 @@
 # AZH — границы и контракты доменных модулей
 
-**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.3 · **Дата:** 2026-12-17  
+**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.4 · **Дата:** 2026-12-17  
 **Статус:** 12 логических модулей и принцип ownership приняты DEC-01/02, ADR-016. Версия 1.0.1 уточняет Source identity/profile, relation taxonomy ownership и delegated governance; физические API и таблицы определяются на следующих этапах.
 
 ## 1. Обязательные правила
@@ -158,3 +158,15 @@ flowchart TB
 Editorial Workflow remains the sole owner of submission, editorial_assignment, review, coi_declaration, editorial_decision, appeal, publication_schedule, publication_event and publication_notice. Content Management remains owner of content_item, content_revision and immutable freeze token. No cross-module table writes are permitted.
 
 The accepted LSM-XW-011..013 contract requires: (1) canonical submission machine codes and explicit ChangesRequested return from triage/review; resubmission preserves submission identity but starts a new review cycle pinned to a new exact frozen snapshot; (2) immutable appeal outcome Uphold/ReopenReview/Remand with no direct publication side effect; (3) one publication_schedule aggregate per attempt, retries as new attempt identities, explicit republish with a new publication event/snapshot, and emergency unpublish with durable audit plus mandatory post-review. Assignment/COI checks precede reviewer access and decision. Reviewer cannot publish. Public/Search/Graph/Learning consume committed events and own projections. Exact permission matrix remains ADR-010; synchronous visibility/cache boundary remains EVT-OPEN-006. No new tables, columns or event schemas are approved by this refinement.
+
+## P-03 Import & Data Quality owner contract — 2026-12-18
+
+Import & Data Quality owns import_job, manifest, quarantine metadata, staging, preview, approval, reconciliation summary and report. It invokes owner commands but never writes canonical records or receipt/history data owned by another module.
+
+- Retry resumes the same job and operation identity from the last confirmed checkpoint. Completed owner commands are not replayed; only unconfirmed commands may be retried with the same stable idempotency key and unchanged payload/target/snapshot.
+- Cancel/reject is permitted only before Applying; after that boundary, a stop request halts new dispatch and requires reconciliation of every in-flight/uncertain owner command. No global rollback.
+- Each owner persists its own durable receipt and returns/communicates it through its contract. Import records its own reconciliation summary; no central receipt registry.
+- Receipt dispositions: Applied, Skipped, Rejected, Conflict, NeedsReview, NotApplicableApproved. Unknown or mismatched receipts fail closed.
+- staging_record.ReconciliationRequired is resolved only by matching owner evidence; a confirmed no-effect may be retried with the same key. No manual Applied override.
+- Reported requires final accounted dispositions for every staging record and dispatched command, no unresolved reconciliation/conflict, exact approved preview/fingerprint, and complete immutable report.
+- Contract tests CT-ING-01..06 are future criteria only; they are not executed. No new physical structures or event schemas are approved.
