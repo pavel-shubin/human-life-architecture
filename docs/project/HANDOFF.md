@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.50  
+**Версия:** 1.3.51  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -677,3 +677,12 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - GitHub Pages workflow `Deploy HLA to GitHub Pages`, run `50407633526`, завершился **SUCCESS**. Job `deploy`: checkout, configure, prepare, upload artifact и Deploy — все SUCCESS. Логи: `Reported success!`; URL окружения: https://shubinlabs.github.io/human-life-architecture/.
 - Artifact `github-pages` ID `17275072950` содержит `src/ui/renderers.js`, `src/app.js`, статью `01-02` и её данные. Это подтверждает, что сборка публикации содержит файлы приложения и статьи. Прямой визуальный браузерный fetch в текущей сессии недоступен; попросить владельца проверить отображение в браузере, если требуется пиксельная приёмка.
 - HLA evidence checks и Mermaid checks на merge commit были отменены конкурентными pushes; не считать их успешными. Последующий Pages deploy на актуальном main успешен.
+
+
+## 2026-12-19 — Главная: каталог читаемых статей и кликабельная обложка
+
+- Исправляется навигация с главной: вместо единственной ссылки на `01-02` выводятся две читаемые статьи главы 01 (`01-01` и `01-02`) отдельными компактными карточками. Переходы используют штатный article navigation.
+- Обложка книги в hero становится кнопкой перехода к оглавлению книги 01 (`data-book="01"`). Декоративные орбиты исключены из accessibility tree; для обложки добавлены label и focus-visible.
+- Hero перестраивается с учётом высоты списка статей и мобильной ширины; обложка центрируется и не перекрывает контент.
+- Рабочая ветка: `fix/home-article-discovery-and-cover-link`. PR, проверки и Pages deployment — ожидаются. Не считать задачу опубликованной до merge и успешного deploy. Попросить владельца подтвердить визуальное отображение после публикации.
+- Stage 3 остаётся In Progress; physical model Draft; physical audit NOT PASSED. Эта UI-задача не меняет архитектурные/evidence статусы.
