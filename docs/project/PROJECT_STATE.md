@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.14.0 Draft (PostgreSQL candidate); dictionary 0.9.0; lifecycle state machines 0.6.0 Draft (50 aggregate kinds/12 modules); crosswalk & future contract-test matrix 0.6.0 (50/50 structurally matched; LSM-XW-001..004 addressed at design level); physical audit 1.7.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.1 Draft (PostgreSQL candidate); dictionary 0.13.1; lifecycle state machines 0.10.1 Draft (50 aggregate kinds/12 modules); crosswalk 0.11.1 (50/50 aggregate kinds; LSM-XW-001..013 addressed at design level); physical audit 1.8.1 NOT PASSED; PM-AUD-005 Partially Addressed |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -58,12 +58,9 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-**Текущий checkpoint:** этап 3 находится в физическом проектировании и семантической сверке; логическая модель принята. Структурные сверки завершены: 101/101 catalog mappings; 104/104 candidate schema.table IDs и field lists; 12/12 module allowlists; 50/50 aggregate kinds. Подготовлены 50 aggregate-level и 16 cross-cutting future contract-test suites (не исполнялись). Из 25 LSM-XW findings LSM-XW-001..004 адресованы на уровне owner decisions (IAM-01/02/03 и Knowledge lifecycle variant C); остаются LSM-XW-005..025 (21 finding).
+**Текущий checkpoint:** этап 3 находится в физическом проектировании и семантической сверке; логическая модель принята. Структурные сверки: 101/101 catalog mappings; 104/104 candidate schema.table IDs и field lists; 12/12 module allowlists; 50/50 aggregate kinds. LSM-XW-001..013 Addressed at design level; LSM-XW-014..025 остаются открытыми. CT-EDIT-05..09 и предыдущие future suites определены, но не исполнялись.
 
-**Ближайший пакет — Knowledge Core:**
-1. LSM-XW-004: **Addressed at design level** — variant C accepted; canonical states Active/Protected/Retired/Merged; Retiring belongs only to retire_operation; atomic merge-resolution and operation-derived retirement lock documented.
-2. LSM-XW-005: согласовать state/uniqueness/verification contracts для aliases, external identifiers и duplicate candidates.
-3. LSM-XW-006: определить merge/retire operation transitions, обязательные consumer receipts, Completed guard и recovery для Failed.
+**Ближайший пакет — P-03 Import:** LSM-XW-014. Далее P-04 (LSM-XW-015..019), P-05 (LSM-XW-020..025), P-06 — полная сверка реестров, полей, тестовых критериев и повторный физический аудит. Пакеты P-01 и P-02 приняты; не возвращаться к ним без конкретного противоречия.
 
 Затем идти пакетами: 3B Content/Media (007–008); 3C Scientific/Graph (009–010); 3D Editorial (011–013); 3E Import (014); 3F Search/Learning/AI/Public/Admin (015–019); 3G сквозные provenance/version, authorization, typed-reference, event и privacy contracts (020–025); 3H нормализация реестров, test vectors и полный аудит.
 
