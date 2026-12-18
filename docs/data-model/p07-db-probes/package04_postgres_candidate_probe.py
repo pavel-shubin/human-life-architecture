@@ -233,7 +233,7 @@ def run():
         record("PG-52 missing Evidence parent rejected",missing_evidence_parent,"reject")
         def null_evidence_parent():
             with conn.transaction(): conn.execute("INSERT INTO evidence_component VALUES ('EC6',NULL)")
-        record("PG-52 null Evidence parent rejected",null_evidence_parent,"reject")
+        record("PG-53 null Evidence parent rejected",null_evidence_parent,"reject")
         def restrict_evidence_delete():
             with conn.transaction(): conn.execute("DELETE FROM evidence_record WHERE id='EV3'")
         record("PG-53 referenced Evidence delete restricted",restrict_evidence_delete,"reject")
