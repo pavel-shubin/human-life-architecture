@@ -369,3 +369,14 @@ GitLab create-file API вернул успешные ответы для трё�
 - PM-AUD-005 remains Partially Addressed; no owner approval requested. State machine names/permissions/events are Draft candidates; ADR-010, TR-OPEN, EVT-OPEN and LDM-OPEN-011 remain open/deferred.
 - Inventory unchanged: 104 candidate tables, including 12 owner-local state_transition ledgers and 14 corrective structures. No SQL/DDL/migrations or runtime tests.
 - Next: strict aggregate/state/transition crosswalk with physical dictionary and workflows; resolve ambiguities; derive contract tests; then repeat audit.
+
+## 2026-12-18 — Strict lifecycle crosswalk and future contract-test matrix
+
+- В начале сессии прочитаны HANDOFF.md → PROJECT_STATE.md → ROADMAP.md; подтверждены Stage 3 In Progress, PDM 0.8.0, lifecycle matrix 0.1.0, PM-AUD-005 Partially Addressed и запрет DDL.
+- Прочитаны PHYSICAL_DATA_DICTIONARY, MODULE_CONTRACTS, WORKFLOWS, PDM §21.1, lifecycle matrix, typed-reference registry and event contracts.
+- Статическая сверка: 12/12 module allowlists, 50/50 aggregate kinds, no missing/extra aggregate kinds. 104-table inventory unchanged.
+- Создан `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0: per-aggregate dictionary/module-command/workflow crosswalk; 25 findings LSM-XW-001..025; 50 future aggregate test suites and 16 cross-cutting suites.
+- Updated lifecycle matrix 0.2.0, PDM 0.9.0, lifecycle reconciliation 0.7.0, event contracts 0.5.0, audit 1.4.0.
+- PM-AUD-005 re-reviewed and remains Partially Addressed: structural coverage complete, semantic/field/workflow contracts incomplete. Overall physical audit NOT PASSED.
+- No SQL/DDL/migrations, runtime code or tests were created/executed. ADR-010, TR-OPEN, EVT-OPEN remain open; LDM-OPEN-011 Deferred.
+- Next: resolve findings in dependency order; freeze canonical state/transition registry; only then derive executable test vectors and repeat audit.
