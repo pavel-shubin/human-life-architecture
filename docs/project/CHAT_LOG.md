@@ -343,3 +343,7 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 ## 2026-12-18 — P-06 cross-document cleanup
 
 Устранены устаревшие формулировки по TR-OPEN-001..008 в Typed Reference Registry, ER Registry, Enforcement Design, Lifecycle, Crosswalk, IAM model, PDM и Audit. Все 12 изменённых проектных/спецификационных файлов прочитаны обратно из GitLab. Статические проверки: 306/306 профилей; 31 reference row; owner-approved allowlists согласованы. Resolver implementation/tests остаются открытыми; PM-AUD-002 Partially Addressed. Общий аудит NOT PASSED, Stage 3 In Progress.
+
+## 2026-12-18 — ADR-005 evidence package
+
+Создан ADR-005 decision package 0.1.0: сравнение Markdown, JSON block tree и hybrid envelope; round-trip fixture/evidence plan и acceptance criteria. ADR-005/PM-AUD-011 остаются открытыми; формат не выбран, тесты не выполнялись. Требуется уточнить область действия ARTICLE_CONTENT_POLICY.md.
