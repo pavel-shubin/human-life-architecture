@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.7  
+**Версия:** 1.2.8  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
-**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.5  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.8.9; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.6; IAM_ACCESS_CONTROL_MODEL.md 0.3.1; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-018.
+**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.0 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.9.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
 
 ## 1. Итог аудита
 
@@ -217,3 +217,8 @@ Owner approved Option D for ARTICLE_CONTENT_POLICY.md. The Markdown source-file 
 ## ADR-005 fixture artifacts — 2026-12-18
 
 Synthetic fixtures F-02..F-06 were created and read back from GitLab; F-05 JSON syntax validation passed. F-04 pairs a Markdown editorial source with a separately retained native HTML original. F-01 remains conditional pending provenance/permission confirmation. This confirms fixture artifact presence and one JSON parse only, not serializer behavior or round-trip correctness. ADR-005 and PM-AUD-011 remain Open.
+
+
+## P-07 source alignment checkpoint — 2026-12-18
+
+The review header now points to the current physical model 0.18.9, dictionary 0.13.7, enforcement design 0.1.3, lifecycle crosswalk 0.11.10, IAM access model 0.3.3 and audit 1.9.0. Earlier narrative sections remain historical review checkpoints and must not be read as a fresh audit of these latest versions. Overall status remains NOT PASSED; no acceptance package is issued.
