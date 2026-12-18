@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.12.0  
+**Версия:** 0.13.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.14.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.2.
@@ -475,3 +475,21 @@ No new retire-receipt table, shared receipt table, global history table, or phys
 Fail-closed precedence: hard deny/hold → Unavailable; otherwise incomplete/indeterminate required input → Pending; otherwise permitted only with enforceable restrictions → Restricted; otherwise → Available. Hard deny wins over Pending. Missing scanner, missing rights evidence, missing/corrupt storage or unknown policy is never treated as approval.
 
 Rights evaluation context is a typed input resolved through an approved finite policy/context registry. Purpose is mandatory; audience, territory, channel, transformation and time window apply where specified by the rights instrument. These are evaluation dimensions, not approved new columns. Exact field additions and storage mapping are deferred to field-level reconciliation; no new table or DDL is approved.
+
+### 4.11 P-01 field semantics — LSM-XW-008..010 (2026-12-18)
+
+| Aggregate | Approved semantics | Physical disposition |
+|---|---|---|
+| content_item | Draft/Active/Retired; Retired blocks new work; Editorial owns existing publication withdrawal | Existing field retained |
+| content_revision | Draft/Validated/Frozen/Superseded/Withdrawn; Frozen immutable/no thaw | Existing field retained; naming reconciliation open |
+| Freeze snapshot | Exact revision ID/version/checksum/locale/reference manifest | Logical token; no field/table approved |
+| Working lineage | One active line per content+locale; stale edits fail | No branch fields approved |
+| argument_record | Draft/Complete/Superseded/Withdrawn; Complete is Premise+Conclusion structure only | Existing field, narrowed semantics |
+| evidence_record | Draft/Validated/Superseded/Withdrawn; validation is structural/provenance only | Field mapping open |
+| evidence_assessment | Immutable/versioned, method-pinned, Evidence-scoped | Scope/version mapping open |
+| evidence_claim_association | Proposed/Active/Challenged/Superseded/Withdrawn; pins endpoint versions | Existing aggregate; snapshot mapping open |
+| source_profile | Draft/Verified/Superseded/Withdrawn; Verified is identity/provenance only | No trust score |
+| relation_group | Fixed eight-group baseline | Existing registry; no new store |
+| relation_type/relation_version | Immutable semantic version; exact type/group pin | Exact version linkage mapping open |
+
+Do not silently add branch IDs, trust scores, scope columns, endpoint snapshot columns or taxonomy-version columns. Reconcile current inventory first. No DDL/migrations.
