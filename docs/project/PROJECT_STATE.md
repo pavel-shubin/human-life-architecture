@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.37  
+**Версия документа:** 1.1.38  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -531,3 +531,8 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - ADR-011/P07-G04: workload/ACL benchmark protocol created; no benchmark, dataset baseline or numeric target executed/selected.
 - LDM-OPEN-011 remains Deferred; no legal review or policy closure.
 - P07_EVIDENCE_GATE_REGISTER 0.4.7; PHYSICAL_MODEL_AUDIT 1.10.0 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.15 NOT PASSED. No gate closed; Stage 3 In Progress; physical acceptance not prepared; no SQL/DDL/migrations.
+
+
+## P-07.3 / P-07.4 checkpoint — 2026-12-18
+
+P-07.3 дополнен SQLite extended probe: Python 3.13.5 / SQLite 3.46.1, 6/6 synthetic checks Pass (hierarchy cycle guard, deferred NO ACTION, immediate RESTRICT, concurrent writer serialization, FTS5 Cyrillic exact-token smoke, savepoint rollback). Результат не является валидацией полной AZH-схемы. PostgreSQL server/client, Docker/Podman и PostgreSQL drivers отсутствуют; cross-engine validation не выполнялась. Артефакты: P07_SQLITE_EXTENDED_PROBE.md 0.1.0, p07-db-probes/sqlite_extended_probe.py, sqlite-extended-run.json. P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0; P07_EVIDENCE_GATE_REGISTER 0.4.8; PHYSICAL_MODEL_AUDIT 1.10.1 NOT PASSED. ADR-009/011 Open; no gate closed. Resolver/authorization, full ADR-005 fuzz/migration/security, event approvals, workload baselines, Mermaid and privacy/legal remain open. Stage 3 In Progress; no SQL/DDL/migrations; no physical acceptance.
