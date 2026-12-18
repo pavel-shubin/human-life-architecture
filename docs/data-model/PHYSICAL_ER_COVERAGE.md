@@ -3,7 +3,9 @@
 **Документ:** HLA-PHYSICAL-ER-COVERAGE  
 **Версия:** 0.4.2  
 **Дата:** 2026-12-19  
-**Статус:** Draft — historical snapshot retained; current 0.18.9/0.4.2 reconciliation appended; Mermaid render pending CI
+**Статус:** Draft — sections 1–8 are historical snapshots; section 9 is the current 0.18.9/0.4.2 reconciliation; Mermaid render pending CI
+
+> **Важно:** количественные данные разделов 1–8 относятся к версиям документов на 2026-12-17. Для текущего состояния использовать исключительно раздел 9.
 
 ## 1. Результат сверки
 
