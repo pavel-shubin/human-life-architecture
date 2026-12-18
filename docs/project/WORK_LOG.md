@@ -455,3 +455,12 @@ GitLab create-file API вернул успешные ответы для трё�
 - Separated checksum/scanner-policy-bound scan assessment, versioned/evidenced scoped rights decision, Active/Retired asset lifecycle and derived Available/Restricted/Pending/Unavailable contextual availability.
 - Defined fail-closed precedence, rights revocation, changed bytes/threat, storage loss, reference-specific activation/serving, and cache/projection invalidation.
 - Expanded future CT-CONT-03/04. No runtime tests, DDL, migrations or database enforcement executed. No new table/column/context schema approved; exact physical mapping remains for field-level reconciliation. LSM-XW-007 Addressed at design level; physical audit remains NOT PASSED. Next: LSM-XW-008.
+
+## 2026-12-18 — P-01 owner decisions and synchronization
+
+- Owner accepted all eleven decisions, option A throughout.
+- Updated PDM 0.18.0, dictionary 0.13.0, lifecycle 0.10.0, crosswalk 0.11.0, corrective design 0.7.0 and event contracts 1.1.0.
+- Updated audit 1.8.0 and review report 1.2.0 without changing NOT PASSED verdict.
+- Added CT-CONT-05..08, CT-SCI-01..05 and CT-GRAPH-01..04; none executed.
+- Updated PROJECT_STATE 1.1.16, HANDOFF 1.2.8 and BACKLOG 1.0.23. Read-back and static cross-document checks completed.
+- No new tables/columns, DDL, SQL, migrations, runtime code or DB enforcement. Field mapping remains open. Stage 3 In Progress; PM-AUD-005 Partially Addressed; physical audit NOT PASSED.
