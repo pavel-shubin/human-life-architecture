@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.8.0  
+**Версия:** 1.8.1  
 **Дата:** 2026-12-18  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; PHYSICAL_DATA_MODEL.md 0.13.0; PHYSICAL_DATA_DICTIONARY.md 0.8.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.8.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.5.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.5.0; IAM_ACCESS_CONTROL_MODEL.md 0.3.0; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017 and ADR-018.
@@ -301,3 +301,11 @@ Overall physical model audit remains **NOT PASSED**. No SQL/DDL/migrations, DB t
 ## 14. P-01 design checkpoint — 2026-12-18
 
 LSM-XW-008..010 Addressed at design level after owner acceptance of all eleven A decisions. PDM 0.18.0, dictionary 0.13.0, lifecycle 0.10.0, crosswalk 0.11.0, corrective design 0.7.0 and events 1.1.0 record the contracts. CT-CONT-05..08, CT-SCI-01..05 and CT-GRAPH-01..04 specified, not executed. Snapshot/lineage, association/assessment and taxonomy-version field mapping open; no new tables/columns approved. PM-AUD-005 remains partially addressed; TR-OPEN-004, EVT-OPEN-006, ADR-010, LDM-OPEN-011, ADR-005/009 and runtime/DB evidence remain open. Overall audit NOT PASSED; no DDL/SQL/migrations authorized; no physical-model acceptance.
+
+
+
+## 15. P-02 Editorial Workflow decision impact — 2026-12-18
+
+Owner accepted LSM-XW-011..013, option A throughout. Canonical submission machine codes and display-label separation; ChangesRequested return from triage/review; same submission identity with new review cycle and exact snapshot on resubmission; immutable appeal outcomes Uphold/ReopenReview/Remand; one publication_schedule identity per attempt with retry as a new identity; explicit republish event/snapshot; emergency unpublish with durable audit and mandatory post-review are addressed at design level. Updated PDM 0.18.1, dictionary 0.13.1, lifecycle 0.10.1, crosswalk 0.11.1, corrective design 0.7.1, event contracts 1.1.1, WORKFLOWS 1.0.2 and MODULE_CONTRACTS 1.0.3. Future CT-EDIT-05..09 specified, not executed.
+
+LSM-XW-011..013 are not verified in executable behavior. Appeal outcome representation, review-cycle/snapshot linkage, publication-attempt lineage and emergency-review obligation require field-level reconciliation; no new tables/columns are approved. ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002 and LDM-OPEN-011 remain open/deferred. PM-AUD-005 remains Partially Addressed; overall physical audit remains NOT PASSED. No DDL/SQL/migrations or runtime tests were performed or authorized.
