@@ -29,6 +29,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r scripts/requirements-author-visual-library.txt
+          python -m pip install pytest==8.4.2
       - name: Acquire and process rights-cleared historical portraits
         run: bash scripts/run_author_visual_library_intake.sh
       - name: Run library tests
