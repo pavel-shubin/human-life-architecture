@@ -10,11 +10,14 @@ This directory contains the implementation plan and controls for acquiring, clea
 - [Asset Pipeline Specification](ASSET_PIPELINE_SPEC.md)
 - [Integration Contract](INTEGRATION_CONTRACT.md)
 - [Acceptance Criteria](ACCEPTANCE_CRITERIA.md)
+- [Alternative Source Research](ALTERNATIVE_SOURCE_RESEARCH.md)
+- [Manifest JSON Schema](ASSET_MANIFEST.schema.json)
 
 ## Tooling
 
 - `scripts/author_visual_library.py` — manifest validation, image processing, and integrity verification.
-- `scripts/requirements-author-visual-library.txt` — pinned image-processing dependency.
+- `scripts/requirements-author-visual-library.txt` — pinned Pillow and JSON Schema dependencies.
+- `tests/test_author_visual_library.py` — manifest, rights-gate, integrity, derivative and embedded-metadata tests.
 
 ## Safety and execution notes
 
@@ -24,9 +27,8 @@ This directory contains the implementation plan and controls for acquiring, clea
 - No production UI or canonical/physical data model change is part of this package.
 
 
-- `ASSET_MANIFEST.schema.json` — versioned JSON Schema for the ten-author manifest and future acquisition/rights fields.
-- `tests/test_author_visual_library.py` — tests for current manifest structure, fail-closed rights gates, original integrity and derivative generation.
-- GitLab CI runs the validation/test suite on merge requests and relevant asset-pipeline changes.
+- The manifest currently contains 13 candidate assets across 10 authors; all remain unacquired.
+- GitLab CI runs the schema validation and test suite on merge requests and relevant asset-pipeline changes.
 
 - CI job is configured for merge requests, but pipeline creation is currently blocked by GitLab account identity verification; no tests have run. After identity verification, rerun the branch pipeline and review job logs.
 - Execution tracker: GitLab Work item #1 — https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1.

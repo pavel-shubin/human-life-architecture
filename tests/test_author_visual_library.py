@@ -18,7 +18,8 @@ class AuthorVisualLibraryTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / "prototype/v0.6.1/content/authors/author-images.json"
         manifest = avl.load_manifest(path)
         self.assertEqual([], avl.validate_manifest(manifest))
-        self.assertEqual(10, len(manifest["assets"]))
+        self.assertEqual(13, len(manifest["assets"]))
+        self.assertEqual(10, len({asset["author_id"] for asset in manifest["assets"]}))
 
     def test_rights_gate_fails_closed_for_research_record(self):
         asset = {"asset_id": "HLA-AIMG-TEST-001", "asset_status": "candidate_rights_review"}

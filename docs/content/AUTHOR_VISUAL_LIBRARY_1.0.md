@@ -143,3 +143,10 @@ A GitLab CI validation job has been added. Its actual execution and logs must be
 The rights documentation now includes official contact routing for ARAN, Canadian Museum of History, IAS Archives Center, World Phenomenology Institute, Net-Film and UCL Special Collections. This does not constitute permission. In particular, UCL's published Special Collections guidance says reuse/distribution requires written permission; IAS warns that physical/digital archival custody does not automatically transfer third-party copyright; Canadian Museum of History distinguishes museum-owned and third-party materials. Darwin, Geertz and Boas therefore retain item-specific rights gates pending direct confirmation.
 
 The derivative pipeline now embeds a clean EXIF rights/provenance block in WebP outputs (credit, creator where known, licence, source URL) and avoids copying source device/location metadata. Tests cover the required metadata. GitLab CI has not executed because GitLab account identity verification is required to run CI jobs.
+
+
+## 13. Alternative candidates and manifest revision
+
+The manifest is now `1.0.0-draft.4` and contains 13 candidate asset records across the same ten authors. Three alternatives were added: AKG11334 for Max Scheler (paid licence quote required), a 1908 *Popular Science Monthly* portrait for Franz Boas (US public-domain claim only; unknown creator), and a Minya Diez-Dührkoop portrait of Ernst Cassirer at DLA Marbach (written publication permission required). The separate alternative-source research file records why the Boas dissertation title page was rejected and why the new candidates remain unapproved.
+
+The manifest is validated against `docs/content/author-visual-library/ASSET_MANIFEST.schema.json`. The CI job runs schema/structural validation and unit tests. The existing default-branch GitLab Pages deployment is preserved as a separate job. CI execution remains pending GitLab account identity verification.

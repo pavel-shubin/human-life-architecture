@@ -1,21 +1,32 @@
-image: python:3.12-slim
-
 stages:
   - validate
+  - deploy
 
 author-visual-library-validation:
+  image: python:3.12-slim
   stage: validate
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - changes:
         - prototype/v0.6.1/content/authors/author-images.json
+        - docs/content/author-visual-library/ASSET_MANIFEST.schema.json
         - scripts/author_visual_library.py
         - scripts/requirements-author-visual-library.txt
         - tests/test_author_visual_library.py
         - .gitlab-ci.yml
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
   before_script:
     - python --version
     - pip install --no-cache-dir -r scripts/requirements-author-visual-library.txt
   script:
     - python scripts/author_visual_library.py validate --manifest prototype/v0.6.1/content/authors/author-images.json
     - python -m unittest discover -s tests -p 'test_author_visual_library.py' -v
+
+create-pages:
+  image: node:lts
+  stage: deploy
+  pages:
+    publish: public
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+  script:
+    - mkdir -p public && cp -a prototype/v0.6.1/. public/

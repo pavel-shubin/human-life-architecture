@@ -66,6 +66,15 @@ def sha256_file(path: Path) -> str:
 
 def validate_manifest(manifest: dict[str, Any]) -> list[str]:
     errors: list[str] = []
+    schema_path = Path(__file__).resolve().parents[1] / "docs/content/author-visual-library/ASSET_MANIFEST.schema.json"
+    if not schema_path.is_file():
+        errors.append(f"JSON Schema not found: {schema_path}")
+    else:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        for issue in sorted(validator.iter_errors(manifest), key=lambda e: list(e.absolute_path)):
+            location = ".".join(str(part) for part in issue.absolute_path) or "$"
+            errors.append(f"schema {location}: {issue.message}")
     seen_ids: set[str] = set()
     primary_by_author: dict[str, int] = {}
     for index, asset in enumerate(manifest["assets"]):
