@@ -587,3 +587,9 @@ Readiness: Python 3.13.5, Node.js 22.16.0, PyYAML 6.0.3, Mistune 3.2.1, Bleach 4
 ## 2026-12-18 — P-07.1 source-reference and IAM decision reconciliation
 
 Read-back of ADR README showed ADR-009/010/011 are normative sections, not missing decisions. ADR README updated 1.2.1: stale ADR-018 status corrected; IAM-02-OPEN-01..06 are Accepted, including Superseded/Retired behavior. IAM_ACCESS_CONTROL_MODEL 0.3.2 had a stale section 9/header describing IAM-03 as proposed; aligned to IAM_CREDENTIAL_ROTATION_MODEL 0.2.0 and updated to 0.3.3. PDM/dictionary/corrective design/ER registry/lifecycle/provenance/typed references/events/enforcement/integrity/FK reconciliation/traceability/ER views source-reference headers reconciled to current versions. Audit checked-artifact header updated and read back. This is documentation consistency work only; no new owner decision or runtime behavior was introduced.
+
+## 2026-12-18 — P-07 source reconciliation and evidence inventories
+
+Current source-reference headers were synchronized across the physical candidate chain; PHYSICAL_MODEL_AUDIT 1.9.3 and PHYSICAL_MODEL_REVIEW_REPORT 1.2.9 now reference the current candidate versions. Read-back confirmed the changed headers and checked-artifact list. Historical dated body sections remain historical and are not treated as fresh verification.
+
+Created P07_DATABASE_SEARCH_TECH_EVIDENCE 0.1.0, P07_IAM_CAPABILITY_INVENTORY 0.1.0 and P07_PRIVACY_DATA_INVENTORY 0.1.0. They are preparation artifacts only: no database/search engine, role/capability mapping, IdP, lawful basis or retention schedule was selected. P-07 register 0.4.1 and project state/handoff/backlog updated. Physical audit remains NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations.
