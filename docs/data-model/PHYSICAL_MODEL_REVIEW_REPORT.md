@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.9  
+**Версия:** 1.2.10  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.0 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.9.3; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.9.4; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
 
 ## 1. Итог аудита
 
@@ -226,3 +226,11 @@ The review header now points to the current physical model 0.18.9, dictionary 0.
 ## P-07 source alignment note — 2026-12-18
 
 The audit reference in this report is updated to PHYSICAL_MODEL_AUDIT.md 1.9.3. Historical review findings and version references in the body remain dated evidence from earlier checkpoints; this report is not a fresh Passed audit of the latest candidate. Overall disposition remains NOT PASSED.
+
+## P-07.3 evidence update — 2026-12-18
+
+ADR-005 corpus run 002 passed 15/15 synthetic A/B/C fixture round-trips across F-02..F-06 (51 assertions, zero failures). PM-AUD-011 advances to Partially Addressed; ADR-005 remains Open due F-01 provenance/permission and broader grammar, fuzz/security, migration/backward-compatibility and editorial ergonomics evidence.
+
+SQLite 3.46.1 in-memory synthetic probe passed 8/8 selected engine behavior checks. This does not validate the complete AZH physical candidate, all FK constraints, hierarchy cycles, concurrency/merge semantics or PostgreSQL. ADR-009 and P07-G07 remain Open.
+
+Overall physical audit remains **NOT PASSED**. This report is not an acceptance package. Stage 3 remains In Progress; no SQL/DDL/migrations and no physical-model acceptance.
