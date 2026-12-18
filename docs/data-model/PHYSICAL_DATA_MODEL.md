@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.11.0  
+**Версия:** 0.12.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -104,7 +104,7 @@ All listed FKs are within the owning schema. References to other modules are typ
 
 `role` and `permission` are versioned configuration catalogs, not lifecycle aggregates. A code identifies the logical catalog entry; each row is an immutable version. Prior versions remain addressable and are not rewritten. `role_permission` belongs to a specific role version and records explicit permission versions. Membership is excluded; organization/group scope remains Deferred. Grant target is Role XOR Permission.
 
-**Approved IAM-02 semantics:** grants pin exact role/permission versions; policy assignments pin exact policy versions; no silent version drift. Scope is finite: global (NULL ref), module (registered module code), resource (typed owner reference). valid_from is inclusive, valid_until exclusive, NULL valid_until means no scheduled end, and expiry is enforced at every authorization request rather than by a scheduler. Domain approvals do not implicitly create grants or assignments. Policy evaluation is deny-overrides-allow; all mandatory constraints must pass; priority cannot override deny. A policy version's effect on existing assignments after Superseded/Retired remains IAM-02-OPEN-06.
+**Approved IAM-02 semantics:** grants pin exact role/permission versions; policy assignments pin exact policy versions; no silent version drift. Scope is finite: global (NULL ref), module (registered module code), resource (typed owner reference). valid_from is inclusive, valid_until exclusive, NULL valid_until means no scheduled end, and expiry is enforced at every authorization request rather than by a scheduler. Domain approvals do not implicitly create grants or assignments. Policy evaluation is deny-overrides-allow; all mandatory constraints must pass; priority cannot override deny. `Superseded` prevents new assignments but preserves existing exact-version assignments; `Retired` immediately disables the policy for all requests and fails closed until explicit replacement/revocation. No automatic reassignment.
 
 ### 4.2 Knowledge Core — knowledge
 
@@ -340,7 +340,7 @@ Compare Markdown with constrained metadata, structured JSON blocks, and hybrid e
 
 ## 10. Identity and permissions — ADR-010 Open details
 
-IAM stores accounts, external identities, sessions, credential references, versioned role/permission catalogs, direct grants and policy versions/assignments. IAM-02-OPEN-01..05 are accepted and detailed in IAM_ACCESS_CONTROL_MODEL.md 0.2.0. The exact action-to-capability-to-role/scope permissions matrix, delegation, COI, emergency access, MFA/step-up, service-principal identity, policy retirement effects (IAM-02-OPEN-06), identity provider and token/session cryptography remain open. secret_ref points to separate secret manager. This is a design contract, not an implementation.
+IAM stores accounts, external identities, sessions, credential references, versioned role/permission catalogs, direct grants and policy versions/assignments. IAM-02-OPEN-01..06 are accepted and detailed in IAM_ACCESS_CONTROL_MODEL.md 0.3.0. The exact action-to-capability-to-role/scope permissions matrix, delegation, COI, emergency access, MFA/step-up, service-principal identity, identity provider and token/session cryptography remain open. IAM-03 credential rotation remains under design. secret_ref points to separate secret manager. This is a design contract, not an implementation.
 
 ## 11. Privacy and lifecycle gate — LDM-OPEN-011
 
@@ -510,7 +510,7 @@ Owner command transaction: authorize → validate → update aggregate/current p
 
 The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.3.0. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
 
-The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. IAM-02-OPEN-01..05 are accepted design constraints; IAM-02-OPEN-06, ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and other owner reviews remain open. Capability names and transitions remain Draft candidates. No DDL or migration is authorized.
+The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. IAM-02-OPEN-01..06 are accepted design constraints; ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and other owner reviews remain open. IAM-03 credential rotation is under design. Capability names and transitions remain Draft candidates. No DDL or migration is authorized.
 
 
 ### 21.6 Lifecycle crosswalk and future contract-test baseline — 2026-12-18
