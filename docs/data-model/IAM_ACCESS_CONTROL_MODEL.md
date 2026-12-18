@@ -1,9 +1,9 @@
 # AZH — модель выдачи прав и назначения политик (IAM-02)
 
 **Документ:** AZH-IAM-ACCESS-CONTROL-MODEL  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-18  
-**Статус:** Design baseline — IAM-02-OPEN-01..05 Accepted by owner on 2026-12-18; not approved for DDL
+**Статус:** Design baseline — IAM-02-OPEN-01..06 Accepted by owner on 2026-12-18; IAM-03 credential rotation remains under design; not approved for DDL
 
 ## 1. Цель и границы
 
@@ -68,7 +68,7 @@ For each protected request, the IAM authorization boundary evaluates:
 
 The result is computed at the authorization boundary. Cached effective permissions may accelerate reads but cannot override revocation, expiry, policy activation or current resource-state checks. Cache invalidation is not the security boundary. Revocation and account/session disablement must be synchronously visible to subsequent protected requests (consistent with EVT-OPEN-006).
 
-## 5. Scope model — candidate, not approved
+## 5. Scope model — owner-approved
 
 - global: scope_ref MUST be NULL;
 - module: scope_ref is a registered code from the approved 12-module registry;
@@ -108,8 +108,12 @@ The owner explicitly accepted all five proposals IAM-02-OPEN-01..05 on 2026-12-1
 
 These are future test cases, not executed tests.
 
-## 8. Residual decision and status
+## 8. Owner decision — IAM-02-OPEN-06 (2026-12-18)
 
-**IAM-02-OPEN-06 — effect of policy version supersession/retirement on already-active assignments.** Exact-version pinning is approved, but the interaction between access_policy.policy_state and policy_assignment.assignment_state still needs an owner rule. Options: (A) Superseded stops new assignments but existing pinned assignments continue; Retired disables the policy immediately and authorization fails closed until assignments are explicitly replaced/revoked; (B) both Superseded and Retired disable existing assignments immediately; (C) both remain effective for existing assignments until explicit assignment revocation/replacement. This is intentionally not inferred from version pinning.
+The owner accepted Option A. `Superseded` prevents new assignments to that policy version while existing active assignments pinned to the exact version remain effective, subject to assignment state, scope, validity and request constraints. `Retired` immediately disables that policy version for all requests, including already-active assignments; authorization fails closed until each affected assignment is explicitly replaced with an eligible policy version or revoked. No automatic reassignment/version migration is permitted. Replacement is an explicit, separately authorized and audited IAM command.
 
-IAM-02-OPEN-01..05 are Accepted. The design baseline is incorporated into the documents listed below. IAM-02-OPEN-06 remains open; TR-OPEN-004 also remains open for service-principal identity even though the scope taxonomy is now approved. Contract tests remain design-only and have not run. No DDL, SQL, migrations or runtime tests are authorized.
+IAM-02-OPEN-01..06 are Accepted at design level. TR-OPEN-004 remains open for service-principal identity; ADR-010 capability/role matrix and EVT-OPEN-006 implementation boundary remain open. Contract tests are design-only and have not run. No DDL, SQL, migrations or runtime tests are authorized.
+
+## 9. IAM-03 — credential rotation (active design work)
+
+Existing lifecycle candidate `credential_reference` includes `Compromised → Revoked` for the old credential and a separate `register ∅ → PendingVerification` transition for the new credential. These are distinct aggregate transitions and may share one rotation correlation. Whether they commit in one Identity & Access local transaction is a proposed decision for owner review. Secret material remains external and must never enter IAM tables, transition snapshots, event payloads or audit. Rotation ordering, secret-manager provisioning contract, credential-kind allowlist, active-credential cardinality and verification-failure handling remain under IAM-03 review; see `IAM_CREDENTIAL_ROTATION_MODEL.md` 0.1.0. LSM-XW-003 remains open.
