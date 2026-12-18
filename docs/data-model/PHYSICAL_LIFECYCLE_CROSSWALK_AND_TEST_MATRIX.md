@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.6.0  
+**Версия:** 0.7.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
@@ -225,3 +225,16 @@ No new event type is inferred. Session revocation is an IAM-local synchronous se
 Owner selected variant C. The four-state entity lifecycle is Active, Protected, Retired, Merged. Retiring is excluded from the entity enum and represented only by retire_operation. PDM 0.14.0, dictionary 0.9.0, lifecycle state machines 0.6.0 and corrective design 0.3.0 now share the same contract.
 
 Disposition: LSM-XW-004 is Addressed at design level. This does not close LSM-XW-006: exact retire/merge operation state edges, mandatory consumer receipts, Failed recovery and approved-exception semantics remain separately open. The physical audit remains NOT PASSED; no DDL, runtime lock/resolver, renderer or tests were executed.
+
+
+## 12. LSM-XW-005 disposition — accepted owner decision (2026-12-18)
+
+LSM-XW-005 is Addressed at design level. The accepted contracts are recorded in PDM §21.5, physical dictionary §4.8 and lifecycle state machines §11. The three aggregates remain distinct; none can perform or authorize merge.
+
+| Aggregate | Canonical state contract | Key reconciliation and future tests |
+|---|---|---|
+| knowledge.entity_alias | PendingReview → Active/Rejected; Active → Retired; Rejected/Retired terminal | CT-KNOW-02: deterministic namespace-specific normalization/version, Active uniqueness namespace+normalized_value+locale, collision fail-closed, canonical target eligibility, no public-route alias conflation. |
+| knowledge.external_identifier | PendingVerification → Active/Rejected; Active → Revoked; Rejected/Revoked terminal | CT-KNOW-03: provider-defined uniqueness scope, reservation across PendingVerification and Active where guaranteed, concurrent registration, proof evidence, ambiguity fail-closed, no implicit merge. |
+| knowledge.duplicate_candidate | Open → UnderReview → Confirmed; Open/UnderReview → Dismissed/Superseded; terminal outcomes | CT-KNOW-04: distinct endpoints, canonical pair ordering, one non-terminal candidate per pair, pinned entity versions/evidence, successor record on reassessment, Confirmed does not authorize merge. |
+
+Physical-field caveat: existing candidate fields are retained. supersedes_candidate_id is a logical successor relationship only and is not added to the 104-table field inventory pending explicit field-level reconciliation. Normalization version, provider uniqueness scope and evidence snapshot representation likewise remain contract metadata pending exact field mapping. No new table is introduced.
