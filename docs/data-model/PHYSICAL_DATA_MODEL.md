@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.12.0  
+**Версия:** 0.13.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -340,7 +340,7 @@ Compare Markdown with constrained metadata, structured JSON blocks, and hybrid e
 
 ## 10. Identity and permissions — ADR-010 Open details
 
-IAM stores accounts, external identities, sessions, credential references, versioned role/permission catalogs, direct grants and policy versions/assignments. IAM-02-OPEN-01..06 are accepted and detailed in IAM_ACCESS_CONTROL_MODEL.md 0.3.0. The exact action-to-capability-to-role/scope permissions matrix, delegation, COI, emergency access, MFA/step-up, service-principal identity, identity provider and token/session cryptography remain open. IAM-03 credential rotation remains under design. secret_ref points to separate secret manager. This is a design contract, not an implementation.
+IAM stores accounts, external identities, sessions, credential references, versioned role/permission catalogs, direct grants and policy versions/assignments. IAM-02-OPEN-01..06 are accepted and detailed in IAM_ACCESS_CONTROL_MODEL.md 0.3.0. The exact action-to-capability-to-role/scope permissions matrix, delegation, COI, emergency access, MFA/step-up, service-principal identity, identity provider and token/session cryptography remain open. IAM-03 credential rotation decisions IAM-03-OPEN-01..05 are accepted and reconciled at design level; provider-specific and implementation gates remain open. secret_ref points to separate secret manager. This is a design contract, not an implementation.
 
 ## 11. Privacy and lifecycle gate — LDM-OPEN-011
 
@@ -516,3 +516,17 @@ The 12 state_transition tables remain module-local. The state-machine document d
 ### 21.6 Lifecycle crosswalk and future contract-test baseline — 2026-12-18
 
 See [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.3.0 for the 50/50 aggregate crosswalk against the physical dictionary, module contracts and workflows, remaining findings, and future owner-module contract-test suite IDs. The crosswalk does not change table inventory or authorize DDL. Ambiguous transitions remain blocked from executable specification until the relevant owner decision/contract is resolved.
+
+
+## 22. IAM-03 accepted credential-rotation contract — 2026-12-18
+
+IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 is the accepted owner decision baseline. The `iam.credential_reference` aggregate remains a distinct credential identity; no additional physical columns or tables are approved by this decision. Existing fields remain `id`, `user_id`, `credential_kind`, `secret_ref`, `status_code`; `secret_ref` is opaque external-secret-manager reference only.
+
+- Compromised rotation addresses an exact old credential ID and requires its current state to be `Compromised`; that state is already non-authenticating.
+- After external secret provisioning, one local IAM transaction commits old `Compromised → Revoked` and new `∅ → PendingVerification` as two separate `iam.state_transition` facts sharing `operation_id` and `correlation_id`. No distributed transaction is assumed.
+- New credential is non-authenticating until proof-of-control; success is `PendingVerification → Active`; transient failure leaves state unchanged; definitive failure or challenge expiry is `PendingVerification → Revoked` with reason code. Retry creates a new aggregate.
+- Confirmed compromise revokes every active session of the affected user. Enforcement is synchronous at the IAM boundary; no credential-to-session FK or inferred association is introduced.
+- Multiple Active credentials of one kind are allowed; rotation does not mutate sibling credentials.
+- No secret material may enter IAM storage, transition history, audit, logs or event payloads. No new event type or schema is implied.
+
+This addendum does not add candidate tables/columns and does not change the 104-table inventory. Provider-specific proof, provisioning/reconciliation, retry/TTL, service-principal identity, exact event/cache boundary and privacy/legal rules remain open. No DDL or tests are authorized or claimed.
