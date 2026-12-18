@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.7.0  
+**Версия:** 0.8.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -502,3 +502,10 @@ The common operation context is a logical contract, not a new shared table. Add/
 Owner command transaction: authorize → validate → update aggregate/current projection → append immutable version/provenance/transition → insert producer-local outbox → commit. Consumer transaction: unique inbox marker → validate schema/producer/version → apply owner-local effect and reconciliation record → commit. At-least-once delivery; idempotent replay; no distributed transaction or exactly-once guarantee. Merge Completed requires terminal disposition for every mandatory consumer family or explicit owner-approved exception. Historical references/snapshots are never rewritten; current retarget requires owner command and new aggregate version.
 
 **Inventory delta:** 12 owner-local state_transition tables + 2 Knowledge Core merge-support tables = 14 additional candidate tables. The previous 90-table inventory becomes 104 candidate tables. This delta must be reflected in ER registry and lifecycle/provenance reconciliation before claiming source-to-registry completeness. No SQL/DDL/migrations are created.
+
+
+### 21.5 Aggregate lifecycle state-machine cross-reference — 2026-12-18
+
+The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.1.0. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
+
+The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. Its capability names and transitions are Draft candidates; ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and owner review remain open. No DDL or migration is authorized.
