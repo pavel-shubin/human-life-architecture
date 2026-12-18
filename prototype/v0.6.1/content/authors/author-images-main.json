@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "generated_on": "2026-12-19",
-  "purpose": "Ten open-use historical portraits and later artistic depictions selected for the HLA author library.",
-  "policy": "Images are sourced from Wikimedia Commons and are marked Public Domain or CC0 on their file pages. Ancient authors are represented by later artistic depictions, not verified likenesses. Source and rights-status records are retained per asset.",
+  "purpose": "Verified open-use historical portrait assets mapped to HLA author records; only Public Domain or CC0 candidates are attached to cards.",
+  "policy": "Portraits are mapped by stable author_id. Each asset retains its Wikimedia Commons source page and stated rights status. Ancient authors are represented by later artistic depictions, not verified likenesses. Where no sufficiently verified Public Domain/CC0 portrait was found, the site displays the author's initials.",
   "assets": [
     {
       "id": "HLA-AIMG-ARISTOTLE-001",
@@ -36,28 +36,6 @@
       "license": "Public Domain (Japan)",
       "label": "Историческое изображение",
       "note": "Исторический портрет 1784 года, автор Кано Митинобу."
-    },
-    {
-      "id": "HLA-AIMG-AUGUSTINE-001",
-      "author_id": "augustine",
-      "type": "historical",
-      "title": "Augustinus von Hippo",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Hippo.jpg",
-      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Augustinus_von_Hippo.jpg",
-      "license": "Public Domain Mark 1.0",
-      "label": "Историческое изображение",
-      "note": "Гравированный портрет, автор Egbert van Panderen."
-    },
-    {
-      "id": "HLA-AIMG-AQUINAS-001",
-      "author_id": "aquinas",
-      "type": "historical",
-      "title": "St-thomas-aquinas",
-      "source_page": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
-      "asset_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/St-thomas-aquinas.jpg/3840px-St-thomas-aquinas.jpg",
-      "license": "Public Domain Mark 1.0",
-      "label": "Историческое изображение",
-      "note": "Алтарный образ Карло Кривелли, XV век."
     },
     {
       "id": "HLA-AIMG-DESCARTES-001",
@@ -113,6 +91,94 @@
       "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
       "note": "Поздняя художественная реконструкция, не прижизненное изображение."
+    },
+    {
+      "id": "HLA-AIMG-VYGOTSKY-001",
+      "author_id": "vygotsky",
+      "type": "historical",
+      "title": "Lev Vygotsky.1923.png",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Lev_Vygotsky.1923.png",
+      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lev_Vygotsky.1923.png",
+      "license": "Public Domain (Commons file status)",
+      "label": "Исторический портрет",
+      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
+    },
+    {
+      "id": "HLA-AIMG-KANT-001",
+      "author_id": "kant",
+      "type": "historical",
+      "title": "Immanuel Kant (portrait).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_(portrait).jpg",
+      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Immanuel_Kant_(portrait).jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Исторический портрет",
+      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
+    },
+    {
+      "id": "HLA-AIMG-BERDYAEV-001",
+      "author_id": "berdyaev",
+      "type": "historical",
+      "title": "NBerdyaev.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:NBerdyaev.jpg",
+      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/NBerdyaev.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Исторический портрет",
+      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
+    },
+    {
+      "id": "HLA-AIMG-SOLOVYOV-001",
+      "author_id": "solovyov",
+      "type": "historical",
+      "title": "Vladimir-Solovyov.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Vladimir-Solovyov.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Vladimir-Solovyov.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Исторический портрет",
+      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
+    },
+    {
+      "id": "HLA-AIMG-CASSIRER-001",
+      "author_id": "cassirer",
+      "type": "historical",
+      "title": "Ernst Cassirer.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ernst_Cassirer.jpg",
+      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Ernst_Cassirer.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Исторический портрет",
+      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
+    },
+    {
+      "id": "HLA-AIMG-BUBER-001",
+      "author_id": "buber",
+      "type": "historical",
+      "title": "Martin Buber portrait.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Martin_Buber_portrait.jpg",
+      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Martin_Buber_portrait.jpg",
+      "license": "Public Domain Mark 1.0 (Israel; PDM/US status stated on file page)",
+      "label": "Исторический портрет",
+      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
+    },
+    {
+      "id": "HLA-AIMG-ARENDT-001",
+      "author_id": "arendt",
+      "type": "historical",
+      "title": "Hannah Arendt 1933.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Hannah_Arendt_1933.jpg",
+      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Hannah_Arendt_1933.jpg",
+      "license": "Public Domain (US; published without notice)",
+      "label": "Исторический портрет",
+      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
+    },
+    {
+      "id": "HLA-AIMG-IBN-SINA-001",
+      "author_id": "ibn-sina",
+      "type": "historical",
+      "title": "Avicenna 18th c lithograph.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Avicenna_18th_c_lithograph.jpg",
+      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Avicenna_18th_c_lithograph.jpg",
+      "license": "Public Domain (historical lithograph)",
+      "label": "Исторический портрет",
+      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
     }
   ]
 }
