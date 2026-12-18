@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.63  
+**Версия документа:** 1.1.64  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -69,7 +69,7 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 - **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6; PostgreSQL/container runtime/drivers unavailable. Mermaid rendering passed 9/9; PostgreSQL full-model validation and cross-engine comparison remain blocked.
 - **LDM-OPEN-011:** Deferred; no qualified legal review or owner-approved privacy/retention/erasure policy.
 
-**Аудит:** PHYSICAL_MODEL_AUDIT.md 1.11.5 — NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.29 — NOT PASSED. PM-AUD-002 remains Partially Addressed; PM-AUD-008 remains Partially Addressed; PM-AUD-009 remains Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Partially Addressed; PM-AUD-012 Passed at bounded documentary/render scope only. No gate closed. Stage 3 In Progress; physical model Draft and not accepted. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
+**Аудит:** PHYSICAL_MODEL_AUDIT.md 1.11.7 — NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.31 — NOT PASSED. PM-AUD-002 remains Partially Addressed; PM-AUD-008 remains Partially Addressed; PM-AUD-009 remains Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Partially Addressed; PM-AUD-012 Passed at bounded documentary/render scope only. No gate closed. Stage 3 In Progress; physical model Draft and not accepted. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
 
 **Ближайшая работа:** complete baseline synchronization and readiness for parallel evidence packages; continue independent blocked workstreams, then perform integrated PM-AUD-001..012 re-audit only after current executable evidence is reconciled and blockers are dispositioned. Current evidence delta is recorded in P07_5_EXECUTION_CHECKPOINT_003.md. Do not infer new tables/columns, content format, engine, permissions, event schemas/edges, workload targets or legal policy.
 
