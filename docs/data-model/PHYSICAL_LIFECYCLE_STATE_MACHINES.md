@@ -1,10 +1,10 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.10.4  
+**Версия:** 0.10.5  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
-**Основание:** MODULE_CONTRACTS.md 1.0.5; WORKFLOWS.md 1.0.4; PHYSICAL_DATA_MODEL.md 0.18.3; PHYSICAL_DATA_DICTIONARY.md 0.13.3; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.3.
+**Основание:** MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5.
 
 ## 1. Назначение и границы
 
@@ -581,3 +581,77 @@ Mutable aggregates have one owner-controlled monotonic version and expected-vers
 No retention durations, erasure/anonymization procedures or legal-hold semantics are introduced. Operational expiry is not personal-data erasure. Minimize personal data in event, audit, transition and snapshot context; never store secrets there. LDM-OPEN-011 remains deferred and blocking for personal-data lifecycle implementation.
 
 Future shared test criteria must cover field applicability, deny/SoD/COI/emergency guards, typed resolver fail-closed behavior, event opt-in/edge allowlists, version monotonicity/snapshot pinning and privacy minimization. No tests are executed by this design update.
+
+## 19. P-06 — transition-code inventory and normalization review
+
+The 50 aggregate state-machine rows contain **296 transition edges**. The action token preceding each state edge is the current candidate transition-code label; the intended code namespace is aggregate_kind-scoped, not global. A static extraction found 295 distinct aggregate-scoped labels across the 296 edges. The following index is derived from the existing state-machine expressions; it does not silently approve ambiguous labels.
+
+| Aggregate kind | Edge count | Candidate transition-code labels |
+|---|---:|---|
+| `user_account` | 7 | `create`, `activate`, `suspend`, `reinstate`, `lock`, `unlock`, `deactivate` |
+| `credential_reference` | 6 | `register`, `verify`, `expire`, `revoke`, `compromise`, `revoke_compromised` |
+| `access_grant` | 6 | `request`, `approve`, `suspend`, `reinstate`, `revoke`, `expire` |
+| `access_policy` | 4 | `create`, `activate`, `supersede`, `retire` |
+| `policy_assignment` | 6 | `assign`, `activate`, `suspend`, `reinstate`, `revoke`, `expire` |
+| `user_session` | 3 | `establish`, `revoke`, `expire` |
+| `knowledge_entity` | 5 | `register`, `protect`, `unprotect`, `retire`, `merge_source` |
+| `entity_alias` | 4 | `propose`, `approve`, `reject`, `retire` |
+| `external_identifier` | 4 | `register`, `verify`, `reject`, `revoke` |
+| `duplicate_candidate` | 5 | `detect`, `review`, `confirm`, `dismiss`, `supersede` |
+| `merge_operation` | 9 | `propose`, `approve`, `start`, `partial`, `resume`, `complete`, `reject`, `cancel`, `fail` |
+| `retire_operation` | 6 | `propose`, `approve`, `apply`, `partial`, `resume`, `complete` |
+| `merge_consumer_status` | 5 | `begin`, `acknowledge`, `block`, `fail`, `retry` |
+| `content_item` | 5 | `create`, `activate`, `freeze`, `reopen`, `retire` |
+| `content_revision` | 5 | `create`, `validate`, `freeze`, `supersede`, `withdraw` |
+| `media_asset` | 2 | **create/ingest†**, `retire` |
+| `content_asset_reference` | 4 | `attach`, `validate`, `invalidate`, `remove` |
+| `localization_lineage` | 6 | `create`, `start`, `submit_review`, `align`, `supersede`, `discontinue` |
+| `claim_profile` | 4 | `create`, `activate`, `supersede`, `withdraw` |
+| `hypothesis_profile` | 4 | `create`, `activate`, `supersede`, `withdraw` |
+| `argument_record` | 6 | `create`, `validate_complete`, `submit_review`, `accept`, `supersede`, `withdraw` |
+| `evidence_record` | 5 | `create`, `validate`, `assess`, `supersede`, `withdraw` |
+| `evidence_claim_association` | 5 | `propose`, `activate`, `challenge`, `resolve`, `withdraw` |
+| `source_profile` | 6 | `create`, `verify`, `restrict`, `reinstate`, `supersede`, `withdraw` |
+| `assessment_method` | 4 | `create`, `activate`, `deprecate`, `retire` |
+| `relation_group` | 4 | `create`, `activate`, `deprecate`, `retire` |
+| `relation_type` | 4 | `create`, `activate`, `deprecate`, `retire` |
+| `relation` | 7 | `create`, `validate`, `activate`, `challenge`, `resolve`, `supersede`, `retire` |
+| `submission` | 15 | `create`, `submit`, `triage`, `start_review`, `request_changes`, `resubmit`, `approve`, `reject`, `schedule`, `publish`, `correct`, `publish_corrected`, `retract`, `unpublish`, `withdraw` |
+| `editorial_assignment` | 5 | `assign`, `accept`, `complete`, `revoke`, `block_conflict` |
+| `appeal` | 6 | `submit`, `triage`, `admit`, `reject_inadmissible`, `decide`, `withdraw` |
+| `publication_schedule` | 6 | `create`, `schedule`, `cancel`, `execute`, `fail`, `retry` |
+| `import_job` | 12 | `receive`, `quarantine`, `inspect`, `validate`, `stage`, `preview`, `request_approval`, `apply`, `applied`, `report`, **partial/uncertain†**, `terminal` |
+| `quarantine_object` | 5 | `receive`, `inspect`, `clear`, `reject`, `expire` |
+| `staging_record` | 9 | `create`, `validate`, `conflict`, `resolve`, `approve`, `apply`, **confirmed†**, `uncertain` |
+| `import_preview` | 4 | `build`, `ready`, `invalidate`, `supersede` |
+| `import_approval` | 5 | `request`, `approve`, `revoke`, `expire`, `consume` |
+| `data_quality_issue` | 6 | `detect`, `triage`, `plan`, `resolve`, `accept_risk`, `reopen` |
+| `indexing_job` | 9 | `enqueue`, `start`, `complete`, `partial`, `retry`, `retryable_failure`, `terminal_failure`, `cancel`, `supersede` |
+| `search_config_version` | 5 | `create`, `validate`, `activate`, `supersede`, `reject` |
+| `learning_path` | 7 | `create`, `validate`, `publish`, `suspend`, `reinstate`, `supersede`, `retire` |
+| `learning_step` | 7 | `create`, `validate`, `activate`, `suspend`, `reinstate`, `supersede`, `remove` |
+| `ai_scenario` | 6 | `create`, `validate`, `activate`, `suspend`, `reinstate`, `retire` |
+| `ai_job` | 11 | `enqueue`, `retrieve`, `invoke`, `provider_started`, `validate`, `complete`, `retryable_failure`, `terminal_failure`, `retry`, `cancel`, `deny` |
+| `ai_suggestion` | 6 | `create`, `validate`, `request_decision`, **accept/reject†**, `expire`, `supersede` |
+| `public_page_projection` | 6 | `request_build`, `start`, `complete`, `source_changed`, `invalidate`, `fail` |
+| `public_route_alias` | 6 | `propose`, `approve`, `redirect`, `disable`, `reject`, `reactivate` |
+| `sitemap_entry` | 5 | `enqueue`, `include`, `exclude`, `source_changed`, `invalidate` |
+| `governance_request` | 10 | `create`, `submit`, `review`, **approve/reject†**, `withdraw`, `owner_receipt`, `terminal_owner_failure`, `unknown_outcome`, `matching_receipt`, `confirmed_no_effect` |
+| `admin_setting` | 4 | `propose`, `activate`, `supersede`, `disable` |
+
+† Owner decision required before these labels can become stable machine codes:
+- `media_asset`: `create/ingest` combines two entry paths into one label.
+- `import_job`: `partial/uncertain` combines two reconciliation causes.
+- `ai_suggestion`: `accept/reject` combines two opposite terminal outcomes.
+- `governance_request`: `approve/reject` combines two opposite outcomes.
+- `staging_record`: `confirmed` is reused for both an applied/skipped owner receipt and a confirmed no-effect retry path. The latter currently has no explicit from_state/to_state edge.
+
+All other extracted action labels are lowercase snake_case and unique within their aggregate namespace. The four composite labels and the duplicated `confirmed` label must be split into unambiguous codes and explicit state edges before the transition registry and per-code field applicability profiles can be considered final.
+
+### P-06 acceptance criteria — future tests, not executed
+- CT-LIFE-01: every one of the 296 declared edges has a stable aggregate-scoped code, exact from/to state, command and guards; duplicate/ambiguous codes are rejected.
+- CT-LIFE-02: every declared edge succeeds under valid conditions; every unlisted edge/state pair is rejected without mutation.
+- CT-LIFE-03: every transition code has Required/Optional/NotApplicable applicability for operation, correlation, causation, reason, decision, snapshot, resulting version and event.
+- CT-LIFE-04: event applicability is None unless an explicitly approved producer/consumer edge is registered; no transition implicitly emits an event.
+
+This index verifies structural coverage of all 50 aggregate kinds and all 296 transition edges. It does not close the five normalization cases, field-profile completion, owner allowlist gates, runtime tests or PM-AUD-005. No SQL/DDL/migration or physical-model acceptance is authorized.
