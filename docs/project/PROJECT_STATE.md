@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.62  
+**Версия документа:** 1.1.63  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -58,7 +58,7 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-**Текущий пакет:** P-07.5 Unified Evidence Closure & Physical Model Re-Audit — Active; package 0.1.8; evidence register 0.6.4; checkpoint 003 recorded; consolidated owner decision batch P07_OWNER_DECISION_BATCH.md 0.1.1 prepared, not approved. Все шесть потоков координируются в одном пакете; независимые evidence gates и owner decisions сохраняются.
+**Текущий пакет:** P-07.5 Unified Evidence Closure & Physical Model Re-Audit — Active; package 0.1.8; evidence register 0.6.5; checkpoint 003 recorded; consolidated owner decision batch P07_OWNER_DECISION_BATCH.md 0.1.1 prepared, not approved. Все шесть потоков координируются в одном пакете; независимые evidence gates и owner decisions сохраняются.
 
 Последние подтверждённые результаты:
 - **WS-1 ADR-005:** corpus run 002 — 15/15 A/B/C synthetic round-trips / 51 assertions; parser/security — 29/29; component probe — 420/420; serializer-linked renderer/sanitizer probe — 87/87. Это ограниченные synthetic проверки, не fuzz suite и не XSS certification. F-01 excluded; format A/B/C not selected; ADR-005 0.4.2 Open.
