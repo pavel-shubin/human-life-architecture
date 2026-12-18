@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.18  
+**Версия:** 1.0.19  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -205,3 +205,7 @@ P-06 owner decision set is accepted in full (13/13). Transition normalization an
 ## P-06 typed-reference cross-document cleanup — 2026-12-18
 
 TR-OPEN-001..008 owner decisions have been accepted at design level and synchronized across the typed-reference, ER, enforcement, lifecycle, crosswalk and IAM documents. They are not active owner-decision blockers; resolver implementation/evidence remains part of PM-AUD-002. Remaining independent gates: ADR-005 content format/round-trip; ADR-009 database/constraints; ADR-010 authorization matrix; ADR-011 workload/ACL baseline; EVT-OPEN-001..008; LDM-OPEN-011; resolver/runtime tests; Mermaid and DB relationship validation. Stage 3 remains In Progress and no DDL/SQL/migrations are authorized.
+
+## ADR-005 evidence preparation — 2026-12-18
+
+A decision-ready ADR-005 comparison package has been prepared. Next sequence: clarify article Markdown policy scope; implement isolated candidate serializers/round-trip harness without production storage changes; run common fixture corpus and safe-rendering/schema-evolution checks; obtain owner decision; synchronize approved format. Until then ADR-005 and PM-AUD-011 remain Open, content_body payload type remains abstract, and Stage 3 remains In Progress.
