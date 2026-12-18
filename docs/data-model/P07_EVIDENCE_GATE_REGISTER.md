@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.5.0  
+**Версия:** 0.5.1  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -206,3 +206,8 @@ Preparation only:
 - Privacy/data inventory remains technical preparation; LDM-OPEN-011 Deferred pending legal review and owner policy.
 
 No gate closed; Stage 3 In Progress; physical-model acceptance not prepared; no SQL/DDL/migrations.
+
+
+## ## P-07.5 — unified execution package
+
+The remaining P-07.3/P-07.4 work and dependent follow-up are consolidated into `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0. It coordinates six workstreams: ADR-005 content representation; typed-reference resolver; IAM authorization; event reconciliation; workload/search/ACL; database constraints/ER/engine validation. All independent gates remain independent; this is one execution envelope, not a combined approval. Existing P-07 authorization covers evidence work under accepted contracts only. Owner decisions for ADR-005/009/010/011, EVT-OPEN-001..008, LDM-OPEN-011 and physical-model acceptance remain explicit gates. PostgreSQL/legal/workload external blockers are recorded with resumption conditions. Integrated re-audit follows executable evidence; if NOT PASSED, corrective P-07.5.x iterations remain inside this package. No gate is closed by package creation.
