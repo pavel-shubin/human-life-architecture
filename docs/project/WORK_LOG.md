@@ -482,3 +482,11 @@ GitLab create-file API вернул успешные ответы для трё�
 - Updated PHYSICAL_MODEL_AUDIT 1.8.1 and PHYSICAL_MODEL_REVIEW_REPORT 1.2.1 without changing NOT PASSED verdict; added future CT-EDIT-05..09, not executed.
 - Updated PROJECT_STATE 1.1.17, HANDOFF 1.2.9, BACKLOG 1.0.24 and CHAT_LOG. Subsequent read-back confirmed the updated sections, versions and P-02 markers across all affected documents.
 - No new tables/columns, DDL, SQL, migrations, runtime code or tests. Field mapping remains open; PM-AUD-005 Partially Addressed; Stage 3 In Progress; physical audit NOT PASSED.
+
+
+
+## 2026-12-18 — P-03 partial owner decision
+
+- Owner accepted P03-01 option A: retry resumes the existing import_job, preserving import_job_id and operation_id, from the last confirmed checkpoint.
+- Completed owner operations are not replayed; only unconfirmed idempotent owner commands may be retried using stable idempotency keys. Partial application remains NeedsReconciliation until outcomes are reconciled.
+- P03-02..05 remain pending. No final contract synchronization, LSM-XW-014 closure, DDL, SQL, migrations or executable tests at this checkpoint.
