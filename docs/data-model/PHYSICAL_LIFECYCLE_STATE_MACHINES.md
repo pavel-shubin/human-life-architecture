@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.7.0  
+**Версия:** 0.8.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.14.0; PHYSICAL_DATA_DICTIONARY.md 0.9.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.8.0.
@@ -357,3 +357,49 @@ Multiple Active credentials of the same kind are allowed; commands target exact 
 | duplicate_candidate | Open, UnderReview, Confirmed, Dismissed, Superseded | detect ∅→Open; begin_review Open→UnderReview; confirm UnderReview→Confirmed; dismiss Open/UnderReview→Dismissed; supersede Open/UnderReview→Superseded | Distinct endpoints; canonical unordered pair; one non-terminal candidate per pair; compared entity versions and evidence snapshot pinned; Confirmed is not merge authorization; Confirmed/Dismissed/Superseded terminal; reassessment creates new candidate, optionally linked as successor. |
 
 Future suite updates: CT-KNOW-02 (alias lifecycle, normalization, collision and target eligibility); CT-KNOW-03 (external identifier proof, provider-scoped uniqueness races and ambiguous resolution); CT-KNOW-04 (duplicate pair canonicalization, active-pair uniqueness, pinned evidence/version, terminality and no implicit merge). Cross-cutting suites must include stale-version, authorization, idempotency/replay, provenance, concurrency and fail-closed resolver behavior. These are test criteria only; no tests executed.
+
+
+
+## 12. LSM-XW-006 — owner-accepted merge/retire operation contract (2026-12-18)
+
+### 12.1 Operation state registry
+
+| Aggregate | States | Legal transitions | Guards / terminality |
+|---|---|---|---|
+| merge_operation | Proposed, Approved, Applying, NeedsReconciliation, Completed, Rejected, Cancelled, Failed | create ∅→Proposed; approve Proposed→Approved; begin Approved→Applying; partial/uncertain outcome Applying→NeedsReconciliation; resume NeedsReconciliation→Applying; complete Applying→Completed or NeedsReconciliation→Completed only after all completion gates pass; reject Proposed→Rejected; cancel Proposed/Approved→Cancelled only before any consumer effect; fail Applying/NeedsReconciliation→Failed only after controlled reconciliation proves terminal unrecoverability | Knowledge Core owns operation; authorize, source/target expected versions, same node type by default, source≠target, canonical Active target, no cycle, immutable impact manifest and registry version, G-IDEMP/G-OWNER/G-VERSION/G-POLICY/G-SNAPSHOT. Failed/Completed/Rejected/Cancelled terminal. No direct unmerge; post-terminal correction is a compensating operation. |
+| retire_operation | Proposed, Approved, Applying, NeedsReconciliation, Completed, Rejected, Cancelled, Failed | create ∅→Proposed; approve Proposed→Approved; begin Approved→Applying; partial/uncertain outcome Applying→NeedsReconciliation; resume NeedsReconciliation→Applying; complete Applying→Completed or NeedsReconciliation→Completed only after all completion gates pass; reject Proposed→Rejected; cancel Proposed/Approved→Cancelled only before any consumer effect; fail Applying/NeedsReconciliation→Failed only after controlled reconciliation proves terminal unrecoverability | Knowledge Core owns operation; authorization, expected entity version, reason, impact manifest/registry version, policy/protection/legal-hold checks, mandatory owner receipts. Applying/NeedsReconciliation derives mutation lock while entity remains Active. Completion atomically sets entity Retired + retired_at. Failed/Completed/Rejected/Cancelled terminal. No direct restore; post-terminal correction is a compensating operation. |
+
+**Transition interpretation:** NeedsReconciliation is the sole recoverable partial/uncertain state. A transient error, timeout, unavailable consumer, missing acknowledgement or unknown commit outcome MUST NOT transition directly to Failed. Recovery queries/replays owner-local receipts and retries only missing or explicitly retryable effects. Failed is allowed only after reconciliation establishes a terminally unrecoverable result with recorded evidence and reason. There is no Failed→Applying edge.
+
+### 12.2 Owner-local durable receipts — no new receipt table
+
+Every mandatory consumer/reference family in the immutable impact manifest returns a durable receipt from its owning module. The receipt records (as a logical contract): operation identity, consumer module, reference family, pinned registry/contract version, stable acknowledgement operation identity, explicit disposition, resulting local aggregate version where applicable, recorded time and safe failure code. Consumer owns its receipt and local effect. It uses existing owner-local reconciliation/inbox/aggregate-history mechanisms; no dedicated retire receipt table, shared receipt table or global receipt store is introduced.
+
+Allowed dispositions: Preserved, RetargetedInNewVersion, ReviewRequired, Invalidated, NotApplicableApproved. ReviewRequired must create/link a separately tracked review obligation with accountable owner and auditable status. NotApplicableApproved requires explicit authorized policy/decision evidence. Blocked, Failed, absent, stale or ambiguous receipts are nonterminal and cannot satisfy completion.
+
+For merge, merge_consumer_status remains Knowledge Core orchestration metadata and summarizes receipts per merge operation + consumer + reference family; it is not the authoritative consumer receipt. For retire, no separate consumer-status table is created. Knowledge Core obtains and validates owner-local receipts through the consumer contract against the pinned impact manifest. Exact physical placement/field mapping is a separate reconciliation item; this decision does not silently add fields.
+
+### 12.3 Completion gates
+
+- Merge: Knowledge Core commit of source Active→Merged + entity_resolution activation is atomic; every mandatory consumer family has a durable valid terminal disposition or explicit owner-approved exception; no unresolved stale-version, authorization, policy or reconciliation conflict. ReviewRequired remains a separately tracked obligation, not a disguised retarget.
+- Retire: no effective protection or independent blocking hold; every mandatory consumer family has a durable valid terminal disposition or explicit owner-approved exception; no unresolved reconciliation; one Knowledge Core local transaction atomically completes retire_operation, changes entity Active→Retired, sets retired_at and appends transition/version/provenance plus applicable producer outbox record.
+- A mandatory consumer omitted from the pinned impact manifest is not silently ignored; manifest completeness/registry version must be validated against the approved registry before Applying.
+
+### 12.4 Idempotency, retry, cancellation and compensation
+
+- Same operation_id + same canonical request payload is idempotent; return the existing operation without duplicate mutation, transition, version, receipt or event. Same operation_id + different payload is rejected.
+- Each consumer acknowledgement has its own stable idempotency identity. Duplicate delivery returns the existing receipt and does not repeat the local effect.
+- Producer mutation + transition/version + outbox insert are one local transaction. Consumer inbox marker + local effect + receipt are one local transaction. Delivery is at-least-once; no distributed transaction or exactly-once claim.
+- Retry is only from NeedsReconciliation to Applying, after checking pinned manifest/registry version, current owner aggregate versions, authorization and existing receipts. Only missing or explicitly retryable effects are processed. Changed scope/manifest is not silently substituted.
+- Cancel only Proposed/Approved and only before any consumer effect may have committed. Otherwise reject cancellation and reconcile.
+- Failed is terminal. If terminal failure is proven after reconciliation, record safe reason/evidence and stop automatic retry. Correction after Failed or Completed is a new separately authorized compensating operation; original history/receipts are immutable.
+
+### 12.5 Future test suites
+
+CT-KNOW-05 (merge_operation) verifies every legal/illegal edge; operation ID replay and payload conflict; pinned manifest and registry; mandatory family enumeration; all five dispositions; ReviewRequired follow-up tracking; NotApplicableApproved authorization; stale/missing/ambiguous receipt blocking; partial effect → NeedsReconciliation; receipt-aware resume; no Failed→Applying; terminal compensation semantics; atomic source merge/resolution and outbox boundary.
+
+CT-KNOW-06 (retire_operation) verifies the same operation/idempotency/recovery rules; no dedicated receipt table; owner-local receipt retrieval for every mandatory consumer family; hold/protection denial; operation-derived lock; cancellation only pre-effect; completion atomicity of Retired + retired_at + operation + transition/version/outbox; Failed terminal and compensation-only recovery.
+
+CT-KNOW-07 (merge_consumer_status) verifies it is Knowledge Core orchestration metadata only; uniqueness by merge operation/module/reference family; exact registry pin; status/disposition separation; only valid terminal dispositions satisfy merge gate; Blocked/Failed remain nonterminal; acknowledgement replay idempotency; no consumer-owned writes; stale version and duplicate receipt handling.
+
+All suites are future contract tests only. No runtime tests have been executed.
