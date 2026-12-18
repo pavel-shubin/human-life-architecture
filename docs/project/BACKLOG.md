@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.27  
+**Версия:** 1.0.28  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -390,9 +390,16 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] P03-05 — Reported gate requires final accounting, no open reconciliation/conflicts, exact fingerprint/preview and complete immutable report.
 - [x] Synchronized PDM/dictionary/lifecycle/crosswalk/corrective/events/workflows/module contracts and audit/review disposition; read-back and cross-document checks completed.
 - [x] P-04 — LSM-XW-015..019 owner decisions accepted (all A); design contracts synchronized and read-back verified.
-- [ ] P-05 — LSM-XW-020..025 cross-cutting contracts.
+- [x] P-05 — LSM-XW-020..025: all six recommended option A decisions accepted; cross-cutting contracts synchronized and read-back pending.
 - [ ] P-06 — final registry/field/test reconciliation, repeat physical audit and separate owner acceptance.
 
 - [x] P-04 — LSM-XW-015..019 owner decisions accepted (all A); design contracts synchronized and read-back verified.
 - [ ] P-05 — LSM-XW-020..025 cross-cutting contracts.
 - [ ] P-06 — final registry/field/test reconciliation, repeat physical audit and separate owner acceptance.
+
+## 2026-12-18 — P-05 accepted; P-06 next
+
+- [x] P-05 — LSM-XW-020..025: all six recommended option A decisions accepted; cross-cutting contracts synchronized and read-back pending.
+- [ ] P-06 — final reconciliation of aggregate registries, fields, typed references, event edges, test criteria and independent gates; repeat physical audit and issue separate owner-acceptance package only if Passed.
+- [ ] Execute future CT-XC-01..06 and all relevant aggregate suites only after implementation/test harness is authorized and available; currently design criteria only.
+- [ ] Resolve independent ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 gates with required owner decisions/evidence.
