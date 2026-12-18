@@ -1,0 +1,24 @@
+# HLA Author Visual Library 1.0 — Working Package
+
+This directory contains the implementation plan and controls for acquiring, clearing, processing, validating, and preparing authentic author portraits.
+
+## Documents
+
+- [Acquisition Plan](ACQUISITION_PLAN.md)
+- [Rights Clearance Plan](RIGHTS_CLEARANCE_PLAN.md)
+- [Permission Request Templates](PERMISSION_REQUESTS.md)
+- [Asset Pipeline Specification](ASSET_PIPELINE_SPEC.md)
+- [Integration Contract](INTEGRATION_CONTRACT.md)
+- [Acceptance Criteria](ACCEPTANCE_CRITERIA.md)
+
+## Tooling
+
+- `scripts/author_visual_library.py` — manifest validation, image processing, and integrity verification.
+- `scripts/requirements-author-visual-library.txt` — pinned image-processing dependency.
+
+## Safety and execution notes
+
+- The current prototype manifest remains a research draft; all current records are unacquired.
+- The tooling fails closed unless explicit rights flags and acquisition state are present in the manifest.
+- Do not store confidential correspondence, invoices, private contact details, or unlicensed image binaries in a public repository.
+- No production UI or canonical/physical data model change is part of this package.
