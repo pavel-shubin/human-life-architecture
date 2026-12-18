@@ -3,16 +3,16 @@
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
 **Версия:** 0.6.0  
 **Дата:** 2026-12-18  
-**Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
+**Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
 ## 1. Цель и проверяемые baseline
 
-Проведена строгая документарная сверка `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.4.0 с:
-- `PHYSICAL_DATA_MODEL.md` 0.12.0, §21.1 (конечные allowlists 12 owner-local ledgers);
-- `PHYSICAL_DATA_DICTIONARY.md` 0.7.0, §§3–8, 12 (catalog mapping, critical field contracts, owner-local ledger/merge fields);
+Проведена строгая документарная сверка `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.6.0 с:
+- `PHYSICAL_DATA_MODEL.md` 0.14.0, §21.1 (конечные allowlists 12 owner-local ledgers);
+- `PHYSICAL_DATA_DICTIONARY.md` 0.9.0, §§3–8, 12 (catalog mapping, critical field contracts, owner-local ledger/merge fields);
 - `MODULE_CONTRACTS.md` 1.0.2, §§2–6 (ownership, commands, invariants, dependency boundaries and contract-test expectations);
 - `WORKFLOWS.md` 1.0.1, §§1–6 (editorial, import, graph, search, AI and projection workflows);
-- `PHYSICAL_TYPED_REFERENCE_REGISTRY.md` 0.4.0 and `PHYSICAL_EVENT_CONTRACTS.md` 0.6.0 for typed-reference and event-boundary checks.
+- `PHYSICAL_TYPED_REFERENCE_REGISTRY.md` 0.4.0 and `PHYSICAL_EVENT_CONTRACTS.md` 0.8.0 for typed-reference and event-boundary checks.
 
 ### 1.1 Reconciliation result
 
