@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.11  
+**Версия документа:** 1.1.12  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.13.0 Draft (PostgreSQL candidate); dictionary 0.8.0; lifecycle state machines 0.5.0 Draft (50 aggregate kinds/12 modules); crosswalk & future contract-test matrix 0.5.0 (50/50 structurally matched; IAM-01/02/03 addressed at design level); physical audit 1.7.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.14.0 Draft (PostgreSQL candidate); dictionary 0.9.0; lifecycle state machines 0.6.0 Draft (50 aggregate kinds/12 modules); crosswalk & future contract-test matrix 0.6.0 (50/50 structurally matched; LSM-XW-001..004 addressed at design level); physical audit 1.7.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -58,10 +58,10 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-**Текущий checkpoint:** этап 3 находится в физическом проектировании и семантической сверке; логическая модель принята. Структурные сверки завершены: 101/101 catalog mappings; 104/104 candidate schema.table IDs и field lists; 12/12 module allowlists; 50/50 aggregate kinds. Подготовлены 50 aggregate-level и 16 cross-cutting future contract-test suites (не исполнялись). Из 25 LSM-XW findings LSM-XW-001..003 адресованы на уровне принятых IAM-01/02/03 решений; остаются LSM-XW-004..025 (22 findings).
+**Текущий checkpoint:** этап 3 находится в физическом проектировании и семантической сверке; логическая модель принята. Структурные сверки завершены: 101/101 catalog mappings; 104/104 candidate schema.table IDs и field lists; 12/12 module allowlists; 50/50 aggregate kinds. Подготовлены 50 aggregate-level и 16 cross-cutting future contract-test suites (не исполнялись). Из 25 LSM-XW findings LSM-XW-001..004 адресованы на уровне owner decisions (IAM-01/02/03 и Knowledge lifecycle variant C); остаются LSM-XW-005..025 (21 finding).
 
 **Ближайший пакет — Knowledge Core:**
-1. LSM-XW-004: согласовать lifecycle состояния `knowledge_entity`, merge/retire/resolution semantics и resolver behavior.
+1. LSM-XW-004: **Addressed at design level** — variant C accepted; canonical states Active/Protected/Retired/Merged; Retiring belongs only to retire_operation; atomic merge-resolution and operation-derived retirement lock documented.
 2. LSM-XW-005: согласовать state/uniqueness/verification contracts для aliases, external identifiers и duplicate candidates.
 3. LSM-XW-006: определить merge/retire operation transitions, обязательные consumer receipts, Completed guard и recovery для Failed.
 
@@ -371,3 +371,10 @@ IAM-02: владелец принял IAM-02-OPEN-01..05. Создан ADR-018; 
 - IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 — Accepted design baseline. Синхронизированы PDM 0.13.0, physical dictionary 0.8.0, lifecycle state machines 0.5.0, crosswalk 0.5.0, event contracts 0.8.0, audit 1.7.0 и review report 1.1.0.
 - LSM-XW-003 Addressed at design level. No new tables, columns or event types; no DDL, migrations, runtime code or tests. PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED.
 - Следующий шаг: продолжить LSM-XW-004..025, затем field/typed-reference/event reconciliation and repeat PM-AUD-005/full audit. ADR-010, TR-OPEN-004, EVT-OPEN-006 and LDM-OPEN-011 remain separate gates.
+
+
+## 12. LSM-XW-004 — Knowledge Entity lifecycle owner decision (2026-12-18)
+
+Владелец выбрал вариант C. Синхронизированы PDM 0.14.0, physical dictionary 0.9.0, lifecycle state machines 0.6.0, crosswalk 0.6.0 и corrective design 0.3.0. LSM-XW-004 Addressed at design level. Согласованы четыре entity states, Protected guards, Retired terminal semantics, atomic Active→Merged + entity_resolution, resolver output, retired_at iff Retired и operation-derived lock на время retire_operation Applying/NeedsReconciliation.
+
+LSM-XW-006 остаётся отдельным открытым finding: точные retire/merge operation edges, mandatory consumer receipts и recovery semantics. Этап 3 In Progress; физическая модель Draft, audit NOT PASSED. DDL/SQL/migrations запрещены.
