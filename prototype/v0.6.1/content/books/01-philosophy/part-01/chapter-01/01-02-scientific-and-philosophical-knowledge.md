@@ -1,9 +1,9 @@
 ---
-id: AZH-01-01-02
+id: HLA-01-01-02
 title: "Человек в системе научного и философского знания"
-book: AZH-01
-part: AZH-01-P01
-chapter: AZH-01-C01
+book: HLA-01
+part: HLA-01-P01
+chapter: HLA-01-C01
 slug: chelovek-v-sisteme-nauchnogo-i-filosofskogo-znaniya
 language: ru
 status: editorial-draft
@@ -11,7 +11,7 @@ version: 0.2.0
 content_type: interdisciplinary-overview
 reading_time_minutes: 18
 author_refs: [darwin, cassirer, scheler, bronfenbrenner, vygotsky]
-related_articles: [AZH-01-01-01, AZH-01-01-03, AZH-01-01-04]
+related_articles: [HLA-01-01-01, HLA-01-01-03, HLA-01-01-04]
 ---
 
 # Человек в системе научного и философского знания

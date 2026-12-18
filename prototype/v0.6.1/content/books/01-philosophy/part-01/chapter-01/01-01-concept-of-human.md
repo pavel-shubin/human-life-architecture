@@ -1,9 +1,9 @@
 ---
-id: AZH-01-01-01
+id: HLA-01-01-01
 title: "Понятие человека"
-book: AZH-01
-part: AZH-01-P01
-chapter: AZH-01-C01
+book: HLA-01
+part: HLA-01-P01
+chapter: HLA-01-C01
 slug: ponyatie-cheloveka
 language: ru
 status: editorial-draft
@@ -62,9 +62,9 @@ concepts:
   - activity
   - dignity
 related_articles:
-  - AZH-01-01-02
-  - AZH-01-01-03
-  - AZH-01-01-04
+  - HLA-01-01-02
+  - HLA-01-01-03
+  - HLA-01-01-04
 ---
 
 Кажется, на вопрос «что такое человек?» ответить легко. Перед нами живое существо: оно дышит, чувствует, думает, общается с другими и старается понять окружающий мир. Но стоит поискать точное определение, и простого ответа уже не хватает.

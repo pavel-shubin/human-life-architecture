@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Additional isolated SQLite probes for AZH P-07; synthetic schema only."""
+"""Additional isolated SQLite probes for HLA P-07; synthetic schema only."""
 import json, os, sqlite3, sys, tempfile
 
 def expect_error(fn, allowed=(sqlite3.IntegrityError, sqlite3.OperationalError)):
@@ -89,7 +89,7 @@ def main():
         except Exception as exc: checks.append({"id":name,"status":"FAIL","detail":f"{type(exc).__name__}: {exc}"})
     result={"run":"P07-SQLITE-EXTENDED-001","python":sys.version.split()[0],
             "sqlite":sqlite3.sqlite_version,
-            "scope":"synthetic isolated probes only; not AZH schema validation",
+            "scope":"synthetic isolated probes only; not HLA schema validation",
             "checks":checks,"passed":sum(x["status"]=="PASS" for x in checks),
             "failed":sum(x["status"]=="FAIL" for x in checks)}
     print(json.dumps(result,ensure_ascii=False,indent=2))

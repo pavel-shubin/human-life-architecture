@@ -2,7 +2,7 @@
   "run": "P07-SQLITE-EXTENDED-001",
   "python": "3.13.5",
   "sqlite": "3.46.1",
-  "scope": "synthetic isolated probes only; not AZH schema validation",
+  "scope": "synthetic isolated probes only; not HLA schema validation",
   "checks": [
     {
       "id": "SQLX-01 hierarchy cycle guard",
