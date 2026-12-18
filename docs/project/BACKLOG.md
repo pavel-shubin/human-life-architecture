@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.31  
+**Версия:** 1.0.32  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -442,3 +442,12 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Complete independent ADR-005/009/010/011, EVT-OPEN-001..008 and LDM-OPEN-011 gates with evidence/owner approvals.
 - [ ] Complete Mermaid render, DB relationship validation, workload/explain/ACL benchmarks and content round-trip evidence.
 - [ ] Repeat physical audit; issue separate acceptance package only if Passed.
+
+## ADR-005 — evidence package prepared — 2026-12-18
+
+- [x] Prepare owner decision framework comparing Markdown, structured JSON block tree and hybrid canonical envelope.
+- [x] Define round-trip fixture coverage, semantic-equivalence checks, safety, schema migration and acceptance criteria.
+- [ ] Confirm whether ARTICLE_CONTENT_POLICY.md applies to all platform content or only project-authored articles.
+- [ ] Owner selects canonical representation after isolated serializer/round-trip evidence.
+- [ ] Execute comparative round-trip, deterministic serialization, migration and safe-rendering tests; record measured evidence.
+- [ ] Close ADR-005 only after owner approval and cross-document synchronization; PM-AUD-011 remains Open until then.
