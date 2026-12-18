@@ -1,6 +1,6 @@
 # HLA — Package 4 FK execution coverage matrix
 
-**Version:** 0.6.0  
+**Version:** 0.7.0  
 **Date:** 2026-12-19  
 **Status:** Evidence reconciliation — bounded synthetic probes only  
 **Package:** 4 — database constraints and engine validation  
@@ -17,13 +17,13 @@ The source reconciliation establishes 60 candidate local FK constraints (57 simp
 | Measure | Result |
 |---|---:|
 | Candidate local FK constraints in inventory | 60 |
-| FK constraints with explicit behavioral assertions in Package 4 probes | 12 |
-| Constraints explicitly behavior-tested in both SQLite and PostgreSQL | 12 |
-| Candidate FK constraints without explicit behavioral assertions | 48 |
+| FK constraints with explicit behavioral assertions in Package 4 probes | 14 |
+| Constraints explicitly behavior-tested in both SQLite and PostgreSQL | 14 |
+| Candidate FK constraints without explicit behavioral assertions | 46 |
 | Composite constraints behavior-tested | 3 of 3 |
-| Simple constraints behavior-tested | 9 of 57 |
+| Simple constraints behavior-tested | 11 of 57 |
 
-**The defensible FK behavioral coverage is now 12/60 constraints.** FK-015, FK-016, FK-017, FK-018, FK-019, FK-020, FK-021, FK-022, FK-023, FK-024, FK-025 and FK-030 are each explicitly exercised in both SQLite and PostgreSQL. Running a constraint in two engines does not create two distinct candidate constraints.
+**The defensible FK behavioral coverage is now 14/60 constraints.** FK-015, FK-016, FK-017, FK-018, FK-019, FK-020, FK-021, FK-022, FK-023, FK-024, FK-025, FK-026, FK-027 and FK-030 are each explicitly exercised in both SQLite and PostgreSQL. Running a constraint in two engines does not create two distinct candidate constraints.
 
 ## 3. Explicitly tested constraints
 
@@ -54,20 +54,20 @@ The other CHECK, uniqueness, cycle-trigger and row-lock assertions are useful ca
 
 ## 5. Remaining FK IDs without explicit behavioral assertions
 
-The following 48 IDs remain untested by explicit Package 4 FK behavior assertions in the cited probes:
+The following 46 IDs remain untested by explicit Package 4 FK behavior assertions in the cited probes:
 
 - FK-001–FK-014
-- FK-026–FK-029
+- FK-028–FK-029
 - FK-031–FK-060
 
-This is 48 of 60 candidate FK constraints. FK-015, FK-016, FK-017, FK-018, FK-019, FK-020, FK-021, FK-022, FK-023, FK-024, FK-025 and FK-030 are the only IDs excluded because they have explicit behavioral assertions in both engines.
+This is 46 of 60 candidate FK constraints. FK-015, FK-016, FK-017, FK-018, FK-019, FK-020, FK-021, FK-022, FK-023, FK-024, FK-025, FK-026, FK-027 and FK-030 are the only IDs excluded because they have explicit behavioral assertions in both engines.
 
 ## 6. Evidence boundary and next work
 
 - SQLite and PostgreSQL probes use disposable synthetic schemas, not the complete HLA candidate schema.
 - The two engines establish selected behavior only; no engine is selected by this evidence.
 - No live HLA database catalog, production DDL, migration, ORM schema, RLS, backup/restore or representative workload was tested.
-- FK-015, FK-016, FK-017, FK-018, FK-019, FK-020, FK-021, FK-022, FK-023, FK-024, FK-025 and FK-030 results do not establish behavior for the other 48 constraints.
+- FK-015, FK-016, FK-017, FK-018, FK-019, FK-020, FK-021, FK-022, FK-023, FK-024, FK-025, FK-026, FK-027 and FK-030 results do not establish behavior for the other 46 constraints.
 - ADR-009 and P07-G07 remain Open. PM-AUD-006 remains addressed only at static inventory-to-matrix reconciliation level; engine-specific validation remains outstanding.
 - This document closes no P-07 gate and does not authorize production schema or migrations.
 
@@ -119,3 +119,11 @@ Next bounded Package 4 work should expand disposable probe coverage by exact FK 
 - FK-025 (`render_projection.revision_id → content_revision.id`): valid projection accepted, missing revision rejected, and deletion of a referenced revision restricted. The source notes that projections may be purged/rebuilt by projection policy; this does not change the declared FK action from RESTRICT to CASCADE.
 - Matching assertions are present in disposable SQLite and PostgreSQL schemas. Dedicated fixtures isolate each parent-delete assertion from unrelated child rows.
 - Coverage is now 12/60 (9 simple, 3 composite); 48 candidate FKs remain without explicit behavioral assertions. This is bounded synthetic evidence only. ADR-009 remains Open; no engine selected and no P-07 gate closed.
+
+
+## 13. FK-026 and FK-027 scientific component ownership follow-up
+
+- FK-026 (`science.argument_component.argument_id → argument_record.id`): valid component accepted, missing argument rejected, NULL argument rejected, and deletion of a referenced argument restricted.
+- FK-027 (`science.evidence_component.evidence_id → evidence_record.id`): valid component accepted, missing Evidence rejected, NULL Evidence rejected, and deletion of a referenced Evidence restricted.
+- Matching assertions are added to disposable SQLite and PostgreSQL schemas. Dedicated argument and Evidence fixtures isolate parent-delete checks from unrelated dependent rows.
+- Coverage is now 14/60 (11 simple, 3 composite); 46 candidate FKs remain without explicit behavioral assertions. This is bounded synthetic evidence only; no full-schema/production validation, engine selection, or P-07 gate closure is implied.
