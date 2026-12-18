@@ -214,6 +214,7 @@ export const authors = [
   },
   {
     id: 'vygotsky',
+    portrait: { src: 'assets/author-visual-library/ai-reconstructions/vygotsky.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     initials: 'ЛВ',
     name: 'Лев Семёнович Выготский',
     years: '1896–1934',
@@ -231,6 +232,7 @@ export const authors = [
   },
   {
     id: 'rubinstein',
+    portrait: { src: 'assets/author-visual-library/ai-reconstructions/rubinstein.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     initials: 'СР',
     name: 'Сергей Леонидович Рубинштейн',
     years: '1889–1960',
@@ -248,6 +250,7 @@ export const authors = [
   },
   {
     id: 'leontiev',
+    portrait: { src: 'assets/author-visual-library/ai-reconstructions/leontiev.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     initials: 'АЛ',
     name: 'Алексей Николаевич Леонтьев',
     years: '1903–1979',
@@ -316,6 +319,7 @@ export const authors = [
   },
   {
     id: 'cassirer',
+    portrait: { src: 'assets/author-visual-library/ai-reconstructions/cassirer.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     initials: 'ЭК',
     name: 'Эрнст Кассирер',
     years: '1874–1945',
@@ -977,7 +981,38 @@ export const authors = [
       "«Время и рассказ»"
     ],
     "relatedBooks": "Книги 01, 02 и 04"
-  }
+  },
+
+  {
+    id: 'boas', initials: 'ФБ',
+    portrait: { src: 'assets/author-visual-library/ai-reconstructions/boas.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
+    name: 'Франц Боас', years: '1858–1942', field: 'Антропология', tradition: 'Историческая школа американской антропологии',
+    description: 'Антрополог, исследовавший культуру, язык и историческую специфику обществ.',
+    biography: 'Франц Боас — один из основателей современной американской антропологии. Он подчёркивал необходимость изучать каждую культуру в её историческом контексте и критиковал универсальные эволюционные схемы.',
+    ideas: ['Культурный релятивизм и историческая конкретность.', 'Полевое исследование языка и культуры.', 'Критика расовых иерархий и однолинейного эволюционизма.'],
+    works: ['The Mind of Primitive Man', 'Race, Language and Culture'], relatedBooks: 'Книги 01 и 07',
+  },
+  {
+    id: 'darwin', initials: 'ЧД', name: 'Чарльз Дарвин', years: '1809–1882', field: 'Естествознание', tradition: 'Эволюционная биология',
+    description: 'Натуралист, сформулировавший теорию эволюции посредством естественного отбора.',
+    biography: 'Чарльз Дарвин — английский натуралист, чьи исследования изменили представления о разнообразии и происхождении живых организмов.',
+    ideas: ['Общее происхождение видов.', 'Естественный отбор.', 'Изменчивость и адаптация.'],
+    works: ['«Происхождение видов»', '«Происхождение человека»'], relatedBooks: 'Книги 01 и 12',
+  },
+  {
+    id: 'elias', initials: 'НЭ', name: 'Норберт Элиас', years: '1897–1990', field: 'Социология', tradition: 'Историческая социология',
+    description: 'Социолог, исследовавший долгосрочные процессы общественных изменений.',
+    biography: 'Норберт Элиас разработал процессуальный подход к обществу и исследовал взаимозависимости людей, формирование социальных норм и историческую динамику цивилизационных процессов.',
+    ideas: ['Фигурации и взаимозависимость людей.', 'Процесс цивилизации.', 'Историческая динамика социальных норм.'],
+    works: ['«О процессе цивилизации»', '«Общество индивидов»'], relatedBooks: 'Книги 01 и 07',
+  },
+  {
+    id: 'geertz', initials: 'КГ', name: 'Клиффорд Гирц', years: '1926–2006', field: 'Антропология', tradition: 'Интерпретативная антропология',
+    description: 'Антрополог, развивавший интерпретативный подход к культуре.',
+    biography: 'Клиффорд Гирц рассматривал культуру как систему значений и подчёркивал роль интерпретации символических практик в понимании человеческих обществ.',
+    ideas: ['Культура как система значений.', 'Насыщенное описание.', 'Интерпретация символических форм.'],
+    works: ['«Интерпретация культур»', '«Локальное знание»'], relatedBooks: 'Книги 01 и 07',
+  },
 ];
 
 export const knowledgeConcepts = [
