@@ -70,7 +70,7 @@ This inventory supersedes no normative model or owner decision.
 - Event contract candidates are not owner-approved event contracts. Do not create event schemas/edges merely to make the inventory complete.
 - LDM-OPEN-011 is a hard policy gate. Technical minimization is not a substitute for retention/legal policy.
 - Current static ER/constraint documents do not establish engine execution or Mermaid rendering.
-- Project status/handoff/backlog documents contain older checkpoint text relative to latest data-model artifact versions; synchronize after the authoritative evidence inventory, not by copying stale counters.
+- Project status/handoff/backlog documents have been synchronized to the current P-07 checkpoint; older dated entries remain historical.
 - ADR registry reconciliation found ADR-018 still marked IAM-02-OPEN-06 Open although the owner had accepted it; ADR README version 1.2.1 now records IAM-02-OPEN-01..06 as accepted and current linked artifact versions. This is a correction of an existing owner decision, not a new decision.
 
 ## 6. P-07 execution checkpoint — 2026-12-18
@@ -78,17 +78,18 @@ This inventory supersedes no normative model or owner decision.
 - P-07.1 inventory: initial register committed and read back; full cross-document inventory remains in progress because authoritative source references and version drift must be reconciled.
 - P-07.2 readiness: partially assessed. Python 3.13.5 and Node.js 22.16.0 are available; PyYAML 6.0.3, Mistune 3.2.1, Bleach 4.1.0 and pytest 9.0.2 are available. No docker, psql or Mermaid CLI was found in PATH/global npm packages.
 - P-07.3 ADR-005: one isolated synthetic prototype run completed; see ADR-005_COMPARISON_RUN_001.md. B/C passed one model; A has a reproducible semantic-loss defect. F-02..F-06 received separate syntax/boundary checks only. No candidate selected.
-- Cross-document version drift identified between current PDM/dictionary/lifecycle artifacts and dependent document headers. Reconciliation is required before audit.
+- Cross-document version/source-reference drift was identified and current source-reference headers have since been reconciled/read back. Historical dated body sections remain historical; full semantic reconciliation is still required.
 - No database constraint execution, Mermaid rendering, workload/ACL benchmark, full authorization-matrix test, event transport test or privacy/legal closure has occurred.
 
 ## 7. Current P-07 status
 
 - P-07 owner approval: **Accepted 2026-12-18**.
-- P-07.1 inventory: **In progress**; this register is the initial baseline, not the completed inventory.
-- P-07.2 readiness: **Not started**.
-- Executable test runs: **None established by this register**.
+- P-07.1 inventory: **Initial inventory completed**; ADR registry, gate owners, current source versions and evidence boundaries recorded. Header source-reference reconciliation is read-back verified; full semantic audit remains outstanding.
+- P-07.2 readiness: **Partially completed**; local Python/Node test environment assessed; no docker, psql or Mermaid CLI. Preliminary DB/search, IAM and privacy inventories created.
+- P-07.3 execution: **Started**; ADR-005 synthetic prototype run 001 and separate F-02..F-06 syntax/boundary checks recorded. Full corpus A/B/C comparison remains outstanding; current A prototype has a known semantic-loss defect.
+- Executed checks: one synthetic model, 12 harness assertions (including explicit detection of A's known defect); separate fixture syntax/boundary checks. These do not close any independent gate.
 - Gate closures: **None**.
-- Physical audit: **NOT PASSED**.
+- Physical audit: **1.9.3 — NOT PASSED**.
 - Stage 3: **In Progress**.
 - Physical-model acceptance: **Not prepared / not requested**.
 - SQL/DDL/migrations: **Not created; prohibited until Passed audit and separate explicit owner acceptance**.
