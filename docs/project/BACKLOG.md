@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.24  
+**Версия:** 1.0.25  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -369,3 +369,14 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Resolve remaining independent gates: ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002, LDM-OPEN-011.
 - [ ] P-03 — Import lifecycle/reconciliation LSM-XW-014.
 - [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
+
+
+
+## 2026-12-18 — P-03 partial decision
+
+- [x] P03-01 accepted, option A: resume the existing import_job; preserve import_job_id and operation_id; resume from last confirmed checkpoint; do not replay completed owner operations; retry only unconfirmed idempotent owner commands.
+- [ ] P03-02 cancellation/rejection boundary.
+- [ ] P03-03 owner-local vs centralized receipts.
+- [ ] P03-04 staging_record ReconciliationRequired recovery.
+- [ ] P03-05 Reported completion gate.
+- [ ] Complete P-03 contract, synchronize specifications and future CT-ING tests, read-back, then reassess LSM-XW-014.
