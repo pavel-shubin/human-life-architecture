@@ -758,3 +758,15 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 - Adopted branch policy: one stage-<number>/<work-package> branch per stage/work package; independent parallel-chat corrections use separate chat-fixes/<topic> branches based on the active stage branch and PR back to it; independent project-wide fixes use a chat-fixes/<topic> from main; maintenance uses maintenance/<topic>. Completed stage work merges to main only through PR after checks, audit and acceptance.
 - GitHub currently reports branch protection disabled; enabling main ruleset and required checks remains pending. The policy is not yet technically enforced.
 - Historical pavel-shubin references remain only as dated provenance; current canonical references use shubinlabs.
+
+
+## P-07.5 WS-6 Mermaid rendering and ER coverage — 2026-12-19
+
+- Active Stage 3 branch: stage-03/mermaid-er-audit-v4.
+- GitHub Actions workflow: HLA Mermaid validation, run 16; run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50391986371; conclusion: success.
+- Pinned renderer: Mermaid CLI 11.4.2; GitHub-hosted Ubuntu/Node.js 22/Python 3.13; Puppeteer configured with no-sandbox flags for the hosted runner.
+- Rendered 9/9 fenced Mermaid blocks successfully: six architecture diagrams and three physical ER views. SVG artifact: hla-mermaid-rendered-16 (artifact ID 17268252467; 49,220 bytes), uploaded and available in the workflow run.
+- ER coverage check passed: 3 ER views, 56 relationship lines, 63 unique diagram entities, 104 registry tables, 63/63 exact entity-to-registry matches, 41 tables intentionally omitted from compact overview nodes.
+- Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
+- P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
+- PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
