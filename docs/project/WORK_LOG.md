@@ -543,3 +543,11 @@ Lifecycle registry содержит 306 стабильных aggregate-scoped co
 TR-OPEN-001..008 закрыты как owner decision questions на уровне design; 31 field-specific reference rows сохранены без добавления новых полей. Resolver implementation/tests остаются незавершёнными.
 
 Повторный аудит: NOT PASSED. PM-AUD-001/002/003/005/008/009/012 Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-004/006/007 Addressed at documentary level. 104/104 table IDs, 14/14 corrective fields, 101/101 catalog mappings, 50/50 aggregate kinds сохраняются. Исполняемые тесты, DB/runtime/renderer/workload/content-format/privacy gates не запускались/не закрыты. SQL/DDL/migrations не создавались; этап 3 In Progress.
+
+## 2026-12-18 — P-06 cross-document cleanup after typed-reference owner acceptance
+
+После повторного read-back обнаружены устаревшие формулировки, которые продолжали описывать TR-OPEN-001..008 как открытые owner decisions, хотя пользователь принял все восемь решений. Исправлены и синхронизированы PHYSICAL_TYPED_REFERENCE_REGISTRY 0.4.5, PHYSICAL_ENFORCEMENT_DESIGN 0.1.3, PHYSICAL_ER_REGISTRY 0.4.2, PHYSICAL_LIFECYCLE_STATE_MACHINES 0.10.8, PHYSICAL_LIFECYCLE_CROSSWALK 0.11.10, IAM_ACCESS_CONTROL_MODEL 0.3.2, PHYSICAL_MODEL_AUDIT 1.8.7 и PDM 0.18.8. PROJECT_STATE 1.1.25, HANDOFF 1.3.6, BACKLOG 1.0.31, ROADMAP 1.0.18.
+
+Read-back всех 12 обновлённых документов успешен. Статические проверки: 306/306 уникальных per-transition profiles; 31 typed-reference row сохранён; allowlists согласованы между Typed Reference Registry, ER Registry и Enforcement Design; crosswalk и audit отражают owner decisions. PM-AUD-002 остаётся Partially Addressed из-за отсутствия resolver implementation, authorization/visibility verification и executable contract tests. Stage 3 In Progress; audit NOT PASSED.
+
+Следующие gates: ADR-005 content format/round-trip; ADR-009 DB engine/constraint semantics; ADR-010 authorization matrix; ADR-011 workload/ACL baseline; EVT-OPEN-001..008; LDM-OPEN-011; resolver/runtime/DB/Mermaid evidence. Политические/юридические решения не принимаются без владельца/доказательств. DDL/SQL/migrations и executable tests не выполнялись.
