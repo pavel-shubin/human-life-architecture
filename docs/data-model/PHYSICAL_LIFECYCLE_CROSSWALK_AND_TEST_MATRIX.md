@@ -396,3 +396,8 @@ TR-OPEN-001..008 decisions are recorded in typed-reference registry §11. This c
 ## 22. P-06 cross-document status correction — 2026-12-18
 
 The earlier LSM-XW-022 and summary wording that TR-OPEN-001..008 remain open as owner decisions is superseded. All eight decisions are accepted at design level in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11 and synchronized to PHYSICAL_ER_REGISTRY.md §4 and PHYSICAL_ENFORCEMENT_DESIGN.md §2. The 31 resolver contracts remain design-only pending owner resolver implementation, authorization/visibility verification and executable tests. This correction does not close PM-AUD-002.
+
+
+## P-07 current source baseline note — 2026-12-18
+
+The earlier crosswalk sections record the versions actually reviewed at their historical checkpoints. Current source artifacts at the start of P-07 are: PHYSICAL_DATA_MODEL 0.18.9; PHYSICAL_DATA_DICTIONARY 0.13.7; PHYSICAL_LIFECYCLE_STATE_MACHINES 0.10.8; PHYSICAL_TYPED_REFERENCE_REGISTRY 0.4.5; PHYSICAL_EVENT_CONTRACTS 1.1.6; IAM_ACCESS_CONTROL_MODEL 0.3.3; MODULE_CONTRACTS 1.0.6; WORKFLOWS 1.0.5. The P-06 owner decisions remain design-level only; future CTs are not executed by this source-reference update.
