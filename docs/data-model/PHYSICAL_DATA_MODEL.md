@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.13.0  
+**Версия:** 0.14.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -530,3 +530,24 @@ IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 is the accepted owner decision baseline. 
 - No secret material may enter IAM storage, transition history, audit, logs or event payloads. No new event type or schema is implied.
 
 This addendum does not add candidate tables/columns and does not change the 104-table inventory. Provider-specific proof, provisioning/reconciliation, retry/TTL, service-principal identity, exact event/cache boundary and privacy/legal rules remain open. No DDL or tests are authorized or claimed.
+
+
+### 21.4 Knowledge Entity lifecycle — owner decision LSM-XW-004 (2026-12-18)
+
+The canonical knowledge.knowledge_entity.lifecycle_state allowlist is exactly Active, Protected, Retired, Merged. Retiring is not an entity state: progress is represented only by the separate knowledge.retire_operation. No new table or lifecycle column is introduced.
+
+| Transition | Preconditions and atomic effects |
+|---|---|
+| register ∅ → Active | Fixed K-01..K-09 node type; stable IDs; actor and creation provenance. |
+| protect Active → Protected | Authorized protection decision, non-empty reason code, expected entity version; append transition evidence. |
+| unprotect Protected → Active | Only after the protection basis is formally released/expired by its owning authority; verify current version and record release decision/reason. A still-effective legal/safety hold cannot be bypassed. |
+| retire Active → Retired | Only after a retire operation has passed approval, policy/hold checks and mandatory consumer disposition gate. In the same Knowledge Core transaction, complete the operation, set retired_at, append the entity transition/version and commit the producer-local outbox fact where an approved event contract applies. |
+| merge_source Active → Merged | Only in the same local transaction that commits the approved merge, activates one canonical entity_resolution row and records source/target versions and impact manifest. Source and target must be distinct, same node type by default; target must be canonical and Active. |
+
+Protected entities cannot be merged or retired. They must first be explicitly unprotected by the authority that imposed the protection, and all independent legal/privacy/safety holds must be clear. Retired and Merged are terminal entity states; no direct restore or unmerge. A correction requires a new, separately authorized compensating operation and must not rewrite historical resolution/transition facts.
+
+During retire_operation Applying or NeedsReconciliation, the entity lifecycle remains Active. Knowledge Core commands and resolvers must detect the in-flight operation and fail closed for conflicting mutation, new binding/publication and other operations that could invalidate its pinned impact manifest. This operational lock is derived from the owner-local operation record; it is not a fifth lifecycle state. The exact retire-operation terminal/recovery edges and receipt taxonomy remain LSM-XW-006.
+
+retired_at is non-NULL if and only if lifecycle_state = Retired; it remains NULL for Active, Protected and Merged. Merged entities are resolved through the active entity_resolution record, never through alias fields. Resolver output preserves requested ID separately from canonical resolved ID and includes lifecycle/resolution status and resolution version. Historical reads by requested ID remain possible subject to authorization/privacy policy; new references to Retired or Merged source IDs are rejected or canonicalized only through the registered field-specific resolver. Protected and policy-unclear entities fail closed for public exposure and new external bindings.
+
+This is a documentary design contract only. No DDL, trigger, runtime lock, resolver implementation or contract test has been executed.
