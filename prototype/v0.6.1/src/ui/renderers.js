@@ -1,3 +1,4 @@
+import { article02Html } from '../data/article-01-02.js';
 import {
   authors,
   books,
@@ -209,7 +210,38 @@ function renderChapterPage() {
   `;
 }
 
-function renderArticlePage() {
+function renderArticle02Page() {
+  return `
+    ${pageHeader('КНИГА 01 · ЧАСТЬ I · ГЛАВА 01 · СТАТЬЯ 1.2', 'Человек в системе научного и философского знания', 'Как разные науки и философские подходы исследуют человека, что каждый из них объясняет и где проходят его границы.')}
+    <div class="reading-layout article-reading-layout">
+      <article class="reading-main article-main">
+        <div class="article-meta"><span>Междисциплинарный обзор</span><span>Экспериментальная редакция 0.2.0</span><span>Время чтения: около 18 минут</span></div>
+        <div class="article-tools" aria-label="Инструменты чтения"><div class="article-tools-main">
+          <button class="utility-button" id="readerSettingsToggle" type="button" aria-expanded="false" aria-controls="readerSettingsPanel"><span aria-hidden="true">Аа</span> Настройки чтения</button>
+          <button class="utility-button" id="readerFocusToggle" type="button" aria-pressed="false"><span aria-hidden="true">◉</span> Сосредоточиться</button>
+        </div>
+        <section class="reader-settings-panel" id="readerSettingsPanel" aria-label="Настройки чтения" hidden>
+          <div class="settings-panel-heading"><strong>Настройки чтения</strong><span>Изменения сохраняются в этом браузере</span></div>
+          <label class="reader-setting" for="readerFontSize"><span><strong>Размер текста</strong><output id="readerFontSizeValue">19 px</output></span><input id="readerFontSize" type="range" min="16" max="28" step="1" value="19"></label>
+          <label class="reader-setting" for="readerWidth"><span><strong>Ширина текстового блока</strong><output id="readerWidthValue">Обычная</output></span><select id="readerWidth"><option value="680">Компактная</option><option value="780" selected>Обычная</option><option value="920">Широкая</option><option value="1040">Очень широкая</option><option value="1120">Максимальная</option></select></label>
+          <label class="reader-setting" for="readerWarmth"><span><strong>Теплота всего фона</strong><output id="readerWarmthValue">0%</output></span><input id="readerWarmth" type="range" min="0" max="100" step="5" value="0"><small class="reader-setting-hint">Меняется оттенок всей страницы.</small></label>
+          <div class="settings-panel-footer"><span>Можно вернуть исходное оформление в любой момент.</span><button class="text-button" id="readerReset" type="button">Сбросить настройки</button></div>
+        </section></div>
+        <div class="draft-status"><strong>Экспериментальная редакция · В разработке</strong><p>Статья открыта для чтения. Она проходит научную и редакционную проверку; формулировки и библиография могут уточняться.</p></div>
+        <div class="article-body">${article02Html}</div>
+        <div class="article-callout"><span class="callout-label">СВЯЗАННЫЕ МАТЕРИАЛЫ</span><p><button class="text-button" data-article="01-01" type="button">01.1 · Понятие человека</button> <span class="toolbar-separator">·</span> <button class="text-button" data-article="01-03" type="button">01.3 · Основные подходы к пониманию человека</button></p></div>
+      </article>
+      <aside class="reading-aside article-aside"><div class="aside-card sticky-card">
+        <span class="aside-title">СОДЕРЖАНИЕ</span>
+        <a class="aside-link" href="#почему-одного-способа-познания-недостаточно">Почему одного способа познания недостаточно</a><a class="aside-link" href="#естественные-науки-человек-как-часть-живой-природы">Естественные науки</a><a class="aside-link" href="#психология-психика-поведение-и-развитие">Психология</a><a class="aside-link" href="#социальные-науки-человек-в-отношениях-и-институтах">Социальные науки</a><a class="aside-link" href="#гуманитарные-науки-история-язык-и-человеческие-смыслы">Гуманитарные науки</a><a class="aside-link" href="#философия-основания-понятия-и-ценности">Философия</a><a class="aside-link" href="#как-разные-дисциплины-исследуют-одну-жизненную-ситуацию">Одна жизненная ситуация</a><a class="aside-link" href="#многодисциплинарность-междисциплинарность-и-трансдисциплинарность">Интеграция знаний</a><a class="aside-link" href="#как-различать-факты-объяснения-и-оценки">Факты, объяснения и оценки</a><a class="aside-link" href="#можно-ли-создать-целостное-знание-о-человеке">Целостное знание</a><a class="aside-link" href="#заключение-понимать-человека-значит-видеть-связи">Заключение</a><a class="aside-link" href="#источники-и-литература">Источники и литература</a>
+        <div class="aside-divider"></div><span class="aside-title">СТАТУС МАТЕРИАЛА</span><span class="tag">В разработке</span>
+      </div></aside>
+    </div>
+  `;
+}
+
+function renderArticlePage(state) {
+  if (state.currentArticle === '01-02') return renderArticle02Page();
   return `
     ${pageHeader('КНИГА 01 · ГЛАВА 01 · СТАТЬЯ 01', 'Понятие человека', 'Чтобы понять человека, важно увидеть его с разных сторон: как живое существо, личность, участника культуры и субъекта собственной жизни.')}
     <div class="reading-layout article-reading-layout">
