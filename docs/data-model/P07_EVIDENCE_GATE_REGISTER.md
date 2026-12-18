@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.3.0  
+**Версия:** 0.3.1  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -97,3 +97,7 @@ This inventory supersedes no normative model or owner decision.
 ## P-07.1 ADR registry reconciliation — 2026-12-18
 
 Read-back of docs/architecture/ADR/README.md established that ADR-009/010/011 are normative sections in the registry, not missing decisions. ADR-009 remains Open; ADR-010 is accepted at principle level with capability/role matrix and provider/session/MFA still Open; ADR-011 evaluation policy is accepted while engine selection remains Open. The registry contained a stale ADR-018 statement that IAM-02-OPEN-06 remained Open. It has been corrected to reflect the owner's accepted Superseded/Retired semantics and the current linked artifact versions. ADR README 1.2.1 has been read back. No new technology, authorization mapping or search engine was selected.
+
+## P-07.1 cross-document reconciliation — IAM decision alignment — 2026-12-18
+
+ADR/README.md was confirmed as the authoritative registry for ADR-009/010/011; these decisions are not missing, and separate files are not required. ADR registry updated to 1.2.1: ADR-018 now correctly records IAM-02-OPEN-01..06 as accepted, including Superseded/Retired semantics. A second stale reference was found in IAM_ACCESS_CONTROL_MODEL.md §9/header, which still described IAM-03 as proposed although IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 records IAM-03-OPEN-01..05 accepted. IAM_ACCESS_CONTROL_MODEL was synchronized to 0.3.3 and read-back remains required. These are reconciliations of existing owner decisions, not new architecture choices.
