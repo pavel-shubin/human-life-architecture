@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.20  
+**Версия:** 1.0.21  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -317,4 +317,16 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Updated PDM 0.15.0, dictionary 0.10.0, lifecycle state machines 0.7.0, crosswalk 0.7.0, corrective design 0.4.0; CT-KNOW-02..04 future criteria added, not executed.
 - [ ] LSM-XW-006 — define merge/retire operation state machines, mandatory consumer receipts, completion gates, retry/recovery and idempotency.
 - [ ] Reconcile physical fields (normalization version, provider uniqueness scope, evidence snapshot, successor link) before adding any fields to the 104-table inventory.
+- [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
+
+
+
+## 2026-12-18 — LSM-XW-006 accepted; LSM-XW-007 next
+
+- [x] Owner accepted owner-local durable receipts for retirement; no dedicated retire-receipt table or global receipt store.
+- [x] Owner accepted Failed as terminal; recovery stays in NeedsReconciliation before Failed; post-Failed correction requires a compensating operation.
+- [x] Synchronized PDM 0.16.0, dictionary 0.11.0, lifecycle state machines 0.8.0, crosswalk 0.9.0, event contracts 0.9.0, corrective design 0.5.0.
+- [x] Defined merge/retire state edges, mandatory consumer/reference-family dispositions, completion gates, operation/ack idempotency, retry, cancellation and compensation.
+- [x] Expanded future CT-KNOW-05..07. Tests not executed; exact receipt field mapping remains subject to field-level reconciliation.
+- [ ] LSM-XW-007 — reconcile media asset scan status, rights status and derived availability; do not collapse independent dimensions without explicit contract.
 - [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
