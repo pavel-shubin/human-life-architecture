@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.10.6  
+**Версия:** 1.10.7  
 **Дата:** 2026-12-18  
 **Статус:** Draft — P-07 evidence checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.3; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical snapshot); IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-005 0.4.1; ADR-005_PARSER_SECURITY_PROBE.md 0.1.0; adr005-harness/parser_security_probe.py; ADR-005 fixtures 0.4.0; ADR-005 comparison run 0.1.0; ADR-005 harness; P07_SQLITE_CONSTRAINT_PROBE.md 0.1.0; p07-db-probes/sqlite_constraint_probe.py; P07_SQLITE_EXTENDED_PROBE.md 0.1.0; p07-db-probes/sqlite_extended_probe.py; P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md 0.1.0; P07_IAM_INVARIANT_PROBE.md 0.1.0; p07-iam-probes/iam_invariant_probe.py; P07_EVENT_GATE_RECONCILIATION.md 0.1.0; P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md 0.1.0; P07_EVIDENCE_GATE_REGISTER.md 0.4.5; P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0; P07_IAM_CAPABILITY_INVENTORY.md 0.1.0; P07_PRIVACY_DATA_INVENTORY.md 0.1.0; ADR-017 and ADR-018.
@@ -533,3 +533,13 @@ ADR-005 document updated to 0.4.0 to record the run 002 corpus evidence: 15/15 A
 - Fail-open defects found in the test double: unknown policy state ignored; empty applicable-policy set allows; expired policy filtered out but still allows; malformed global policy scope ignored but still allows.
 - These are defects in the isolated evaluator/test double, not evidence of a production authorization bypass. They expose insufficient coverage in the earlier 23/23 probe and must be corrected against accepted IAM-02 fail-closed rules before rerun.
 - ADR-010 and PM-AUD-002 remain Open/Partially Addressed. No role/capability mapping, IdP/session/MFA, COI/SoD or emergency-access policy inferred. No production implementation or schema change.
+
+
+## P-07.5 WS-3 corrected IAM boundary run 002 — 2026-12-18
+
+- Corrected the isolated IAM-02 evaluator/test double to fail closed on unknown policy state, absence of an applicable policy, expired policy context and malformed global policy scope. The change implements already accepted fail-closed principles; it does not add a permission matrix or new policy.
+- Re-ran the original accepted-invariant suite: **23/23 Pass**.
+- Re-ran supplementary boundary suite: **12/12 Pass**.
+- Combined pure-function harness result: **35/35 Pass**. Artifacts: `p07-iam-probes/iam_boundary_probe_run002.py`, `iam-boundary-run-002.json`, `P07_IAM_BOUNDARY_PROBE_002.md`.
+- The initial 8/12 failing run remains preserved as historical evidence. The correction applies only to the isolated test double, not production authorization.
+- ADR-010 remains Open: complete action × capability × role × scope matrix, IdP/session/MFA, COI/SoD, emergency access, owner resolver integration, persistence, cache invalidation and runtime/concurrency evidence remain outstanding. PM-AUD-002 remains Partially Addressed.
