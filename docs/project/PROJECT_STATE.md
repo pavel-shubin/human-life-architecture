@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.22  
+**Версия документа:** 1.1.23  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.5 Draft (PostgreSQL candidate); dictionary 0.13.5; lifecycle state machines 0.10.5 (50 aggregate kinds/296 edges); crosswalk 0.11.6 (50/50 aggregate kinds; P-01..P-05 accepted at design level); physical audit 1.8.5 NOT PASSED; P-06 In Progress |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.6 Draft (PostgreSQL candidate); dictionary 0.13.6; lifecycle state machines 0.10.6 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.7 (50/50 aggregate kinds; P-01..P-06 owner decisions accepted at design level); physical audit 1.8.6 NOT PASSED; P-06 owner decision/synchronization complete, independent evidence gates remain |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
