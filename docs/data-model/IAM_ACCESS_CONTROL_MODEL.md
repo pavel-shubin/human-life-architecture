@@ -1,9 +1,9 @@
 # AZH — модель выдачи прав и назначения политик (IAM-02)
 
 **Документ:** AZH-IAM-ACCESS-CONTROL-MODEL  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-18  
-**Статус:** Draft — proposal for owner decision; not approved for DDL
+**Статус:** Design baseline — IAM-02-OPEN-01..05 Accepted by owner on 2026-12-18; not approved for DDL
 
 ## 1. Цель и границы
 
@@ -76,15 +76,17 @@ The result is computed at the authorization boundary. Cached effective permissio
 
 Unknown scope kinds, malformed kind/ref pairs, unresolved resource refs and out-of-scope operations fail closed. Organization/group scope remains excluded (I-06 Deferred); no membership table or organization grant is introduced.
 
-## 6. Unresolved owner decisions
+## 6. Owner decisions
 
-| ID | Question | Proposed default |
+The owner explicitly accepted all five proposals IAM-02-OPEN-01..05 on 2026-12-18. They are binding design decisions for this project. This approval does not constitute executable implementation or physical-model acceptance.
+
+| ID | Decision accepted by owner | Adopted rule |
 |---|---|---|
-| IAM-02-OPEN-01 | Must a grant and policy assignment pin an exact configuration version? | Yes. access_grant pins exact role/permission version; policy_assignment pins exact policy version. Changes require explicit new grant/assignment or migration command, never silent floating to latest. |
-| IAM-02-OPEN-02 | Approve finite scope taxonomy? | global, module, resource; global has NULL ref, module uses registered module code, resource uses typed owner reference. Organization/group remains Deferred. |
-| IAM-02-OPEN-03 | Approve validity semantics? | valid_from inclusive; valid_until exclusive; NULL valid_until means no scheduled end; expiry enforced synchronously by timestamp at every authorization request. |
-| IAM-02-OPEN-04 | Does workflow approval create an IAM grant or policy assignment implicitly? | No. Only explicit IAM owner command creates/activates either. A domain approval can request an IAM operation only through a documented contract. |
-| IAM-02-OPEN-05 | How are conflicting policies combined? | Deny overrides allow; all applicable mandatory constraints must pass; priority orders evaluation/explanation and cannot let lower-priority allow override a deny. |
+| IAM-02-OPEN-01 | Exact version pinning | Grants pin exact role/permission version; assignments pin exact policy version. No silent floating to latest. |
+| IAM-02-OPEN-02 | Finite scope taxonomy | global (NULL ref), module (registered module code), resource (typed owner reference). Organization/group remains Deferred. |
+| IAM-02-OPEN-03 | Validity semantics | valid_from inclusive; valid_until exclusive; NULL means no scheduled end; expiry is enforced synchronously at each authorization request. |
+| IAM-02-OPEN-04 | Approval and IAM side effects | Domain workflow approval never creates a grant/assignment implicitly. A domain workflow may request a distinct IAM command only through a documented contract. |
+| IAM-02-OPEN-05 | Policy conflict resolution | Deny overrides allow; all applicable mandatory constraints must pass; priority only orders evaluation/explanation and cannot override deny. |
 
 ## 7. Required contract tests — design only
 
@@ -106,6 +108,8 @@ Unknown scope kinds, malformed kind/ref pairs, unresolved resource refs and out-
 
 These are future test cases, not executed tests.
 
-## 8. Status
+## 8. Residual decision and status
 
-IAM-02 remains Draft pending owner decisions IAM-02-OPEN-01..05. Do not update canonical physical field contracts or mark LSM-XW-002 addressed until the owner confirms the semantics. No DDL, SQL, migrations or runtime tests are authorized.
+**IAM-02-OPEN-06 — effect of policy version supersession/retirement on already-active assignments.** Exact-version pinning is approved, but the interaction between access_policy.policy_state and policy_assignment.assignment_state still needs an owner rule. Options: (A) Superseded stops new assignments but existing pinned assignments continue; Retired disables the policy immediately and authorization fails closed until assignments are explicitly replaced/revoked; (B) both Superseded and Retired disable existing assignments immediately; (C) both remain effective for existing assignments until explicit assignment revocation/replacement. This is intentionally not inferred from version pinning.
+
+IAM-02-OPEN-01..05 are Accepted. The design baseline is incorporated into the documents listed below. IAM-02-OPEN-06 remains open; TR-OPEN-004 also remains open for service-principal identity even though the scope taxonomy is now approved. Contract tests remain design-only and have not run. No DDL, SQL, migrations or runtime tests are authorized.
