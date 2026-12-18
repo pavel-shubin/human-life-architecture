@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.4.2  
+**Версия:** 0.4.3  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -41,7 +41,7 @@ This inventory supersedes no normative model or owner decision.
 |---|---|---|---|
 | P07-G01 ADR-005 content representation | Open; Option D accepted; corpus run 002 passed 15/15 synthetic round-trips and 51 assertions; A/B/C remain unselected | Extend beyond F-02..F-06: confirm/exclude F-01, broaden grammar and fuzz/security tests, full migration/backward compatibility and editorial diff/merge study; prepare evidence-based owner decision | No production payload type or DDL. Canonical format selection requires owner decision after sufficient evidence. |
 | P07-G02 ADR-009 database engine and constraints | Open; PostgreSQL candidate only | Compare viable engines against local-first portability, data integrity/deferrability/concurrency, security/RLS/privileges, operations/backup, migration tooling, performance and licensing; map every engine-specific constraint to executable isolated validation; document versions, trade-offs and recommendation | Final engine choice is an owner architectural decision. No production DDL/migrations. |
-| P07-G03 ADR-010 identity and authorization | Open; partial IAM design baseline exists | Derive complete action × resource × scope × subject × state × context permission matrix from 12 module contracts/workflows; verify deny-by-default, deny-overrides-allow, SoD/COI, emergency access, exact-version policy semantics, synchronous revocation, session/account disablement, visibility and owner-boundary enforcement; executable policy tests and threat/negative cases | IdP/MFA/session product choices and material authorization policy decisions require owner approval. Existing IAM-02 owner decisions remain authoritative. |
+| P07-G03 ADR-010 identity and authorization | Open; 23 pure-function checks of accepted IAM-02 invariants passed; full permission matrix/runtime boundary absent | Complete action × resource × scope × subject × state × context matrix; add SoD/COI, emergency access, real resolver, visibility, session/revocation/cache race, audit persistence and owner-module enforcement tests | IdP/MFA/session choices and substantive policy decisions require owner approval. Existing IAM-02 decisions remain authoritative. |
 | P07-G04 ADR-011 workload and ACL | Open; index/query map is candidate-only | Define representative read/write/query workloads, realistic data distributions and cardinalities; define ACL visibility/revocation scenarios; execute repeatable query and authorization benchmarks with explain plans, p50/p95/p99, throughput, resource use and correctness; compare candidate search/storage choices | Depends on workload baseline, data fixtures, authorization contract and selected DB test environment. Search engine remains unselected. |
 | P07-G05 EVT-OPEN-001..008 | All eight open | Reconcile event candidates to exact owner commands/transitions; define versioned minimal payload schemas; approve exact producer/consumer edges and sync/async semantics; define durable audit failure behavior; merge reconciliation commands/receipts; verify synchronous IAM enforcement independent of async invalidation; define operational retry/poison/retention only with baseline/privacy inputs; define ordering/replay and failure recovery; test idempotency, duplicate, reorder, retry and outage paths | Event types/edges/payloads require owner/contract review; do not infer event for every transition. Transport depends on ADR-009 and operations. Retention depends on LDM-OPEN-011. |
 | P07-G06 LDM-OPEN-011 privacy/legal | Deferred / open | Identify data classes, purposes, processing locations, actors, access, lawful basis, user rights, retention triggers, erasure exceptions, legal holds, audit retention, backups and derived projections; obtain jurisdiction-specific legal review and explicit owner-approved policy; map each rule to data inventory and executable lifecycle tests | Cannot be closed by technical inference or generic policy text. Requires authoritative legal advice and owner approval. No retention periods or legal bases invented. |
@@ -146,3 +146,11 @@ Current source-reference headers were synchronized and read back for the physica
 - ADR-009: Open; SQLite behavior evidence only; no engine selected.
 - Physical audit: **NOT PASSED**; Stage 3: **In Progress**.
 - No SQL/DDL/migrations; physical-model acceptance not prepared.
+
+
+## P-07.3 IAM invariant probe — 2026-12-18
+
+- Created `p07-iam-probes/iam_invariant_probe.py` and machine output `p07-iam-probes/iam-run.json`; report: `P07_IAM_INVARIANT_PROBE.md`.
+- Executed 23/23 pure-function checks successfully against accepted IAM-02 invariants: deny-by-default, Pending/Revoked grant denial, exact target version, time boundaries, deny-overrides-allow, assignment-not-grant, scope fail-closed, Superseded/Retired semantics, inactive account/session, evaluator failure, self-grant/self-approval and revocation defeating cached allow.
+- These are isolated invariant checks only. No complete action/capability/role/resource matrix, owner resolver, COI conflict map, emergency flow, session/MFA, runtime boundary, audit persistence or concurrent revocation test exists.
+- ADR-010 remains Open; P07-G03 remains Open. No role mappings, identity provider or new schema chosen.
