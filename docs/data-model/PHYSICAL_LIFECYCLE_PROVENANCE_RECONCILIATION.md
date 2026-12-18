@@ -1,7 +1,7 @@
 # AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
-**Версия:** 0.7.2  
+**Версия:** 0.7.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — 104-row static reconciliation complete; per-aggregate semantics and full audit remain  
 **Источники:** PHYSICAL_ER_REGISTRY.md 0.4.1; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.6; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.5; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.5.
@@ -347,3 +347,7 @@ LPR-001..008 disposition:
 - LPR-008: privacy minimization is specified, but retention/erasure/legal hold remain blocked by LDM-OPEN-011.
 
 The lifecycle matrix has 296 transition edges. Five transition-code ambiguities remain and are not normalized by assumption. The typed-reference field registry contains 31 candidate fields and eight open owner decisions. Event inventory contains 31 candidate events and 141 candidate consumer assignments, not approved production edges. Overall PM-AUD-005 remains Partially Addressed; no SQL/DDL, runtime tests or physical-model acceptance is claimed.
+
+## P-06 owner decision alignment — 2026-12-18
+
+All 13 P-06 owner decisions are accepted. Transition-code normalization and per-transition applicability are authoritative in PHYSICAL_LIFECYCLE_STATE_MACHINES.md §20; no new provenance columns or ledger structures are implied. TR-OPEN-001..008 finite target policies are recorded in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11. Existing 104-table inventory and 14 corrective field lists remain unchanged. Owner resolvers, implementation evidence, privacy/legal and database-specific gates remain open.
