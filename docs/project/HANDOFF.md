@@ -38,20 +38,20 @@
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
 - `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
-- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.9.0 Draft; 14 corrective structures added; PostgreSQL candidate only, ADR-009 remains Open.
-- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.4.0 Draft; 101/101 catalog mappings + 14 corrective structure field contracts.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.11.0 Draft; 104 candidate tables statically reconciled; IAM-02 decisions incorporated; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.6.0 Draft; 101/101 catalog mappings + corrective field contracts, including IAM grants/policies.
 - `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns; seven duplicate rows removed; 69 unique relationship/reference rows, column-level reconciliation complete: 60 constraints, 63 memberships, 60 distinct columns.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
 - `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.3.0 Draft; three compact overview diagrams, owner-approved approach.
 - `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.4.0 Draft; 22/104 intentional overview nodes; static inventory reconciliation 104/104.
 - `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.7.0 Draft; aggregate lifecycle matrix cross-reference added; 90 prior rows + 14 corrective structures; 104/104 IDs and field lists reconciled.
-- `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.3.0 Draft; owner-approved merge principles applied; TR-OPEN-001..008 remain.
-- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.5.0 Draft; transition-to-event alignment added; owner-approved transition/merge principles applied; EVT-OPEN-001..008 remain.
+- `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.4.0 Draft; IAM scope taxonomy accepted; TR-OPEN-001..008 remain, including service-principal identity.
+- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.6.0 Draft; synchronous IAM authorization boundary clarified; EVT-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.4.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.4.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
-- `docs/data-model/PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` — 0.1.0 Draft; 50/50 aggregate crosswalk, 25 findings, 50 aggregate + 16 cross-cutting future test suites.
-- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.7.0, NOT PASSED.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.5.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` — 0.3.0 Draft; 50/50 aggregate crosswalk; IAM-01/02 findings addressed at design level; future contract tests remain unexecuted.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.9.0, NOT PASSED.
 - `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` — 0.2.0; CD-OPEN-001..010 Accepted by owner.
 - `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.1; 60/60 distinct child columns reconciled, 0 missing/extra.
 
