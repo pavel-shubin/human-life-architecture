@@ -1,6 +1,6 @@
 {
-  "manifest_version": "1.0.0-draft.5",
-  "purpose": "Prototype content asset manifest; not a canonical database schema.",
+  "manifest_version": "1.0.0-draft.6",
+  "purpose": "Prototype content asset manifest; includes historical source assets and separately disclosed AI reconstructions; not a canonical database schema.",
   "created_on": "2026-12-18",
   "assets": [
     {
