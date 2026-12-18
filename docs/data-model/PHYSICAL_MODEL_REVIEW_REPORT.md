@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.2  
+**Версия:** 1.2.3  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.1  
@@ -173,3 +173,9 @@ No new tables/columns or DDL are approved. Field-level reconciliation remains fo
 All five P-03 decisions were accepted by the owner, option A throughout. The import contract now consistently specifies stable retry/resume identity and checkpoint, pre-Applying cancellation/rejection only, owner-local durable receipts, receipt-based ReconciliationRequired recovery and a gated immutable Reported outcome. Cross-document read-back and version/marker checks completed successfully for all affected specifications and project registers.
 
 Future CT-ING-01..06 are specified, not executed. LSM-XW-014 is addressed at design level only, not runtime or database enforcement. Owner receipt field mapping and physical audit evidence remain outstanding. PM-AUD-005 remains Partially Addressed; overall review/audit remains NOT PASSED. No DDL, SQL, migrations, runtime implementation or tests are authorized or claimed.
+
+## P-04 review checkpoint — 2026-12-18
+
+All five P-04 decisions were accepted by the owner, option A throughout. LSM-XW-015..019 are addressed at design level only. Cross-document design updates cover Search retry/config immutability, Learning path-version availability and progress preservation, finite AI job edges and independent invocation recovery, Public projection attempt/version and route terminality, and receipt-driven Administration governance.
+
+Future contract-test criteria are specified, not executed. Field-level mapping and runtime/DB evidence remain outstanding. PM-AUD-005 remains Partially Addressed; overall review/audit remains NOT PASSED. No SQL, DDL, migrations, runtime implementation or executable tests are authorized or claimed.
