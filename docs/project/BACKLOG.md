@@ -476,7 +476,7 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Провести первичную readiness-инвентаризацию инструментов и окружения.
 - [x] Выполнить ограниченный ADR-005 prototype run 001; зафиксировать B/C pass на одной synthetic model и A semantic-loss defect.
 - [ ] Исправить A parser/serializer; выполнить все F-02..F-06 через A/B/C; подтвердить F-01 provenance/permission или исключить из корпуса.
-- [ ] Сверить и исправить version/source-reference drift между PDM, dictionary, ER registry, lifecycle, event, integrity, traceability и audit artifacts.
+- [x] Сверить и исправить актуальные version/source-reference headers между PDM, dictionary, ER registry, lifecycle, event, integrity, traceability и audit artifacts; read-back пройден. Исторические dated sections сохранены; полная семантическая сверка остаётся отдельной задачей.
 - [ ] Подготовить/выполнить isolated DB constraint validation после обоснованного test-engine decision; не создавать production DDL/migrations.
 - [ ] Получить pinned Mermaid renderer и проверить все нормативные ER diagrams.
 - [ ] Разработать и проверить полную authorization matrix, owner resolvers и visibility fail-closed tests.
