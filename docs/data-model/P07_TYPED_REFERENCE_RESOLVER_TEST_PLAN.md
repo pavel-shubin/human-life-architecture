@@ -1,6 +1,6 @@
 # AZH — typed-reference resolver contract test plan
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-18  
 **Status:** Test design only — no production resolver or owner adapter executed  
 **Related:** PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; ADR-010; P07-G03/P07-G09; PM-AUD-002
@@ -114,3 +114,12 @@ A successful result is permitted only when every field-specific guard succeeds. 
 - ADR-010 complete permission matrix: Open.
 - P07-G03/P07-G09 and PM-AUD-002: Open / Partially Addressed as applicable.
 - No schema changes, new tables/columns, cross-module FKs, SQL/DDL or migrations approved.
+
+
+## P-07.5 WS-2 bounded typed-reference resolver test-double run — 2026-12-18
+
+- Added `p07-resolver/typed_resolver_testdouble_probe.py`, machine result `typed-resolver-run-001.json` and report `P07_TYPED_RESOLVER_TESTDOUBLE_PROBE.md`.
+- Executed generic owner-adapter test doubles for **8/31 fields** with explicit finite owner-approved policies: Citation target, IAM grant subject/target, AI suggestion target, Search document/indexing sources, Public projection source and audit actor.
+- **100/100 synthetic assertions Pass** across allow/deny, missing reference/target, wrong owner resolution/type, lifecycle eligibility, visibility, authorization, ambiguity, adapter timeout and exact version pinning where required.
+- Remaining **23/31 fields are blocked from this executable subset**; their policy/resolver detail was not inferred. The exact registered module-code catalogue was not present in the reviewed contract, so no positive module scope was invented.
+- This is test-double evidence only, not production owner resolvers or full authorization. PM-AUD-002 remains Partially Addressed; ADR-010 remains Open.
