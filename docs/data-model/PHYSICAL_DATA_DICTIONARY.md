@@ -478,6 +478,8 @@ Rights evaluation context is a typed input resolved through an approved finite p
 
 ### 4.11 P-01 field semantics — LSM-XW-008..010 (2026-12-18)
 
+This section supersedes conflicting earlier candidate semantics for these aggregates; historical rows are not an alternate active contract.
+
 | Aggregate | Approved semantics | Physical disposition |
 |---|---|---|
 | content_item | Draft/Active/Retired; Retired blocks new work; Editorial owns existing publication withdrawal | Existing field retained |
