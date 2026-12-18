@@ -390,7 +390,7 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] P03-05 — Reported gate requires final accounting, no open reconciliation/conflicts, exact fingerprint/preview and complete immutable report.
 - [x] Synchronized PDM/dictionary/lifecycle/crosswalk/corrective/events/workflows/module contracts and audit/review disposition; read-back and cross-document checks completed.
 - [x] P-04 — LSM-XW-015..019 owner decisions accepted (all A); design contracts synchronized and read-back verified.
-- [x] P-05 — LSM-XW-020..025: all six recommended option A decisions accepted; cross-cutting contracts synchronized and read-back pending.
+- [x] P-05 — LSM-XW-020..025: all six recommended option A decisions accepted; cross-cutting contracts synchronized and read-back verified.
 - [ ] P-06 — final registry/field/test reconciliation, repeat physical audit and separate owner acceptance.
 
 - [x] P-04 — LSM-XW-015..019 owner decisions accepted (all A); design contracts synchronized and read-back verified.
