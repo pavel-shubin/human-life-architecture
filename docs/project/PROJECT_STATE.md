@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.75  
+**Версия документа:** 1.1.77  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -795,3 +795,10 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 - Итоговые кодовые commits: [2fb3cc6](https://github.com/shubinlabs/human-life-architecture/commit/2fb3cc674edca64450d69d1fac1e0f368b90db8d), [a86311d](https://github.com/shubinlabs/human-life-architecture/commit/a86311da6bad68cf7d1a0ae43d514f8a978959a7), [136b102](https://github.com/shubinlabs/human-life-architecture/commit/136b102d3f93e055b44587ce2a0f7c1e40ada556), [46f45cb](https://github.com/shubinlabs/human-life-architecture/commit/46f45cbeecf282c70896af7c91a5f95dcf8b8473), [cdde19c](https://github.com/shubinlabs/human-life-architecture/commit/cdde19cd3abba9336f5855cf98f70d1ac4b135a2).
 - GitHub Pages deployment для SHA `cdde19c` завершён успешно: run [50410232072](https://github.com/shubinlabs/human-life-architecture/actions/runs/50410232072), artifact `github-pages` ID `17276671672`, 119,204 bytes; job сообщил `Reported success!`; URL https://shubinlabs.github.io/human-life-architecture/. Evidence checks run [50410232006](https://github.com/shubinlabs/human-life-architecture/actions/runs/50410232006) — SUCCESS. Внешняя проверка опубликованной страницы через web-fetch возвращает Internal Error, поэтому фактический визуальный вид в браузере пользователя требует ручной приёмки.
 - Это отдельная работа над прототипом; статус Stage 3, физической модели и evidence gates не меняется.
+
+## 2026-12-19 — Главная: компактная высота первого экрана (PR #31)
+
+- Подготовлена корректировка hero-блока главной: desktop/tablet используют viewport-aware высоту и компактные внутренние отступы; мобильная версия сохраняет естественную высоту, но уменьшает карточки статей и кликабельную обложку. Обе карточки статей, переход с обложки к оглавлению книги 01, адаптивность и keyboard focus states сохранены.
+- CSS cache key повышен до `20261219-7`. Для низких desktop/tablet viewport минимальная высота hero ограничена доступной высотой экрана, чтобы min-height не отменял viewport constraint.
+- Кодовые commits исходной ветки: CSS `ac3a0a3b7c7cde5487db1e3fe9c2abd97953d3a2`, HTML/cache key `2a535f60dcc0a4937fe07dfd9dde3ae97101f3ec`; актуальная ветка `chat-fixes/homepage-hero-viewport-fit-v2`, PR [#31](https://github.com/shubinlabs/human-life-architecture/pull/31). После синхронизации HLA Mermaid validation run [50410977180](https://github.com/shubinlabs/human-life-architecture/actions/runs/50410977180) завершился SUCCESS: проверка ER-view coverage и рендер всех Mermaid-блоков прошли; artifact `hla-mermaid-rendered-347` (49,220 bytes, SHA-256 `eaf85dc7a6aa3c4b9dfad22acfe5247e081e864d04bd0c3f66f4fa5e15049fe3`). Это Mermaid CI, не browser/website test. Pages deployment и браузерная визуальная приёмка остаются после merge.
+- Это UI-корректировка и не меняет Stage 3: In Progress; physical model Draft; physical audit NOT PASSED; independent evidence gates остаются без изменений.
