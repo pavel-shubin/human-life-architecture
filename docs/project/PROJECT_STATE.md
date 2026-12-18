@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.58  
+**Версия документа:** 1.1.59  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -69,7 +69,7 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 - **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6; PostgreSQL/container runtime/drivers and Mermaid CLI unavailable. PostgreSQL full-model validation, cross-engine comparison and Mermaid render remain blocked.
 - **LDM-OPEN-011:** Deferred; no qualified legal review or owner-approved privacy/retention/erasure policy.
 
-**Аудит:** PHYSICAL_MODEL_AUDIT.md 1.11.3 — NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.27 — NOT PASSED. PM-AUD-002 remains Partially Addressed; PM-AUD-008 remains Partially Addressed; PM-AUD-009 remains Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Partially Addressed; PM-AUD-012 remains Partially Addressed. No gate closed. Stage 3 In Progress; physical model Draft and not accepted. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
+**Аудит:** PHYSICAL_MODEL_AUDIT.md 1.11.4 — NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.28 — NOT PASSED. PM-AUD-002 remains Partially Addressed; PM-AUD-008 remains Partially Addressed; PM-AUD-009 remains Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Partially Addressed; PM-AUD-012 remains Partially Addressed. No gate closed. Stage 3 In Progress; physical model Draft and not accepted. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
 
 **Ближайшая работа:** continue independent blocked workstreams; perform integrated PM-AUD-001..012 re-audit only after current executable evidence is reconciled and blockers are dispositioned. Current evidence delta is recorded in P07_5_EXECUTION_CHECKPOINT_003.md. Do not infer new tables/columns, content format, engine, permissions, event schemas/edges, workload targets or legal policy.
 
@@ -676,7 +676,7 @@ Pipeline could not execute jobs because GitLab identity verification is required
 
 - GitHub Actions run 13 completed successfully: https://github.com/shubinlabs/human-life-architecture/actions/runs/50388991634. Artifact hla-p07-evidence-13 (ID 17267243520) was downloaded and read back; six machine-readable JSON reports verified.
 - Results: ADR-005 corpus 51 assertions; component 420/420; parser/security 29/29; serializer-linked 87/87; typed resolver 100/100 for 8/31 fields; resolver policy boundary 88/88; IAM 23/23 + 12/12; workload/ACL 19/19.
-- P07_EVIDENCE_GATE_REGISTER.md 0.6.2; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.7; P07_5_EXECUTION_CHECKPOINT_003.md created.
+- P07_EVIDENCE_GATE_REGISTER.md 0.6.3; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.8; P07_5_EXECUTION_CHECKPOINT_003.md created.
 - Focused evidence delta review updated PHYSICAL_MODEL_AUDIT.md 1.11.3 and PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.27. PM-AUD-002, PM-AUD-008 and PM-AUD-011 remain Partially Addressed. No independent gate closed.
 - Scope remains synthetic/test-double only. 23 typed-reference fields remain blocked; full IAM matrix, production owner resolvers, DB engine/full schema, event transport, benchmark/SLO, privacy/legal and Mermaid render remain open. Physical audit NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations or physical acceptance.
 
@@ -695,3 +695,15 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - Active Stage 3 Mermaid/ER audit branch: stage-03/mermaid-er-audit. Account/reference synchronization branch: maintenance/github-account-rename-v2.
 - GitHub API currently reports branch protection disabled (protected=false) on existing branches. Enabling main protection/ruleset and required status checks remains pending; until then the no-direct-main-commit rule is procedural, not enforced by GitHub.
 - Project stage/evidence status is unchanged: Stage 3 In Progress; physical audit NOT PASSED; independent evidence gates remain open; no SQL/DDL/migrations or physical-model acceptance.
+
+
+## P-07.5 WS-6 Mermaid rendering and ER coverage — 2026-12-19
+
+- Active Stage 3 branch: stage-03/mermaid-er-audit-v4.
+- GitHub Actions workflow: HLA Mermaid validation, run 16; run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50391986371; conclusion: success.
+- Pinned renderer: Mermaid CLI 11.4.2; GitHub-hosted Ubuntu/Node.js 22/Python 3.13; Puppeteer configured with no-sandbox flags for the hosted runner.
+- Rendered 9/9 fenced Mermaid blocks successfully: six architecture diagrams and three physical ER views. SVG artifact: hla-mermaid-rendered-16 (artifact ID 17268252467; 49,220 bytes), uploaded and available in the workflow run.
+- ER coverage check passed: 3 ER views, 56 relationship lines, 63 unique diagram entities, 104 registry tables, 63/63 exact entity-to-registry matches, 41 tables intentionally omitted from compact overview nodes.
+- Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
+- P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
+- PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
