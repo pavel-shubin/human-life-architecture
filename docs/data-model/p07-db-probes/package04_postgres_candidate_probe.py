@@ -75,12 +75,30 @@ def reset(conn):
         id text PRIMARY KEY, entity_a_id text NOT NULL, entity_b_id text NOT NULL,
         CHECK(entity_a_id<>entity_b_id)
       );
+      CREATE TABLE evidence_record(id text PRIMARY KEY);
+      CREATE TABLE evidence_component(
+        id text PRIMARY KEY, evidence_id text NOT NULL,
+        UNIQUE(id,evidence_id),
+        FOREIGN KEY(evidence_id) REFERENCES evidence_record(id) ON DELETE RESTRICT
+      );
+      CREATE TABLE evidence_assessment(
+        id text PRIMARY KEY, evidence_id text NOT NULL,
+        scope_kind text NOT NULL CHECK(scope_kind IN ('whole','component')),
+        component_id text,
+        CHECK((scope_kind='whole' AND component_id IS NULL)
+           OR (scope_kind='component' AND component_id IS NOT NULL)),
+        FOREIGN KEY(evidence_id) REFERENCES evidence_record(id) ON DELETE RESTRICT,
+        FOREIGN KEY(component_id,evidence_id)
+          REFERENCES evidence_component(id,evidence_id) ON DELETE RESTRICT
+      );
       CREATE TABLE lock_probe(id integer PRIMARY KEY, value integer NOT NULL);
     """)
     conn.execute("INSERT INTO content_item VALUES ('C1'),('C2')")
     conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2')")
     conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1')")
     conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2')")
+    conn.execute("INSERT INTO evidence_record VALUES ('EV1'),('EV2')")
+    conn.execute("INSERT INTO evidence_component VALUES ('EC1','EV1'),('EC2','EV2')")
     conn.execute("INSERT INTO lock_probe VALUES (1,0)")
 
 def run():
@@ -117,6 +135,17 @@ def run():
             with conn.transaction(): conn.execute("INSERT INTO duplicate_candidate VALUES ('D1','K1','K1')")
         record("PG-12 duplicate candidate self-pair rejected",self_pair,"reject")
         record("PG-13 distinct duplicate candidate pair accepted",lambda: conn.execute("INSERT INTO duplicate_candidate VALUES ('D2','K1','K2')"))
+        record("PG-15 same-Evidence component accepted",lambda: conn.execute("INSERT INTO evidence_assessment VALUES ('EA1','EV1','component','EC1')"))
+        def cross_evidence_component():
+            with conn.transaction(): conn.execute("INSERT INTO evidence_assessment VALUES ('EA2','EV2','component','EC1')")
+        record("PG-16 cross-Evidence component rejected",cross_evidence_component,"reject")
+        def missing_evidence_component():
+            with conn.transaction(): conn.execute("INSERT INTO evidence_assessment VALUES ('EA3','EV1','component','MISSING')")
+        record("PG-17 missing Evidence component rejected",missing_evidence_component,"reject")
+        record("PG-18 whole-Evidence NULL component accepted",lambda: conn.execute("INSERT INTO evidence_assessment VALUES ('EA4','EV1','whole',NULL)"))
+        def restrict_evidence_component_delete():
+            with conn.transaction(): conn.execute("DELETE FROM evidence_component WHERE id='EC1'")
+        record("PG-19 referenced Evidence component delete restricted",restrict_evidence_component_delete,"reject")
     with psycopg.connect(DSN) as c1, psycopg.connect(DSN) as c2:
         c1.execute("SET search_path TO "+SCHEMA)
         c2.execute("SET search_path TO "+SCHEMA)
@@ -132,7 +161,7 @@ def run():
         value=conn.execute("SELECT value FROM lock_probe WHERE id=1").fetchone()[0]
         if value!=1: raise AssertionError("unexpected concurrent writer final value "+str(value))
         version=conn.execute("SHOW server_version").fetchone()[0]
-    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-001","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints only","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
+    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-002-FK030","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
     out=json.dumps(result,ensure_ascii=False,indent=2)
     Path(__file__).with_name("package04-postgres-candidate-run.json").write_text(out+"\n",encoding="utf-8")
     print(out)

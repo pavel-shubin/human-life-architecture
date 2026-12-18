@@ -54,6 +54,22 @@ CREATE TABLE duplicate_candidate(
   id TEXT PRIMARY KEY, entity_a_id TEXT NOT NULL, entity_b_id TEXT NOT NULL,
   CHECK(entity_a_id <> entity_b_id)
 );
+CREATE TABLE evidence_record(id TEXT PRIMARY KEY);
+CREATE TABLE evidence_component(
+  id TEXT PRIMARY KEY, evidence_id TEXT NOT NULL,
+  UNIQUE(id,evidence_id),
+  FOREIGN KEY(evidence_id) REFERENCES evidence_record(id) ON DELETE RESTRICT
+);
+CREATE TABLE evidence_assessment(
+  id TEXT PRIMARY KEY, evidence_id TEXT NOT NULL,
+  scope_kind TEXT NOT NULL CHECK(scope_kind IN ('whole','component')),
+  component_id TEXT,
+  CHECK((scope_kind='whole' AND component_id IS NULL) OR
+        (scope_kind='component' AND component_id IS NOT NULL)),
+  FOREIGN KEY(evidence_id) REFERENCES evidence_record(id) ON DELETE RESTRICT,
+  FOREIGN KEY(component_id,evidence_id)
+    REFERENCES evidence_component(id,evidence_id) ON DELETE RESTRICT
+);
 """)
 checks=[]
 def expect(name, fn, should_pass=True):
@@ -96,10 +112,19 @@ expect("SUB-04 valid K08/Argument pairing accepted",lambda: insert("INSERT INTO 
 # Duplicate candidate cannot point both ends to same identity.
 expect("DUP-01 self-pair rejected",lambda: insert("INSERT INTO duplicate_candidate VALUES (?,?,?)",("D1","K1","K1")),False)
 expect("DUP-02 distinct pair accepted",lambda: insert("INSERT INTO duplicate_candidate VALUES (?,?,?)",("D2","K1","K2")))
+insert("INSERT INTO evidence_record VALUES (?)",("EV1",))
+insert("INSERT INTO evidence_record VALUES (?)",("EV2",))
+insert("INSERT INTO evidence_component VALUES (?,?)",("EC1","EV1"))
+insert("INSERT INTO evidence_component VALUES (?,?)",("EC2","EV2"))
+expect("EVAS-01 same-Evidence component accepted",lambda: insert("INSERT INTO evidence_assessment VALUES (?,?,?,?)",("EA1","EV1","component","EC1")))
+expect("EVAS-02 cross-Evidence component rejected",lambda: insert("INSERT INTO evidence_assessment VALUES (?,?,?,?)",("EA2","EV2","component","EC1")),False)
+expect("EVAS-03 missing component rejected",lambda: insert("INSERT INTO evidence_assessment VALUES (?,?,?,?)",("EA3","EV1","component","MISSING")),False)
+expect("EVAS-04 whole-Evidence NULL component accepted",lambda: insert("INSERT INTO evidence_assessment VALUES (?,?,?,?)",("EA4","EV1","whole",None)))
+expect("EVAS-05 referenced component delete restricted",lambda: db.execute("DELETE FROM evidence_component WHERE id='EC1'"),False)
 fk_errors=list(db.execute("PRAGMA foreign_key_check"))
 assert not fk_errors, fk_errors
 result={
- "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-001",
+ "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-002-FK030",
  "scope":"disposable in-memory synthetic schema for selected documented constraints only",
  "python":sys.version.split()[0],"sqlite":sqlite3.sqlite_version,
  "foreign_keys_enabled":bool(db.execute("PRAGMA foreign_keys").fetchone()[0]),
