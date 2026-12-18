@@ -1,6 +1,6 @@
 # AZH — доменные процессы и последовательности
 
-**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.0 · **Дата:** 2026-12-17  
+**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.1 · **Дата:** 2026-12-17  
 **Статус:** Архитектурная спецификация этапа 2.
 
 ## 1. Редакционный процесс
@@ -50,7 +50,9 @@ Submission state, Content revision state и visibility policy — отдельн
 | Назначить редакционные роли | Нет | Нет | Нет | По policy | Не автоматически |
 | Emergency unpublish | Нет | Нет | Ограниченно | Да | Только техническое отключение сервиса |
 
-Точная гранулярность permissions, делегирование, конфликты интересов и анонимность рецензирования уточняются до реализации модулей Identity & Access / Editorial Workflow.
+Точная гранулярность permissions, делегирование, конфликты интересов, анонимность рецензирования, emergency access и MFA/step-up уточняются до реализации модулей Identity & Access / Editorial Workflow.
+
+**IAM-02 owner decision (2026-12-18):** одобрение/отклонение доменной заявки (включая editorial, import или scientific workflow) не создаёт IAM grant или policy assignment автоматически. Если результат workflow требует изменения прав, owning module отправляет отдельный документированный запрос в Identity & Access; IAM проверяет actor capability, target version, scope, validity и separation-of-duties, затем выполняет собственную команду и аудит. Direct grants и policy assignments — разные операции. Применяются exact version pinning, scopes global/module/resource, valid_from inclusive, valid_until exclusive и deny-overrides-allow.
 
 ### 1.4 Последовательность публикации
 
