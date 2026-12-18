@@ -24,3 +24,12 @@
 - Work branch created from the verified Package 0 main commit.
 - This file is an execution kickoff record, not evidence that tests or runtime validation have passed.
 - Next action: execute queue item 1 and attach reproducible evidence; update this record and the shared evidence index.
+
+
+## Evidence checkpoint 001 — disposable SQLite candidate constraints (2026-12-19)
+
+- Workflow: [HLA Package 4 disposable SQLite candidate constraints](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399467260), successful on commit `278b546595b1e1ab8300db2c5dad8f99fc8d80c9`.
+- Environment: GitHub-hosted Ubuntu; Python 3.13.18; SQLite 3.46.1; in-memory disposable synthetic schema; foreign-key enforcement enabled.
+- **13/13 assertions passed** across same-revision composite parent references, missing/cross-revision parent rejection, RESTRICT behavior, same-content hierarchy references, multi-level cycle rejection, valid reparenting, K-04/K-08 subtype-slot family/kind checks, one-primary-slot uniqueness and duplicate-candidate self-pair rejection. Machine result retained as Actions artifact `hla-package-04-1`.
+- Limits: selected synthetic constraints only, not the complete HLA schema. PostgreSQL and cross-engine validation remain unavailable/unexecuted; no engine selected. This is test-only SQL in an in-memory schema, not production DDL/migration.
+- Disposition: IN_PROGRESS. ADR-009, P07-G02 and P07-G07 remain Open.
