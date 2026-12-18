@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.53  
+**Версия:** 1.3.54  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -701,5 +701,5 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 
 - Для прототипа v0.6.1 установлен фактический состав 43 уникальных карточек. В статье 01.2 обнаружено 39 уникальных ссылочных ID; все разрешаются в карточки, дубликатов ID нет. Первоначальный подсчёт 15 карточек был неполным из-за смешанного формата ключей; повторно добавленные записи удалены.
 - Манифест изображений 1.2.0 содержит 16 источников Public Domain/CC0 и 16 привязок к авторам. Для не подтверждённых портретов остаются инициалы; не подменять их изображениями с несовместимыми лицензиями.
-- Итоговый кодовый commit: [2fb3cc6](https://github.com/shubinlabs/human-life-architecture/commit/2fb3cc674edca64450d69d1fac1e0f368b90db8d). Проверить GitHub Pages deployment именно для этого SHA и фактическое отображение галереи/всплывающих карточек.
+- Итоговый кодовый commit: [2fb3cc6](https://github.com/shubinlabs/human-life-architecture/commit/2fb3cc674edca64450d69d1fac1e0f368b90db8d). GitHub Pages deployment для SHA `2fb3cc6` завершён успешно (run [50409562166](https://github.com/shubinlabs/human-life-architecture/actions/runs/50409562166), artifact `17276367121`); environment URL https://shubinlabs.github.io/human-life-architecture/. Внешний fetch страницы не удался, поэтому визуальная проверка галереи/всплывающих карточек остаётся на ручной приёмке владельца.
 - Stage 3 остаётся In Progress; physical model Draft; physical audit NOT PASSED. UI-прототип не изменяет эти статусы.
