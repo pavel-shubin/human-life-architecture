@@ -703,3 +703,8 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 - Follow-up commit `ed7aef79a0f412445860b5b5553d1e306d575178` updates the resolver, IAM and workload/ACL probes to write machine-readable JSON on execution: `typed-resolver-run-002.json`, `iam-boundary-run-002.json`, and `workload-acl-run-002.json`. The CI artifact list now retains these outputs alongside serializer-linked and resolver-policy-boundary results.
 - This is an artifact-persistence improvement only. No probe has executed; the GitLab push pipeline `3219826874` again failed before job creation (zero jobs). Identity verification remains the execution blocker.
 - Latest repository HEAD: `ed7aef79a0f412445860b5b5553d1e306d575178`. All independent gates remain Open; no results are promoted.
+
+
+## 2026-12-19 — Project naming normalized to HLA
+
+Replaced legacy `AZH`/`azh` references with `HLA`/`hla` throughout searchable text files on `main` and `docs/author-visual-library-1.0`. Updated architecture, audit, data-model, evidence, project-state, prototype, Python and JSON records. Updated identifier prefixes consistently. Verification: GitLab search returned zero matches for `AZH`, `azh` and `Azh` on both branches. Git history and the binary preview ZIP remain unchanged; no CI or runtime checks were triggered by this documentation-only change.
