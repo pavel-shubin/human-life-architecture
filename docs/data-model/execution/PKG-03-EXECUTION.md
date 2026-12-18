@@ -24,3 +24,12 @@
 - Work branch created from the verified Package 0 main commit.
 - This file is an execution kickoff record, not evidence that tests or runtime validation have passed.
 - Next action: execute queue item 1 and attach reproducible evidence; update this record and the shared evidence index.
+
+
+## Evidence checkpoint 001 — candidate event edge matrix (2026-12-19)
+
+- Workflow: [HLA Package 3 event edge reconciliation](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399394299), successful on commit `f2bbf544345c20f9be751198f9aecf87f4d4ae4f`.
+- Parsed **31 candidate event families and 141 candidate consumer rows** from PHYSICAL_EVENT_CONTRACTS.md §3. Generated per-edge CSV and JSON owner-decision matrix retained as Actions artifact `hla-package-03-1`.
+- All 141 rows are explicitly `DEFER_OWNER_REVIEW`; **0 event families and 0 edges are approved**. Owner command/transition, payload schema/version, delivery mode and failure/recovery fields remain blank pending exact contracts and owner decisions.
+- This is reconciliation of candidate inventory only; no event applicability, subscription, schema, outbox/inbox placement or runtime behavior is inferred. Package 2 and Package 6 dependencies remain.
+- Disposition: IN_PROGRESS. EVT-OPEN-001..008 remain Open; 306 transition applicability values remain NotApplicable.
