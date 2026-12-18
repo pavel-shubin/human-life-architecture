@@ -782,3 +782,14 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 - Next executable workstream: P07-G01 expanded property/fuzz testing plus migration/backward-compatibility and editorial diff/merge evidence using only synthetic fixtures F-02..F-06. F-01 remains excluded until provenance/permission is confirmed. Do not select a canonical content format; ADR-005 remains Open.
 - After executable P07-G01 work, continue other unblocked evidence workstreams, preserve unresolved owner decisions as blockers, then run the integrated PM-AUD-001..012 re-audit.
 - Other gates remain open/deferred; physical audit remains NOT PASSED; Stage 3 remains In Progress. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## 2026-12-19 — Prototype v0.6.1: author portrait gallery
+
+- Replaced the ten author-gallery SVG references with direct image-file URLs for Public Domain / CC0 portraits from Wikimedia Commons: Aristotle, Plato, Confucius, Augustine, Thomas Aquinas, René Descartes, John Locke, David Hume, Charles Darwin and Epictetus.
+- Recorded each source page, direct asset URL, rights status and descriptive note in `prototype/v0.6.1/content/authors/author-images-main.json` (manifest 1.1.0). Ancient authors are represented by later historical/artistic depictions, not verified likenesses.
+- Updated gallery copy and image loading policy; retained the responsive portrait layout: large image area separate from card text, separate profile image column, stacked layout on narrow screens, and distinct popover portrait area. CSS cache key bumped to `20261219-5`.
+- Main commit: `98c50eb615fb57775d3520153e3c1972f1a30deb`.
+- GitHub Pages deployment: [run 50406216027](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216027) — SUCCESS. HLA evidence checks: [run 50406216074](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216074) — SUCCESS.
+- Scope note: image files are currently served from Wikimedia's direct static image host rather than mirrored into the Git repository; this avoids the previous Commons page/redirect URLs but leaves image delivery dependent on Wikimedia availability. Visual rendering on the live page still needs owner confirmation.
+- This prototype update does not change Stage 3 status, physical-model audit status, or any Stage 3 evidence gate.
