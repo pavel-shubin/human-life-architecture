@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.28  
+**Версия документа:** 1.1.29  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -506,3 +506,5 @@ ADR-005: выполнен ограниченный isolated prototype run 001 н
 Readiness: Python 3.13.5, Node.js 22.16.0, PyYAML 6.0.3, Mistune 3.2.1, Bleach 4.1.0, pytest 9.0.2 доступны; docker, psql и Mermaid CLI не обнаружены. DB constraints, Mermaid rendering, workload/ACL benchmarks, full authorization matrix and event transport tests не запускались. Обнаружен version/source-reference drift в зависимых физических документах; требуется reconciliation до финального аудита.
 
 Ни один gate не закрыт; P-07.1 inventory и P-07.2 readiness частично выполнены; P-07.3 начат по ADR-005. Stage 3 In Progress; audit NOT PASSED; отдельная приёмка физической модели не подготовлена. SQL/DDL/migrations не создавались и остаются запрещены до Passed audit + отдельной явной приёмки.
+
+P-07.1 cross-document reconciliation: ADR registry updated to 1.2.1 (ADR-018 IAM-02-OPEN-06 stale status corrected); IAM_ACCESS_CONTROL_MODEL updated to 0.3.3 to align its IAM-03 section with accepted IAM-03-OPEN-01..05 in IAM_CREDENTIAL_ROTATION_MODEL 0.2.0. Current physical source-reference headers were reconciled across PDM, dictionary, corrective design, ER registry, lifecycle/provenance, typed refs, events, enforcement, integrity, FK reconciliation, traceability and ER views; read-back of all 14 relevant artifact headers and audit source list passed. This is documentary synchronization only, not runtime verification.
