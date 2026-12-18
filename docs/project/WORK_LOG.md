@@ -572,3 +572,14 @@ Read-back всех 12 обновлённых документов успешен
 ## 2026-12-18 — Создание и read-back ADR-005 synthetic fixtures
 
 Созданы F-02..F-06 в `docs/data-model/fixtures/adr005/`; все файлы прочитаны обратно из GitLab. F-05 прошла JSON parse. F-04 состоит из Markdown editorial source и отдельного native HTML original; root policy уточнена: Markdown editorial file обязателен для статьи корпуса, native non-Markdown original хранится дополнительно. F-01 — существующая статья прототипа, её provenance/разрешение требуют подтверждения. Это не serializer/round-trip evidence; PM-AUD-011 Open.
+
+
+## 2026-12-18 — P-07 старт, инвентаризация и ADR-005 prototype run 001
+
+Владелец утвердил P-07. Создан docs/data-model/P07_EVIDENCE_GATE_REGISTER.md 0.1.0, обновлён до 0.2.0 после readiness checkpoint; GitLab read-back подтвердил версии и gate inventory. Первичная проверка дерева docs не обнаружила отдельных ADR-009/010/011 файлов; это зарегистрировано как documentation/source-trace gap, не как основание для самостоятельного выбора.
+
+Выполнен isolated temporary serializer harness на одной синтетической semantic-модели. Результат: JSON block tree (B) и hybrid envelope (C) сохранили тестируемую модель; текущий Markdown + metadata prototype (A) потерял Markdown link syntax и вложенный paragraph. 12 assertions прошли как проверки, включая явную фиксацию известного A defect; см. ADR-005_COMPARISON_RUN_001.md. Harness был временным локальным артефактом, не production implementation; полного corpus run нет.
+
+Фикстуры F-02..F-06 отдельно скопированы из read-back содержимого и прошли ограниченные проверки: YAML front matter/Markdown AST для F-02..F-04; JSON parse для F-05; quarantine marker для F-06; F-04 native HTML checksum stability проверена на локальной read-only копии. Эти проверки не равны A/B/C serializer round-trip и не доказывают права/происхождение F-01.
+
+Readiness: Python 3.13.5, Node.js 22.16.0, PyYAML 6.0.3, Mistune 3.2.1, Bleach 4.1.0, pytest 9.0.2; docker, psql, Mermaid CLI не найдены. База данных, Mermaid renderer, workload/ACL, полноценная IAM matrix, event transport и privacy/legal проверки не выполнялись. Обнаружен version/source-reference drift между current artifacts и dependent document headers. Audit обновлён до 1.9.0 и остаётся NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations.
