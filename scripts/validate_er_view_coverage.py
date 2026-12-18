@@ -36,27 +36,29 @@ def main() -> int:
         print(f"ERROR: duplicate registry table IDs: {duplicates}", file=sys.stderr)
         return 1
 
-    by_table_name: dict[str, str] = {}
+    by_table_name: dict[str, list[str]] = {}
     for table in registry_tables:
         name = table.split(".", 1)[1].upper()
-        if name in by_table_name:
-            print(f"ERROR: ambiguous unqualified table name {name}: {by_table_name[name]} and {table}", file=sys.stderr)
-            return 1
-        by_table_name[name] = table
+        by_table_name.setdefault(name, []).append(table)
 
     edges = [match for block in er_blocks for match in EDGE.finditer(block)]
     nodes = {name for edge in edges for name in (edge.group(1), edge.group(3))}
-    unmatched = sorted(nodes - set(by_table_name))
-    omitted = sorted(set(registry_tables) - {by_table_name[name] for name in nodes if name in by_table_name})
+    unmatched = sorted(name for name in nodes if name not in by_table_name)
+    ambiguous = sorted(name for name in nodes if len(by_table_name.get(name, [])) != 1)
+    matched_tables = {by_table_name[name][0] for name in nodes if len(by_table_name.get(name, [])) == 1}
+    omitted = sorted(set(registry_tables) - matched_tables)
 
     print(f"ER views: {len(er_blocks)}")
     print(f"ER relationship lines: {len(edges)}")
     print(f"Unique ER entities: {len(nodes)}")
     print(f"Registry tables: {len(registry_tables)}")
-    print(f"Diagram entities matched to registry: {len(nodes) - len(unmatched)}/{len(nodes)}")
+    print(f"Diagram entities matched to registry: {len(nodes) - len(unmatched) - len(ambiguous)}/{len(nodes)}")
     print(f"Registry tables intentionally omitted from compact views: {len(omitted)}")
-    if unmatched:
-        print(f"ERROR: diagram entities missing from registry: {unmatched}", file=sys.stderr)
+    if unmatched or ambiguous:
+        if unmatched:
+            print(f"ERROR: diagram entities missing from registry: {unmatched}", file=sys.stderr)
+        if ambiguous:
+            print(f"ERROR: diagram entities with ambiguous table names: {ambiguous}", file=sys.stderr)
         return 1
     print("PASS: every ER diagram entity maps to exactly one registry table.")
     return 0
