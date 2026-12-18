@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.8.1  
+**Версия:** 1.8.2  
 **Дата:** 2026-12-18  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.3; PHYSICAL_DATA_MODEL.md 0.18.1; PHYSICAL_DATA_DICTIONARY.md 0.13.1; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.1 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.1; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.1; IAM_ACCESS_CONTROL_MODEL.md 0.3.0; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017 and ADR-018.
@@ -309,3 +309,9 @@ LSM-XW-008..010 Addressed at design level after owner acceptance of all eleven A
 Owner accepted LSM-XW-011..013, option A throughout. Canonical submission machine codes and display-label separation; ChangesRequested return from triage/review; same submission identity with new review cycle and exact snapshot on resubmission; immutable appeal outcomes Uphold/ReopenReview/Remand; one publication_schedule identity per attempt with retry as a new identity; explicit republish event/snapshot; emergency unpublish with durable audit and mandatory post-review are addressed at design level. Updated PDM 0.18.1, dictionary 0.13.1, lifecycle 0.10.1, crosswalk 0.11.1, corrective design 0.7.1, event contracts 1.1.1, WORKFLOWS 1.0.2 and MODULE_CONTRACTS 1.0.3. Future CT-EDIT-05..09 specified, not executed.
 
 LSM-XW-011..013 are not verified in executable behavior. Appeal outcome representation, review-cycle/snapshot linkage, publication-attempt lineage and emergency-review obligation require field-level reconciliation; no new tables/columns are approved. ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002 and LDM-OPEN-011 remain open/deferred. PM-AUD-005 remains Partially Addressed; overall physical audit remains NOT PASSED. No DDL/SQL/migrations or runtime tests were performed or authorized.
+
+## 16. P-03 design reconciliation checkpoint — LSM-XW-014
+
+Owner accepted all five P-03 decisions, option A throughout. Retry/resume identity and checkpoint, strict cancellation/rejection boundary, owner-local durable receipts, receipt-based staging recovery and the final Reported gate are now specified consistently in PDM 0.18.2, dictionary 0.13.2, lifecycle 0.10.2, crosswalk 0.11.3, corrective design 0.7.2, event contracts 1.1.2, WORKFLOWS 1.0.3 and MODULE_CONTRACTS 1.0.4. Future CT-ING-01..06 criteria are defined but not executed.
+
+LSM-XW-014 is addressed at design level only. Receipt field mapping to existing owner-local storage, physical field completeness, owner implementation, event transport, authorization enforcement, concurrency and runtime behavior remain unverified. PM-AUD-005 remains Partially Addressed; overall physical audit remains NOT PASSED. ADR-005/009 and privacy/legal gates remain open. No DDL/SQL/migrations or executable tests were performed or authorized; Stage 3 remains In Progress and physical-model acceptance is not granted.
