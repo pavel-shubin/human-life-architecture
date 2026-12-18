@@ -1,0 +1,21 @@
+{
+  "asset_id": "HLA-AIMG-DARWIN-001",
+  "author_id": "darwin",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg",
+  "requested_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Charles_Darwin_seated.jpg",
+  "final_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Charles_Darwin_seated.jpg",
+  "acquired_at_utc": "2026-12-18T22:26:44.627989+00:00",
+  "content_type": "image/jpeg",
+  "detected_format": "JPEG",
+  "width": 2448,
+  "height": 3456,
+  "bytes": 1243376,
+  "sha256": "700e4bbbaefef01466021c87f3256f7ebe96408cb40a2a269f90edb59eb769b5",
+  "source_checksum": {
+    "algorithm": "SHA-1",
+    "value": "77a4eb04c68e4568413aba515b0bdba94a9fee42",
+    "verified": true
+  },
+  "local_original_path": "assets/author-visual-library/originals/HLA-AIMG-DARWIN-001.jpg",
+  "acquisition_status": "acquired_verified"
+}

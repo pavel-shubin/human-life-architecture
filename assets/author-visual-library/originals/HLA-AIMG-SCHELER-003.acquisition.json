@@ -1,0 +1,17 @@
+{
+  "asset_id": "HLA-AIMG-SCHELER-003",
+  "author_id": "scheler",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Max_Scheler_(Zeitgenossen,_14)_-_Rudolf_Gro%C3%9Fmann_-_G_58_004_o_M_f_Neue_Kunst_Freiburg.png",
+  "requested_file_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Max_Scheler_%28Zeitgenossen%2C_14%29_-_Rudolf_Gro%C3%9Fmann_-_G_58_004_o_M_f_Neue_Kunst_Freiburg.png",
+  "final_file_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Max_Scheler_%28Zeitgenossen%2C_14%29_-_Rudolf_Gro%C3%9Fmann_-_G_58_004_o_M_f_Neue_Kunst_Freiburg.png",
+  "acquired_at_utc": "2026-12-18T22:26:58.596833+00:00",
+  "content_type": "image/png",
+  "detected_format": "PNG",
+  "width": 3620,
+  "height": 4502,
+  "bytes": 25261963,
+  "sha256": "2ebfbb4225fe9cf4f14b92634852df763624ad09a624b43e7b5799dae40f63e1",
+  "source_checksum": null,
+  "local_original_path": "assets/author-visual-library/originals/HLA-AIMG-SCHELER-003.png",
+  "acquisition_status": "acquired_verified"
+}

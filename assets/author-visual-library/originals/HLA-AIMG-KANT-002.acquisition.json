@@ -1,0 +1,21 @@
+{
+  "asset_id": "HLA-AIMG-KANT-002",
+  "author_id": "kant",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Portret_van_Immanuel_Kant,_RP-P-1886-A-10329.jpg",
+  "requested_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Portret_van_Immanuel_Kant%2C_RP-P-1886-A-10329.jpg",
+  "final_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Portret_van_Immanuel_Kant%2C_RP-P-1886-A-10329.jpg",
+  "acquired_at_utc": "2026-12-18T22:26:31.493531+00:00",
+  "content_type": "image/jpeg",
+  "detected_format": "JPEG",
+  "width": 3480,
+  "height": 5034,
+  "bytes": 4656705,
+  "sha256": "85d2654abec2d496da9c9e759ee6328ec50d593c86b2601937ae5fb02012f8cc",
+  "source_checksum": {
+    "algorithm": "SHA-1",
+    "value": "c9d438176637adfeeb7144d15b9f1e60d0ffb97f",
+    "verified": true
+  },
+  "local_original_path": "assets/author-visual-library/originals/HLA-AIMG-KANT-002.jpg",
+  "acquisition_status": "acquired_verified"
+}

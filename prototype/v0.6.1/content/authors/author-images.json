@@ -43,10 +43,10 @@
       "rights_scope": "Commons file page states public domain in source country and United States and applies Public Domain Mark 1.0; source identifies Maull & Fox and UCL Digital Collection object 18869. Retain source credit. Reuse accepted for HLA acquisition under owner-approved worldwide free-reuse policy.",
       "attribution": "Maull & Fox, photograph of Charles Darwin, c.1854; source: UCL Digital Collection.",
       "modification_note": null,
-      "asset_status": "candidate_rights_review",
+      "asset_status": "processed_pending_visual_review",
       "is_primary": false,
-      "sha256": null,
-      "downloaded": false,
+      "sha256": "700e4bbbaefef01466021c87f3256f7ebe96408cb40a2a269f90edb59eb769b5",
+      "downloaded": true,
       "source_file_metadata": {
         "width": 2448,
         "height": 3456,
@@ -57,14 +57,40 @@
         }
       },
       "rights_status": "cleared",
-      "acquisition_status": "approved_to_acquire",
+      "acquisition_status": "acquired_verified",
       "display_allowed": true,
       "hosting_allowed": true,
       "derivatives_allowed": true,
       "processing_allowed": true,
       "commercial_use_allowed": true,
       "rights_evidence_ref": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg",
-      "acquisition_allowed": true
+      "acquisition_allowed": true,
+      "original_sha256": "700e4bbbaefef01466021c87f3256f7ebe96408cb40a2a269f90edb59eb769b5",
+      "local_original_path": "assets/author-visual-library/originals/HLA-AIMG-DARWIN-001.jpg",
+      "derivative_files": [
+        {
+          "profile": "primary",
+          "path": "assets/author-visual-library/derivatives/HLA-AIMG-DARWIN-001/primary.webp",
+          "width": 850,
+          "height": 1200,
+          "bytes": 136372,
+          "sha256": "32d68d7d2d3ae84957c607b975c5acf32b6f2da7c44791fbc7b8d2d4d5554db5",
+          "input_sha256": "700e4bbbaefef01466021c87f3256f7ebe96408cb40a2a269f90edb59eb769b5",
+          "tool": "Pillow",
+          "rights_metadata_embedded": true
+        },
+        {
+          "profile": "thumbnail",
+          "path": "assets/author-visual-library/derivatives/HLA-AIMG-DARWIN-001/thumbnail.webp",
+          "width": 340,
+          "height": 480,
+          "bytes": 21798,
+          "sha256": "d9bbe57c7c826cf55adfc14080b55a2a2d8dddfd2b3b9bbe4315181a0bd9878a",
+          "input_sha256": "700e4bbbaefef01466021c87f3256f7ebe96408cb40a2a269f90edb59eb769b5",
+          "tool": "Pillow",
+          "rights_metadata_embedded": true
+        }
+      ]
     },
     {
       "asset_id": "HLA-AIMG-SCHELER-001",
@@ -184,10 +210,10 @@
       "rights_scope": "Rights holder dedicates the image to CC0 1.0; copying, adaptation and commercial redistribution permitted worldwide. Creator Rob Bogaerts / Anefo; source record Nationaal Archief, inventory 2.24.01.05, item 934-0168.",
       "attribution": "Rob Bogaerts / Nationaal Archief, Norbert Elias, 22 June 1987 (CC0).",
       "modification_note": "Commons file is a cropped derivative; retain its source relation and do not overwrite the original archive file if separately obtained.",
-      "asset_status": "candidate_rights_cleared_pending_asset_intake",
+      "asset_status": "processed_pending_visual_review",
       "is_primary": false,
-      "sha256": null,
-      "downloaded": false,
+      "sha256": "ae5b872287d6f8bc9ec27cec03740eb0b057a115decfac06d5b4b91e28eabf43",
+      "downloaded": true,
       "source_file_metadata": {
         "width": 1364,
         "height": 1929,
@@ -198,14 +224,40 @@
         }
       },
       "rights_status": "cleared",
-      "acquisition_status": "approved_to_acquire",
+      "acquisition_status": "acquired_verified",
       "display_allowed": true,
       "hosting_allowed": true,
       "derivatives_allowed": true,
       "processing_allowed": true,
       "commercial_use_allowed": true,
       "rights_evidence_ref": "https://commons.wikimedia.org/wiki/File:Norbert_Elias,_1987_(cropped).jpg",
-      "acquisition_allowed": true
+      "acquisition_allowed": true,
+      "original_sha256": "ae5b872287d6f8bc9ec27cec03740eb0b057a115decfac06d5b4b91e28eabf43",
+      "local_original_path": "assets/author-visual-library/originals/HLA-AIMG-ELIAS-001.jpg",
+      "derivative_files": [
+        {
+          "profile": "primary",
+          "path": "assets/author-visual-library/derivatives/HLA-AIMG-ELIAS-001/primary.webp",
+          "width": 849,
+          "height": 1200,
+          "bytes": 161520,
+          "sha256": "7133979d3def786d330d994a69616c0864fa293e84bee9a6b0896e8555364864",
+          "input_sha256": "ae5b872287d6f8bc9ec27cec03740eb0b057a115decfac06d5b4b91e28eabf43",
+          "tool": "Pillow",
+          "rights_metadata_embedded": true
+        },
+        {
+          "profile": "thumbnail",
+          "path": "assets/author-visual-library/derivatives/HLA-AIMG-ELIAS-001/thumbnail.webp",
+          "width": 339,
+          "height": 480,
+          "bytes": 19046,
+          "sha256": "a23dd7ab681f826f89fd3e5f2b72c4514c0e337164ed135f69ab67e87cda9919",
+          "input_sha256": "ae5b872287d6f8bc9ec27cec03740eb0b057a115decfac06d5b4b91e28eabf43",
+          "tool": "Pillow",
+          "rights_metadata_embedded": true
+        }
+      ]
     },
     {
       "asset_id": "HLA-AIMG-LEONTIEV-001",
@@ -398,12 +450,12 @@
       "rights_scope": "Rijksmuseum records copyright Public Domain; Commons file is explicitly dedicated under CC0 1.0 worldwide, including commercial reuse and derivatives without permission.",
       "attribution": "Lambertus Antonius Claessens, after C. Vernet; Rijksmuseum, RP-P-1886-A-10329; CC0 1.0.",
       "modification_note": null,
-      "asset_status": "candidate_rights_cleared_pending_asset_intake",
+      "asset_status": "processed_pending_visual_review",
       "is_primary": false,
-      "sha256": null,
-      "downloaded": false,
+      "sha256": "85d2654abec2d496da9c9e759ee6328ec50d593c86b2601937ae5fb02012f8cc",
+      "downloaded": true,
       "rights_status": "cleared",
-      "acquisition_status": "approved_to_acquire",
+      "acquisition_status": "acquired_verified",
       "display_allowed": true,
       "hosting_allowed": true,
       "derivatives_allowed": true,
@@ -421,8 +473,33 @@
           "value": "c9d438176637adfeeb7144d15b9f1e60d0ffb97f"
         }
       },
-      "derivative_files": [],
-      "acquisition_allowed": true
+      "derivative_files": [
+        {
+          "profile": "primary",
+          "path": "assets/author-visual-library/derivatives/HLA-AIMG-KANT-002/primary.webp",
+          "width": 830,
+          "height": 1200,
+          "bytes": 376170,
+          "sha256": "20b8079c04ac91aa56dfa8995a3ae779b754e6e5037b4692e4f0ee81e76eb45e",
+          "input_sha256": "85d2654abec2d496da9c9e759ee6328ec50d593c86b2601937ae5fb02012f8cc",
+          "tool": "Pillow",
+          "rights_metadata_embedded": true
+        },
+        {
+          "profile": "thumbnail",
+          "path": "assets/author-visual-library/derivatives/HLA-AIMG-KANT-002/thumbnail.webp",
+          "width": 332,
+          "height": 480,
+          "bytes": 41738,
+          "sha256": "f5910f56a0d27abd0084f571e7f6b2242fa934b95b614332f9ea834cd4ef51f6",
+          "input_sha256": "85d2654abec2d496da9c9e759ee6328ec50d593c86b2601937ae5fb02012f8cc",
+          "tool": "Pillow",
+          "rights_metadata_embedded": true
+        }
+      ],
+      "acquisition_allowed": true,
+      "original_sha256": "85d2654abec2d496da9c9e759ee6328ec50d593c86b2601937ae5fb02012f8cc",
+      "local_original_path": "assets/author-visual-library/originals/HLA-AIMG-KANT-002.jpg"
     },
     {
       "asset_id": "HLA-AIMG-SCHELER-003",
@@ -438,12 +515,12 @@
       "rights_scope": "Commons page identifies the 1925 drawing by Rudolf Großmann, Museum für Neue Kunst Freiburg, digital photograph by Axel Killian, and an explicit CC BY 4.0 license. Commercial redistribution and adaptation are permitted with attribution and indication of changes.",
       "attribution": "Städtische Museen Freiburg, Foto: Axel Killian; Rudolf Großmann, Max Scheler (Zeitgenossen, 14), 1925; CC BY 4.0.",
       "modification_note": "High-resolution PNG; visually inspect portrait crop and color/contrast before accepting.",
-      "asset_status": "candidate_rights_cleared_pending_asset_intake",
+      "asset_status": "processed_pending_visual_review",
       "is_primary": false,
-      "sha256": null,
-      "downloaded": false,
+      "sha256": "2ebfbb4225fe9cf4f14b92634852df763624ad09a624b43e7b5799dae40f63e1",
+      "downloaded": true,
       "rights_status": "cleared",
-      "acquisition_status": "approved_to_acquire",
+      "acquisition_status": "acquired_verified",
       "display_allowed": true,
       "hosting_allowed": true,
       "derivatives_allowed": true,
@@ -458,8 +535,33 @@
         "bytes": 25261963,
         "checksum": null
       },
-      "derivative_files": [],
-      "acquisition_allowed": true
+      "derivative_files": [
+        {
+          "profile": "primary",
+          "path": "assets/author-visual-library/derivatives/HLA-AIMG-SCHELER-003/primary.webp",
+          "width": 965,
+          "height": 1200,
+          "bytes": 82740,
+          "sha256": "74eed3c276e247684b4c81966ba21f12d8cd6659eeeb539b9ede78244a117620",
+          "input_sha256": "2ebfbb4225fe9cf4f14b92634852df763624ad09a624b43e7b5799dae40f63e1",
+          "tool": "Pillow",
+          "rights_metadata_embedded": true
+        },
+        {
+          "profile": "thumbnail",
+          "path": "assets/author-visual-library/derivatives/HLA-AIMG-SCHELER-003/thumbnail.webp",
+          "width": 386,
+          "height": 480,
+          "bytes": 10738,
+          "sha256": "64992303cfd48cdbf6b872dfb848766edc5e328f7d5850109fd3ab761173a27b",
+          "input_sha256": "2ebfbb4225fe9cf4f14b92634852df763624ad09a624b43e7b5799dae40f63e1",
+          "tool": "Pillow",
+          "rights_metadata_embedded": true
+        }
+      ],
+      "acquisition_allowed": true,
+      "original_sha256": "2ebfbb4225fe9cf4f14b92634852df763624ad09a624b43e7b5799dae40f63e1",
+      "local_original_path": "assets/author-visual-library/originals/HLA-AIMG-SCHELER-003.png"
     },
     {
       "asset_id": "HLA-AIMG-BOAS-AI-001",

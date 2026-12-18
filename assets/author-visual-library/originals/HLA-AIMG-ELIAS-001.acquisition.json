@@ -1,0 +1,21 @@
+{
+  "asset_id": "HLA-AIMG-ELIAS-001",
+  "author_id": "elias",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Norbert_Elias,_1987_(cropped).jpg",
+  "requested_file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Norbert_Elias,_1987_(cropped).jpg",
+  "final_file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Norbert_Elias,_1987_(cropped).jpg",
+  "acquired_at_utc": "2026-12-18T22:27:11.740543+00:00",
+  "content_type": "image/jpeg",
+  "detected_format": "JPEG",
+  "width": 1364,
+  "height": 1929,
+  "bytes": 461082,
+  "sha256": "ae5b872287d6f8bc9ec27cec03740eb0b057a115decfac06d5b4b91e28eabf43",
+  "source_checksum": {
+    "algorithm": "SHA-1",
+    "value": "1f856ea9eeb8eb9bc652e55e9a1504e6014cb61f",
+    "verified": true
+  },
+  "local_original_path": "assets/author-visual-library/originals/HLA-AIMG-ELIAS-001.jpg",
+  "acquisition_status": "acquired_verified"
+}
