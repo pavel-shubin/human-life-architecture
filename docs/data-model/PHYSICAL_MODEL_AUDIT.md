@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.10.4  
+**Версия:** 1.10.5  
 **Дата:** 2026-12-18  
 **Статус:** Draft — P-07 evidence checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.3; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical snapshot); IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-005 0.4.1; ADR-005_PARSER_SECURITY_PROBE.md 0.1.0; adr005-harness/parser_security_probe.py; ADR-005 fixtures 0.4.0; ADR-005 comparison run 0.1.0; ADR-005 harness; P07_SQLITE_CONSTRAINT_PROBE.md 0.1.0; p07-db-probes/sqlite_constraint_probe.py; P07_SQLITE_EXTENDED_PROBE.md 0.1.0; p07-db-probes/sqlite_extended_probe.py; P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md 0.1.0; P07_IAM_INVARIANT_PROBE.md 0.1.0; p07-iam-probes/iam_invariant_probe.py; P07_EVENT_GATE_RECONCILIATION.md 0.1.0; P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md 0.1.0; P07_EVIDENCE_GATE_REGISTER.md 0.4.5; P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0; P07_IAM_CAPABILITY_INVENTORY.md 0.1.0; P07_PRIVACY_DATA_INVENTORY.md 0.1.0; ADR-017 and ADR-018.
@@ -482,6 +482,27 @@ ADR-005 document updated to 0.4.0 to record the run 002 corpus evidence: 15/15 A
 ## ## P-07.5 unified execution envelope — 2026-12-18
 
 `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0 consolidates the remaining evidence activities into six coordinated workstreams and one integrated re-audit. Package creation is not test execution, gate closure, engine/content-format selection or physical acceptance. All prior dispositions remain unchanged: overall audit NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations. Re-audit will be repeated after all executable work is completed; any remaining blockers retain explicit owner/external dependencies.
+
+
+## P-07.5 execution checkpoint 001 — 2026-12-18
+
+### WS-1 — ADR-005 component evidence
+- Added `adr005-harness/component_property_probe.py`, machine result `component_property-run.json`, and `ADR-005_COMPONENT_PROPERTY_PROBE.md`.
+- Executed bounded deterministic component probe: seed 20261218; Python 3.13.5; Mistune 3.2.1; Bleach 4.1.0.
+- 200 generated Markdown inputs were parsed twice with stable AST outputs (400 assertions); 20 hostile HTML/URL cases were sanitized and inspected (20 assertions): **420 assertions, 0 failures**.
+- Input corpus SHA-256: `5dae6a6333d614d6f8677ddb506e0772ea651d703837b9f75a1ef9ea595e86f5`; sanitized output corpus SHA-256: `e7d7f424e2e6ddf331ed9eb928fc52257c354d0c9a25e75804d2382971fd54e2`.
+- Evidence is component-level only: it does not execute A/B/C serializers, renderer integration, property-testing framework/external fuzz engine, migration chains or editorial ergonomics. It is not XSS certification. F-01 remains excluded.
+- ADR-005 remains Open; no format selected; PM-AUD-011 remains Partially Addressed.
+
+### WS-6 — environment capability recheck
+- Current execution environment: Python 3.13.5, Node.js 22.16.0; PyYAML, Mistune, Bleach, pytest and SQLAlchemy are importable.
+- Hypothesis, psycopg/psycopg2, PostgreSQL binaries/server/client, Docker/Podman and Mermaid CLI are not available.
+- PostgreSQL full-model validation, PostgreSQL/SQLite comparison and actual Mermaid rendering remain blocked. SQLite probes remain synthetic engine-behavior evidence only; no engine is selected.
+
+### Integrated disposition
+- WS-2 resolver test doubles, WS-3 additional IAM boundary tests, WS-4 owner event decision reconciliation and WS-5 corpus/ACL oracle implementation remain to execute.
+- No owner decision, event schema/edge, role/capability mapping, workload baseline, legal policy, engine or content format was inferred.
+- No gate closed. Physical audit remains **NOT PASSED**; Stage 3 remains **In Progress**. No SQL/DDL/migrations or physical-model acceptance.
 
 
 ## P-07.5 execution checkpoint 001 — 2026-12-18
