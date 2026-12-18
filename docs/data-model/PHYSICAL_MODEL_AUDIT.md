@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.8.5  
+**Версия:** 1.8.6  
 **Дата:** 2026-12-18  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.2; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.5; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.6; IAM_ACCESS_CONTROL_MODEL.md 0.3.1; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017 and ADR-018.
@@ -355,3 +355,29 @@ This does not close the independent gates: ADR-010 exact capability/role/scope p
 - PM-AUD-012 — Partially Addressed; exhaustive registry exists, compact views are intentional, Mermaid rendering and DB relationship validation remain unverified.
 
 **Verdict: NOT PASSED.** The structural reconciliation checks pass at documentary level, but high-severity PM-AUD-001/002/003/005 are not all closed or accepted as bounded dispositions. No owner acceptance package is issued. No SQL/DDL/migrations, Mermaid rendering, database catalog validation, runtime tests or executable contract tests were performed. Stage 3 remains In Progress.
+
+## P-06 repeat audit — 2026-12-18 (after owner acceptance of all 13 decisions)
+
+### Reconciliation evidence
+- Owner accepted all 13 recommendations A: five transition-code normalizations and eight typed-reference allowlist decisions.
+- Transition registry: 306 stable aggregate-scoped codes across 50 aggregate kinds; ambiguous labels are split and retire_operation reject/cancel are distinct commands.
+- Per-transition field profiles: 306/306 rows specify Required/Optional/NotApplicable for operation_id, correlation_id, causation_id, reason, decision_ref, snapshot_ref, aggregate_version_after and event.
+- Typed references: 31/31 field rows remain stable; TR-OPEN-001..008 owner decisions are recorded and resolved at design level. No new field or table is introduced.
+- Structural baseline remains 104/104 candidate tables, 14/14 corrective structures, 101/101 catalog mappings and 50/50 aggregate kinds; 79 unique future test IDs remain design-only.
+- Event candidates remain 31 names / 141 candidate consumer assignments. No EVT edge is approved; all transition event applicability values are NotApplicable pending explicit edge approval.
+
+### Repeated finding dispositions
+- PM-AUD-001 — Partially Addressed. Subtype XOR and constraints are documented; ADR-009 engine-specific deferrable/concurrency enforcement and DB validation remain open.
+- PM-AUD-002 — Partially Addressed. All eight owner target policies are decided and 31 field rows remain reconciled; owner resolver implementation, authorization/visibility behavior and executable fail-closed contract tests remain unverified.
+- PM-AUD-003 — Partially Addressed. Same-revision composite FK is specified; root sibling uniqueness/cycle enforcement and DB-specific verification remain open.
+- PM-AUD-004 — Addressed at documentary mapping level (101/101).
+- PM-AUD-005 — Partially Addressed. 306/306 transition profiles and 104/104 structure inventory reconcile at design level; per-aggregate provenance implementation, owner receipt mappings, DB/runtime enforcement and executable lifecycle tests remain unverified.
+- PM-AUD-006 — Addressed at static/documentary FK column reconciliation level; no DB-engine execution.
+- PM-AUD-007 — Addressed at documentary FR/NFR mapping level (25/25 and 20/20).
+- PM-AUD-008 — Partially Addressed. Query/index map exists; workload, explain plans and ACL benchmarks remain open under ADR-011/workload baseline.
+- PM-AUD-009 — Partially Addressed. Opt-in event semantics and explicit NotApplicable profiles are consistent; exact schemas/edges, durable audit/transport behavior remain blocked by EVT-OPEN-001..008.
+- PM-AUD-010 — Deferred. LDM-OPEN-011 privacy/legal retention, erasure and legal-hold policy and workload gates remain unresolved.
+- PM-AUD-011 — Open under ADR-005. Content-format comparison and lossless round-trip evidence remain outstanding.
+- PM-AUD-012 — Partially Addressed. 104/104 registry inventory and compact 22/104 ER views are by design; Mermaid rendering and DB relationship validation remain unverified.
+
+**Verdict: NOT PASSED.** P-06 owner decisions and static field-profile reconciliation are complete at design level, but independent DB-engine, runtime, authorization, resolver, event, workload, content-format and privacy/legal gates remain. No acceptance package is issued. No SQL/DDL/migrations, DB catalog validation, Mermaid rendering, runtime or executable contract tests were run. Stage 3 remains In Progress.
