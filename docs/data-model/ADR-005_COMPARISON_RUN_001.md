@@ -1,6 +1,6 @@
 # AZH — ADR-005 isolated serializer comparison, run 001
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-18  
 **Status:** Prototype evidence — limited synthetic harness; ADR-005 remains Open  
 **Run scope:** One synthetic logical article model; no production code, database, external service or F-01 source fixture
@@ -66,3 +66,14 @@ Option A's failure is material: link fidelity and nested block structure are req
 - PM-AUD-011: **Open**.
 - Evidence classification: isolated prototype execution; partial, synthetic and non-production.
 - No owner decision requested from this run because Option A has a known semantic defect and the corpus is incomplete.
+
+
+## 7. Additional fixture syntax checks — 2026-12-18
+
+Using local read-only copies transcribed from the GitLab read-back contents:
+- F-02/F-03/F-04 Markdown files: YAML front matter parsed with PyYAML 6.0.3 and body parsed to a Mistune 3.2.1 AST — Pass (syntax only; not semantic serializer round-trip).
+- F-05 JSON: Python JSON parser — Pass.
+- F-06: quarantine marker and pre-acceptance boundary marker located — Pass (string-level check only).
+- F-04 native HTML original: SHA-256 stability across two reads of the same local copy — Pass; digest `f9c56a1bf48ad6f7b65d24c83014ae47f62feff14ec2cf3de32a439bb2b10640`. This is not a GitLab blob hash or an independent source-provenance verification.
+
+These checks increase fixture syntax confidence but do not replace the required A/B/C serializer execution over F-02..F-06.
