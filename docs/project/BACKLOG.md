@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.34  
+**Версия:** 1.0.35  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -484,3 +484,6 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Установить workload/ACL baseline и выполнить повторяемые benchmarks.
 - [ ] Получить privacy/legal evidence и owner-approved LDM-OPEN-011 policy; не придумывать сроки или основания.
 - [ ] Повторить PM-AUD-001..012; подготовить отдельный acceptance package только при Passed audit.
+- [x] Reconcile ADR registry status and IAM-03 owner-decision references; update ADR README 1.2.1 and IAM access model 0.3.3; read-back passed.
+- [x] Reconcile current source-reference headers across physical candidate artifacts and audit source list; read-back passed.
+- [ ] Normalize the audit's historical repeated finding blocks and run a fresh, evidence-based PM-AUD-001..012 audit after all P-07 gates.
