@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.5  
+**Версия:** 1.2.6  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.5  
@@ -201,3 +201,9 @@ Static read-back verifies:
 The earlier ER Registry statement of 40 typed-reference contracts was a counting error: it included a malformed header/open-question block. Correct field count is 31 (TR-001..031); TR-OPEN-001..008 are separate policy gates.
 
 **Review verdict remains NOT PASSED.** PM-AUD-001/002/003/005 remain Partially Addressed; PM-AUD-009/012 remain Partially Addressed; PM-AUD-010 is Deferred and PM-AUD-011 remains Open. No owner acceptance package is issued. No DDL/SQL/migrations, Mermaid rendering, database catalog validation, runtime or executable tests were performed. Stage 3 remains In Progress.
+
+## 22. P-06 owner acceptance and repeat review — 2026-12-18
+
+Owner accepted all 13 recommended P-06 decisions A. The five ambiguous transition labels were normalized into distinct stable codes; the lifecycle matrix now enumerates 306/306 Required/Optional/NotApplicable profiles. Eight typed-reference owner questions were resolved at design level, preserving 31 field-specific registry rows and adding no physical structures.
+
+Repeat review confirms documentary baselines: 104/104 candidate table IDs, 14/14 corrective fields, 101/101 catalog mappings and 50/50 aggregate kinds. Audit remains NOT PASSED because independent DB-engine, resolver/runtime, executable test, event transport/schema, workload, content-format and privacy/legal gates remain. PM-AUD-001/002/003/005/008/009/012 are Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open. No SQL/DDL/migrations or physical-model acceptance.
