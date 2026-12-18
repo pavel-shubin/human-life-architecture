@@ -33,3 +33,15 @@
 - **13/13 assertions passed** across same-revision composite parent references, missing/cross-revision parent rejection, RESTRICT behavior, same-content hierarchy references, multi-level cycle rejection, valid reparenting, K-04/K-08 subtype-slot family/kind checks, one-primary-slot uniqueness and duplicate-candidate self-pair rejection. Machine result retained as Actions artifact `hla-package-04-1`.
 - Limits: selected synthetic constraints only, not the complete HLA schema. PostgreSQL and cross-engine validation remain unavailable/unexecuted; no engine selected. This is test-only SQL in an in-memory schema, not production DDL/migration.
 - Disposition: IN_PROGRESS. ADR-009, P07-G02 and P07-G07 remain Open.
+
+
+## Evidence checkpoint 002 — PostgreSQL candidate constraints and cross-engine comparison (2026-12-19)
+
+- Workflow: [isolated PostgreSQL candidate validation](https://github.com/shubinlabs/human-life-architecture/actions/runs/50401265591), SUCCESS on commit `551717646a4438037117737f4b5223f29d9c61fb`.
+- Runtime: GitHub-hosted Ubuntu; PostgreSQL 16.6; Python 3.13; psycopg 3.2.6; disposable schema `hla_pkg04_probe`; isolated PostgreSQL service container.
+- **14/14 PostgreSQL assertions passed**: 13 constraint scenarios aligned with the existing SQLite candidate probe plus one bounded concurrent-writer row-lock check. The matched SQLite run previously passed 13/13 on SQLite 3.46.1.
+- Cross-engine matched scenarios: same-revision parent acceptance; cross-revision and missing-parent rejection; RESTRICT delete; same-content hierarchy parent; cycle rejection; valid reparent; K04/K08 subtype-kind checks; duplicate slot rejection; duplicate self-pair rejection; distinct duplicate pair acceptance. All corresponding cases passed in both engines.
+- PostgreSQL-only concurrency check confirmed a second writer is blocked by the first writer's row lock and fails within a 250 ms lock timeout; final committed value remained 1.
+- Important correction: the first PostgreSQL run (50401020921) used an incorrectly shaped synthetic subtype-slot constraint and is retained only as troubleshooting history. The accepted result is the corrected run 50401265591, whose subtype-slot schema and assertions were aligned with the SQLite probe before execution.
+- Limits: selected synthetic invariants only, not the full HLA candidate schema; not a production schema, migration, workload benchmark, failover/backup test or comprehensive engine evaluation. This does not select PostgreSQL or close ADR-009/P07-G02/P07-G07.
+- Disposition: IN_PROGRESS; broader candidate-schema mapping, deferred constraints, isolation/merge semantics, operational/security/backup/licensing comparison and owner engine decision remain open.

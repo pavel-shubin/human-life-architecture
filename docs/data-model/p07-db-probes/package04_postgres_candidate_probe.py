@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Disposable PostgreSQL candidate-constraint probe; never production DDL."""
+import json, os, sys
+from pathlib import Path
+import psycopg
+
+DSN=os.environ["HLA_PG_DSN"]
+SCHEMA="hla_pkg04_probe"
+checks=[]
+def record(name, fn, expected="accept"):
+    try:
+        fn()
+        observed="accept"
+        detail="statement committed"
+    except Exception as exc:
+        observed="reject"
+        detail=type(exc).__name__+": "+str(exc).splitlines()[0]
+    ok=(observed==expected)
+    checks.append({"id":name,"expected":expected,"observed":observed,"status":"PASS" if ok else "FAIL","detail":detail})
+    if not ok: raise AssertionError(name+" expected "+expected+" but observed "+observed+": "+detail)
+
+def reset(conn):
+    conn.execute("DROP SCHEMA IF EXISTS "+SCHEMA+" CASCADE")
+    conn.execute("CREATE SCHEMA "+SCHEMA)
+    conn.execute("SET search_path TO "+SCHEMA)
+    conn.execute("""
+      CREATE TABLE content_item(id text PRIMARY KEY);
+      CREATE TABLE content_revision(
+        id text PRIMARY KEY, content_id text NOT NULL,
+        UNIQUE(id,content_id),
+        FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT
+      );
+      CREATE TABLE content_element(
+        id text PRIMARY KEY, revision_id text NOT NULL, parent_element_id text,
+        UNIQUE(id,revision_id),
+        FOREIGN KEY(revision_id) REFERENCES content_revision(id) ON DELETE RESTRICT,
+        FOREIGN KEY(parent_element_id,revision_id)
+          REFERENCES content_element(id,revision_id) ON DELETE RESTRICT
+      );
+      CREATE TABLE hierarchy_node(
+        id text PRIMARY KEY, content_id text NOT NULL, parent_id text,
+        UNIQUE(id,content_id),
+        FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT,
+        FOREIGN KEY(parent_id,content_id)
+          REFERENCES hierarchy_node(id,content_id) ON DELETE RESTRICT
+      );
+      CREATE FUNCTION reject_hierarchy_cycle() RETURNS trigger LANGUAGE plpgsql AS $$
+      DECLARE has_cycle boolean;
+      BEGIN
+        IF NEW.parent_id IS NULL THEN RETURN NEW; END IF;
+        WITH RECURSIVE ancestors(id,parent_id) AS (
+          SELECT id,parent_id FROM hierarchy_node
+          WHERE id=NEW.parent_id AND content_id=NEW.content_id
+          UNION
+          SELECT n.id,n.parent_id FROM hierarchy_node n
+          JOIN ancestors a ON n.id=a.parent_id
+          WHERE n.content_id=NEW.content_id
+        )
+        SELECT EXISTS(SELECT 1 FROM ancestors WHERE id=NEW.id) INTO has_cycle;
+        IF has_cycle THEN RAISE EXCEPTION 'hierarchy cycle rejected'; END IF;
+        RETURN NEW;
+      END $$;
+      CREATE TRIGGER hierarchy_cycle_guard
+        BEFORE INSERT OR UPDATE OF parent_id ON hierarchy_node
+        FOR EACH ROW EXECUTE FUNCTION reject_hierarchy_cycle();
+      CREATE TABLE scientific_profile_slot(
+        knowledge_entity_ref text PRIMARY KEY,
+        node_family text NOT NULL CHECK(node_family IN ('K04','K08')),
+        profile_kind text NOT NULL,
+        profile_id text NOT NULL UNIQUE,
+        CHECK((node_family='K04' AND profile_kind IN ('Claim','Hypothesis'))
+           OR (node_family='K08' AND profile_kind IN ('Argument','Evidence')))
+      );
+      CREATE TABLE duplicate_candidate(
+        id text PRIMARY KEY, entity_a_id text NOT NULL, entity_b_id text NOT NULL,
+        CHECK(entity_a_id<>entity_b_id)
+      );
+      CREATE TABLE lock_probe(id integer PRIMARY KEY, value integer NOT NULL);
+    """)
+    conn.execute("INSERT INTO content_item VALUES ('C1'),('C2')")
+    conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2')")
+    conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1')")
+    conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2')")
+    conn.execute("INSERT INTO lock_probe VALUES (1,0)")
+
+def run():
+    with psycopg.connect(DSN, autocommit=True) as admin:
+        reset(admin)
+    with psycopg.connect(DSN) as conn:
+        conn.execute("SET search_path TO "+SCHEMA)
+        record("PG-01 same-revision parent accepted",lambda: conn.execute("INSERT INTO content_element VALUES ('E3','R1','E2')"))
+        def cross_revision():
+            with conn.transaction(): conn.execute("INSERT INTO content_element VALUES ('E4','R2','E1')")
+        record("PG-02 cross-revision parent rejected",cross_revision,"reject")
+        def missing_parent():
+            with conn.transaction(): conn.execute("INSERT INTO content_element VALUES ('E5','R1','MISSING')")
+        record("PG-03 missing parent rejected",missing_parent,"reject")
+        def restrict_parent_delete():
+            with conn.transaction(): conn.execute("DELETE FROM content_element WHERE id='E1'")
+        record("PG-04 referenced parent delete restricted",restrict_parent_delete,"reject")
+        def cross_content_parent():
+            with conn.transaction(): conn.execute("INSERT INTO hierarchy_node VALUES ('N4','C2','N1')")
+        record("PG-05 cross-content parent rejected",cross_content_parent,"reject")
+        def cycle():
+            with conn.transaction(): conn.execute("UPDATE hierarchy_node SET parent_id='N3' WHERE id='N1'")
+        record("PG-06 multi-level hierarchy cycle rejected",cycle,"reject")
+        record("PG-07 valid reparent accepted",lambda: conn.execute("UPDATE hierarchy_node SET parent_id=NULL WHERE id='N3'"))
+        record("PG-08 valid K04 claim slot accepted",lambda: conn.execute("INSERT INTO scientific_profile_slot VALUES ('K1','K04','Claim','P1')"))
+        def invalid_subtype():
+            with conn.transaction(): conn.execute("INSERT INTO scientific_profile_slot VALUES ('K2','K04','Evidence','P2')")
+        record("PG-09 invalid K04 Evidence pairing rejected",invalid_subtype,"reject")
+        record("PG-10 valid K08 Argument pairing accepted",lambda: conn.execute("INSERT INTO scientific_profile_slot VALUES ('K3','K08','Argument','P3')"))
+        def second_slot():
+            with conn.transaction(): conn.execute("INSERT INTO scientific_profile_slot VALUES ('K1','K04','Hypothesis','P2')")
+        record("PG-11 second profile slot for same entity rejected",second_slot,"reject")
+        def self_pair():
+            with conn.transaction(): conn.execute("INSERT INTO duplicate_candidate VALUES ('D1','K1','K1')")
+        record("PG-12 duplicate candidate self-pair rejected",self_pair,"reject")
+        record("PG-13 distinct duplicate candidate pair accepted",lambda: conn.execute("INSERT INTO duplicate_candidate VALUES ('D2','K1','K2')"))
+    with psycopg.connect(DSN) as c1, psycopg.connect(DSN) as c2:
+        c1.execute("SET search_path TO "+SCHEMA)
+        c2.execute("SET search_path TO "+SCHEMA)
+        with c1.transaction():
+            c1.execute("UPDATE lock_probe SET value=value+1 WHERE id=1")
+            def second_writer():
+                with c2.transaction():
+                    c2.execute("SET LOCAL lock_timeout='250ms'")
+                    c2.execute("UPDATE lock_probe SET value=value+1 WHERE id=1")
+            record("PG-14 concurrent writer observes bounded row lock",second_writer,"reject")
+    with psycopg.connect(DSN) as conn:
+        conn.execute("SET search_path TO "+SCHEMA)
+        value=conn.execute("SELECT value FROM lock_probe WHERE id=1").fetchone()[0]
+        if value!=1: raise AssertionError("unexpected concurrent writer final value "+str(value))
+        version=conn.execute("SHOW server_version").fetchone()[0]
+    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-001","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints only","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
+    out=json.dumps(result,ensure_ascii=False,indent=2)
+    Path(__file__).with_name("package04-postgres-candidate-run.json").write_text(out+"\n",encoding="utf-8")
+    print(out)
+    return 0 if result["failed"]==0 else 1
+if __name__=="__main__": raise SystemExit(run())
