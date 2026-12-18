@@ -407,3 +407,11 @@ GitLab create-file API вернул успешные ответы для трё�
 - Создан IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0 Draft. В нём описаны раздельные aggregate transitions для старого Compromised→Revoked и нового ∅→PendingVerification, proposed shared operation/correlation identity и пять owner decisions IAM-03-OPEN-01..05.
 - LSM-XW-003 остаётся Open до решений владельца. Предложения IAM-03 не приняты автоматически. Project state/handoff/backlog обновлены и read-back verified.
 - Только документарные изменения; no SQL/DDL/migrations, runtime code or tests. Physical audit remains NOT PASSED; PM-AUD-005 Partially Addressed.
+
+
+## 2026-12-18 — IAM-03 owner decisions accepted and reconciled
+
+- Пользователь явно принял все пять IAM-03 предложений. Зафиксированы atomic local transaction двух отдельных credential transitions, proof-of-control/failure semantics, exact credential compromise scope, revoke-all-active-sessions с синхронным IAM enforcement и multiple Active credentials per kind с exact-ID rotation.
+- IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 Accepted. Обновлены PDM 0.13.0, dictionary 0.8.0, lifecycle state machines 0.5.0, crosswalk 0.5.0, event contracts 0.8.0, audit 1.7.0, review report 1.1.0 и project registers.
+- LSM-XW-003 Addressed at design level. No new physical table/column/event type; no DDL, migrations, runtime code or tests. Read-back verification performed for updated files.
+- PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. Continue remaining lifecycle/field/typed-reference/event findings. Separate ADR-010, TR-OPEN-004, EVT-OPEN-006 and LDM-OPEN-011 gates remain.
