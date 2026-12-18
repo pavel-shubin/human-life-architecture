@@ -24,3 +24,13 @@
 - Work branch created from the verified Package 0 main commit.
 - This file is an execution kickoff record, not evidence that tests or runtime validation have passed.
 - Next action: execute queue item 1 and attach reproducible evidence; update this record and the shared evidence index.
+
+
+## Evidence checkpoint 001 — synthetic content stress (2026-12-19)
+
+- Workflow: [HLA Package 1 synthetic stress evidence](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399627091), successful on commit `be0fbd47441c1f70eafff3a630f93f4eb610f14c`.
+- Environment: GitHub-hosted Ubuntu; Python 3.13.18; Mistune 3.2.1; Bleach 4.1.0; PyYAML 6.0.3.
+- Executed: 5 synthetic F-02..F-06 fixture boundary checks; 256 deterministic generated Markdown parser cases; 17 hostile/edge HTML and URL sanitizer cases. **278 assertions passed, 0 failed.** Machine result retained as Actions artifact `hla-package-01-1`.
+- The first run exposed that Bleach's default policy retained a protocol-relative URL. The probe was tightened with an explicit attribute policy rejecting `//host` URLs; the corrected run passed.
+- Limits: component/parser/sanitizer evidence only; not a complete A/B/C serializer round-trip, production renderer integration, XSS certification, full grammar fuzzing, long migration/backward-compatibility suite or editorial diff/merge study. F-01 remains excluded.
+- Disposition: IN_PROGRESS. ADR-005 and P07-G01 remain Open; no canonical content format selected.
