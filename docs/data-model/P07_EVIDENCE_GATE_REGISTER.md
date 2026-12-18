@@ -1,0 +1,85 @@
+# AZH — P-07 evidence gate register
+
+**Версия:** 0.1.0  
+**Дата:** 2026-12-18  
+**Статус:** Active — inventory and closure criteria; no gate is closed by this register  
+**Пакет:** P-07 — комплексное закрытие независимых evidence gates  
+**Этап:** 3 — Модель данных (In Progress)
+
+## 1. Цель и правила
+
+P-07 объединяет независимые проверки в один управляемый пакет, но не объединяет их основания, владельцев и критерии приёмки. Закрытие одного gate не закрывает соседние gates.
+
+Обязательные ограничения:
+- Не создавать production SQL, DDL, миграции, ORM schema или provisioning до успешного физического аудита и отдельной явной приёмки физической модели.
+- Не добавлять таблицы, колонки, event types или producer/consumer edges без обоснования и отдельного owner approval.
+- Не объявлять тест выполненным по наличию test design, скрипта или фикстуры: фиксировать команду, среду, версии, exit status, результаты и артефакты.
+- Не закрывать privacy/legal gate без утверждённой владельцем политики, подтверждённых правовых оснований/обязательств и надлежащей юридической проверки.
+- Owner approval P-07 разрешает инвентаризацию, подготовку и выполнение согласованных проверок; он не является предварительным выбором DB engine, content format, IdP, permission matrix, event schema, transport или retention policy.
+- Каждый результат классифицировать отдельно: owner decision; documentary sync; read-back; test designed; test executed; audit disposition.
+
+## 2. Исходная точка, проверенная в GitLab
+
+На ветке main прочитаны docs/project/HANDOFF.md, docs/project/PROJECT_STATE.md, docs/project/ROADMAP.md и относящиеся к P-07 спецификации.
+
+Подтверждено:
+- Stage 3 = In Progress; logical model accepted; physical model remains Draft.
+- PHYSICAL_MODEL_AUDIT.md version 1.8.9 is explicitly NOT PASSED.
+- PHYSICAL_DATA_MODEL.md version 0.18.9 remains a PostgreSQL candidate; ADR-009 is not selected.
+- PHYSICAL_EVENT_CONTRACTS.md version 1.1.6 remains Draft; EVT-OPEN-001..008 remain open.
+- IAM_ACCESS_CONTROL_MODEL.md version 0.3.2 is a design baseline; it explicitly does not approve the full permissions matrix, identity provider or DDL.
+- ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md version 0.1.0 has synthetic F-02..F-06 fixtures; F-01 provenance/permission remains unconfirmed; serializers and executable tests are absent.
+- PHYSICAL_ER_VIEWS.md version 0.3.0 documents Mermaid source but states renderer/DB were not executed.
+- No standalone ADR-009, ADR-010 or ADR-011 files were found in docs/architecture/ADR or the recursive docs tree at this checkpoint. Their actual decision criteria and supporting requirements must be traced from architecture/requirements and existing model documents before creating or changing normative decisions. This is a documentation gap, not permission to invent decisions.
+- Some project registers lag the latest specification versions and contain older P-06 descriptions. P-07 must reconcile them only after authoritative current documents and read-back are established.
+
+This inventory supersedes no normative model or owner decision.
+
+## 3. Gate register
+
+| Gate | Current disposition | Evidence required to close / disposition | Dependencies / owner boundary |
+|---|---|---|---|
+| P07-G01 ADR-005 content representation | Open; article-policy scope Option D accepted; A/B/C not selected | Confirm F-01 provenance/permission or exclude it; build isolated A/B/C serializers; semantic round-trip, identity/order/nesting, references, source preservation, policy-boundary, determinism, safe-rendering, malformed/unknown-version, migration/backward-compatibility and review-ergonomics tests; record measured results and defects; prepare evidence-based owner decision | No production payload type or DDL. Canonical format selection requires owner decision after results. |
+| P07-G02 ADR-009 database engine and constraints | Open; PostgreSQL candidate only | Compare viable engines against local-first portability, data integrity/deferrability/concurrency, security/RLS/privileges, operations/backup, migration tooling, performance and licensing; map every engine-specific constraint to executable isolated validation; document versions, trade-offs and recommendation | Final engine choice is an owner architectural decision. No production DDL/migrations. |
+| P07-G03 ADR-010 identity and authorization | Open; partial IAM design baseline exists | Derive complete action × resource × scope × subject × state × context permission matrix from 12 module contracts/workflows; verify deny-by-default, deny-overrides-allow, SoD/COI, emergency access, exact-version policy semantics, synchronous revocation, session/account disablement, visibility and owner-boundary enforcement; executable policy tests and threat/negative cases | IdP/MFA/session product choices and material authorization policy decisions require owner approval. Existing IAM-02 owner decisions remain authoritative. |
+| P07-G04 ADR-011 workload and ACL | Open; index/query map is candidate-only | Define representative read/write/query workloads, realistic data distributions and cardinalities; define ACL visibility/revocation scenarios; execute repeatable query and authorization benchmarks with explain plans, p50/p95/p99, throughput, resource use and correctness; compare candidate search/storage choices | Depends on workload baseline, data fixtures, authorization contract and selected DB test environment. Search engine remains unselected. |
+| P07-G05 EVT-OPEN-001..008 | All eight open | Reconcile event candidates to exact owner commands/transitions; define versioned minimal payload schemas; approve exact producer/consumer edges and sync/async semantics; define durable audit failure behavior; merge reconciliation commands/receipts; verify synchronous IAM enforcement independent of async invalidation; define operational retry/poison/retention only with baseline/privacy inputs; define ordering/replay and failure recovery; test idempotency, duplicate, reorder, retry and outage paths | Event types/edges/payloads require owner/contract review; do not infer event for every transition. Transport depends on ADR-009 and operations. Retention depends on LDM-OPEN-011. |
+| P07-G06 LDM-OPEN-011 privacy/legal | Deferred / open | Identify data classes, purposes, processing locations, actors, access, lawful basis, user rights, retention triggers, erasure exceptions, legal holds, audit retention, backups and derived projections; obtain jurisdiction-specific legal review and explicit owner-approved policy; map each rule to data inventory and executable lifecycle tests | Cannot be closed by technical inference or generic policy text. Requires authoritative legal advice and owner approval. No retention periods or legal bases invented. |
+| P07-G07 DB relationship/constraint validation | Static mapping exists; engine validation absent | Validate all candidate local FK, composite constraints, subtype XOR, same-revision parent references, hierarchy root/non-root uniqueness, cycles, delete/update/deferrability and concurrency invariants on an isolated engine; capture schema/test harness versions, commands, outputs and explainable results | Requires ADR-009 test engine selection and an approved isolated schema fixture only. No production schema or migration. |
+| P07-G08 Mermaid rendering and ER coverage | Source exists; renderer not executed | Render all Mermaid blocks in ER views and any normative diagrams using a pinned renderer; fail on syntax/render errors; verify diagram entities/edges against ER Registry and explicitly distinguish compact overview views from exhaustive registry | Renderer is documentation validation only; does not prove database relationships. |
+| P07-G09 typed-reference resolver and visibility | Owner policies accepted at design level; implementation/tests absent | Implement isolated contract-level resolver test doubles or executable owner adapters; test each field-specific allowlist, invalid/missing/retired targets, authorization, visibility, version and fail-closed behavior; verify all 31 registry fields and all accepted TR dispositions | Must not invent tables/columns or replace owner module contracts. |
+| P07-G10 final physical audit | NOT PASSED | Reconcile authoritative current versions; rerun PM-AUD-001..012; every finding must be Passed with evidence, or explicitly remain open/deferred and prevent overall Passed; test evidence and static evidence distinguished | Audit cannot pass while blocking gates remain unresolved. |
+| P07-G11 physical-model acceptance | Not prepared; not requested | Only after P07-G10 Passed: prepare a separate acceptance package listing exact model version, constraints, residual risks, evidence, exclusions and permitted next actions; obtain explicit owner acceptance | P-07 approval is not physical-model acceptance and does not close Stage 3. |
+
+## 4. Execution sequence
+
+1. **P-07.1 Inventory** — establish authoritative document versions, gate owners, prerequisites, evidence requirements and contradictions.
+2. **P-07.2 Readiness** — identify isolated test environments, toolchains, pinned versions, fixture provenance and missing prerequisites. No production infrastructure changes.
+3. **P-07.3 Independent workstreams** — content serializers; DB constraint harness; authorization/resolver contracts; event contract reconciliation; Mermaid rendering; workload/ACL baseline; privacy/legal evidence gathering.
+4. **P-07.4 Defect correction and retest** — update candidate design only where evidence supports it; request owner approval for substantive architectural changes.
+5. **P-07.5 Synchronization** — update authoritative specs, test plans/results, audit findings, backlog, work log and chat log.
+6. **P-07.6 Read-back** — fetch every changed file from GitLab and compare exact expected content/version markers and cross-document references.
+7. **P-07.7 Repeat audit** — audit PM-AUD-001..012 with explicit evidence classification; do not convert untested design into Passed.
+8. **P-07.8 Report** — report closed/open/deferred gates, executed tests, failures, owner decisions still needed and audit status. Prepare separate acceptance package only if audit Passed.
+
+## 5. Initial blockers and decision boundaries
+
+- F-01 fixture provenance/permission is unconfirmed. Do not use it in comparative tests until confirmed; continue with synthetic F-02..F-06 and add a synthetic F-01 replacement if needed, clearly labelled synthetic.
+- ADR-009/010/011 do not currently have standalone ADR files in the inspected tree. Trace source requirements and create decision records only after verifying their intended scope; do not silently promote a candidate into a decision.
+- The IAM model contains useful owner-approved security invariants but is not a complete permission matrix or runtime implementation.
+- Event contract candidates are not owner-approved event contracts. Do not create event schemas/edges merely to make the inventory complete.
+- LDM-OPEN-011 is a hard policy gate. Technical minimization is not a substitute for retention/legal policy.
+- Current static ER/constraint documents do not establish engine execution or Mermaid rendering.
+- Project status/handoff/backlog documents contain older checkpoint text relative to latest data-model artifact versions; synchronize after the authoritative evidence inventory, not by copying stale counters.
+
+## 6. Current P-07 status
+
+- P-07 owner approval: **Accepted 2026-12-18**.
+- P-07.1 inventory: **In progress**; this register is the initial baseline, not the completed inventory.
+- P-07.2 readiness: **Not started**.
+- Executable test runs: **None established by this register**.
+- Gate closures: **None**.
+- Physical audit: **NOT PASSED**.
+- Stage 3: **In Progress**.
+- Physical-model acceptance: **Not prepared / not requested**.
+- SQL/DDL/migrations: **Not created; prohibited until Passed audit and separate explicit owner acceptance**.
