@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.11.6  
+**Версия:** 0.11.7  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
@@ -384,3 +384,11 @@ Per-transition Required/Optional/NotApplicable profiles are not final until the 
 
 ### P-06 audit disposition
 Structural coverage checks pass at documentary level. Semantic/field-level completion is not yet sufficient for physical audit Passed: PM-AUD-002 and PM-AUD-005 remain Partially Addressed; PM-AUD-009 and PM-AUD-012 remain Partially Addressed; PM-AUD-001/003/008 retain DB/workload gates; PM-AUD-010 is Deferred; PM-AUD-011 remains Open. No executable tests, Mermaid rendering, DDL or database validation are claimed. Stage 3 remains In Progress.
+
+## 21. P-06 owner decision reconciliation — 13 decisions accepted (2026-12-18)
+
+Owner accepted all five transition-code and all eight typed-reference recommendations A. Transition normalization is explicit: `media_asset.create`/`ingest`; `import_job.partial_apply`/`uncertain_apply`; `ai_suggestion.accept`/`reject`; `governance_request.approve`/`reject`; `staging_record.owner_receipt_applied`/`owner_receipt_skipped`/`confirm_no_effect`; `retire_operation.reject`/`cancel`. The normalized registry contains 306 codes across 50 aggregate kinds.
+
+Per-transition applicability is fully enumerated in lifecycle matrix §20.1 for operation_id, correlation_id, causation_id, reason, decision_ref, snapshot_ref, aggregate_version_after and event. Event is NotApplicable until an explicit edge is approved; EVT-OPEN-001..008 remain independent gates.
+
+TR-OPEN-001..008 decisions are recorded in typed-reference registry §11. This closes owner-decision ambiguity at design level only. Resolver/authorization/visibility behavior and future tests remain; future CT-LIFE-01..05 and existing suites are not executed. No physical structure is added; no SQL/DDL/migrations.
