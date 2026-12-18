@@ -1,9 +1,9 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.8.9  
+**Версия:** 1.9.0  
 **Дата:** 2026-12-18  
-**Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
+**Статус:** Draft — P-07 evidence checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.2; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.5; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.6; IAM_ACCESS_CONTROL_MODEL.md 0.3.1; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017 and ADR-018.
 
 ## 1. Итог
@@ -404,3 +404,12 @@ Created `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0 with F-0
 ## ADR-005 fixture artifacts read-back — 2026-12-18
 
 Created synthetic F-02..F-06 under `docs/data-model/fixtures/adr005/`; all five fixture groups were read back from GitLab. F-05 JSON parsed successfully. F-04 includes both the Markdown editorial source required for a corpus article and its separate native HTML original. The fixture manifest was updated to mark these artifacts created/read back. F-01 remains conditional pending provenance/permission confirmation. This is artifact/structural validation only; no A/B/C serializer or round-trip test has run. PM-AUD-011 remains Open; audit NOT PASSED.
+
+
+## P-07 evidence checkpoint — ADR-005 prototype run 001 — 2026-12-18
+
+ADR-005 now has limited isolated prototype evidence recorded in ADR-005_COMPARISON_RUN_001.md. B/C round-tripped one synthetic semantic document; the current A prototype lost Markdown link syntax and nested paragraph structure. This is not a corpus-wide comparison and does not close PM-AUD-011. F-02..F-06 have only separate syntax/boundary checks; F-01 remains excluded pending provenance/permission. No canonical content format or physical payload type is selected.
+
+**New P-07 inventory finding:** multiple current artifacts have version/source-reference drift. Examples verified at this checkpoint: PHYSICAL_DATA_MODEL 0.18.9 vs references to 0.18.5/0.18.3 in dependent document headers; PHYSICAL_DATA_DICTIONARY 0.13.7 vs references to 0.13.5; lifecycle matrix 0.10.8 and crosswalk 0.11.10 vs stale source references; audit's checked-artifact list is not aligned to latest actual versions. This must be reconciled before final audit; no substantive model change is implied.
+
+Readiness checks found no local docker, psql or Mermaid CLI executable in the available environment. Therefore no DB-engine constraint execution or Mermaid rendering is claimed. ADR-009/010/011, EVT-OPEN-001..008 and LDM-OPEN-011 remain open/deferred as applicable. Overall physical audit remains **NOT PASSED**; Stage 3 remains **In Progress**.
