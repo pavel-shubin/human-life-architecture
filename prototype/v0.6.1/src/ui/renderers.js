@@ -587,7 +587,7 @@ function renderAuthorPage(state) {
     ${pageHeader('СПРАВОЧНИК АВТОРОВ', author.name, `${author.years} · ${author.field} · ${author.tradition}`)}
     <button class="back-link" data-page="authors" type="button">← К справочнику авторов</button>
     <div class="author-profile">
-      <div class="author-profile-mark${author.portrait ? ' has-portrait' : ''}">${author.portrait ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label) + '">' : '<span>' + escapeHtml(author.initials) + '</span>'}${author.portrait?.type === 'ai_reconstruction' ? '<span class="author-image-disclosure">AI-реконструкция</span>' : ''}</div>
+      <div class="author-profile-mark${author.portrait ? ' has-portrait' : ''}">${author.portrait ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label) + '">' : '<span>' + escapeHtml(author.initials) + '</span>'}${author.portrait?.type === 'ai_reconstruction' ? '<span class="author-image-disclosure">AI-реконструкция</span>' : author.portrait?.type === 'historical' ? '<span class="author-image-historical">Историческое изображение</span>' : ''}</div>
       <div class="author-profile-main">
         <span class="page-kicker">ИНТЕЛЛЕКТУАЛЬНАЯ БИОГРАФИЯ</span>
         <p class="author-profile-bio">${escapeHtml(author.biography)}</p>
