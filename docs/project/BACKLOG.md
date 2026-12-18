@@ -451,3 +451,13 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Owner selects canonical representation after isolated serializer/round-trip evidence.
 - [ ] Execute comparative round-trip, deterministic serialization, migration and safe-rendering tests; record measured evidence.
 - [ ] Close ADR-005 only after owner approval and cross-document synchronization; PM-AUD-011 remains Open until then.
+
+
+## ADR-005 — scope decision accepted; evidence work — 2026-12-18
+
+- [x] Owner approves Option D: Markdown source-file rule applies to all articles in the canonical editorial corpus regardless of origin.
+- [x] Scope exclusions and retention of native non-Markdown originals recorded in ARTICLE_CONTENT_POLICY.md and ADR-005.
+- [ ] Prepare versioned fixture manifest with AZH-authored, imported/editorially accepted, externally authored/editorially processed articles, native non-Markdown originals and non-article boundary controls.
+- [ ] Define executable semantic-equivalence assertions for IDs/order/nesting/citations/author markers/links/localization/media/metadata and source-original preservation.
+- [ ] Build isolated serializers/harness for A/B/C and execute round-trip, deterministic serialization, safe-rendering, malformed/unknown-version and schema-migration tests.
+- [ ] Record measured comparison and defects; owner selects canonical representation only after evidence review. PM-AUD-011 remains Open until then.
