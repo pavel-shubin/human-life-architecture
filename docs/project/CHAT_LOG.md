@@ -263,3 +263,11 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-18 — LSM-XW-005 принято владельцем
 
 Пользователь принял предложенную модель entity_alias, external_identifier и duplicate_candidate целиком. Согласованы конечные состояния, переходы, правила уникальности, проверка внешних идентификаторов, сохранение evidence/version snapshots, терминальность и запрет неявного merge. Решение материализовано в PDM 0.15.0, physical dictionary 0.10.0, lifecycle state machines 0.7.0, crosswalk 0.7.0 и corrective design 0.4.0. Добавлены будущие критерии CT-KNOW-02..04; тесты не запускались. Потенциальные дополнительные поля оставлены на field-level reconciliation, новые таблицы не утверждались. Следующая задача — LSM-XW-006.
+
+
+
+## 2026-12-18 — LSM-XW-006: operation receipts and recovery
+
+Пользователь принял оба варианта A: retire использует общий принцип owner-local durable receipts без отдельной таблицы; Failed — терминальное состояние, recovery выполняется через NeedsReconciliation до Failed, а после Failed допускается только отдельная compensating operation. В спецификациях зафиксированы конечные operation states/edges, durable receipts по каждой mandatory consumer/reference family, пять dispositions, обязательное отслеживание ReviewRequired, требования к NotApplicableApproved, completion gates merge/retire, стабильные operation/ack idempotency keys, безопасный retry, cancellation boundary, terminal Failed и compensation. Согласовано, что Knowledge Core не пишет в consumer-owned данные; для retire нет отдельной receipt/status table, используется owner-local reconciliation/inbox/aggregate-history contract. Физическое размещение receipt metadata не выдумывается и остаётся на field-level reconciliation.
+
+Синхронизированы PDM 0.16.0, dictionary 0.11.0, lifecycle state machines 0.8.0, crosswalk 0.9.0, event contracts 0.9.0 и corrective design 0.5.0; расширены CT-KNOW-05..07 как будущие тесты. LSM-XW-006 Addressed at design level. Это не означает тестового/runtime/DB подтверждения или приёмки физической модели. Physical audit NOT PASSED; SQL/DDL/migrations запрещены. Следующий finding — LSM-XW-007.
