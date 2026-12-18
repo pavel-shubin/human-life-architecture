@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.8.8  
+**Версия:** 1.8.9  
 **Дата:** 2026-12-18  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.2; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.5; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.6; IAM_ACCESS_CONTROL_MODEL.md 0.3.1; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017 and ADR-018.
@@ -388,7 +388,7 @@ The owner-decision part of TR-OPEN-001..008 is closed at design level. The finit
 
 ## P-06 follow-up — ADR-005 decision package prepared — 2026-12-18
 
-A decision framework has been added at docs/architecture/ADR/ADR-005-CANONICAL-CONTENT-REPRESENTATION.md 0.1.0. It compares Markdown canonical payload, structured JSON block tree and hybrid canonical envelope, defines acceptance criteria and identifies the unresolved scope of ARTICLE_CONTENT_POLICY.md. This is documentary preparation only: no option is selected, no serializer or round-trip test has been executed, and PM-AUD-011 remains Open. Owner decision and measured implementation evidence are still required.
+A decision framework has been added at docs/architecture/ADR/ADR-005-CANONICAL-CONTENT-REPRESENTATION.md 0.2.0; ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md 0.1.0. It compares Markdown canonical payload, structured JSON block tree and hybrid canonical envelope, defines acceptance criteria and identifies the unresolved scope of ARTICLE_CONTENT_POLICY.md. This is documentary preparation only: no option is selected, no serializer or round-trip test has been executed, and PM-AUD-011 remains Open. Owner decision and measured implementation evidence are still required.
 
 
 ## ADR-005 scope decision update — 2026-12-18
