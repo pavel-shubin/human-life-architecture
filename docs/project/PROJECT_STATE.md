@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.48  
+**Версия документа:** 1.1.49  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.10.4 NOT PASSED; P-07.5 unified execution package active — six coordinated workstreams; independent gates remain open |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.1 NOT PASSED; review report 1.2.25 NOT PASSED; P-07.5 unified execution package active — six coordinated workstreams; independent gates remain open |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -58,15 +58,20 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-**Текущий checkpoint:** P-01..P-05 приняты и синхронизированы на уровне проектных контрактов. P-06 выполняет финальную нормализацию реестров, полей, переходов и будущих тестов. Структурные проверки: 101/101 catalog mappings; 104/104 candidate table IDs (90 base + 14 corrective); 12/12 owner-local ledgers; 50/50 aggregate kinds across PDM, lifecycle, crosswalk and test suites.
+**Текущий пакет:** P-07.5 Unified Evidence Closure & Physical Model Re-Audit — Active. Все шесть потоков координируются в одном пакете; независимые evidence gates и owner decisions сохраняются.
 
-Дополнительные результаты P-06: 296 transition edges across 50 aggregates; 31 field-specific typed-reference entries (восемь TR-OPEN decisions остаются открытыми); 31 candidate event names and 141 candidate consumer assignments (EVT-OPEN-001..008 remain open); 79 unique future contract-test IDs. Пять transition-code ambiguities ещё требуют owner decision. Ни один будущий тест не запускался.
+Последние подтверждённые результаты:
+- **WS-1 ADR-005:** corpus run 002 — 15/15 A/B/C synthetic round-trips; parser/sanitizer probe — 29/29; bounded deterministic component probe — 420/420. Последний probe не связан с A/B/C serializers, не проверяет renderer integration и не является XSS certification. F-01 excluded; format A/B/C not selected; ADR-005 0.4.2 Open.
+- **WS-2 typed references:** 8/31 fields executed through generic owner-adapter test doubles, 100/100 assertions Pass; 23 fields remain blocked from this subset; production owner resolvers unverified.
+- **WS-3 IAM:** baseline 23/23 + supplementary boundary 12/12 = 35/35 pure-function checks Pass after correction of test-double fail-open behavior. ADR-010 full matrix and runtime enforcement remain open.
+- **WS-4 events:** consolidated owner decision batch prepared for 31 candidate event families / 141 candidate producer-consumer assignments; EVT-OPEN-001..008 remain Open; no schemas/edges approved.
+- **WS-5 workload/ACL:** parameterized synthetic corpus correctness smoke 19/19 Pass. No workload baseline, performance benchmark, EXPLAIN or SLO.
+- **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6; PostgreSQL/container runtime/drivers and Mermaid CLI unavailable. PostgreSQL full-model validation, cross-engine comparison and Mermaid render remain blocked.
+- **LDM-OPEN-011:** Deferred; no qualified legal review or owner-approved privacy/retention/erasure policy.
 
-**Текущий аудит:** PHYSICAL_MODEL_AUDIT.md 1.8.5 — NOT PASSED. PM-AUD-004 Addressed at documentary mapping level; PM-AUD-001/002/003/005 remain Partially Addressed; PM-AUD-009/012 remain Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open. Физическая модель Draft и не принята владельцем.
+**Аудит:** PHYSICAL_MODEL_AUDIT.md 1.11.1 — NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.25 — NOT PASSED. PM-AUD-002 remains Partially Addressed; PM-AUD-008 remains Partially Addressed; PM-AUD-009 remains Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Partially Addressed; PM-AUD-012 remains Partially Addressed. No gate closed. Stage 3 In Progress; physical model Draft and not accepted. SQL/DDL/migrations prohibited until Passed audit and separate explicit owner acceptance.
 
-**Ближайшая работа — P-06:** получить owner decision по пяти неоднозначным transition-code cases и восьми TR-OPEN-001..008; уточнить per-transition Required/Optional/NotApplicable field profiles; сохранить EVT-OPEN-001..008 как явные gates до утверждения точных event schemas/edges; затем выполнить повторный статический аудит PM-AUD-001..012. Не считать аудит Passed до фактического выполнения проверок и обоснованного disposition всех findings.
-
-ADR-009, ADR-005, ADR-010, EVT-OPEN-001..008, TR-OPEN-001..008 и LDM-OPEN-011 остаются отдельными gates. Не создавать новые таблицы/колонки/event schemas, SQL/DDL/migrations или runtime implementation до успешного физического аудита и отдельной явной приёмки модели. LDM-OPEN-011 не замалчивать.
+**Ближайшая работа:** continue remaining executable work within WS-1..WS-5; keep PostgreSQL/Mermaid/legal blockers explicit; prepare a consolidated owner-decision package when all independent evidence work is ready. Do not infer new tables/columns, content format, engine, permissions, event schemas/edges, workload targets or legal policy.
 
 ## 7. Результат первого шага этапа 3 — каталог сущностей
 
