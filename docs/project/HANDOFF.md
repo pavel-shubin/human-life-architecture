@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.17  
+**Версия:** 1.3.18  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -46,8 +46,8 @@
 - `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.3 Draft; conditional event/outbox atomicity; no executable DDL.
 - `PHYSICAL_INTEGRITY_MATRIX.md` 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns.
 - `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1; 60/60 distinct child columns reconciled statically.
-- `PHYSICAL_MODEL_AUDIT.md` 1.9.9 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.14 **NOT PASSED**; owner acceptance not requested.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.4.6; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
+- `PHYSICAL_MODEL_AUDIT.md` 1.10.0 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.15 **NOT PASSED**; owner acceptance not requested.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.4.7; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
 - `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
@@ -404,7 +404,7 @@ P-07.3 ADR-005 corpus run 002 completed: all five synthetic fixtures F-02..F-06 
 
 SQLite 3.46.1 isolated in-memory probe passed 8/8 synthetic checks (deferred composite FK, deferred failure, XOR CHECK, partial unique root, duplicate-key rejection, rollback, FK pragma). Evidence: P07_SQLITE_CONSTRAINT_PROBE.md and p07-db-probes/. This does not validate the complete AZH model or select SQLite; ADR-009/P07-G07 remain Open.
 
-Current state: P07_EVIDENCE_GATE_REGISTER 0.4.4; ADR-005 fixture manifest 0.4.0; audit 1.9.9 NOT PASSED; review report 1.2.13 NOT PASSED; PROJECT_STATE 1.1.33. No independent gate closed. Outstanding: broader ADR-005 fuzz/security/migration/editorial ergonomics evidence; PostgreSQL and full AZH constraint validation; full ADR-010 permission matrix/resolver; EVT-OPEN-001..008; workload/ACL baseline; Mermaid render; legal review and owner-approved privacy policy. Stage 3 In Progress; no SQL/DDL/migrations; no physical-model acceptance.
+Current state: P07_EVIDENCE_GATE_REGISTER 0.4.4; ADR-005 fixture manifest 0.4.0; audit 1.10.0 NOT PASSED; review report 1.2.13 NOT PASSED; PROJECT_STATE 1.1.33. No independent gate closed. Outstanding: broader ADR-005 fuzz/security/migration/editorial ergonomics evidence; PostgreSQL and full AZH constraint validation; full ADR-010 permission matrix/resolver; EVT-OPEN-001..008; workload/ACL baseline; Mermaid render; legal review and owner-approved privacy policy. Stage 3 In Progress; no SQL/DDL/migrations; no physical-model acceptance.
 
 
 Additional P-07.3 artifacts:
