@@ -1,7 +1,7 @@
 # AZH — уточнение subtype XOR, typed target registry и event atomicity
 
 **Документ:** AZH-PHYSICAL-ENFORCEMENT-DESIGN  
-**Версия:** 0.1.1  
+**Версия:** 0.1.2  
 **Дата:** 2026-12-17  
 **Статус:** Draft — constraint and transaction design; no executable DDL
 
@@ -63,3 +63,7 @@ ADR-009 database engine remains Open; trigger/locking semantics must be revalida
 ## 5. P-06 event opt-in reconciliation
 
 The producer-local outbox rule is conditional on an explicitly approved transition/event/producer/consumer edge. The presence of a candidate event name or candidate consumer in PHYSICAL_EVENT_CONTRACTS.md does not authorize an outbox insert or subscription. A transition with no approved edge records its owner-local state/provenance history without emitting a domain event. No outbox/inbox table is added mechanically. EVT-OPEN-001..008 remain open; no transport, event schema or runtime behavior is approved here.
+
+## P-06 owner decision alignment — 2026-12-18
+
+Enforcement design references the 306-code transition registry and per-code applicability matrix in PHYSICAL_LIFECYCLE_STATE_MACHINES.md §20. Required fields are rejected when missing; NotApplicable fields are omitted; event emission is denied unless an explicitly approved edge exists. Typed references follow the eight accepted finite allowlist decisions in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11 and remain owner-resolved/fail-closed. Design only; no runtime enforcement or tests are claimed.
