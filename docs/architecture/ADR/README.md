@@ -156,3 +156,8 @@ ADR-001..008 сохраняют утверждённые принципы и sco
 **Альтернативы:** разрешить внешнюю передачу по умолчанию; запретить ИИ полностью; controlled allowlist. Принят controlled allowlist.
 
 **Последствия:** необходимы data classification, audit, prompt-injection controls, permission inheritance и тесты утечки данных. Конкретные providers остаются Open.
+
+
+## ADR-018 — IAM-02: grants, policies and scopes
+
+**Status:** Accepted by owner — IAM-02-OPEN-01..06, 2026-12-18. See [ADR-018-IAM-GRANTS-POLICIES-AND-SCOPES.md](ADR-018-IAM-GRANTS-POLICIES-AND-SCOPES.md).
