@@ -7,8 +7,8 @@
 
 ## 1. Цель и проверяемые baseline
 
-Проведена строгая документарная сверка `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.1.0 с:
-- `PHYSICAL_DATA_MODEL.md` 0.8.0, §21.1 (конечные allowlists 12 owner-local ledgers);
+Проведена строгая документарная сверка `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.2.0 с:
+- `PHYSICAL_DATA_MODEL.md` 0.9.0, §21.1 (конечные allowlists 12 owner-local ledgers);
 - `PHYSICAL_DATA_DICTIONARY.md` 0.4.0, §§3–8, 12 (catalog mapping, critical field contracts, owner-local ledger/merge fields);
 - `MODULE_CONTRACTS.md` 1.0.1, §§2–6 (ownership, commands, invariants, dependency boundaries and contract-test expectations);
 - `WORKFLOWS.md` 1.0.0, §§1–6 (editorial, import, graph, search, AI and projection workflows);
