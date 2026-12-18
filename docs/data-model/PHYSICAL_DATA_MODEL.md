@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.10.0  
+**Версия:** 0.11.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -98,11 +98,13 @@ All listed FKs are within the owning schema. References to other modules are typ
 | role | id, code, version_no, label, configuration_state, created_at, created_by | UNIQUE(code,version_no); immutable version row; no independent lifecycle aggregate |
 | permission | id, code, version_no, description, configuration_state, created_at, created_by | UNIQUE(code,version_no); immutable version row; no independent lifecycle aggregate |
 | role_permission | role_id FK, permission_id FK, role_version_no, permission_version_no | Composite keys pin one role version to explicit permission versions; immutable composition per role version |
-| access_grant | id, subject_kind/ref, target_kind/ref, target_version_no, scope_kind/ref, grantor actor, valid_from, valid_until, revoked_at, grant_state, created_at | CHECK target_kind in role/permission; target version is explicit; validity interval; active-equivalence uniqueness excludes expired/revoked grants; indexes subject/target/scope |
-| access_policy | id, policy_code, version_no, rules_schema_version, rules_payload, policy_state, created_at, created_by | UNIQUE(policy_code,version_no); immutable version after activation; state is version-configuration state |
-| policy_assignment | id, policy_id FK, policy_version_no, scope_kind/ref, priority, valid_from, valid_until, assignment_state, assigned_by, created_at, revoked_at | Pins exact policy version; scope/time indexes; deny precedence in evaluator |
+| access_grant | id, subject_kind/ref, target_kind/ref, target_version_no, scope_kind/ref, grantor actor, valid_from, valid_until, revoked_at, grant_state, created_at | Role XOR Permission; exact target version; scope allowlist global/module/resource; valid_from inclusive, valid_until exclusive; expiry checked synchronously; pending/suspended/revoked/expired do not authorize |
+| access_policy | id, policy_code, version_no, rules_schema_version, rules_payload, policy_state, created_at/by, activated_at/by | UNIQUE(policy_code,version_no); immutable after activation; schema-validated declarative rules; deny-overrides-allow; exact version assigned |
+| policy_assignment | id, policy_id FK, policy_version_no, scope_kind/ref, priority, valid_from, valid_until, assignment_state, assigned_by, created_at, revoked_at | Exact policy version; scope allowlist global/module/resource; validity interval; assignment applies constraints, never grants a permission |
 
-`role` and `permission` are versioned configuration catalogs, not lifecycle aggregates. A code identifies the logical catalog entry; each row is an immutable version. Prior versions remain addressable and are not rewritten. `role_permission` belongs to a specific role version and records explicit permission versions. Membership is excluded until organization/group scope is approved. Grant target is Role XOR Permission.
+`role` and `permission` are versioned configuration catalogs, not lifecycle aggregates. A code identifies the logical catalog entry; each row is an immutable version. Prior versions remain addressable and are not rewritten. `role_permission` belongs to a specific role version and records explicit permission versions. Membership is excluded; organization/group scope remains Deferred. Grant target is Role XOR Permission.
+
+**Approved IAM-02 semantics:** grants pin exact role/permission versions; policy assignments pin exact policy versions; no silent version drift. Scope is finite: global (NULL ref), module (registered module code), resource (typed owner reference). valid_from is inclusive, valid_until exclusive, NULL valid_until means no scheduled end, and expiry is enforced at every authorization request rather than by a scheduler. Domain approvals do not implicitly create grants or assignments. Policy evaluation is deny-overrides-allow; all mandatory constraints must pass; priority cannot override deny. A policy version's effect on existing assignments after Superseded/Retired remains IAM-02-OPEN-06.
 
 ### 4.2 Knowledge Core — knowledge
 
@@ -338,7 +340,7 @@ Compare Markdown with constrained metadata, structured JSON blocks, and hybrid e
 
 ## 10. Identity and permissions — ADR-010 Open details
 
-IAM candidate stores accounts, external identities, sessions, credential references, roles, permissions, grants and policy versions. No identity provider, password/MFA strategy or token/session cryptography is selected. secret_ref points to separate secret manager. Final permissions matrix is required before implementation.
+IAM stores accounts, external identities, sessions, credential references, versioned role/permission catalogs, direct grants and policy versions/assignments. IAM-02-OPEN-01..05 are accepted and detailed in IAM_ACCESS_CONTROL_MODEL.md 0.2.0. The exact action-to-capability-to-role/scope permissions matrix, delegation, COI, emergency access, MFA/step-up, service-principal identity, policy retirement effects (IAM-02-OPEN-06), identity provider and token/session cryptography remain open. secret_ref points to separate secret manager. This is a design contract, not an implementation.
 
 ## 11. Privacy and lifecycle gate — LDM-OPEN-011
 
@@ -513,4 +515,4 @@ The 12 state_transition tables remain module-local. The state-machine document d
 
 ### 21.6 Lifecycle crosswalk and future contract-test baseline — 2026-12-18
 
-See [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.1.0 for the 50/50 aggregate crosswalk against the physical dictionary, module contracts and workflows, 25 unresolved findings, and future owner-module contract-test suite IDs. The crosswalk does not change table inventory or authorize DDL. Ambiguous transitions remain blocked from executable specification until the relevant owner decision/contract is resolved.
+See [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.3.0 for the 50/50 aggregate crosswalk against the physical dictionary, module contracts and workflows, remaining findings, and future owner-module contract-test suite IDs. The crosswalk does not change table inventory or authorize DDL. Ambiguous transitions remain blocked from executable specification until the relevant owner decision/contract is resolved.
