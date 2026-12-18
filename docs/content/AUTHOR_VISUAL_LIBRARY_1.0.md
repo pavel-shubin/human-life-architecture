@@ -17,7 +17,7 @@ This document is a content/asset register for the prototype and editorial workfl
 
 The GitLab repository contains prototype v0.6.1. The author popover already renders author metadata and currently displays initials in the portrait area. The author records are held in `prototype/v0.6.1/src/data/content.js`; the behavior is implemented in `prototype/v0.6.1/src/ui/author-popover.js`.
 
-The current project state records Stage 3 (data model) as In Progress and production implementation as not started. Therefore this package is deliberately limited to editorial documentation and a prototype content manifest. It does not modify the existing UI, canonical domain model, physical model, or database.
+The current project state records Stage 3 (data model) as In Progress and production implementation as not started. Therefore this package is deliberately limited to editorial documentation and a prototype content manifest. The owner has subsequently authorised a bounded prototype UI integration for approved portraits and the AI reconstruction disclosure. This does not modify the canonical domain model, physical model, or database.
 
 ## 3. Asset acceptance rules
 
