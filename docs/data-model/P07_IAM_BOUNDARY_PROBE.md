@@ -3,7 +3,7 @@
 **Run:** P07-IAM-BOUNDARY-001  
 **Status:** FAIL — 8/12 pass; 4 fail  
 **Environment:** Python 3.13.5  
-**Target:** existing `p07-iam-probes/iam_invariant_probe.py` pure-function evaluator  
+**Target:** pinned pre-fix snapshot `p07-iam-probes/iam_evaluator_snapshot_pre_fix.py` used by `iam_boundary_probe.py`  
 **Evidence class:** test-harness conformance only; not production authorization
 
 ## Failures
