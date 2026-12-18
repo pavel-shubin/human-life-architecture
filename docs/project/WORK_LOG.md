@@ -685,3 +685,14 @@ Prepared `P07_EVENT_OWNER_DECISION_BATCH.md` 0.1.2 with 31 candidate event famil
 ## P-07.5 consolidated owner decision batch — 2026-12-18
 
 Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, ADR-009 engine, ADR-010 matrix, remaining resolver policies, event gates, workload baseline, LDM-OPEN-011 privacy/legal and separate physical-model acceptance. Recommended package disposition: continue evidence work under already approved contracts and keep unresolved gates open. Package-level disposition can be accepted together or amended row-by-row. No new architecture choice is approved by the batch.
+
+
+## P-07.5 execution checkpoint 002 — 2026-12-19
+
+- Added `adr005-harness/serializer_linked_probe.py`: deterministic A/B/C serializer → deserializer → Mistune renderer → Bleach sanitizer matrix over F-02..F-06 plus ten hostile Markdown payloads, safe-link retention and unknown-version rejection. This is test design committed to GitLab; it has **not executed**.
+- Added `p07-resolver/resolver_policy_boundary_probe.py`: additional fail-closed and cross-field-isolation vectors over the same eight explicitly approved finite policies. No new resolver field or target kind was added; resolver coverage remains 8/31 and 23 fields remain blocked. This probe has **not executed**.
+- Added the `p07-evidence` Python 3.13 CI job to run existing serializer, component, parser, resolver, IAM and workload/ACL probes and retain machine artifacts.
+- Commit: `62f4858a6ec7a36d21e26678ad5f0bfc7ff08eee`. GitLab push pipeline `3219823364` failed before job creation; pipeline reports no jobs. An explicit pipeline creation attempt was rejected because GitLab requires identity verification to run CI jobs. Therefore no new assertion count, test pass, or execution result is claimed.
+- Static GitLab read-back confirmed the committed CI definition and both new scripts. Runtime execution and generated machine results remain blocked pending GitLab identity verification.
+- IAM and workload/ACL remain at their previously verified evidence: IAM 35/35 pure-function assertions; workload/ACL 19/19 synthetic correctness assertions. These were not re-executed in this checkpoint.
+- ADR-005, resolver, IAM, workload/ACL and all other independent gates remain Open. Physical audit remains NOT PASSED; Stage 3 In Progress. No owner decision, production schema, SQL/DDL or migration was created.

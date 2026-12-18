@@ -1,7 +1,7 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.41  
-**Дата:** 2026-12-18
+**Версия:** 1.0.42  
+**Дата:** 2026-12-19
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
 
@@ -289,3 +289,7 @@ Prepared `P07_EVENT_OWNER_DECISION_BATCH.md` 0.1.2 with 31 candidate event famil
 ## P-07.5 consolidated owner decision batch — 2026-12-18
 
 Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, ADR-009 engine, ADR-010 matrix, remaining resolver policies, event gates, workload baseline, LDM-OPEN-011 privacy/legal and separate physical-model acceptance. Recommended package disposition: continue evidence work under already approved contracts and keep unresolved gates open. Package-level disposition can be accepted together or amended row-by-row. No new architecture choice is approved by the batch.
+
+## Контрольная точка этапа 3 — P-07.5, 2026-12-19
+
+Добавлены исполняемые serializer-linked ADR-005 и resolver policy-boundary probes и CI job для повторного запуска ADR-005, resolver, IAM и workload/ACL проверок. GitLab pipeline завершился до создания jobs из-за обязательной identity verification; новые probes не исполнены. Этап 3 остаётся In Progress, физический аудит NOT PASSED, независимые gates Open. Следующий шаг — пройти identity verification, выполнить CI и только затем обновить disposition по фактическим machine-readable результатам.
