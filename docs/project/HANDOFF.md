@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.19  
+**Версия:** 1.3.20  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -417,3 +417,8 @@ Additional P-07.3 artifacts:
 ## P-07.3 / P-07.4 checkpoint — 2026-12-18
 
 Текущие версии: P07_EVIDENCE_GATE_REGISTER 0.4.8; PHYSICAL_MODEL_AUDIT 1.10.1 NOT PASSED; P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0; P07_SQLITE_EXTENDED_PROBE 0.1.0. SQLite extended synthetic probe 6/6 Pass on Python 3.13.5 / SQLite 3.46.1. PostgreSQL binaries, container runtime and PostgreSQL drivers unavailable; no PostgreSQL comparison. Test source and machine result committed/read-back confirmed. This is not AZH full-schema validation. Next: extend ADR-005 parser/property/security/migration coverage; build field-specific resolver contract harness strictly from 31 approved registry rows and accepted TR/IAM invariants; continue event mapping without schema/edge invention; prepare workload fixture only after owner-approved scale/concurrency assumptions; render Mermaid only if renderer becomes available. Preserve owner decision gates. Stage 3 In Progress; audit NOT PASSED; no DDL/SQL/migrations or physical acceptance.
+
+
+## P-07.4 resolver test-plan checkpoint — 2026-12-18
+
+Новый артефакт `docs/data-model/P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md` 0.1.0 покрывает все 31 поля Typed Reference Registry и задаёт 20 общих conformance vectors. Это только test design; реальные owner adapters/resolvers не запускались. IAM capability inventory 0.1.1 дополнен границами ADR-010. Актуальные статусы: gate register 0.4.9; physical audit 1.10.2 NOT PASSED; review report 1.2.16 NOT PASSED; Stage 3 In Progress. Следующий шаг — реализовать изолированные test doubles только для полностью owner-approved finite policies; не подставлять guessed allowlists для полей, где registry сохраняет candidate sets. Затем запускать per-field vectors и синхронизировать machine results. No DDL/SQL/migrations.
