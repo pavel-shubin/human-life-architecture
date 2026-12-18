@@ -94,9 +94,12 @@ insert("INSERT INTO content_item VALUES (?)",("C1",))
 insert("INSERT INTO content_item VALUES (?)",("C2",))
 insert("INSERT INTO content_item VALUES (?)",("C3",))
 insert("INSERT INTO content_item VALUES (?)",("C4",))
+insert("INSERT INTO content_item VALUES (?)",("C5",))
 insert("INSERT INTO content_revision VALUES (?,?)",("R1","C1"))
 insert("INSERT INTO content_revision VALUES (?,?)",("R2","C2"))
+insert("INSERT INTO content_revision VALUES (?,?)",("R3","C5"))
 insert("INSERT INTO content_element VALUES (?,?,?)",("E1","R1",None))
+insert("INSERT INTO content_element VALUES (?,?,?)",("E6","R3",None))
 insert("INSERT INTO content_element VALUES (?,?,?)",("E2","R1","E1"))
 expect("CE-01 same-revision parent accepted",lambda: insert("INSERT INTO content_element VALUES (?,?,?)",("E3","R1","E2")))
 expect("CE-02 cross-revision parent rejected",lambda: insert("INSERT INTO content_element VALUES (?,?,?)",("E4","R2","E1")),False)
@@ -108,6 +111,12 @@ insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N2","C1","N1"))
 insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N3","C1","N2"))
 insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N4","C3",None))
 insert("INSERT INTO content_entity_binding VALUES (?,?)",("B1","C4"))
+expect("FK015-01 valid revision content accepted",lambda: insert("INSERT INTO content_revision VALUES (?,?)",("R4","C5")))
+expect("FK015-02 missing revision content rejected",lambda: insert("INSERT INTO content_revision VALUES (?,?)",("R5","MISSING")),False)
+expect("FK015-03 referenced content delete restricted",lambda: db.execute("DELETE FROM content_item WHERE id='C5'"),False)
+expect("FK017-01 valid revision element accepted",lambda: insert("INSERT INTO content_element VALUES (?,?,?)",("E7","R3",None)))
+expect("FK017-02 missing revision element rejected",lambda: insert("INSERT INTO content_element VALUES (?,?,?)",("E8","MISSING",None)),False)
+expect("FK017-03 referenced revision delete restricted",lambda: db.execute("DELETE FROM content_revision WHERE id='R3'"),False)
 expect("FK019-01 valid content binding accepted",lambda: insert("INSERT INTO content_entity_binding VALUES (?,?)",("B2","C4")))
 expect("FK019-02 missing content binding rejected",lambda: insert("INSERT INTO content_entity_binding VALUES (?,?)",("B3","MISSING")),False)
 expect("FK019-03 referenced content delete restricted",lambda: db.execute("DELETE FROM content_item WHERE id='C4'"),False)
@@ -136,7 +145,7 @@ expect("EVAS-05 referenced component delete restricted",lambda: db.execute("DELE
 fk_errors=list(db.execute("PRAGMA foreign_key_check"))
 assert not fk_errors, fk_errors
 result={
- "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-003-FK019-FK020",
+ "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-004-FK015-FK017-FK019-FK020",
  "scope":"disposable in-memory synthetic schema for selected documented constraints only",
  "python":sys.version.split()[0],"sqlite":sqlite3.sqlite_version,
  "foreign_keys_enabled":bool(db.execute("PRAGMA foreign_keys").fetchone()[0]),
