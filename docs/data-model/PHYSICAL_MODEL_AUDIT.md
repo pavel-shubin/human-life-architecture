@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.2.0  
+**Версия:** 1.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.3.0; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0.
@@ -261,3 +261,21 @@ Static source-to-registry verification completed:
 - All 14 new corrective structures appear in all three artifacts; 12 module-local transition ledgers and 2 Knowledge Core merge support structures.
 
 This closes documentary inventory and field-list reconciliation for PM-AUD-005, not the entire finding. Remaining gaps: per-aggregate state machines and allowed transition/permission matrix; operation/provenance required/optional matrix by record family; canonical resolver and merge consumer semantics/contract tests; final typed-reference allowlists; event payload schemas, producer/consumer edges and audit/recovery guarantees; privacy/legal lifecycle gate; DB/runtime enforcement. PM-AUD-005 remains **Partially Addressed**. Overall audit remains **NOT PASSED**; no owner acceptance package; no SQL/DDL/migrations.
+
+
+## 11. Re-review checkpoint — aggregate lifecycle matrix, 2026-12-18
+
+New evidence: [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.1.0 Draft.
+
+PM-AUD-005 is advanced from table-level inventory reconciliation to candidate aggregate-specific state-machine coverage across 12/12 modules and the aggregate_kind lists already recorded in PDM §21.1. The matrix includes candidate states, legal transition allowlists, capability-key placeholders, guards, actor/reason/decision requirements, version and idempotency rules, terminality/reversibility, cross-module consumer behavior, provenance applicability and future contract-test criteria.
+
+**Disposition remains Partially Addressed, not Resolved.** The following remain:
+- State vocabulary and transition-code crosswalk require owner/module-contract review; the matrix is a Draft candidate.
+- IAM permission keys are logical placeholders; ADR-010 role/scope/delegation/COI/MFA policy remains open.
+- TR-OPEN-001..008 final typed-reference kinds and resolver contracts remain open.
+- EVT-OPEN-001..008 exact event schemas/edges and durable audit/transport semantics remain open.
+- Knowledge Core resolver, merge/retire consumer completion and contract tests remain unexecuted.
+- LDM-OPEN-011 privacy/legal retention and erasure remains Deferred.
+- No DB constraints, trigger/transaction behavior, permission enforcement, event delivery, runtime or performance tests have been run.
+
+Overall physical audit: **NOT PASSED**. Owner acceptance is not requested. No SQL/DDL/migrations are created or authorized.
