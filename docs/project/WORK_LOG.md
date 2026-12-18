@@ -647,3 +647,11 @@ Environment rechecked: Python 3.13.5, SQLite 3.46.1, FTS5 enabled; PostgreSQL se
 ## P-07.5 unified package preparation — 2026-12-18
 
 Создан `docs/data-model/P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0, объединяющий оставшуюся работу и последующие зависимости в шесть согласованных workstreams: ADR-005; resolver; IAM; events; workload/search/ACL; DB/ER/engine. Пакет определяет интегрированный цикл исполнения, общие evidence/read-back требования, блокеры и условия возобновления, единый decision batch и повторный аудит. Обновлены P07_EVIDENCE_GATE_REGISTER 0.5.1, PHYSICAL_MODEL_AUDIT 1.10.4, PHYSICAL_MODEL_REVIEW_REPORT 1.2.18, PROJECT_STATE 1.1.41, HANDOFF 1.3.22, ROADMAP 1.0.33, BACKLOG 1.0.47. Это подготовка и синхронизация плана; новые тесты не запускались, gates не закрывались.
+
+
+## P-07.5 execution checkpoint 001 — 2026-12-18
+
+- WS-1 component probe: 420/420 assertions Pass (200 deterministic generated Markdown parser cases + 20 hostile sanitizer cases); seed 20261218; Python 3.13.5 / Mistune 3.2.1 / Bleach 4.1.0. Not serializer-linked, renderer-integrated or XSS certification; A/B/C remain unselected and F-01 excluded.
+- WS-6 capability check: PostgreSQL binaries/server/client, Docker/Podman, Mermaid CLI, Hypothesis and PostgreSQL drivers unavailable. PostgreSQL full-model validation, cross-engine comparison and Mermaid render blocked.
+- WS-2/WS-3/WS-4/WS-5 remain active; resolver test doubles, additional IAM boundary tests, event decision reconciliation and synthetic corpus/ACL correctness oracles remain to execute.
+- No owner decision or policy inferred; no gate closed. Physical audit 1.10.5 and review report 1.2.19 NOT PASSED; Stage 3 In Progress; no physical acceptance or SQL/DDL/migrations.
