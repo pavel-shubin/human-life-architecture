@@ -1,0 +1,42 @@
+{
+  "run": "P07-WORKLOAD-ACL-CORRECTNESS-001",
+  "status": "PASS",
+  "environment": {
+    "python": "3.13.5",
+    "database": "none; in-memory synthetic corpus"
+  },
+  "parameters": {
+    "entities": 40,
+    "relations": 50,
+    "documents": 100,
+    "users": 8,
+    "seed": 20261218
+  },
+  "counts": {
+    "entities": 40,
+    "relations": 50,
+    "documents": 100,
+    "users": 8
+  },
+  "corpus_sha256": "107c6692a587af80efb84b10265f321ef43069377912f16dd1a8d4422b385d17",
+  "public_documents_returned": 9,
+  "publication_state_distribution": {
+    "Draft": 26,
+    "Retracted": 39,
+    "Published": 35
+  },
+  "visibility_distribution": {
+    "Private": 39,
+    "Restricted": 25,
+    "Public": 36
+  },
+  "assertions": 19,
+  "passed": 19,
+  "failed": 0,
+  "limitations": [
+    "Correctness smoke only; no latency/throughput benchmark or EXPLAIN.",
+    "No DB/search engine selected.",
+    "Protected authorization is delegated to an explicit owner-boundary boolean; no roles or capability matrix are modeled.",
+    "Generated counts are run parameters, not workload baseline or SLO."
+  ]
+}
