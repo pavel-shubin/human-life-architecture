@@ -490,3 +490,6 @@ Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and 
 - Не выбран вариант канонического представления A/B/C. ADR-005 остаётся Open; PM-AUD-011 Open до serializer/round-trip/safe-rendering/deterministic/migration evidence.
 - Следующий evidence gate: подготовить fixture manifest и test protocol для AZH-authored/imported/external editorial articles, non-Markdown source originals и non-article content; затем выполнить изолированное сравнение A/B/C. Результаты тестов пока отсутствуют.
 - Физический аудит остаётся NOT PASSED; этап 3 In Progress. ADR-009/010/011, EVT-OPEN-001..008, LDM-OPEN-011 и DB/runtime/Mermaid/workload gates независимы. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки физической модели.
+
+- Создан `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0: F-01..F-06, семантические критерии и 10 assertions для A/B/C. F-01 — найденная статья прототипа, её provenance/разрешение требуют подтверждения; F-02..F-06 — синтетические фикстуры, ещё не созданы. Это test design, не результат тестирования.
+- Корневой `ARTICLE_CONTENT_POLICY.md` определён как нормативный; копия в `prototype/v0.6.1/` — исторический снимок прототипа.
