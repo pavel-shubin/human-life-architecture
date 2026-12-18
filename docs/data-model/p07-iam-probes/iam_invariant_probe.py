@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pure-function probe of accepted IAM invariants; not a permission matrix or production evaluator."""
 from datetime import datetime, timezone
+import json
 
 def active_interval(start, end, now):
     return (start is None or now >= start) and (end is None or now < end)
@@ -56,4 +57,4 @@ check('self-grant is prohibited',not may_grant('user-1','user-1'))
 check('self-approval is prohibited',not may_approve('user-1','user-1'))
 check('Superseded policy cannot receive a new assignment',not new_assignment_allowed('Superseded'))
 check('Active policy can receive a new assignment',new_assignment_allowed('Active'))
-print({'checks':checks,'passed':sum(x['status']=='PASS' for x in checks),'failed':sum(x['status']=='FAIL' for x in checks),'scope':'accepted IAM-02 principles only; no roles/capabilities matrix'})
+print(json.dumps({'checks':checks,'passed':sum(x['status']=='PASS' for x in checks),'failed':sum(x['status']=='FAIL' for x in checks),'scope':'accepted IAM-02 principles only; no roles/capabilities matrix'},ensure_ascii=False,indent=2))
