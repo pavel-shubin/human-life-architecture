@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.39  
+**Версия документа:** 1.1.40  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -541,3 +541,8 @@ P-07.3 дополнен SQLite extended probe: Python 3.13.5 / SQLite 3.46.1, 6/
 ## P-07.4 resolver contract test design — 2026-12-18
 
 Создан `P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md` 0.1.0: 31/31 field-specific typed-reference registry entries перечислены; определены общий owner-adapter contract и 20 positive/negative vectors. Это test design, не исполнение resolver. Обновлён IAM capability inventory 0.1.1. SQLite extended probe 6/6 Pass; PostgreSQL недоступен. Gate register 0.4.9; audit 1.10.2 NOT PASSED; review report 1.2.16 NOT PASSED. ADR-010 exact matrix/provider and resolver execution remain Open; no gates closed; Stage 3 In Progress; no SQL/DDL/migrations or physical acceptance.
+
+
+## P-07.3 ADR-005 parser/sanitizer evidence — 2026-12-18
+
+Дополнительный изолированный ADR-005 probe прошёл 29/29: 16 Markdown grammar/edge samples, 12 hostile HTML/URL sanitizer cases, 1 PyYAML SafeLoader rejection. Артефакты: ADR-005_PARSER_SECURITY_PROBE.md 0.1.0 и adr005-harness/parser_security_probe.py + parser-security-run.json. Это компонентные проверки, не A/B/C serializer round-trip, не fuzz/XSS certification и не migration evidence. ADR-005 обновлён до 0.4.1; P07_EVIDENCE_GATE_REGISTER 0.5.0; PHYSICAL_MODEL_AUDIT 1.10.3 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.17 NOT PASSED. F-01 remains excluded; no format selected; Stage 3 In Progress; no DDL/SQL/migrations.
