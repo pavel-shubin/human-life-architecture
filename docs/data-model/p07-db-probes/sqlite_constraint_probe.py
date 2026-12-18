@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SQLite engine behavior probe; synthetic in-memory schema only, not AZH production DDL."""
+"""SQLite engine behavior probe; synthetic in-memory schema only, not HLA production DDL."""
 import json, sqlite3, sys
 
 def main():
