@@ -2,7 +2,7 @@
   "version": "1.2.0",
   "generated_on": "2026-12-19",
   "purpose": "Verified open-use historical portrait assets mapped to HLA author records; only Public Domain or CC0 candidates are attached to cards.",
-  "policy": "Portraits are mapped by stable author_id. Each asset retains its Wikimedia Commons source page and stated rights status. Ancient authors are represented by later artistic depictions, not verified likenesses. Where no sufficiently verified Public Domain/CC0 portrait was found, the site displays the author's initials.",
+  "policy": "Portraits are mapped by stable author_id. Each asset retains its Wikimedia Commons source page and stated rights status. Rights claims are jurisdiction-specific; see each source page. Files with a conflicting or non-PD reuse license are excluded. Ancient authors are represented by later artistic depictions, not verified likenesses. Where no sufficiently verified Public Domain/CC0 portrait was found, the site displays the author's initials.",
   "assets": [
     {
       "id": "HLA-AIMG-ARISTOTLE-001",
@@ -25,17 +25,6 @@
       "license": "CC0 1.0",
       "label": "Историческое изображение",
       "note": "Изображение античного бюста; автор S. Perquin."
-    },
-    {
-      "id": "HLA-AIMG-CONFUCIUS-001",
-      "author_id": "confucius",
-      "type": "historical",
-      "title": "Portrait of Confucius by Michinobu Kano",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Confucius_by_Michinobu_Kano.jpg",
-      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Portrait_of_Confucius_by_Michinobu_Kano.jpg",
-      "license": "Public Domain (Japan)",
-      "label": "Историческое изображение",
-      "note": "Исторический портрет 1784 года, автор Кано Митинобу."
     },
     {
       "id": "HLA-AIMG-DESCARTES-001",

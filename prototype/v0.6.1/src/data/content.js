@@ -1016,13 +1016,6 @@ const authorPortraits = {
     "source": "https://commons.wikimedia.org/wiki/File:Plato_(transparent).png",
     "license": "CC0 1.0"
   },
-  "confucius": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Portrait_of_Confucius_by_Michinobu_Kano.jpg",
-    "type": "historical",
-    "label": "Исторический портрет",
-    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Confucius_by_Michinobu_Kano.jpg",
-    "license": "Public Domain (Japan; historical artwork)"
-  },
   "descartes": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/9/97/Rene_Descartes.jpg",
     "type": "historical",
@@ -1116,6 +1109,7 @@ const authorPortraits = {
   }
 };
 authors.forEach((author) => {
+  delete author.portrait;
   if (authorPortraits[author.id]) author.portrait = authorPortraits[author.id];
 });
 
