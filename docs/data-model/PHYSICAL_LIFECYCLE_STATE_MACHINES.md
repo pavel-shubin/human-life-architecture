@@ -1,0 +1,316 @@
+# AZH — матрица lifecycle-состояний и переходов агрегатов
+
+**Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
+**Версия:** 0.1.0  
+**Дата:** 2026-12-18  
+**Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
+**Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.3.0.
+
+## 1. Назначение и границы
+
+Документ переводит принятый принцип owner-local lifecycle в проверяемые кандидаты state machines для всех 12 доменных модулей. Для каждого aggregate kind задаются состояния, допустимые команды/переходы, полномочия, guards, причины/доказательства, эффекты, события, правила версий, идемпотентность и provenance.
+
+Это проектный контракт, а не описание работающей системы. Названия capability ниже — логические permission keys-кандидаты, не существующая IAM-реализация. Точная гранулярность, scope, делегирование и separation of duties требуют ADR-010 и уточнения IAM contract.
+
+Не всякая запись является stateful aggregate. Неизменяемые review, decision, assessment, citation, progress-event, audit и provenance facts создаются append-only командами; им не назначается искусственный Draft/Active/Deleted lifecycle. Состояние search/public projection описывает пригодность производного представления, но не меняет каноническое состояние источника.
+
+## 2. Универсальный контракт перехода
+
+Каждый переход выполняется только командой owning module. Межмодульная оркестрация использует operation_id и локальные транзакции; distributed transaction не предполагается.
+
+### 2.1 Обязательные атрибуты
+
+| Атрибут | Требование |
+|---|---|
+| aggregate_kind / aggregate_ref | Конечный allowlist модуля; ref разрешается только owner-local resolver. |
+| from_state / to_state | Состояния конкретного aggregate kind; from_state = NULL только при создании. |
+| transition_code | Стабильный код команды, не свободный текст. |
+| operation_id | Обязательный idempotency key. Точный replay возвращает прежний результат; тот же ключ с другим payload отклоняется. |
+| correlation_id / causation_id | Обязательны для orchestrated/cause-derived transitions. |
+| actor_kind / actor_ref | Обязательны для user/service/registered system actor; service actor не обходит guards. |
+| occurred_at / recorded_at | Оба обязательны и имеют разный смысл. |
+| reason_code / reason_text | Обязательны для privileged, exceptional, terminal, revoke, retire, merge, retract, override и emergency transitions. |
+| decision_ref | Обязателен при формальном editorial/scientific/governance/security decision. |
+| aggregate_version_after | Строго монотонная версия; expected_version защищает от lost update. |
+| context_snapshot_ref / checksum | Обязательны, когда решение зависит от точной версии источника, пакета, политики или набора входов. |
+
+### 2.2 Атомарность и общие инварианты
+
+1. Команда повторно проверяет authentication, authorization, resource scope и текущую версию на сервере.
+2. Owner resolver проверяет существование, принадлежность, aggregate_kind и допустимость текущего состояния.
+3. Guards выполняются до изменения; неопределённость трактуется fail-closed.
+4. В одной локальной транзакции фиксируются новое состояние, aggregate version, immutable transition row, требуемая version/provenance запись и producer-local outbox event — только если соответствующий event contract утверждён.
+5. Ошибка обязательного локального шага откатывает всю локальную транзакцию.
+6. Точный replay с тем же operation_id не создаёт второй переход; повтор с конфликтующим payload отклоняется.
+7. Stale expected_version отклоняется; last-write-wins запрещён.
+8. Переходы не редактируются и не удаляются. Исправление — новая компенсирующая запись/команда.
+9. Внешний side effect не считается атомарным с локальной транзакцией; нужны отдельный idempotency key и reconciliation.
+10. Ни роль UI, ни назначение actor, ни факт получения события не заменяют повторную авторизацию владельцем.
+
+### 2.3 Общие capability keys — кандидаты
+
+| Семейство | Назначение |
+|---|---|
+| iam.account.manage / iam.credential.manage | Аккаунты и credential lifecycle |
+| iam.grant.manage / iam.policy.manage / iam.session.revoke | Grants, policies, sessions |
+| knowledge.entity.create / edit / merge / retire / resolve | Canonical identity, duplicate, merge, retirement |
+| content.item.create / edit / freeze / rights.review | Content, revisions, assets and rights |
+| science.record.create / edit / assess / supersede / method.manage | Scientific records and methods |
+| graph.relation.create / edit / retire / taxonomy.manage | Relations and relation taxonomy |
+| editorial.submit / triage / assign / review / decide / publish / emergency_unpublish / appeal.review | Editorial workflow |
+| ingest.archive.receive / inspect / validate / stage / approve_apply / reconcile / cancel | Import pipeline |
+| search.config.manage / index.run / index.retry | Search configuration and indexing |
+| learning.path.create / edit / publish / progress.record | Learning paths and progress |
+| ai.scenario.manage / job.run / suggestion.decide / tool.invoke | AI scenarios, jobs and tools |
+| public.projection.build / route.manage | Public projections and routes |
+| admin.governance.request / review / settings.manage / audit.read | Governance and administration |
+
+Это не финальная permission matrix. Deny-overrides-allow, resource scope, separation of duties, COI, MFA/step-up и emergency policy остаются обязательными guard classes и требуют ADR-010.
+
+### 2.4 Классы guards
+
+- G-AUTH: authenticated actor; capability and resource scope; deny wins.
+- G-OWNER: aggregate resolves inside the owning module and matches aggregate_kind.
+- G-VERSION: expected version matches; transition is legal from current state.
+- G-SNAPSHOT: exact immutable source/snapshot/version/checksum matches reviewed object.
+- G-POLICY: lifecycle, visibility, privacy, legal hold, rights and safety policy pass; unknown means deny.
+- G-SOD: separation of duties and conflict-of-interest constraints pass.
+- G-IDEMP: operation_id is new or exact replay; conflicting replay rejected.
+- G-REF: typed refs resolve through field-specific owner contracts; type, lifecycle, visibility and permissions pass.
+- G-CONSUMER: mandatory consumer/reference families have terminal outcomes or explicit owner-approved exception.
+- G-QUARANTINE: untrusted input remains isolated until inspection/validation passes.
+
+События в матрице — candidate domain facts. Публикация event допускается только после согласования имени, schema и producer/consumer edge в PHYSICAL_EVENT_CONTRACTS.md. Отсутствие event contract не отменяет owner-local transition history.
+
+## 3. Матрица по 12 модулям
+
+### 3.1 Identity & Access — iam
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| user_account | Pending, Active, Suspended, Locked, Deactivated | create ∅→Pending; activate Pending→Active; suspend Active→Suspended; reinstate Suspended→Active; lock Active→Locked; unlock Locked→Active; deactivate Pending/Active/Suspended/Locked→Deactivated | iam.account.manage; G-AUTH/G-OWNER/G-VERSION; activation requires verified enrollment; suspend/lock/deactivate require reason. Deactivated terminal for login; recovery policy must be explicit. |
+| credential_reference | PendingVerification, Active, Expired, Revoked, Compromised | register ∅→PendingVerification; verify→Active; expire Active→Expired; revoke PendingVerification/Active/Expired→Revoked; compromise Active→Compromised; rotate Compromised→Revoked plus new credential aggregate | iam.credential.manage; G-AUTH/G-VERSION; proof of control required; secrets never enter history/audit; Compromised cannot return to Active. |
+| access_grant | Pending, Active, Suspended, Revoked, Expired | request ∅→Pending; approve Pending→Active; suspend Active→Suspended; reinstate Suspended→Active; revoke Pending/Active/Suspended→Revoked; expire Active→Expired | iam.grant.manage; G-AUTH/G-SOD/G-VERSION; scope/expiry/delegation validated; no self-escalation; revoked/expired grants fail closed and are terminal. |
+| access_policy | Draft, Active, Superseded, Retired | create ∅→Draft; activate Draft→Active; supersede Active→Superseded; retire Draft/Superseded→Retired | iam.policy.manage; G-AUTH/G-VERSION; policy syntax and deny precedence validated; immutable policy version; replacement atomic at version boundary. |
+| policy_assignment | Pending, Active, Suspended, Revoked, Expired | assign ∅→Pending; activate Pending→Active; suspend Active→Suspended; reinstate Suspended→Active; revoke Pending/Active/Suspended→Revoked; expire Active→Expired | iam.grant.manage; G-AUTH/G-SOD/G-REF/G-VERSION; subject, policy and resource scope resolve; no self-escalation. |
+| user_session | Active, Revoked, Expired | establish ∅→Active; revoke Active→Revoked; expire Active→Expired | iam.session.revoke or authenticated self-revoke; G-AUTH/G-VERSION; revocation applies to every subsequent protected request; terminal states. |
+
+**Модульные инварианты:** deny-by-default; session/grant/policy revocation is synchronous at authorization boundary, even if downstream invalidation is asynchronous. System administrator receives no scientific/editorial permission by implication.
+
+### 3.2 Knowledge Core — knowledge
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| knowledge_entity | Active, Protected, Retiring, Retired, Merged | register ∅→Active; protect Active→Protected; unprotect Protected→Active; begin_retire Active/Protected→Retiring; complete_retire Retiring→Retired; merge_source Active→Merged | knowledge.entity.create/edit/retire/merge; G-AUTH/G-OWNER/G-VERSION/G-POLICY; fixed K-01..K-09 type registry; stable ID immutable; merge eligibility fails closed for published, retracted, protected, legally held or policy-unclear entities. |
+| entity_alias | PendingReview, Active, Rejected, Retired | propose ∅→PendingReview; approve→Active; reject→Rejected; retire Active→Retired | knowledge.entity.edit/resolve; G-AUTH/G-REF/G-VERSION; no ambiguous collision; distinct from external identifier and public route alias. |
+| external_identifier | PendingVerification, Active, Rejected, Revoked | register ∅→PendingVerification; verify→Active; reject→Rejected; revoke Active→Revoked | knowledge.entity.edit/resolve; G-AUTH/G-VERSION; namespace/provider uniqueness and ownership evidence required; no implicit merge. |
+| duplicate_candidate | Open, UnderReview, Confirmed, Dismissed, Superseded | detect ∅→Open; review Open→UnderReview; confirm UnderReview→Confirmed; dismiss Open/UnderReview→Dismissed; supersede Open/UnderReview→Superseded | knowledge.entity.resolve; G-AUTH/G-REF/G-SNAPSHOT/G-VERSION; comparison evidence pinned; Confirmed is not a merge command. |
+| merge_operation | Proposed, Approved, Applying, NeedsReconciliation, Completed, Rejected, Cancelled, Failed | propose ∅→Proposed; approve Proposed→Approved; start Approved→Applying; partial Applying→NeedsReconciliation; resume NeedsReconciliation→Applying; complete Applying/NeedsReconciliation→Completed; reject Proposed→Rejected; cancel Proposed/Approved→Cancelled; fail Applying→Failed | knowledge.entity.merge; G-AUTH/G-SOD/G-VERSION/G-SNAPSHOT/G-POLICY; same node type by default; source != target; no cycles; versions and impact manifest pinned; G-CONSUMER required before Completed. No direct unmerge; repair is compensating operation. |
+| retire_operation | Proposed, Approved, Applying, NeedsReconciliation, Completed, Rejected, Cancelled | propose ∅→Proposed; approve→Approved; apply→Applying; partial→NeedsReconciliation; resume→Applying; complete→Completed; reject/cancel before apply | knowledge.entity.retire; G-AUTH/G-SOD/G-SNAPSHOT/G-POLICY; reason, impact, legal/hold checks; historical IDs remain resolvable; no physical erase. |
+| merge_consumer_status | Pending, Processing, Terminal, Blocked, Failed | begin Pending→Processing; acknowledge Processing→Terminal; block Pending/Processing→Blocked; fail Processing→Failed; retry Failed/Blocked→Processing | Knowledge Core orchestration only; G-OWNER/G-VERSION/G-IDEMP; registry family must be pinned; terminal disposition = Preserved, RetargetedInNewVersion, ReviewRequired, Invalidated or NotApplicableApproved; no consumer-owned writes. |
+
+**Инварианты:** requested entity ID and resolved canonical ID returned separately; resolution history append-only and cycle-free. Alias, external identifier and public route alias are distinct. Consumer retargets only through its own command, new version and provenance.
+
+### 3.3 Content Management — content
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| content_item | Draft, Active, Frozen, Retired | create ∅→Draft; activate Draft→Active; freeze Active→Frozen; reopen Frozen→Active only as a new working revision/branch; retire Draft/Active/Frozen→Retired | content.item.create/edit/freeze; G-AUTH/G-VERSION/G-POLICY; one canonical source; freeze pins revision/checksum; history and publication refs preserved. |
+| content_revision | Draft, Validated, Frozen, Superseded, Withdrawn | create ∅→Draft; validate Draft→Validated; freeze Validated→Frozen; supersede Draft/Validated/Frozen→Superseded only if successor exists; withdraw Draft/Validated→Withdrawn | content.item.edit/freeze; G-AUTH/G-SNAPSHOT/G-VERSION; monotonic revision number; Frozen immutable; ADR-005 payload format remains Open. Publication state belongs to Editorial Workflow. |
+| media_asset | Quarantined, Scanning, Available, Rejected, Revoked | receive ∅→Quarantined; inspect→Scanning; approve→Available; reject→Rejected; revoke Available→Revoked | content.rights.review / designated asset capability; G-AUTH/G-QUARANTINE/G-POLICY/G-VERSION; MIME/type/size/safety/rights checks; missing scanner never implies safe. |
+| content_asset_reference | Pending, Active, Invalidated, Removed | attach ∅→Pending; validate→Active; invalidate Active→Invalidated; remove Pending/Active/Invalidated→Removed | content.item.edit; G-AUTH/G-REF/G-VERSION; target asset Available; removal preserves historical revision binding. |
+| localization_lineage | Draft, InProgress, ReviewRequired, Aligned, Superseded, Discontinued | create ∅→Draft; start→InProgress; submit_review→ReviewRequired; align→Aligned; supersede any nonterminal→Superseded; discontinue Draft/InProgress/ReviewRequired/Aligned→Discontinued | content.item.edit; G-AUTH/G-SNAPSHOT/G-VERSION; source revision pinned; source change invalidates alignment and requires review. |
+
+**Инварианты:** rendered HTML/search docs are projections. Content cannot publish independently; Editorial Workflow authorizes publication of an exact frozen revision.
+
+### 3.4 Epistemic & Scientific Apparatus — science
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| claim_profile | Draft, Active, Superseded, Withdrawn | create ∅→Draft; activate→Active; supersede Active→Superseded; withdraw Draft/Active→Withdrawn | science.record.create/edit; G-AUTH/G-REF/G-VERSION; K-04 slot enforces Claim XOR Hypothesis; canonical identity belongs to Knowledge Core. |
+| hypothesis_profile | Draft, Active, Superseded, Withdrawn | create ∅→Draft; activate→Active; supersede Active→Superseded; withdraw Draft/Active→Withdrawn | science.record.create/edit; same K-04 XOR and immutable history. |
+| argument_record | Draft, Complete, UnderReview, Accepted, Superseded, Withdrawn | create ∅→Draft; validate_complete Draft→Complete; submit_review→UnderReview; accept UnderReview→Accepted; supersede Complete/UnderReview/Accepted→Superseded; withdraw Draft/Complete→Withdrawn | science.record.create/edit/assess; G-AUTH/G-REF/G-VERSION/G-SNAPSHOT; Complete requires Premise and Conclusion; K-08 slot enforces Argument XOR Evidence when represented as K-08; Accepted is scoped to named policy, not universal truth. |
+| evidence_record | Draft, Validated, Assessed, Superseded, Withdrawn | create ∅→Draft; validate→Validated; assess Validated→Assessed; supersede Validated/Assessed→Superseded; withdraw Draft/Validated/Assessed→Withdrawn | science.record.create/edit/assess; G-AUTH/G-REF/G-SNAPSHOT/G-VERSION; source/citation/locator provenance explicit; Evidence may exist without K-08 node; assessment is not truth. |
+| evidence_claim_association | Proposed, Active, Challenged, Superseded, Withdrawn | propose ∅→Proposed; activate→Active; challenge Active→Challenged; resolve Challenged→Active or Superseded; withdraw Proposed/Active/Challenged→Withdrawn | science.record.edit/assess; G-AUTH/G-REF/G-SNAPSHOT/G-VERSION; eligible Claim and Evidence endpoints; rationale and evidence snapshot pinned. |
+| source_profile | Draft, Verified, Restricted, Superseded, Withdrawn | create ∅→Draft; verify→Verified; restrict Verified→Restricted; reinstate Restricted→Verified; supersede Verified/Restricted→Superseded; withdraw Draft/Verified/Restricted→Withdrawn | science.record.create/edit; G-AUTH/G-REF/G-VERSION; references canonical K-07 in Knowledge Core; source identity not duplicated. |
+| assessment_method | Draft, Active, Deprecated, Retired | create ∅→Draft; activate→Active; deprecate Active→Deprecated; retire Draft/Deprecated→Retired | science.method.manage; G-AUTH/G-SOD/G-VERSION; method frozen when used; existing assessments pin method snapshot. |
+
+**Append-only scientific facts:** evidence_assessment, citation, argument_component and provenance facts are immutable/versioned. Correction appends a superseding record/version. Epistemic status, evidence quality, consensus and editorial publication are separate dimensions.
+
+### 3.5 Graph & Relations — graph
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| relation_group | Draft, Active, Deprecated, Retired | create ∅→Draft; activate→Active; deprecate Active→Deprecated; retire Draft/Deprecated→Retired | graph.relation.taxonomy.manage; G-AUTH/G-SOD/G-VERSION; preserve approved eight relation groups; no silent reinterpretation. |
+| relation_type | Draft, Active, Deprecated, Retired | create ∅→Draft; activate→Active; deprecate Active→Deprecated; retire Draft/Deprecated→Retired | graph.relation.taxonomy.manage; G-AUTH/G-SOD/G-VERSION; validate group, endpoint constraints, inverse/symmetry; existing relations pin type version. |
+| relation | Draft, Validated, Active, Challenged, Superseded, Retired | create ∅→Draft; validate→Validated; activate→Active; challenge Active→Challenged; resolve Challenged→Active or Superseded; supersede Active/Challenged→Superseded; retire Draft/Validated/Active/Challenged→Retired | graph.relation.create/edit/retire; G-AUTH/G-REF/G-SNAPSHOT/G-VERSION; endpoints and relation type constraints pass; changes append relation_version and rationale/provenance. |
+
+**Инварианты:** graph projection disposable. Endpoint merge/retire triggers owner-mediated reconciliation. Graph does not mutate Knowledge Core entities. Taxonomy belongs to Graph; Admin can only initiate delegated governance.
+
+### 3.6 Editorial Workflow — editorial
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| submission | Draft, Submitted, InTriage, InReview, ChangesRequested, Resubmitted, Approved, Scheduled, Published, Corrected, Retracted, Rejected, Withdrawn, Unpublished | create ∅→Draft; submit Draft→Submitted; triage Submitted/Resubmitted→InTriage; start_review→InReview; request_changes InReview→ChangesRequested; resubmit→Resubmitted; approve InReview→Approved; reject InTriage/InReview→Rejected; schedule Approved→Scheduled; publish Approved/Scheduled→Published; correct Published→Corrected; publish_corrected Corrected→Published (new snapshot); retract Published/Corrected→Retracted; unpublish Published/Corrected→Unpublished; withdraw Draft/Submitted/ChangesRequested/Approved/Scheduled→Withdrawn under policy | editorial.submit/triage/assign/review/decide/publish/emergency_unpublish; G-AUTH/G-SOD/G-SNAPSHOT/G-POLICY/G-VERSION; submitted snapshot immutable; assignment and COI before reviewer access; reviewer cannot publish; formal decision/rationale and exact frozen revision required. Retracted terminal except append-only annotation. Unpublished requires new explicit republish action. |
+| editorial_assignment | Proposed, Active, Completed, Revoked, ConflictBlocked | assign ∅→Proposed; accept→Active; complete Active→Completed; revoke Proposed/Active→Revoked; block_conflict Proposed/Active→ConflictBlocked | editorial.assign; G-AUTH/G-SOD/G-REF/G-VERSION; reviewer eligibility and COI before access; conflict block prevents review access; reassignment is a new assignment. |
+| appeal | Submitted, AdmissibilityReview, AcceptedForReview, RejectedAsInadmissible, Decided, Withdrawn | submit ∅→Submitted; triage→AdmissibilityReview; admit→AcceptedForReview; reject_inadmissible→RejectedAsInadmissible; decide→Decided; withdraw Submitted/AdmissibilityReview→Withdrawn | editorial.appeal.review; G-AUTH/G-SOD/G-SNAPSHOT/G-VERSION; independent reviewer where required; grounds/evidence pinned; original decision not overwritten. |
+| publication_schedule | Draft, Scheduled, Cancelled, Executed, Failed | create ∅→Draft; schedule→Scheduled; cancel Scheduled→Cancelled; execute Scheduled→Executed; fail Scheduled→Failed; retry Failed→Scheduled as new attempt | editorial.publish; G-AUTH/G-SNAPSHOT/G-POLICY/G-VERSION; approved decision and exact revision; execution rechecks permissions/eligibility; failure does not publish. |
+
+**Инварианты:** Published binds an exact frozen revision and publication event. Correction/retraction preserve prior versions and notice. Emergency unpublish requires dedicated capability, reason, durable audit and mandatory post-review. Exact permission separation remains ADR-010/policy work.
+
+### 3.7 Import & Data Quality — ingest
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| import_job | Received, Quarantined, Inspecting, Validating, Staged, PreviewReady, AwaitingApproval, Applying, Applied, Reported, Rejected, FailedRetryable, FailedTerminal, Cancelled, NeedsReconciliation | receive ∅→Received; quarantine→Quarantined; inspect→Inspecting; validate→Validating; stage→Staged; preview→PreviewReady; request_approval→AwaitingApproval; apply→Applying; applied→Applied; report→Reported; reject/cancel before apply; retry FailedRetryable→safe prior stage; partial apply→NeedsReconciliation; resume→Applying; terminal failure→FailedTerminal | ingest.archive.receive/inspect/validate/stage/approve_apply/reconcile/cancel; G-AUTH/G-QUARANTINE/G-SNAPSHOT/G-VERSION/G-IDEMP; immutable fingerprint/manifest; approval bound to exact package+preview; any package/staging change invalidates approval; importer calls owner commands, never writes owner tables. |
+| quarantine_object | Quarantined, Inspecting, Cleared, Rejected, Expired | receive ∅→Quarantined; inspect→Inspecting; clear→Cleared; reject→Rejected; expire Quarantined/Inspecting/Cleared→Expired under approved policy | ingest.archive.inspect; G-AUTH/G-QUARANTINE/G-POLICY; path traversal, symlink escape, special files, MIME/size/decompression checks; no scanner does not mean Cleared. |
+| staging_record | Staged, Validated, Conflict, Approved, Applying, Applied, Skipped, Failed, ReconciliationRequired | create ∅→Staged; validate→Validated; conflict→Conflict; resolve Conflict→Validated or Skipped; approve→Approved; apply→Applying; complete→Applied; skip→Skipped; fail→Failed; reconcile→ReconciliationRequired | ingest.stage/approve_apply/reconcile; G-AUTH/G-SNAPSHOT/G-REF/G-IDEMP; target owner and typed refs validated; explicit create/update/skip/conflict disposition; no direct writes. |
+| import_preview | Building, Ready, Invalidated, Superseded | build ∅→Building; ready→Ready; invalidate Ready→Invalidated; supersede Ready/Invalidated→Superseded | ingest.validate/stage; G-OWNER/G-SNAPSHOT/G-VERSION; immutable fingerprint, staging snapshot, counts and warnings; mutation invalidates approval. |
+| import_approval | Pending, Approved, Revoked, Expired, Consumed | request ∅→Pending; approve→Approved; revoke Approved→Revoked; expire Pending/Approved→Expired; consume Approved→Consumed | ingest.approve_apply; G-AUTH/G-SOD/G-SNAPSHOT/G-POLICY; approver authorized and distinct from uploader where policy requires; exact preview checksum; one-time consumption. |
+| data_quality_issue | Open, Triaged, RemediationPlanned, Resolved, AcceptedRisk, Reopened | detect ∅→Open; triage→Triaged; plan→RemediationPlanned; resolve Triaged/RemediationPlanned→Resolved; accept_risk→AcceptedRisk; reopen Resolved/AcceptedRisk→Reopened | ingest.reconcile; G-AUTH/G-REF/G-VERSION; evidence/severity rationale; AcceptedRisk requires designated approver and review policy. |
+
+**Инварианты:** partial apply never becomes Applied/Reported until reconciliation accounts for all owner operations. Retry only unconfirmed idempotent operations. No global rollback or autonomous publication.
+
+### 3.8 Search & Discovery — search
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| indexing_job | Queued, Running, Completed, CompletedWithErrors, FailedRetryable, FailedTerminal, Cancelled, Superseded | enqueue ∅→Queued; start Queued/FailedRetryable→Running; complete→Completed; partial→CompletedWithErrors; retryable_failure→FailedRetryable; terminal_failure→FailedTerminal; cancel Queued/Running→Cancelled; supersede Queued/Running→Superseded | search.index.run/retry; G-AUTH/G-VERSION/G-IDEMP; source version and visibility/ACL watermark pinned; stale/out-of-order updates cannot overwrite newer index version. |
+| search_config_version | Draft, Validated, Active, Superseded, Rejected | create ∅→Draft; validate→Validated; activate→Active; supersede Active→Superseded; reject Draft/Validated→Rejected | search.config.manage; G-AUTH/G-SOD/G-VERSION; immutable activated version; rollback is a new activation, not history rewrite. |
+
+**Инварианты:** index disposable/rebuildable and noncanonical. Unpublish, retire, permission revocation or visibility uncertainty triggers fail-closed invalidation. Consistency SLA and retry limits remain Open.
+
+### 3.9 Learning — learning
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| learning_path | Draft, Validated, Published, Suspended, Superseded, Retired | create ∅→Draft; validate→Validated; publish→Published; suspend Published→Suspended; reinstate Suspended→Published; supersede Published/Suspended→Superseded; retire Draft/Validated/Superseded→Retired | learning.path.create/edit/publish; G-AUTH/G-REF/G-SNAPSHOT/G-VERSION/G-POLICY; all steps/links resolve; source visibility/editorial eligibility checked; published version immutable. |
+| learning_step | Draft, Validated, Active, Suspended, Superseded, Removed | create ∅→Draft; validate→Validated; activate→Active; suspend Active→Suspended; reinstate Suspended→Active; supersede Active/Suspended→Superseded; remove Draft/Validated/Superseded→Removed | learning.path.edit; G-AUTH/G-REF/G-VERSION; belongs to exact path version; ordering/prerequisites valid; target eligible; history preserved. |
+
+**Append-only progress:** learning_progress_event immutable; current progress is user-scoped projection. Record requires learner scope. Hidden content cannot leak through progress metadata. Retention/erasure remains gated by LDM-OPEN-011.
+
+### 3.10 AI Assistance — ai
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| ai_scenario | Draft, Validated, Active, Suspended, Retired | create ∅→Draft; validate→Validated; activate→Active; suspend Active→Suspended; reinstate Suspended→Active; retire Draft/Validated/Suspended→Retired | ai.scenario.manage; G-AUTH/G-SOD/G-POLICY/G-VERSION; provider/scenario/data-class allowlist; external transfer disabled by default; policy/tool/prompt versions pinned. |
+| ai_job | Queued, ContextRetrieval, AwaitingProvider, Running, Validating, Completed, FailedRetryable, FailedTerminal, Cancelled, Denied | enqueue ∅→Queued; retrieve→ContextRetrieval; invoke→AwaitingProvider→Running; validate→Validating; complete→Completed; fail/retry/cancel/deny from eligible preterminal states | ai.job.run; G-AUTH/G-REF/G-SNAPSHOT/G-POLICY/G-IDEMP; minimal permission-filtered context; allowlisted provider/data class; tool invocation independently authorized; no canonical write. |
+| ai_suggestion | Proposed, Validated, AwaitingHumanDecision, Accepted, Rejected, Expired, Superseded | create ∅→Proposed; validate→Validated; request_decision→AwaitingHumanDecision; accept/reject→Accepted/Rejected; expire from nonterminal→Expired; supersede from nonterminal→Superseded | ai.suggestion.decide; G-AUTH/G-SNAPSHOT/G-POLICY/G-VERSION; diff/provenance visible; acceptance re-resolves and reauthorizes target and calls owner command; acceptance is not proof of target mutation. |
+
+**Инварианты:** AI output untrusted. Job completion and suggestion acceptance are distinct. Accepted suggestion cannot autonomously merge, decide editorially or publish. New decision after rejection/expiry requires a new suggestion.
+
+### 3.11 Public Experience — public_view
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| public_page_projection | Pending, Building, Ready, Stale, Invalidated, Failed | request_build ∅→Pending; start→Building; complete→Ready; source_changed Ready→Stale; invalidate any nonterminal→Invalidated; fail Building→Failed | public.projection.build; G-OWNER/G-REF/G-SNAPSHOT/G-POLICY/G-VERSION; only published/visible source; source revision and policy watermark pinned; no serving while restrictive change is uncertain. |
+| public_route_alias | PendingReview, Active, Redirected, Disabled, Rejected | propose ∅→PendingReview; approve→Active; redirect Active→Redirected; disable Active/Redirected→Disabled; reject→Rejected | public.route.manage; G-AUTH/G-REF/G-POLICY/G-VERSION; route uniqueness, visibility and redirect-loop checks; distinct from Knowledge alias. |
+| sitemap_entry | Pending, Included, Excluded, Stale, Invalidated | enqueue ∅→Pending; include→Included; exclude Pending/Included→Excluded; source_changed Included→Stale; invalidate any nonterminal→Invalidated | public.projection.build; G-OWNER/G-POLICY/G-VERSION; public-eligible routes only; derived/rebuildable. |
+
+**Инварианты:** Public Experience owns projections, not canonical content/entity/relation data. URL refresh/back-forward cannot weaken visibility. Invalidation is fail-closed.
+
+### 3.12 Administration & Audit — admin
+
+| Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
+|---|---|---|---|
+| governance_request | Draft, Submitted, UnderReview, Approved, Rejected, Withdrawn, Executed, Failed, NeedsReconciliation | create ∅→Draft; submit→Submitted; review→UnderReview; approve/reject→Approved/Rejected; withdraw Draft/Submitted→Withdrawn; execute Approved→Executed; fail Approved→Failed; reconcile Failed→NeedsReconciliation; complete NeedsReconciliation→Executed | admin.governance.request/review; G-AUTH/G-SOD/G-SNAPSHOT/G-VERSION; route to owning domain; owner executes its own command; Admin stores request/receipt only, no direct taxonomy/domain writes. |
+| admin_setting | Draft, Active, Superseded, Disabled | propose ∅→Draft; activate→Active; supersede Active→Superseded; disable Draft/Active/Superseded→Disabled | admin.settings.manage; G-AUTH/G-SOD/G-VERSION; allowlisted non-domain settings only; secrets remain in secret provider; safe fingerprints/reason recorded. |
+
+**Append-only audit:** audit_event has no update/delete lifecycle. Creation records actor, action, target, timestamp, outcome and correlation/reason as applicable. Correction appends a new event. Audit query is permission-gated and itself audited; durable sink failure semantics remain EVT-OPEN-004.
+
+## 4. Cross-module transition invariants
+
+| Triggering owner transition | Consumer behavior | Completion condition |
+|---|---|---|
+| IAM revoke/policy change/session revoke/account suspend | Protected consumers synchronously re-check authorization; async projections invalidate/deindex | Authorization boundary denies subsequent requests; event delivery is not the security boundary. |
+| Knowledge merge | Each registered consumer/reference family records owner-local disposition; historical refs remain pinned | NeedsReconciliation until G-CONSUMER passes. |
+| Knowledge retire | Consumers re-evaluate eligibility; no physical deletion or blind rewrite | Mandatory consumer outcomes per approved registry. |
+| Content revision freeze | Editorial/AI/import pin exact revision/checksum | Freeze only after immutable snapshot token exists. |
+| Editorial publish/unpublish/retract | Search/Public/Graph/Learning invalidate or rebuild; visibility fail-closed | Public Ready only from committed publication and current visibility. |
+| Import partial apply | Orchestrator records per-owner receipts; retry only unconfirmed idempotent commands | Reported only after reconciliation and accounting. |
+| Science assessment/method supersede | Consumers retain method/source/version snapshot | Historical assessments remain reproducible. |
+| Relation type deprecate/retire | Existing relations retain pinned type version | No silent semantic rewrite. |
+| Learning path publish/suspend | Public/Search project only eligible published path version | Progress remains private/user-scoped. |
+| AI suggestion accepted | AI records human decision; target owner independently validates and executes | Acceptance is not target mutation success. |
+| Public projection invalidated | Public/cache/sitemap fail closed and rebuild | No stale private content served. |
+| Governance request executed | Domain owner command is authoritative; Admin records receipt | No admin-side direct domain write. |
+
+## 5. Provenance and versioning applicability
+
+| Aggregate/fact class | Transition history | Version/snapshot | Reason/decision | Provenance |
+|---|---|---|---|---|
+| IAM account/grant/policy/session | Required | Aggregate version; policy watermark where required | Required for suspend/revoke/deactivate/exception | Actor, scope, policy version; never secrets |
+| Knowledge entity/alias/identifier/duplicate | Required | Entity/registry version; duplicate comparison snapshot | Required for resolve/reject/retire/protect | Identity source/evidence |
+| Merge/retire | Required | Source/target versions, impact manifest and registry version | Always required | Decision, reason, actor, consumer receipts |
+| Content/revision/assets/localization | Required | Revision snapshot/checksum; scan/rights evidence | Required for rights rejection/revocation and terminal transitions | Author/source/rights/scan as applicable |
+| Science records/methods | Required for lifecycle; facts append-only | Record/method/source versions and assessment snapshot | Required for assessment/supersession/withdrawal | Citation/source/locator/method/rationale |
+| Graph taxonomy/relation | Required | Relation/type version and endpoint snapshot | Required for challenge/retire/exception | Rationale and supporting evidence |
+| Editorial workflow | Required | Submission snapshot and exact content revision | Always for decision/publish/correct/retract/appeal | Review, COI, rationale, decision, actor |
+| Import pipeline | Required | Archive fingerprint, manifest, staging/preview checksum | Required for approval/reject/conflict/reconcile | Source, validation and per-owner receipts |
+| Search config/job | Required | Source/config version and ACL watermark | Required for cancel/override/failure resolution | Job attempts and source event refs |
+| Learning path/step | Required | Immutable path version and linked source versions | Required for publish/suspend/retire | Curator, source refs and visibility checks |
+| AI scenario/job/suggestion | Required | Scenario/policy/model/prompt/tool/context manifest | Required for deny/accept/reject/override | Minimized retrieval manifest and human decision |
+| Public projections/routes | Required | Source revision/policy watermark/projection version | Required for route override/disable | Owner refs and build manifest |
+| Governance/settings/audit | Required for workflow/settings; audit append-only | Policy/config version and safe checksum | Required for approval/denial/exception | Request, decision, actor, outcome |
+
+No retention duration, personal-data erasure workflow, legal hold policy or privacy exception is introduced. LDM-OPEN-011 remains Deferred; personal-data lifecycle implementation requires approved privacy/legal policy.
+
+## 6. Replay, reversibility and terminality
+
+| Transition class | Replay rule | Reversibility |
+|---|---|---|
+| Create/register | Same operation_id returns same result; duplicate semantic identity is domain conflict | No delete; compensate by retire/withdraw where allowed |
+| Activate/validate/freeze | Exact replay is no-op success; changed payload conflicts | Freeze immutable; reopen only as new revision/branch |
+| Grant/revoke/session | Exact replay returns prior outcome | Regrant/reissue is a new grant/credential/session |
+| Merge/retire/retract | Exact replay returns same operation; no blind retry after partial effects | No direct unmerge/unretire/unretract; compensating operation/new decision |
+| Publish/unpublish | Exact replay returns same publication event; exact snapshot required | Republish requires new authorized action; retraction terminal |
+| Import apply | Per-owner idempotency; retry unconfirmed steps only | No global rollback; reconcile/compensate per owner |
+| Index/projection build | Idempotent for same source/config/policy version | Derived output can be rebuilt; canonical source unchanged |
+| Append-only fact | Duplicate key rejected or exact replay acknowledged | Never edit/delete; correction appends superseding fact |
+
+Terminality is aggregate-specific, not a universal enum. Any transition not explicitly listed is forbidden. States such as Rejected, Withdrawn, Revoked, Expired, Retired, Merged, Retracted, Removed and Completed are terminal only where the aggregate row says so.
+
+## 7. Required contract tests
+
+For each aggregate kind and transition, future implementation tests must verify:
+
+1. Legal transition succeeds from exact state/version; every unlisted transition is rejected.
+2. Missing/insufficient permission is denied; scope and deny precedence enforced.
+3. Separation-of-duties and COI violations denied.
+4. Missing reason, decision or snapshot rejected where required.
+5. Stale expected_version fails without mutation.
+6. Exact operation_id/payload replay creates one effect/transition/event.
+7. Same operation_id with different payload is an idempotency conflict.
+8. Current state, version, transition history and outbox commit atomically in owner module.
+9. Outbox failure rolls back owner command; consumer inbox marker and local effect are atomic.
+10. Typed refs resolve to allowed kind and eligible target; unresolved/ambiguous/unauthorized refs fail closed.
+11. Terminal-state transitions rejected except explicit compensating command.
+12. Consumer handles duplicate, out-of-order, stale and version-gap events idempotently.
+13. Historical snapshots/facts unchanged after correction, merge, retire, unpublish or policy change.
+14. Sensitive data absent from transition/event/audit payloads unless separately approved.
+15. Architecture tests prove no cross-module persistence writes.
+
+Это acceptance criteria будущих тестов; тесты данным документом не объявляются выполненными.
+
+## 8. Open decisions
+
+| ID | Open item | Consequence |
+|---|---|---|
+| LSM-OPEN-001 | Exact IAM capability keys, role/scope/delegation and emergency/MFA policy (ADR-010) | Permission labels remain logical candidates. |
+| LSM-OPEN-002 | Confirm every aggregate state vocabulary against full physical dictionary and domain workflows | Candidate states may require narrowing/splitting. |
+| LSM-OPEN-003 | Exact event names/schemas and producer-consumer edges; EVT-OPEN-001..008 | Transition-to-event mapping provisional. |
+| LSM-OPEN-004 | Final typed-reference allowlists and target eligibility; TR-OPEN-001..008 | G-REF is a pattern, not final registry. |
+| LSM-OPEN-005 | Privacy/legal retention, erasure and legal hold; LDM-OPEN-011 | No retention/erasure semantics may be inferred. |
+| LSM-OPEN-006 | Aggregate-specific terminality, retry limits and operational thresholds | Requires owner review and workload evidence. |
+| LSM-OPEN-007 | Canonical lifecycle vs editorial visibility vs projection state | Field-level separation review required. |
+| LSM-OPEN-008 | Owner resolver contracts and mandatory merge/retire consumer families | Knowledge Core completion gate remains partial. |
+| LSM-OPEN-009 | Durable audit failure behavior and event transport/replay | EVT-OPEN-004/008 remain open. |
+| LSM-OPEN-010 | Per-aggregate reason-code catalog, error taxonomy and transition-code registry versioning | Required for implementation and stable event contracts. |
+
+## 9. Audit disposition
+
+Матрица расширяет PM-AUD-005 от table-level coverage до candidate aggregate-specific lifecycle contracts по 12/12 модулям. Это documentary design only; не доказательство DB constraints, transaction behavior, resolver correctness, permission enforcement, event delivery или runtime behavior.
+
+**PM-AUD-005: Partially Addressed — candidate aggregate/state/transition coverage drafted; owner review, contract crosswalk, exact permissions, typed/event contracts, privacy/legal gate and implementation evidence remain. Общий физический аудит остаётся NOT PASSED.**
+
+SQL, DDL, migrations и production code не создавались и не разрешаются данным документом. Приёмка физической модели не запрашивается.
