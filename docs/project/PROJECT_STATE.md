@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.37  
+**Версия документа:** 1.1.38  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -541,3 +541,12 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - Библиотека находится в Draft/research baseline: ни один портрет не утверждён как primary; бинарные изображения не добавлены. Четыре перспективных кандидата (Kant, Darwin, Elias, Geertz), остальные имеют явные ограничения по правам, происхождению, разрешению или отсутствию источника.
 - Этот поток не меняет статус основного этапа: Stage 3 In Progress; production implementation не началась. UI integration, физическая схема, SQL/DDL и миграции не выполнялись.
 - Следующий шаг: закрыть provenance/licensing gates и собрать оригиналы изображений; только затем готовить отдельное изменение UI и проверки.
+
+
+## 27. HLA Author Visual Library — Asset Acquisition & Verification checkpoint (2026-12-18)
+
+- На ветке `docs/author-visual-library-1.0` обновлены стандарт и манифест до research draft 1.0.0-draft.2.
+- Для большинства кандидатов уточнены прямые URL оригиналов и источники; Vygotsky получил более качественный кандидат 1923 года (1,581×2,137), Boas связан с Canadian Museum of History item 79-796, Rubinstein найден в записи АРАН, Leontiev — TASS/Net-Film EUR 23.
+- Rights disposition: Kant/Darwin — Commons PD/PDM кандидаты; Elias — CC0; Geertz — CC BY 4.0; Scheler — EU-only PD, блок для US-facing use; Cassirer — CARP rights basis unresolved; Boas/Vygotsky — provenance/territorial review; Leontiev — purchase approval required; Rubinstein — permission required.
+- В манифесте для всех десяти записей явно установлены `downloaded=false`, `sha256=null`, `is_primary=false`. Ни один оригинал не считается приобретённым.
+- Попытка скачивания из workspace не удалась: outbound network/DNS недоступен. Бинарные файлы, derivatives и SHA-256 не созданы. Не изменены UI, физическая модель, SQL/DDL и миграции. Основной Stage 3 остаётся In Progress.
