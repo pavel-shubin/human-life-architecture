@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.54  
+**Версия:** 1.3.55  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -699,7 +699,7 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 
 ## 2026-12-19 — Проверка каталога авторов прототипа
 
-- Для прототипа v0.6.1 установлен фактический состав 43 уникальных карточек. В статье 01.2 обнаружено 39 уникальных ссылочных ID; все разрешаются в карточки, дубликатов ID нет. Первоначальный подсчёт 15 карточек был неполным из-за смешанного формата ключей; повторно добавленные записи удалены.
-- Манифест изображений 1.2.0 содержит 16 источников Public Domain/CC0 и 16 привязок к авторам. Для не подтверждённых портретов остаются инициалы; не подменять их изображениями с несовместимыми лицензиями.
-- Итоговый кодовый commit: [2fb3cc6](https://github.com/shubinlabs/human-life-architecture/commit/2fb3cc674edca64450d69d1fac1e0f368b90db8d). GitHub Pages deployment для SHA `2fb3cc6` завершён успешно (run [50409562166](https://github.com/shubinlabs/human-life-architecture/actions/runs/50409562166), artifact `17276367121`); environment URL https://shubinlabs.github.io/human-life-architecture/. Внешний fetch страницы не удался, поэтому визуальная проверка галереи/всплывающих карточек остаётся на ручной приёмке владельца.
-- Stage 3 остаётся In Progress; physical model Draft; physical audit NOT PASSED. UI-прототип не изменяет эти статусы.
+- В прототипе v0.6.1 — 43 уникальные карточки; статья 01.2 содержит 39 уникальных ссылочных ID, все разрешаются. Дубликатов нет, обязательные поля заполнены. Галерея использует весь массив без фильтра по наличию портрета.
+- Манифест 1.2.0 содержит 19 источников Public Domain/CC0 с 19 привязками к `author_id`. У изображений сохранены ссылки на оригинальные страницы и юрисдикционные оговорки. Изображение Конфуция с конфликтующим CC BY-SA 4.0 исключено; неподтверждённые портреты остаются инициалами.
+- Итоговый кодовый SHA: `cdde19cd3abba9336f5855cf98f70d1ac4b135a2`. GitHub Pages deploy [50410232072](https://github.com/shubinlabs/human-life-architecture/actions/runs/50410232072) SUCCESS, artifact `17276671672`, environment URL https://shubinlabs.github.io/human-life-architecture/. Evidence checks [50410232006](https://github.com/shubinlabs/human-life-architecture/actions/runs/50410232006) SUCCESS. Внешний web-fetch не смог загрузить страницу; визуальная приёмка галереи в браузере владельца остаётся открытой.
+- Stage 3 остаётся In Progress; physical model Draft; physical audit NOT PASSED. UI-прототип не меняет эти статусы.
