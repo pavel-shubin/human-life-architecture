@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.18.5  
+**Версия:** 0.18.6  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -783,3 +783,11 @@ Static reconciliation against the current source documents confirms:
 - Per-transition field applicability still requires the final normalized transition-code registry and explicit Required/Optional/NotApplicable profiles. No physical fields or tables are added by this checkpoint.
 
 The P-05 event rule is normative: outbox insertion is conditional on an explicitly approved event edge. No event is inferred from every lifecycle transition. ADR-009, ADR-005, ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 remain independent gates. This is static design reconciliation only; no Mermaid renderer, DDL, database catalog, runtime or executable contract tests were run. Overall physical audit remains NOT PASSED and the model remains Draft.
+
+## 30. P-06 owner decisions — normalized lifecycle codes and typed-reference allowlists
+
+Owner accepted all 13 recommended P-06 decisions A on 2026-12-18. The five transition-code ambiguities are split into stable aggregate-scoped commands and documented with exact semantic edges and per-code Required/Optional/NotApplicable profiles in PHYSICAL_LIFECYCLE_STATE_MACHINES.md §20. The normalized registry contains 306 codes across 50 aggregate kinds (the prior 296-edge baseline plus ten explicit command splits/additions).
+
+Typed-reference decisions: citation targets are exactly knowledge_entity, content_revision, relation_version and publication_event; Submission and Publication allowlists remain separate and finite; only learning_path is directly publishable; service_principal is disallowed pending IAM-owned identity registry; AI suggestions retain the finite nine-kind allowlist and require owner commands; audit subjects are restricted to the 50 registered aggregate kinds; Search/Public use the five finite source kinds and public projections expose only current published/visible state; system_process is a registered actor kind and tool results are opaque adapter-owned artifact refs keyed by tool/invocation/checksum. Arbitrary URL/path/artifact targets and unregistered service principals are excluded.
+
+These decisions close the owner-decision portion of TR-OPEN-001..008 at design level. Resolver implementations, contract tests, event schemas/edges, ADR-005/009/010 and privacy/legal LDM-OPEN-011 remain independent gates. No physical table/column/FK/event schema is added; no SQL/DDL/migrations are authorized.
