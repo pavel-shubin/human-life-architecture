@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.15  
+**Версия документа:** 1.1.16  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -403,3 +403,7 @@ Owner accepted the full entity_alias, external_identifier and duplicate_candidat
 Разделены независимые scan_status (checksum/scanner-policy bound), rights_status (versioned/evidenced scoped decision), lifecycle_state (Active/Retired) и derived availability_state по typed use_context (Available/Restricted/Pending/Unavailable). Зафиксированы fail-closed precedence, контекстные права, ревокация, изменение checksum, storage failure, reference-specific activation/serving и cache invalidation. Quarantine не является lifecycle-состоянием; rejected/revoked не являются состояниями media_asset.
 
 Новые таблицы/колонки/context registry schema не утверждены. Точное физическое отображение evidence/version/context и scan assessment остаётся на field-level reconciliation. CT-CONT-03/04 — будущие тесты, не запускались. LSM-XW-007 Addressed at design level; этап 3 In Progress; physical audit NOT PASSED; ADR-009 Open; SQL/DDL/migrations запрещены. Следующий finding: LSM-XW-008.
+
+## 19. P-01 accepted — 2026-12-18
+
+Owner accepted all eleven P-01 decisions, option A throughout. Contracts synchronized: PDM 0.18.0 §25; dictionary 0.13.0 §4.11; lifecycle 0.10.0 §14; crosswalk 0.11.0 §15; corrective design 0.7.0 §11; event contracts 1.1.0 §15; audit 1.8.0; review report 1.2.0. LSM-XW-008..010 Addressed at design level. CT-CONT-05..08, CT-SCI-01..05, CT-GRAPH-01..04 specified, not executed. Inventory remains 104 candidate tables; no new tables/columns. Snapshot/lineage, scientific association/assessment and taxonomy version field mapping open. PM-AUD-005 Partially Addressed; overall audit NOT PASSED. ADR-005/009 Open; TR-OPEN-004, EVT-OPEN-006, ADR-010 and LDM-OPEN-011 remain open/deferred. No DDL/SQL/migrations or runtime tests. Stage 3 In Progress; separate physical-model acceptance required after Passed audit.
