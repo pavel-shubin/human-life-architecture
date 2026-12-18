@@ -601,12 +601,12 @@ function renderArticlePage(state) {
 function renderAuthorsPage() {
   const libraryAuthors = authors.filter((author) => author.visualLibrary);
   return `
-    ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Авторы и мыслители', 'Оригинальные художественные иллюстрации, созданные для библиотеки HLA. Это авторские образы мыслителей, а не документальные исторические портреты.')}
-    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} портретов в библиотеке</span><span>Авторские иллюстрации HLA</span></div>
+    ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Авторы и мыслители', 'Исторические портреты и художественные изображения мыслителей из общественного достояния и CC0. Для авторов древности это поздние изображения, а не прижизненные портреты.')}
+    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} портретов в библиотеке</span><span>Public Domain · CC0</span></div>
     <div class="author-grid">
       ${libraryAuthors.map((author, index) => `
         <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
-          <span class="author-portrait has-portrait"><img src="${escapeHtml(author.portrait.src)}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait.label)}" loading="lazy"></span>
+          <span class="author-portrait has-portrait"><img src="${escapeHtml(author.portrait.src)}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait.label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
           <span class="author-card-copy">
             <strong>${escapeHtml(author.name)}</strong>
             <span class="author-years">${escapeHtml(author.years)} · ${escapeHtml(author.field)}</span>
@@ -626,7 +626,7 @@ function renderAuthorPage(state) {
     ${pageHeader('СПРАВОЧНИК АВТОРОВ', author.name, `${author.years} · ${author.field} · ${author.tradition}`)}
     <button class="back-link" data-page="authors" type="button">← К справочнику авторов</button>
     <div class="author-profile">
-      <div class="author-profile-mark${author.portrait?.src ? ' has-portrait' : ''}">${author.portrait?.src ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label || 'портрет') + '">' : '<span>' + escapeHtml(author.initials) + '</span>'}</div>
+      <div class="author-profile-mark${author.portrait?.src ? ' has-portrait' : ''}">${author.portrait?.src ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label || 'портрет') + '" referrerpolicy="no-referrer">' : '<span>' + escapeHtml(author.initials) + '</span>'}</div>
       <div class="author-profile-main">
         <span class="page-kicker">ИНТЕЛЛЕКТУАЛЬНАЯ БИОГРАФИЯ</span>
         <p class="author-profile-bio">${escapeHtml(author.biography)}</p>
