@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.33  
+**Версия:** 1.0.34  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -251,3 +251,11 @@ ADR-005 parser/sanitizer component probe 29/29 Pass (16 parser cases, 12 hostile
 ## ## P-07.5 unified evidence execution — 2026-12-18
 
 Все оставшиеся P-07.3/P-07.4 и последующие зависимые проверки объединены в один пакет `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0 с шестью параллельными workstreams и единым integrated re-audit. Независимые owner gates сохраняются. Текущий audit 1.10.4 NOT PASSED; review 1.2.18 NOT PASSED; Stage 3 In Progress. Никаких gate closures или физических schema решений этим планом не сделано.
+
+
+## P-07.5 execution checkpoint 001 — 2026-12-18
+
+- WS-1 component probe: 420/420 assertions Pass (200 deterministic generated Markdown parser cases + 20 hostile sanitizer cases); seed 20261218; Python 3.13.5 / Mistune 3.2.1 / Bleach 4.1.0. Not serializer-linked, renderer-integrated or XSS certification; A/B/C remain unselected and F-01 excluded.
+- WS-6 capability check: PostgreSQL binaries/server/client, Docker/Podman, Mermaid CLI, Hypothesis and PostgreSQL drivers unavailable. PostgreSQL full-model validation, cross-engine comparison and Mermaid render blocked.
+- WS-2/WS-3/WS-4/WS-5 remain active; resolver test doubles, additional IAM boundary tests, event decision reconciliation and synthetic corpus/ACL correctness oracles remain to execute.
+- No owner decision or policy inferred; no gate closed. Physical audit 1.10.5 and review report 1.2.19 NOT PASSED; Stage 3 In Progress; no physical acceptance or SQL/DDL/migrations.
