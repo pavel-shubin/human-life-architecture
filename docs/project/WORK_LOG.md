@@ -637,3 +637,8 @@ Environment rechecked: Python 3.13.5, SQLite 3.46.1, FTS5 enabled; PostgreSQL se
 ## P-07.4 resolver contract coverage design — 2026-12-18
 
 Создан P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md 0.1.0 на основе текущего PHYSICAL_TYPED_REFERENCE_REGISTRY 0.4.5: 31/31 field-specific rows перечислены, 20 common conformance vectors определены; production resolver и executable vectors не заявляются. P07_IAM_CAPABILITY_INVENTORY обновлён до 0.1.1. P07_EVIDENCE_GATE_REGISTER 0.4.9; PHYSICAL_MODEL_AUDIT 1.10.2 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.16 NOT PASSED. Read-back выполняется; никаких новых permission codes/allowlists/identity provider decisions не принято.
+
+
+## P-07.3 ADR-005 parser/sanitizer probe — 2026-12-18
+
+Выполнен supplementary component probe: 16 Markdown parser edge samples, 12 hostile HTML/URL sanitizer cases и 1 PyYAML SafeLoader constructor rejection; 29/29 Pass. Скрипт, JSON results и отчёт созданы и записаны в GitLab. ADR-005 обновлён до 0.4.1; gate register 0.5.0; audit 1.10.3 NOT PASSED; review report 1.2.17 NOT PASSED. Ограничения явно зафиксированы: нет A/B/C serializer-linked fuzz/security, XSS certification, migration chain или ergonomics evidence.
