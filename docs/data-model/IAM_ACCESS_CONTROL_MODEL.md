@@ -1,7 +1,7 @@
 # AZH — модель выдачи прав и назначения политик (IAM-02)
 
 **Документ:** AZH-IAM-ACCESS-CONTROL-MODEL  
-**Версия:** 0.3.0  
+**Версия:** 0.3.1  
 **Дата:** 2026-12-18  
 **Статус:** Design baseline — IAM-02-OPEN-01..06 Accepted by owner on 2026-12-18; IAM-03 credential rotation remains under design; not approved for DDL
 
@@ -117,3 +117,13 @@ IAM-02-OPEN-01..06 are Accepted at design level. TR-OPEN-004 remains open for se
 ## 9. IAM-03 — credential rotation (active design work)
 
 Existing lifecycle candidate `credential_reference` includes `Compromised → Revoked` for the old credential and a separate `register ∅ → PendingVerification` transition for the new credential. These are distinct aggregate transitions and may share one rotation correlation. Whether they commit in one Identity & Access local transaction is a proposed decision for owner review. Secret material remains external and must never enter IAM tables, transition snapshots, event payloads or audit. Rotation ordering, secret-manager provisioning contract, credential-kind allowlist, active-credential cardinality and verification-failure handling remain under IAM-03 review; see `IAM_CREDENTIAL_ROTATION_MODEL.md` 0.1.0. LSM-XW-003 remains open.
+
+## 10. P-05 — authorization boundary refinement
+
+Owner accepted the common authorization contract (LSM-XW-021), option A. This section refines the already accepted IAM principles and does not approve the final ADR-010 permission matrix.
+
+Every protected action is authorized server-side at the owning module boundary against principal, action/capability, exact resource, resource lifecycle and visibility, scope, grant/policy version and validity interval. Default deny applies; any applicable deny overrides allow; every mandatory constraint must pass. Cached decisions cannot override revocation, expiry, policy retirement or current resource eligibility.
+
+Self-grant, self-escalation and self-approval are prohibited. Sensitive decisions require explicit separation-of-duties and conflict-of-interest checks; requester/beneficiary cannot approve their own privileged outcome. Emergency access is separate, time-bounded, step-up authenticated, reasoned, durably audited and subject to post-use review. Technical administration grants no implied domain authority.
+
+Exact action-to-capability-to-role/scope mappings, delegation, provider/session/MFA details and policy evaluation configuration remain ADR-010 decisions. Existing IAM-02 owner decisions remain in force; this addendum does not close ADR-010, TR-OPEN-004 or EVT-OPEN-006. Tests remain design-only; no implementation or DDL is authorized.
