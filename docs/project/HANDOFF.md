@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.1.7  
+**Версия:** 1.1.8  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -38,18 +38,18 @@
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
 - `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
-- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.8.0 Draft; 14 corrective structures added; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.9.0 Draft; 14 corrective structures added; PostgreSQL candidate only, ADR-009 remains Open.
 - `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.4.0 Draft; 101/101 catalog mappings + 14 corrective structure field contracts.
 - `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns; seven duplicate rows removed; 69 unique relationship/reference rows, column-level reconciliation complete: 60 constraints, 63 memberships, 60 distinct columns.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
 - `docs/data-model/PHYSICAL_ER_VIEWS.md` — 0.3.0 Draft; three compact overview diagrams, owner-approved approach.
 - `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.4.0 Draft; 22/104 intentional overview nodes; static inventory reconciliation 104/104.
-- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.6.0 Draft; aggregate lifecycle matrix cross-reference added; 90 prior rows + 14 corrective structures; 104/104 IDs and field lists reconciled.
+- `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.7.0 Draft; aggregate lifecycle matrix cross-reference added; 90 prior rows + 14 corrective structures; 104/104 IDs and field lists reconciled.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.3.0 Draft; owner-approved merge principles applied; TR-OPEN-001..008 remain.
-- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.4.0 Draft; transition-to-event alignment added; owner-approved transition/merge principles applied; EVT-OPEN-001..008 remain.
+- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.5.0 Draft; transition-to-event alignment added; owner-approved transition/merge principles applied; EVT-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.4.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.3.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.4.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
 - `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.7.0, NOT PASSED.
 - `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` — 0.2.0; CD-OPEN-001..010 Accepted by owner.
 - `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.1; 60/60 distinct child columns reconciled, 0 missing/extra.
@@ -74,7 +74,7 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Логическая модель 0.3.0 принята владельцем; этап 3 активен. CD-OPEN-001..010 Accepted by owner 2026-12-17. Текущий baseline: PDM 0.8.0; physical dictionary 0.4.0; lifecycle state machines 0.1.0 Draft; lifecycle reconciliation 0.6.0; typed-reference registry 0.3.0; event contracts 0.4.0; physical audit 1.3.0 NOT PASSED. Следующий шаг: crosswalk всех aggregate kinds/states/transitions с physical dictionary, module contracts и workflows; затем уточнить TR/EVT mappings и повторить PM-AUD-005 review. Не создавать SQL/DDL/миграции до Passed audit и отдельной явной приёмки физической модели.
+Логическая модель 0.3.0 принята владельцем; этап 3 активен. CD-OPEN-001..010 Accepted by owner 2026-12-17. Текущий baseline: PDM 0.8.0; physical dictionary 0.4.0; lifecycle state machines 0.2.0 Draft; crosswalk/test matrix 0.1.0 with 50/50 aggregate coverage and 25 findings; lifecycle reconciliation 0.6.0; typed-reference registry 0.3.0; event contracts 0.4.0; physical audit 1.3.0 NOT PASSED. Следующий шаг: crosswalk всех aggregate kinds/states/transitions с physical dictionary, module contracts и workflows; затем уточнить TR/EVT mappings и повторить PM-AUD-005 review. Не создавать SQL/DDL/миграции до Passed audit и отдельной явной приёмки физической модели.
 
 ## Ограничения достоверности
 
@@ -248,3 +248,10 @@ PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 синхронизиро�
 - No SQL/DDL/migrations; ADR-005/009/010 Open; TR-OPEN-001..008 and EVT-OPEN-001..008 Open; LDM-OPEN-011 Deferred.
 
 **Точка продолжения:** провести crosswalk всех aggregate kinds/states/transitions с физическим словарём, module contracts и workflows; разрешить неоднозначные состояния/переходы и связать только обоснованные transitions с approved event/typed-reference contracts. Затем повторить аудит PM-AUD-005. DDL запрещён до Passed audit и отдельной явной приёмки.
+
+## Обновление 2026-12-18 — strict lifecycle crosswalk
+
+- `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0: 50/50 aggregate kinds structurally matched; 25 findings LSM-XW-001..025; 50 aggregate test suites + 16 cross-cutting suites designed.
+- PDM 0.9.0; lifecycle matrix 0.2.0; lifecycle reconciliation 0.7.0; event contracts 0.5.0; physical audit 1.4.0.
+- PM-AUD-005 remains Partially Addressed; overall audit NOT PASSED. No tests executed, no DDL/migrations.
+- Next: resolve the 25 crosswalk findings in dependency order, obtain explicit owner decisions where required, then freeze state/transition registry and derive executable test vectors. ADR-010, TR/EVT open items and LDM-OPEN-011 remain gates.
