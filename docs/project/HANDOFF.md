@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.0  
+**Версия:** 1.3.1  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -335,3 +335,9 @@ P-02 принят полностью: LSM-XW-011..013, все 11 решений 
 ## P-03 checkpoint — 2026-12-18
 
 P03-01 accepted, option A: retry resumes the existing import_job with the same import_job_id and operation_id, from the last confirmed checkpoint. Completed owner operations are not replayed; retry only unconfirmed idempotent commands. Partial apply remains NeedsReconciliation until owner receipts/results are reconciled. P03-02, P03-03, P03-04 and P03-05 are still awaiting owner decisions. Do not mark LSM-XW-014 addressed or synchronize a final contract until all decisions and cross-document checks are complete. No DDL/SQL/migrations/runtime tests. Stage 3 In Progress; physical audit NOT PASSED.
+
+## Текущая рабочая точка — после P-03 (2026-12-18)
+
+P-03 принят владельцем полностью: P03-01..05, все варианты A. Согласованы retry/resume с сохранением import_job_id и operation_id, последняя подтверждённая контрольная точка, запрет повторного выполнения подтверждённых owner operations; cancel/reject только до Applying; после начала применения — остановка дальнейшей отправки команд и reconciliation уже отправленных операций. Каждый модуль-владелец хранит собственный durable receipt; Import & Data Quality сохраняет только собственную сводку reconciliation. ReconciliationRequired разрешается только по совпадающему owner receipt; при подтверждённом отсутствии эффекта допускается повтор той же команды с прежним idempotency key. Reported требует окончательной сверки всех записей и команд, отсутствия открытых конфликтов/reconciliation, точной привязки fingerprint/preview и полного immutable report.
+
+Синхронизированы PDM 0.18.2, dictionary 0.13.2, lifecycle 0.10.2, crosswalk 0.11.3, corrective design 0.7.2, events 1.1.2, WORKFLOWS 1.0.3, MODULE_CONTRACTS 1.0.4, audit 1.8.2 и review 1.2.2. CT-ING-01..06 определены как будущие критерии, не исполнялись. LSM-XW-014 addressed at design level only. Receipt field mapping и owner implementation остаются открытыми; PM-AUD-005 Partially Addressed; physical audit NOT PASSED; Stage 3 In Progress. Следующий пакет — P-04 (LSM-XW-015..019), затем P-05 (020..025), P-06 — финальная сверка и аудит. SQL/DDL/migrations запрещены до Passed audit и отдельной приёмки физической модели.
