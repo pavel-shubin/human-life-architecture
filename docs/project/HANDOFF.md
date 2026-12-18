@@ -12,7 +12,7 @@
 
 - Этап 1 «Аудит проекта» — **Accepted 2026-12-17** с сохранёнными ограничениями и findings.
 - Этап 2 «Архитектурная спецификация» — **Accepted 2026-12-17**; явная приёмка владельца получена.
-- Этап 3 «Модель данных» — **In Progress**; logical model Accepted; P-01..P-06 owner decisions приняты и синхронизированы на design level; P-07 active. Physical model Draft; physical audit 1.9.4 NOT PASSED.
+- Этап 3 «Модель данных» — **In Progress**; logical model Accepted; P-01..P-06 owner decisions приняты и синхронизированы на design level; P-07 active. Physical model Draft; physical audit 1.11.3 NOT PASSED.
 - Все решения владельца DEC-01..DEC-12 — **Accepted**.
 - ADR-016, ADR-017 и ADR-018 — **Accepted**; ADR-017 фиксирует versioned role/permission catalogs, ADR-018 — IAM-02-OPEN-01..06, включая Superseded/Retired semantics.
 - Программирование production-системы не начиналось. Этап 2 принят; этап 3 активен.
@@ -86,16 +86,16 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 **P-07.5 Unified Evidence Closure & Physical Model Re-Audit — Active.** Six workstreams are coordinated; independent evidence and owner-decision gates remain separate.
 
 Latest confirmed evidence:
-- **WS-1 ADR-005:** corpus run 002 = 15/15 A/B/C synthetic fixture round-trips; parser/sanitizer component probe = 29/29; bounded deterministic component probe = 420/420. The 420 checks are not serializer-linked, renderer-integrated or XSS certification. F-01 excluded; A/B/C not selected; ADR-005 0.4.2 Open.
-- **WS-2 resolver:** 8/31 fields exercised through generic owner-adapter test doubles, 100/100 assertions Pass; remaining 23 fields blocked from this subset; production resolvers unverified.
+- **WS-1 ADR-005:** corpus run 002 = 15/15 A/B/C synthetic fixture round-trips / 51 assertions; parser/security = 29/29; component probe = 420/420; serializer-linked renderer/sanitizer probe = 87/87. All are bounded synthetic checks, not fuzz coverage or XSS certification. F-01 excluded; A/B/C not selected; ADR-005 0.4.2 Open.
+- **WS-2 resolver:** 8/31 fields exercised through generic owner-adapter test doubles, 100/100 Pass; resolver policy-boundary probe 88/88 over the same eight approved policies; remaining 23 fields blocked; production resolvers unverified.
 - **WS-3 IAM:** accepted baseline 23/23 plus supplementary boundary 12/12 = 35/35 pure-function checks Pass after test-double correction. ADR-010 full matrix, IdP/session/MFA, COI/SoD, emergency access and runtime enforcement remain Open.
 - **WS-4 events:** owner decision batch prepared; 31 candidate event families / 141 candidate producer-consumer assignments. EVT-OPEN-001..008 remain Open; no schemas/edges approved.
 - **WS-5 workload/ACL:** parameterized synthetic corpus smoke 19/19 Pass. Not a representative workload baseline, performance benchmark, EXPLAIN or SLO.
 - **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6. PostgreSQL binaries/server/client/drivers, Docker/Podman and Mermaid CLI unavailable; full DB validation, cross-engine comparison and renderer execution blocked.
 - LDM-OPEN-011 remains Deferred; no qualified legal review or privacy/retention/erasure policy.
-- Current audit 1.11.2 and review report 1.2.26 remain **NOT PASSED**. Stage 3 In Progress; physical model not accepted; no SQL/DDL/migrations.
+- Current audit 1.11.3 and review report 1.2.27 remain **NOT PASSED**. Stage 3 In Progress; physical model not accepted; no SQL/DDL/migrations.
 
-Next: continue remaining serializer-linked ADR-005 tests, expand resolver coverage only where exact approved policy exists, continue IAM test-double corrections within accepted contracts, complete workload corpus/ACL oracle coverage, and keep database/renderer/legal blockers explicit. Prepare one consolidated owner decision batch after executable independent work is complete. Do not infer unresolved policy or close gates without evidence.
+Next: continue the independent blocked workstreams — PostgreSQL/full-model constraints, Mermaid rendering, production owner resolver/full IAM matrix, exact event owner decisions, approved workload baseline and privacy/legal review. Then perform integrated PM-AUD-001..012 re-audit. P-07.5 checkpoint 003 records the successful GitHub Actions execution and the focused delta review. Do not infer unresolved policy or close gates without evidence.
 
 ## Ограничения достоверности
 
