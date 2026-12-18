@@ -1159,4 +1159,6 @@ body.reader-wide-layout .article-main {
 
 
 /* На первом экране обложка книги должна перекрывать нижнюю декоративную линию. */
-.hero-art { z-index: 3; }
+.hero { isolation: isolate; }
+.hero-art { position: relative; z-index: 4; }
+.hero-bottomline { z-index: 2; }
