@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.13.0  
+0 13.1.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.14.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.2.
@@ -495,3 +495,21 @@ This section supersedes conflicting earlier candidate semantics for these aggreg
 | relation_type/relation_version | Immutable semantic version; exact type/group pin | Exact version linkage mapping open |
 
 Do not silently add branch IDs, trust scores, scope columns, endpoint snapshot columns or taxonomy-version columns. Reconcile current inventory first. No DDL/migrations.
+
+
+
+### 4.12 P-02 Editorial Workflow field semantics — LSM-XW-011..013 (2026-12-18)
+
+This owner-approved section defines logical field semantics only. It does not silently add physical columns or alter the candidate table inventory.
+
+| Existing aggregate | Approved field/record semantics | Physical disposition |
+|---|---|---|
+| editorial.submission | Canonical state codes from PDM §26.1; display labels are presentation-only. Same submission identity across return/resubmission; distinct review cycle and exact frozen snapshot per resubmission. | Existing aggregate retained; cycle identity/snapshot linkage must be reconciled against existing fields before any addition. |
+| editorial.editorial_assignment | Proposed/Active/Completed/Revoked/ConflictBlocked; reassignment is a new assignment identity; no reopening terminal assignments. | Existing aggregate retained; no new fields approved. |
+| editorial.appeal | Existing state machine plus exactly one immutable outcome Uphold/ReopenReview/Remand when Decided; pins original decision version and grounds/evidence snapshot. | Outcome is required logical decision attribute; exact representation within existing appeal/decision records remains field-level reconciliation. No new table/column approved. |
+| editorial.publication_schedule | One aggregate identity per execution attempt; Failed retry creates a new attempt identity; attempt lineage is logical operation/correlation context. | Existing aggregate retained; no attempt registry/table or new column approved. |
+| editorial.publication_event | Append-only publish/unpublish/emergency-unpublish/republish/correction/retraction facts, each bound to exact revision/snapshot and visibility decision. | Existing append-only event retained; no new event store. |
+| editorial.publication_notice | Historical notice remains associated with its publication event; corrections/retractions do not overwrite prior notices. | Existing aggregate retained. |
+| Emergency review obligation | Mandatory follow-up editorial review after emergency unpublish; reason, actor, time, outcome and audit evidence required. | Logical obligation only; map to existing owner-local workflow/audit mechanisms before any field addition. |
+
+Canonical state and transition details are authoritative in PHYSICAL_DATA_MODEL.md §26 and PHYSICAL_LIFECYCLE_STATE_MACHINES.md §16. Display labels must not be used as stored enum values. Exact snapshot tokens are immutable; no “latest” resolution is permitted. No new tables/columns, DDL or migrations are approved.
