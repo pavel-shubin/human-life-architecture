@@ -4,7 +4,7 @@
 **Версия:** 0.1.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — physical candidate mapping; not implementation evidence  
-**Основание:** REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.2.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0.
+**Основание:** REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7.
 
 ## 1. Правила чтения
 
