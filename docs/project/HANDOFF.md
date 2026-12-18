@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.55  
+**Версия:** 1.3.56  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -703,3 +703,10 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Манифест 1.2.0 содержит 19 источников Public Domain/CC0 с 19 привязками к `author_id`. У изображений сохранены ссылки на оригинальные страницы и юрисдикционные оговорки. Изображение Конфуция с конфликтующим CC BY-SA 4.0 исключено; неподтверждённые портреты остаются инициалами.
 - Итоговый кодовый SHA: `cdde19cd3abba9336f5855cf98f70d1ac4b135a2`. GitHub Pages deploy [50410232072](https://github.com/shubinlabs/human-life-architecture/actions/runs/50410232072) SUCCESS, artifact `17276671672`, environment URL https://shubinlabs.github.io/human-life-architecture/. Evidence checks [50410232006](https://github.com/shubinlabs/human-life-architecture/actions/runs/50410232006) SUCCESS. Внешний web-fetch не смог загрузить страницу; визуальная приёмка галереи в браузере владельца остаётся открытой.
 - Stage 3 остаётся In Progress; physical model Draft; physical audit NOT PASSED. UI-прототип не меняет эти статусы.
+
+## 2026-12-19 — Главная: компактная высота первого экрана (PR #31)
+
+- Подготовлена корректировка hero-блока главной: desktop/tablet используют viewport-aware высоту и компактные внутренние отступы; мобильная версия сохраняет естественную высоту, но уменьшает карточки статей и кликабельную обложку. Обе карточки статей, переход с обложки к оглавлению книги 01, адаптивность и keyboard focus states сохранены.
+- CSS cache key повышен до `20261219-7`. Для низких desktop/tablet viewport минимальная высота hero ограничена доступной высотой экрана, чтобы min-height не отменял viewport constraint.
+- Кодовые commits исходной ветки: CSS `ac3a0a3b7c7cde5487db1e3fe9c2abd97953d3a2`, HTML/cache key `2a535f60dcc0a4937fe07dfd9dde3ae97101f3ec`; актуальная ветка `chat-fixes/homepage-hero-viewport-fit-v2`, PR [#31](https://github.com/shubinlabs/human-life-architecture/pull/31). После синхронизации повторно выполнить CI; Pages deployment и браузерная визуальная приёмка остаются после merge.
+- Это UI-корректировка и не меняет Stage 3: In Progress; physical model Draft; physical audit NOT PASSED; independent evidence gates остаются без изменений.
