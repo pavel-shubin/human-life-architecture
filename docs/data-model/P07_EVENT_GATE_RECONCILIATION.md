@@ -1,6 +1,6 @@
 # HLA — P-07 event gate evidence reconciliation
 
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Date:** 2026-12-18  
 **Status:** Documentary reconciliation only — EVT-OPEN-001..008 remain Open  
 **Sources:** PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8 §20.1; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; P07_EVIDENCE_GATE_REGISTER.md 0.4.3
@@ -41,3 +41,13 @@
 - Correctly reconciled **31 candidate event families / 141 candidate producer-consumer assignments**; header row excluded. No event schema, event edge or subscription is approved.
 - The batch groups all eight open gates EVT-OPEN-001..008 and presents the decision boundaries for command/transition mapping, payload/versioning, exact edges, durable audit, merge reconciliation, synchronous IAM revocation, retry/poison/retention and transport/replay.
 - Recommended disposition: review event families and edges individually; do not blanket-approve all 141 candidate assignments. All eight gates remain Open; 306 lifecycle event applicability values remain NotApplicable.
+
+ 
+## P-07.5 WS-4 static inventory guard — 2026-12-19
+
+- Workflow: [HLA Package 3 event inventory guard](https://github.com/shubinlabs/human-life-architecture/actions/runs/50403508620), **SUCCESS** on exact code head `ad06245f87c01c0b516b98a6956ff5478077172b`.
+- Environment: GitHub-hosted Ubuntu; Python 3.13.18; standard-library parser.
+- Executed **8/8 assertions**: 31 source event families; 31 owner-decision rows aligned field-for-field (producer, event code, aggregate candidate and consumer text); 141 candidate consumer assignments; all 12 producer modules mapped to the module-contract inventory; 306/306 lifecycle transition rows remain `NotApplicable*`; zero approved event edges.
+- Machine-readable artifact: `hla-package-03-event-inventory-guard` (artifact ID `17274086274`).
+- Scope limits: static cross-document consistency only. This does not establish owner command/transition identity, event schemas, approved edges, transport, outbox/inbox placement or runtime delivery. Package 2 IAM and Package 6 privacy/retention dependencies remain.
+- Disposition: inventory integrity guard passed; EVT-OPEN-001..008 remain **Open**; no event or consumer edge approved.
