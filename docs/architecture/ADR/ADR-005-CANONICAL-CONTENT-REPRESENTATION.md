@@ -1,6 +1,6 @@
 # ADR-005 — Canonical Content Representation
 
-**Document:** AZH-ADR-005  
+**Document:** HLA-ADR-005  
 **Version:** 0.4.0  
 **Date:** 2026-12-18  
 **Status:** Proposed — article-policy scope accepted; synthetic corpus run 002 passed; canonical format decision pending  
@@ -12,7 +12,7 @@ The logical model requires exactly one canonical body per content revision. A re
 
 The physical candidate is `content_body(revision_id, format_code, format_version, payload, payload_checksum)`; the physical type of `payload` remains unresolved. PDM §9 lists three candidate families: Markdown with constrained metadata, structured JSON blocks, and a hybrid envelope.
 
-`ARTICLE_CONTENT_POLICY.md` requires a separate Markdown source file for every article in the canonical AZH editorial corpus, regardless of origin: AZH-authored, imported and accepted into the corpus, or externally authored and editorially processed. It does not apply by default to raw external source files, arbitrary user messages, comments/discussions, technical records, metadata or structured platform data. Where Markdown is unsuitable for the source format, the original file is retained and is not replaced by a Markdown conversion. The owner approved this scope (Option D) on 2026-12-18. This policy defines the article corpus boundary; it does not preselect the canonical representation for every content type governed by the broader Content Management contract.
+`ARTICLE_CONTENT_POLICY.md` requires a separate Markdown source file for every article in the canonical HLA editorial corpus, regardless of origin: HLA-authored, imported and accepted into the corpus, or externally authored and editorially processed. It does not apply by default to raw external source files, arbitrary user messages, comments/discussions, technical records, metadata or structured platform data. Where Markdown is unsuitable for the source format, the original file is retained and is not replaced by a Markdown conversion. The owner approved this scope (Option D) on 2026-12-18. This policy defines the article corpus boundary; it does not preselect the canonical representation for every content type governed by the broader Content Management contract.
 
 Constraints: one canonical serialization per revision; stable block identity/order; nested structure; citations, author markers, links, localization, media references and metadata; deterministic safe rendering; versioned format/schema evolution; useful diff/review; controlled validation. No PostgreSQL-specific payload type is selected here; ADR-009 remains independent.
 
@@ -97,11 +97,11 @@ No SQL, DDL, migrations, production code or physical-model acceptance are author
 
 ## 8. Owner decision — ARTICLE_CONTENT_POLICY scope (2026-12-18)
 
-**Accepted scope: Option D.** The separate Markdown source-file rule applies to every article admitted to the canonical AZH editorial corpus, regardless of origin. It excludes raw external sources, arbitrary user-generated messages/comments/discussions, technical records, metadata and structured data. Where Markdown is unsuitable for a source format, retain the original file; a Markdown representation must not replace it. This decision resolves the policy-scope ambiguity only. It does not select A/B/C, define the physical `payload` type, or close ADR-005.
+**Accepted scope: Option D.** The separate Markdown source-file rule applies to every article admitted to the canonical HLA editorial corpus, regardless of origin. It excludes raw external sources, arbitrary user-generated messages/comments/discussions, technical records, metadata and structured data. Where Markdown is unsuitable for a source format, retain the original file; a Markdown representation must not replace it. This decision resolves the policy-scope ambiguity only. It does not select A/B/C, define the physical `payload` type, or close ADR-005.
 
 ## 9. Evidence-gate work plan after scope clarification
 
-The comparative test corpus must distinguish content role from provenance and include: (1) AZH-authored long-form article; (2) imported article admitted to the editorial corpus; (3) externally authored article after editorial processing; (4) source material whose native format is not Markdown; (5) non-article platform content such as notes/comments or structured records, to verify that the article policy is not incorrectly imposed on it. For each eligible fixture, record source artifact identity/checksum, candidate serialization, format/schema version, stable block identity/order, nesting, citations/author markers, links, localization, media references and metadata.
+The comparative test corpus must distinguish content role from provenance and include: (1) HLA-authored long-form article; (2) imported article admitted to the editorial corpus; (3) externally authored article after editorial processing; (4) source material whose native format is not Markdown; (5) non-article platform content such as notes/comments or structured records, to verify that the article policy is not incorrectly imposed on it. For each eligible fixture, record source artifact identity/checksum, candidate serialization, format/schema version, stable block identity/order, nesting, citations/author markers, links, localization, media references and metadata.
 
 Run identical fixtures through isolated candidate serializers for A (Markdown + constrained metadata), B (JSON block tree) and C (hybrid envelope). Compare semantic round-trip, preservation of original non-Markdown source artifacts, deterministic serialization, safe rendering, malformed/unknown-version behavior, diff/review ergonomics and one schema-version migration. Unsupported content must fail safely or remain opaquely preserved under an explicit compatibility rule; no silent loss or forced conversion is acceptable. The test harness and serializers are not yet implemented; no results are claimed. First prepare and validate the fixture manifest and test protocol, then execute comparative tests in an isolated non-production harness. ADR-009 remains separate; no payload storage type or DDL is selected.
 
