@@ -1,7 +1,7 @@
 # HLA — отчёт повторного аудита физической модели
 
 **Документ:** HLA-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.27  
+**Версия:** 1.2.28  
 **Дата:** 2026-12-19  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
@@ -41,15 +41,15 @@
 | PM-AUD-009 | Medium | Partially addressed | 31 candidate event names and 141 candidate consumer assignments inventoried; EVT-OPEN-001..008 remain for exact schemas/edges, durable audit and transport/replay. Event/outbox is opt-in only. |
 | PM-AUD-010 | Medium | Deferred gate | Privacy/legal policy and workload baseline before retention, erasure, partitioning and TTL decisions |
 | PM-AUD-011 | Medium | Partially addressed | Corpus 15/15 / 51 assertions, component 420/420, parser/security 29/29 and serializer-linked 87/87 passed on synthetic F-02..F-06; F-01, property/fuzz, migration/backward-compatibility, editorial ergonomics and owner format choice remain open. |
-| PM-AUD-012 | Medium | Partially addressed | Exhaustive registry covers 104/104; compact views remain 22/104 by approved approach; Mermaid renderer and DB relationship validation remain unrun. |
+| PM-AUD-012 | Medium | Passed at bounded documentary/render scope | Pinned Mermaid CLI 11.4.2 rendered 9/9 repository Mermaid blocks; 63/63 entities in the three compact ER views map to the 104-table registry; 56 relationship lines are statically crosswalked, with six typed-reference conceptual links and nine omitted FK table-pairs documented. DB relationship validation remains unrun and is not claimed. |
 
 ## 4. Blocking findings
 
-The model cannot pass while high-severity findings PM-AUD-001, PM-AUD-002, PM-AUD-003 and PM-AUD-005 remain partial. PM-AUD-009 and PM-AUD-012 also need explicit closure or accepted bounded disposition. PM-AUD-010 and PM-AUD-011 remain governed by separate decision gates; they must not be silently waived.
+The model cannot pass while high-severity findings PM-AUD-001, PM-AUD-002, PM-AUD-003 and PM-AUD-005 remain partial. PM-AUD-009 remains open and requires explicit closure or accepted bounded disposition. PM-AUD-012 is now passed at bounded documentary/render scope; this does not imply database relationship validation. PM-AUD-010 and PM-AUD-011 remain governed by separate decision gates; they must not be silently waived.
 
 ## 5. Owner decisions required (only if design work cannot resolve)
 
-No new owner decision is requested in this report. In particular, the 22/104 diagram coverage is reported as a gap, not converted into an assumed preference for compact diagrams. If the team cannot produce complete ER views without obscuring readability, present the explicit alternative (full ER set vs compact domain views plus canonical machine-readable inventory) for owner decision.
+No new owner decision is requested in this report. The owner-approved compact-view approach is implemented as three thematic ER views plus the exhaustive 104-table registry; 63 tables are visible as diagram nodes and the remaining 41 are intentionally omitted from the compact diagrams. The current node/edge crosswalk and omissions are documented; this bounded documentary/render scope does not claim DB-level validation.
 
 ## 6. Acceptance and implementation gate
 
@@ -357,3 +357,14 @@ Created P07_OWNER_DECISION_BATCH.md 0.1.0 consolidating OD-01..OD-08: ADR-005 fo
 The focused delta review read back P07_5_EXECUTION_CHECKPOINT_003.md, P07_EVIDENCE_GATE_REGISTER.md 0.6.2, P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.7 and the successful GitHub Actions artifact for run 13. The run completed with success and the six configured JSON result files were downloaded and inspected. ADR-005, typed resolver, IAM and workload/ACL results are recorded in the current gate register.
 
 Disposition changes are evidentiary only: PM-AUD-002, PM-AUD-008 and PM-AUD-011 remain Partially Addressed with expanded synthetic/test-double evidence. No finding is promoted to Passed; all other PM-AUD dispositions remain unchanged. The successful probes do not validate production owner adapters, the complete authorization matrix, a database schema/engine, event transport, representative workload/benchmark, privacy/legal policy or XSS certification. Twenty-three typed-reference fields remain blocked. Overall verdict remains **NOT PASSED**. No owner acceptance package is issued; no SQL/DDL/migrations or production implementation is authorized.
+
+
+## P-07.5 WS-6 Mermaid rendering and ER coverage — 2026-12-19
+
+- GitHub Actions workflow: HLA Mermaid validation, run 16; run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50391986371; conclusion: success.
+- Pinned renderer: Mermaid CLI 11.4.2; GitHub-hosted Ubuntu/Node.js 22/Python 3.13; Puppeteer configured with no-sandbox flags for the hosted runner.
+- Rendered **9/9** fenced Mermaid blocks successfully: six architecture diagrams and three physical ER views. SVG artifact: hla-mermaid-rendered-16 (artifact ID 17268252467; 49,220 bytes), uploaded and available in the workflow run.
+- ER coverage check passed: 3 ER views, 56 relationship lines, 63 unique diagram entities, 104 registry tables, 63/63 exact entity-to-registry matches, 41 tables intentionally omitted from compact overview nodes.
+- Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
+- P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
+- PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
