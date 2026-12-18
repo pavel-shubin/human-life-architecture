@@ -487,3 +487,6 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Reconcile ADR registry status and IAM-03 owner-decision references; update ADR README 1.2.1 and IAM access model 0.3.3; read-back passed.
 - [x] Reconcile current source-reference headers across physical candidate artifacts and audit source list; read-back passed.
 - [ ] Normalize the audit's historical repeated finding blocks and run a fresh, evidence-based PM-AUD-001..012 audit after all P-07 gates.
+- [x] Reconcile current physical source-reference headers and audit/review checked-artifact versions; read-back completed.
+- [x] Prepare preliminary DB/search technology evidence, IAM capability inventory and privacy data inventory.
+- [ ] Execute full evidence gates and rerun physical audit; do not request physical acceptance unless audit Passed.
