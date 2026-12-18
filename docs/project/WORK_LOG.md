@@ -721,3 +721,11 @@ Replaced legacy `прежнее название`/`прежнее названи
 - Scope limits remain: synthetic fixtures and test doubles only; no production resolver/runtime authorization, complete permissions matrix, DB engine/full schema, event approvals, performance baseline, privacy/legal policy or XSS certification. 23 typed-reference fields remain blocked. No evidence gate is closed by this CI run; physical audit remains NOT PASSED; Stage 3 remains In Progress; no SQL/DDL/migrations.
 - Branch metadata reports protected=false for both branches. Configure main branch protection/ruleset and required status checks as a repository administration task.
 - GitLab remains historical/archival; GitHub is the canonical development and CI/CD platform.
+
+
+## 2026-12-19 — P-07.5 evidence register and audit delta
+
+- Added docs/data-model/P07_5_EXECUTION_CHECKPOINT_003.md documenting GitHub Actions run 13 and the six-file machine artifact.
+- Updated P07_EVIDENCE_GATE_REGISTER.md to 0.6.2 and P07_UNIFIED_EXECUTION_PACKAGE.md to 0.1.7. G01, G03, G04 and G09 now reflect the additional bounded evidence; no gate was closed.
+- Performed a focused evidence delta review for PM-AUD-002, PM-AUD-008 and PM-AUD-011. Updated PHYSICAL_MODEL_AUDIT.md to 1.11.3 and PHYSICAL_MODEL_REVIEW_REPORT.md to 1.2.27. All three findings remain Partially Addressed; overall audit remains NOT PASSED.
+- Synchronized HANDOFF.md, PROJECT_STATE.md and ROADMAP.md; read-back is the next required check. Production owner resolvers, full IAM matrix, DB engine/full schema, event contracts, workload benchmark and privacy/legal evidence remain open. No SQL/DDL/migrations or physical-model acceptance.
