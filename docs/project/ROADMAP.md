@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.23  
+**Версия:** 1.0.24  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -218,3 +218,9 @@ A decision-ready ADR-005 comparison package has been prepared. Next sequence: cl
 P-07.1 documentary reconciliation: ADR registry 1.2.1 and IAM access model 0.3.3 were aligned to existing owner decisions; current physical artifact source-reference headers were reconciled/read back. No architecture or technology choice was made; audit remains NOT PASSED.
 
 P-07 checkpoint: gate register 0.4.1; physical audit 1.9.3 NOT PASSED; review report 1.2.9 NOT PASSED. Source-reference header reconciliation read-back completed. Independent DB, Mermaid, authorization, event, workload and privacy/legal evidence remains outstanding; Stage 3 In Progress.
+
+## P-07.3 execution checkpoint — 2026-12-18
+
+ADR-005 corpus run 002 completed: 15/15 A/B/C round-trips across synthetic F-02..F-06, 51 assertions, 0 failures. Option A prototype now preserves exact Markdown body; F-03 includes nested paragraph coverage. Reproducible harness and machine results committed. PM-AUD-011 Partially Addressed; ADR-005 remains Open.
+
+SQLite 3.46.1 in-memory synthetic constraint probe: 8/8 selected engine-behavior checks passed. This is not complete AZH DB validation; ADR-009 and P07-G07 remain Open. Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations or physical acceptance.
