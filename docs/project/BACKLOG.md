@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.17  
+**Версия:** 1.0.18  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -286,3 +286,13 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] IAM-03-OPEN-01..05: review proposals in IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0 (local atomicity, proof-of-control/failure, compromise scope, session revocation, credential-kind multiplicity); LSM-XW-003 remains Open.
 - [ ] Resolve service-principal identity under TR-OPEN-004 and synchronous event/cache implementation boundary under EVT-OPEN-006.
 - [ ] After IAM-03 decisions, reconcile credential fields, lifecycle transitions, crosswalk and future contract-test suite; no DDL before Passed audit + explicit owner acceptance.
+
+
+## IAM-03 owner acceptance — 2026-12-18
+
+- [x] Получить явное принятие IAM-03-OPEN-01..05; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 Accepted design baseline.
+- [x] Синхронизировать PDM 0.13.0, dictionary 0.8.0, lifecycle state machines 0.5.0, crosswalk 0.5.0, event contracts 0.8.0, audit 1.7.0 and review report 1.1.0.
+- [x] LSM-XW-003 addressed at design level; future contract-test criteria updated (not executed).
+- [ ] Continue LSM-XW-004..025 and reconcile exact field/workflow/permission contracts.
+- [ ] Close remaining typed-reference/event contracts and separate ADR-010, TR-OPEN-004, EVT-OPEN-006, LDM-OPEN-011 gates.
+- [ ] Repeat PM-AUD-005/full physical audit; DDL remains blocked until Passed + separate explicit physical-model acceptance.
