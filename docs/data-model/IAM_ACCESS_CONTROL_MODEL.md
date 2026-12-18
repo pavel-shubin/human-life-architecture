@@ -1,7 +1,7 @@
 # AZH — модель выдачи прав и назначения политик (IAM-02)
 
 **Документ:** AZH-IAM-ACCESS-CONTROL-MODEL  
-**Версия:** 0.3.1  
+**Версия:** 0.3.2  
 **Дата:** 2026-12-18  
 **Статус:** Design baseline — IAM-02-OPEN-01..06 Accepted by owner on 2026-12-18; IAM-03 credential rotation remains under design; not approved for DDL
 
@@ -112,7 +112,7 @@ These are future test cases, not executed tests.
 
 The owner accepted Option A. `Superseded` prevents new assignments to that policy version while existing active assignments pinned to the exact version remain effective, subject to assignment state, scope, validity and request constraints. `Retired` immediately disables that policy version for all requests, including already-active assignments; authorization fails closed until each affected assignment is explicitly replaced with an eligible policy version or revoked. No automatic reassignment/version migration is permitted. Replacement is an explicit, separately authorized and audited IAM command.
 
-IAM-02-OPEN-01..06 are Accepted at design level. TR-OPEN-004 remains open for service-principal identity; ADR-010 capability/role matrix and EVT-OPEN-006 implementation boundary remain open. Contract tests are design-only and have not run. No DDL, SQL, migrations or runtime tests are authorized.
+IAM-02-OPEN-01..06 are Accepted at design level. TR-OPEN-004 is resolved at design level: service_principal is excluded pending an IAM-owned stable identity registry; scope kinds remain global/module/resource. ADR-010 capability/role matrix and EVT-OPEN-006 implementation boundary remain open. Contract tests are design-only and have not run. No DDL, SQL, migrations or runtime tests are authorized.
 
 ## 9. IAM-03 — credential rotation (active design work)
 
@@ -127,3 +127,7 @@ Every protected action is authorized server-side at the owning module boundary a
 Self-grant, self-escalation and self-approval are prohibited. Sensitive decisions require explicit separation-of-duties and conflict-of-interest checks; requester/beneficiary cannot approve their own privileged outcome. Emergency access is separate, time-bounded, step-up authenticated, reasoned, durably audited and subject to post-use review. Technical administration grants no implied domain authority.
 
 Exact action-to-capability-to-role/scope mappings, delegation, provider/session/MFA details and policy evaluation configuration remain ADR-010 decisions. Existing IAM-02 owner decisions remain in force; this addendum does not close ADR-010, TR-OPEN-004 or EVT-OPEN-006. Tests remain design-only; no implementation or DDL is authorized.
+
+## P-06 typed-reference decision alignment — 2026-12-18
+
+TR-OPEN-004 owner decision is accepted: `service_principal` is not an active grant subject until an IAM-owned stable identity registry and resolver are approved. Scope taxonomy is exactly global/module/resource; organization/group/tenant scopes are excluded. This does not close ADR-010 exact action→capability→role/scope mapping, delegation/SoD/COI/emergency policy, or EVT-OPEN-006 synchronous enforcement implementation. No IAM physical structures or runtime authorization behavior are approved by this alignment.
