@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Supplementary conformance probe against the committed IAM pure-function evaluator."""
-import json, runpy, sys
+"""Historical supplementary probe, pinned to the pre-fix evaluator snapshot."""
+import contextlib, io, json, runpy, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-module=runpy.run_path(str(Path(__file__).with_name('iam_invariant_probe.py')))
+with contextlib.redirect_stdout(io.StringIO()):
+    module=runpy.run_path(str(Path(__file__).with_name('iam_evaluator_snapshot_pre_fix.py')))
 evaluate=module['evaluate']
 now=datetime(2026,12,18,12,0,tzinfo=timezone.utc)
 req={'subject':'user-1','target_version':'role:editor@3','action':'content.edit','scope':{'kind':'module','ref':'content-management'},'now':now}
@@ -25,6 +26,6 @@ check('malformed global policy scope cannot authorize',evaluate(req,[grant],[{**
 check('valid global allow scope can cover module request',evaluate(req,[grant],[{**allow,'scope':{'kind':'global','ref':None}}]),True)
 check('deny overrides multiple allows',evaluate(req,[grant],[allow,allow,{**allow,'effect':'deny'}]))
 check('unknown requested scope fails closed',evaluate({**req,'scope':{'kind':'tenant','ref':'x'}},[grant],[allow]))
-result={'run':'P07-IAM-BOUNDARY-001','scope':'supplementary pure-function conformance probe; not production authorization','checks':checks,'passed':sum(x['status']=='PASS' for x in checks),'failed':sum(x['status']=='FAIL' for x in checks),'status':'PASS' if all(x['status']=='PASS' for x in checks) else 'FAIL','python':sys.version.split()[0]}
+result={'run':'P07-IAM-BOUNDARY-001','scope':'historical pure-function conformance probe against pinned pre-fix evaluator snapshot; not production authorization','checks':checks,'passed':sum(x['status']=='PASS' for x in checks),'failed':sum(x['status']=='FAIL' for x in checks),'status':'PASS' if all(x['status']=='PASS' for x in checks) else 'FAIL','python':sys.version.split()[0]}
 print(json.dumps(result,ensure_ascii=False,indent=2))
 raise SystemExit(0 if result['failed']==0 else 1)
