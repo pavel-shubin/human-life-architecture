@@ -2,7 +2,7 @@
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
 **Версия:** 0.4.0  
-**Дата:** 2026-12-17  
+**Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
 
