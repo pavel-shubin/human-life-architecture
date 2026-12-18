@@ -1,4 +1,4 @@
-import { authors, books, pageTitles } from './data/content.js';
+import { authors, books, chapterArticles, pageTitles } from './data/content.js';
 import { AuthorPopover } from './ui/author-popover.js';
 import { renderPage, getBookTitle } from './ui/renderers.js';
 import { ThemeController } from './ui/theme-controller.js';
@@ -27,6 +27,7 @@ class ArchitectureApp {
       currentPage: 'home',
       currentBook: '01',
       currentChapter: 0,
+      currentArticle: '01-01',
       selectedAuthor: 'vygotsky',
     };
 
@@ -105,6 +106,7 @@ class ArchitectureApp {
     }
 
     if (control.hasAttribute('data-article')) {
+      this.state.currentArticle = control.dataset.article;
       this.navigate('article');
       return;
     }
@@ -139,12 +141,9 @@ class ArchitectureApp {
       const articleElement = this.content.querySelector('[data-editable-article]');
       const toolbar = this.content.querySelector('#articleEditorToolbar');
       const toggleButton = this.content.querySelector('#articleEditToggle');
-      this.articleEditor = new ArticleEditor({
-        articleElement,
-        toolbar,
-        toggleButton,
-        toast: (message) => this.toast.show(message),
-      });
+      if (articleElement && toolbar && toggleButton) {
+        this.articleEditor = new ArticleEditor({ articleElement, toolbar, toggleButton, toast: (message) => this.toast.show(message) });
+      }
       this.readerSettings.syncControls();
     }
   }
@@ -152,7 +151,9 @@ class ArchitectureApp {
   updateBreadcrumbs() {
     const title = this.state.currentPage === 'book'
       ? getBookTitle(this.state.currentBook)
-      : pageTitles[this.state.currentPage];
+      : this.state.currentPage === 'article'
+        ? (chapterArticles.find((article) => article.id === this.state.currentArticle)?.title ?? pageTitles.article)
+        : pageTitles[this.state.currentPage];
 
     this.breadcrumbs.replaceChildren();
     const libraryLabel = document.createElement('span');

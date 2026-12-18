@@ -1130,3 +1130,29 @@ body.reader-wide-layout .article-main {
 .startup-error h1 { margin: 18px 0 12px; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.04em; }
 .startup-error p { max-width: 620px; color: var(--ink-soft); line-height: 1.75; }
 .startup-error .primary-button { margin-top: 16px; }
+
+
+/* Статус экспериментальных материалов и недоступных пока статей. */
+.draft-status {
+  margin: 0 0 22px;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-strong);
+  border-radius: 0 11px 11px 0;
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.draft-status strong { display: block; margin-bottom: 3px; color: var(--ink); }
+.draft-status p { margin: 0; }
+.chapter-article-row.is-unavailable { cursor: not-allowed; opacity: .62; }
+.chapter-article-row:disabled:hover { transform: none; }
+.aside-link:disabled { cursor: not-allowed; opacity: .48; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: .88em; line-height: 1.6; }
+.article-body th, .article-body td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.article-body th { color: var(--ink); font-weight: 650; background: var(--surface-soft); }
+@media (max-width: 680px) {
+  .article-body table { display: block; overflow-x: auto; }
+  .article-body th, .article-body td { min-width: 145px; }
+}
