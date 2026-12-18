@@ -1,6 +1,6 @@
 # HLA — P-07 evidence gate register
 
-**Версия:** 0.6.3  
+**Версия:** 0.6.5  
 **Дата:** 2026-12-19  
 **Статус:** Active — inventory and closure criteria; P07-G08 Passed, remaining gates open/deferred  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -24,12 +24,12 @@ P-07 объединяет независимые проверки в один у
 
 Подтверждено:
 - Stage 3 = In Progress; logical model accepted; physical model remains Draft.
-- PHYSICAL_MODEL_AUDIT.md version 1.11.3 is explicitly NOT PASSED.
+- PHYSICAL_MODEL_AUDIT.md remains explicitly NOT PASSED; see its own current version header and the linked review report.
 - PHYSICAL_DATA_MODEL.md version 0.18.9 remains a PostgreSQL candidate; ADR-009 is not selected.
 - PHYSICAL_EVENT_CONTRACTS.md version 1.1.6 remains Draft; EVT-OPEN-001..008 remain open.
 - IAM_ACCESS_CONTROL_MODEL.md version 0.3.3 is a design baseline; it explicitly does not approve the full permissions matrix, identity provider or DDL.
 - ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md version 0.4.0 has synthetic F-02..F-06 fixtures; F-01 provenance/permission remains unconfirmed; bounded serializers and executable harnesses exist and have been run as recorded in P07.5 checkpoint 003.
-- PHYSICAL_ER_VIEWS.md version 0.3.0 documents Mermaid source but states renderer/DB were not executed.
+- PHYSICAL_ER_VIEWS.md version 0.3.0 documents the Mermaid source; pinned Mermaid CLI 11.4.2 rendered 9/9 repository Mermaid blocks (P07-G08 Passed at documentation/render scope); DB validation remains unexecuted.
 - ADR-009, ADR-010 and ADR-011 are present as normative sections in docs/architecture/ADR/README.md; they do not have separate standalone files. ADR-009 is Open for technology selection; ADR-010 has accepted principles but exact capability/role matrix and provider/session/MFA remain Open; ADR-011 has accepted evaluation policy but engine selection remains Open. Do not create duplicate ADRs unless later governance requires them.
 - Project registers were synchronized to P-07 checkpoints; historical P-06 text remains as dated history and must not be mistaken for current state.
 
