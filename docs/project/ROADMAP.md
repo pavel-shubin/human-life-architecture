@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.31  
+**Версия:** 1.0.32  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -241,3 +241,8 @@ SQLite extended probe 6/6 Pass on SQLite 3.46.1 (synthetic engine behavior only)
 ## P-07.4 resolver evidence design — 2026-12-18
 
 Подготовлен тест-план typed-reference resolver: 31/31 registry fields и 20 fail-closed/positive vectors. Реальные resolver adapters и permissions matrix не исполнены; ADR-010 и PM-AUD-002 остаются open/partial. SQLite extended synthetic checks 6/6 Pass, PostgreSQL недоступен. Gate register 0.4.9; audit 1.10.2 NOT PASSED; review 1.2.16 NOT PASSED. Stage 3 In Progress; no DDL/SQL/migrations.
+
+
+## P-07.3 ADR-005 supplementary probe — 2026-12-18
+
+ADR-005 parser/sanitizer component probe 29/29 Pass (16 parser cases, 12 hostile HTML/URL cases, 1 SafeLoader case); no A/B/C serializer execution or fuzz/XSS/migration certification. ADR-005 0.4.1 remains Open. Typed-reference resolver plan 31/31 fields and 20 vectors is design only. SQLite extended probe 6/6; PostgreSQL unavailable. Audit 1.10.3 NOT PASSED; review 1.2.17 NOT PASSED; Stage 3 In Progress; no DDL/SQL/migrations.
