@@ -2,7 +2,7 @@
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
 **Версия:** 0.4.0  
-**Дата:** 2026-12-17  
+**Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
 
