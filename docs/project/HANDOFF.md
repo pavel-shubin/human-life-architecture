@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.47  
+**Версия:** 1.3.48  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -648,3 +648,12 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 
 - Work branch: `stage-03/package-01-property-migration-002`; PR creation follows documentation synchronization. Do not mark P07-G01 Passed or select A/B/C from this bounded synthetic result.
 - Current Stage 3 controls remain unchanged: physical model Draft; physical audit NOT PASSED; no production SQL/DDL/ORM schema/migrations/provisioning; physical-model acceptance not prepared.
+
+
+## Независимое исправление прототипа — переход к читаемой статье (2026-12-19)
+
+- Ветка: `chat-fixes/homepage-article-entry`, создана от актуального `main`.
+- В `prototype/v0.6.1/src/ui/renderers.js` в hero-блок добавлена кнопка «Читать статью» с `data-article="01-02"`; текущая кнопка перехода к книгам сохранена.
+- Цель: статья «Человек в системе научного и философского знания» (в `src/data/content.js` статус явно сообщает, что она доступна для чтения; около 18 минут).
+- Переход использует существующую делегацию кликов `data-article` в `src/app.js`, которая открывает страницу статьи; отдельный обработчик не требуется.
+- Изменение пока только в ветке исправления: проверки, PR, приёмка и merge в `main` ещё не выполнены. Не утверждать, что изменение уже опубликовано.
