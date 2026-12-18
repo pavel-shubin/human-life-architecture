@@ -1,10 +1,10 @@
 # AZH — реестр типизированных межмодульных ссылок
 
 **Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
-**Версия:** 0.4.1  
+**Версия:** 0.4.2  
 **Дата:** 2026-12-17  
 **Статус:** Draft — owner-approved merge principles applied; final field allowlists and contract review remain open  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; MODULE_CONTRACTS.md 1.0.6; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.5.
 
 ## 1. Правила
 
@@ -109,3 +109,11 @@ Owner accepted the P-05 common typed-reference rules (LSM-XW-022), option A. For
 Resolver execution belongs to the target-owning module. Unknown kind, wrong subtype, absent or ambiguous target, stale snapshot, owner timeout/unavailability, policy uncertainty or insufficient permission fails closed. A resolver may return requested identity and canonical identity separately after merge; it must not mutate consumer references. Historical references and snapshots remain pinned. Current mutable reference changes require the consumer owner command, authorization, a new version and provenance evidence.
 
 This common contract does not approve any candidate allowlist. TR-OPEN-001..008 remain open, including service-principal identity (TR-OPEN-004), until exact field-level owner decisions, cross-document reconciliation and contract tests are complete. PM-AUD-002 is not closed by this addendum; no new field/table or cross-module FK is approved.
+
+## 10. P-06 — typed-reference field reconciliation
+
+The field-specific registry contains **31 candidate reference fields**. Exact field-name comparison with PHYSICAL_ER_REGISTRY.md §4 confirms TR-001..TR-031 match one-to-one. The eight TR-OPEN-001..008 entries are policy decisions, not field rows; they are deliberately not counted as typed-reference contracts.
+
+All 31 entries remain candidate or constrained design rows, not an approved production allowlist. Owner resolution, exact allowed target kinds, target-version/snapshot semantics, visibility and authorization checks, missing/ambiguous/stale behavior and test evidence must be completed per field. Unknown kinds, wrong subtypes, unresolved/stale targets, resolver failure and authorization uncertainty fail closed.
+
+TR-OPEN-004 has been narrowed: the global/module/resource scope taxonomy is already owner-approved; only service-principal identity and resolver ownership remain open. TR-OPEN-001..008 remain open as applicable. This registry is not Approved; no new target kind, table, column or cross-module FK is authorized.
