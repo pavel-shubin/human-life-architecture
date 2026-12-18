@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.10.0  
+0 10.1.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.14.0; PHYSICAL_DATA_DICTIONARY.md 0.9.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.8.0.
@@ -474,3 +474,27 @@ Freeze requires immutable token bound to revision/version/checksum/locale/refere
 - CT-GRAPH-03 deprecation/retirement no mass transition.
 - CT-GRAPH-04 explicit audited relation migration with endpoint validation.
 No tests, runtime/database/renderer/concurrency evidence executed.
+
+
+
+## 16. P-02 — Editorial Workflow owner-approved lifecycle contracts (2026-12-18)
+
+**Normative precedence:** this section supersedes the earlier candidate Editorial rows in §3.6 for LSM-XW-011..013. State codes below are canonical machine values; human display labels are presentation-only.
+
+| Aggregate kind | Canonical states | Legal transitions | Guards / terminality |
+|---|---|---|---|
+| submission | Draft, Submitted, InTriage, InReview, ChangesRequested, Resubmitted, Approved, Scheduled, Published, Corrected, Retracted, Rejected, Withdrawn, Unpublished | create→Draft; submit Draft→Submitted; triage Submitted/Resubmitted→InTriage; start_review InTriage→InReview; request_changes InTriage/InReview→ChangesRequested; resubmit ChangesRequested→Resubmitted; approve InReview→Approved; reject InTriage/InReview→Rejected; schedule Approved→Scheduled; publish Approved/Scheduled→Published; correct Published→Corrected; publish_corrected Corrected→Published (new snapshot/event); unpublish Published/Corrected→Unpublished; republish Unpublished→Published (new authorized event/snapshot); retract Published/Corrected/Unpublished→Retracted; withdraw Draft/Submitted/InTriage/ChangesRequested/Approved/Scheduled→Withdrawn where policy permits | Every transition uses expected-version guard, authorization, reason/decision where required, exact snapshot and append-only history. Return from triage/review uses ChangesRequested. Resubmit retains submission ID but starts a new review cycle and pins a new frozen revision/snapshot. Rejected/Withdrawn/Retracted terminal; Unpublished permits only explicit republish or retract. Reviewer cannot decide/publish outside assigned scope. |
+| editorial_assignment | Proposed, Active, Completed, Revoked, ConflictBlocked | assign ∅→Proposed; accept Proposed→Active; complete Active→Completed; revoke Proposed/Active→Revoked; block_conflict Proposed/Active→ConflictBlocked | New assignment gets new identity; no reopening Completed/Revoked/ConflictBlocked. COI and reviewer eligibility before restricted access and decision; explicit audited exception only. |
+| appeal | Submitted, AdmissibilityReview, AcceptedForReview, RejectedAsInadmissible, Decided, Withdrawn | submit ∅→Submitted; triage Submitted→AdmissibilityReview; admit AdmissibilityReview→AcceptedForReview; reject_inadmissible Submitted/AdmissibilityReview→RejectedAsInadmissible; decide AcceptedForReview→Decided; withdraw Submitted/AdmissibilityReview→Withdrawn | Decided requires exactly one immutable outcome Uphold/ReopenReview/Remand, original decision version, grounds/evidence snapshot, actor and rationale. RejectedAsInadmissible/Decided/Withdrawn terminal. One appeal per immutable decision version. No outcome directly publishes. |
+| publication_schedule (one attempt) | Draft, Scheduled, Cancelled, Executed, Failed | create ∅→Draft; schedule Draft→Scheduled; cancel Scheduled→Cancelled; execute Scheduled→Executed; fail Scheduled→Failed | Failed/Cancelled terminal per attempt. Retry creates a new schedule-attempt identity, linked by operation/correlation context; never Failed→Scheduled on the same attempt. Execution rechecks exact revision, decision, policy, rights and authorization; failure emits no publication event. |
+
+**Publication invariants.** Republish is a new explicit authorized command Unpublished→Published, creates a new append-only publication_event and exact snapshot, and is forbidden after Retracted. Correction and retraction preserve all prior events/notices. Emergency unpublish is a distinct privileged operation: immediate fail-closed visibility suppression; mandatory reason, actor, timestamp, operation identity, durable audit and post-incident editorial review. Review outcome never silently republishes. Exact permission key remains ADR-010; synchronous cache/event boundary remains EVT-OPEN-006.
+
+**Future tests — criteria only, not executed:**
+- CT-EDIT-05 canonical machine state codes vs display labels; every legal edge and rejection of unlisted edges; triage return and review return; same submission identity/new cycle/new snapshot on resubmit; stale version and frozen-revision guards.
+- CT-EDIT-06 immutable appeal outcome allowlist; Uphold leaves original decision; ReopenReview creates new cycle; Remand routes to authorized editor; no appeal outcome directly publishes; terminal appeal and one appeal per decision version.
+- CT-EDIT-07 one publication_schedule identity per attempt; failed attempt terminal; retry new attempt identity; failure produces no publication event; idempotent replay and current authorization/eligibility recheck.
+- CT-EDIT-08 republish after Unpublished creates new event/snapshot; no republish after Retracted; historical events/notices immutable; exact snapshot pinning.
+- CT-EDIT-09 emergency unpublish capability/SoD/reason/audit, immediate fail-closed public visibility, mandatory post-review and no automatic republish; technical administrator cannot gain editorial permission.
+- Shared CT-X: stale-version, authorization, idempotency/replay, immutable snapshot, provenance, COI, event invalidation and consumer projection reconciliation.
+No contract, runtime, database, concurrency, security or projection tests have been executed by this design update.
