@@ -57,7 +57,7 @@
 ## P-07.5 текущие evidence-артефакты
 
 - `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.8 — единый execution envelope; шесть потоков.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.6.3 — все независимые gates; ни один не закрыт.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.6.3 — P07-G08 Passed at documentation/render scope; remaining independent gates Open/Deferred as applicable.
 - `P07_5_EXECUTION_CHECKPOINT_003.md` — GitHub Actions run 13, artifact read-back и evidence limits.
 - WS-1: corpus 51 assertions; component 420/420; parser/security 29/29; serializer-linked renderer/sanitizer 87/87; ADR-005 0.4.2 remains Open.
 - WS-2: `P07_TYPED_REFERENCE_RESOLVER_TESTDOUBLE_PROBE.md`; 8/31 fields, 100/100 test-double assertions; resolver policy boundary 88/88; 23 fields blocked.
@@ -95,7 +95,7 @@ Latest confirmed evidence:
 - **WS-3 IAM:** accepted baseline 23/23 plus supplementary boundary 12/12 = 35/35 pure-function checks Pass after test-double correction. ADR-010 full matrix, IdP/session/MFA, COI/SoD, emergency access and runtime enforcement remain Open.
 - **WS-4 events:** owner decision batch prepared; 31 candidate event families / 141 candidate producer-consumer assignments. EVT-OPEN-001..008 remain Open; no schemas/edges approved.
 - **WS-5 workload/ACL:** parameterized synthetic corpus smoke 19/19 Pass. Not a representative workload baseline, performance benchmark, EXPLAIN or SLO.
-- **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6. PostgreSQL binaries/server/client/drivers, Docker/Podman and Mermaid CLI unavailable; full DB validation, cross-engine comparison and renderer execution blocked.
+- **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6. PostgreSQL binaries/server/client/drivers and Docker/Podman unavailable; Mermaid rendering passed 9/9. Full PostgreSQL schema validation and cross-engine comparison remain blocked.
 - LDM-OPEN-011 remains Deferred; no qualified legal review or privacy/retention/erasure policy.
 - Current audit 1.11.5 and review report 1.2.29 remain **NOT PASSED**. Stage 3 In Progress; physical model not accepted; no SQL/DDL/migrations.
 
