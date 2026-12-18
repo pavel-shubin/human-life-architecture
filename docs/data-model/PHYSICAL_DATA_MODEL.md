@@ -650,6 +650,8 @@ The current candidate row `media_asset(id, checksum_algorithm, checksum_value, m
 
 ## 25. P-01 owner-approved contracts — LSM-XW-008..010 (2026-12-18)
 
+**Normative precedence:** for LSM-XW-008..010, this owner-approved addendum supersedes any conflicting earlier candidate lifecycle/semantic wording in this document and its crosswalks. Historical text is not an alternate active contract.
+
 Design-only; 104-table inventory unchanged; no new tables/columns or DDL approved.
 
 **Content (XW-008).** content_item lifecycle is Draft/Active/Retired; Retired is terminal and blocks new edits/revisions/publication authorization. content_revision alone owns Draft/Validated/Frozen/Superseded/Withdrawn. Frozen is immutable, cannot be thawed/reopened; corrections create a new revision ID. One active working line per content+locale; stale concurrent edits fail version guard; no branch/merge model. Freeze commits an immutable token bound to exact revision ID/version, checksum, locale and required reference manifest. Editorial, AI and Import pin the exact token. Publication binds exact Frozen revision and editorial decision; Editorial Workflow alone owns publish/unpublish/retract. Retiring an item does not fabricate an editorial decision or silently rewrite existing publication; projections fail closed on ineligibility.
