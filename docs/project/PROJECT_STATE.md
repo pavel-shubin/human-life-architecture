@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.19  
+**Версия документа:** 1.1.20  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -432,3 +432,11 @@ Owner accepted P03-01..05, option A throughout. The agreed contract preserves th
 Design documents updated: PDM 0.18.2; dictionary 0.13.2; lifecycle state machines 0.10.2; crosswalk/test matrix 0.11.3; corrective design 0.7.2; event contracts 1.1.2; WORKFLOWS 1.0.3; MODULE_CONTRACTS 1.0.4; audit 1.8.2; review report 1.2.2. Future CT-ING-01..06 specified, not executed. LSM-XW-014 addressed at design level only.
 
 No new tables/columns, receipt registry, cross-module FK or event schema approved. Receipt field mapping and owner runtime implementation remain open. PM-AUD-005 Partially Addressed; physical audit NOT PASSED; Stage 3 In Progress; ADR-005/009 and privacy/legal gates remain open. No SQL/DDL/migrations/runtime tests. Physical model has not been accepted.
+
+## 23. P-04 — owner decisions and design synchronization (2026-12-18)
+
+Owner accepted all five recommended P-04 decisions A: Search retry resumes only unconfirmed work and config rollback creates a new immutable version; Learning path version controls step availability without automatic step-state cascade and preserves progress history; AI job edges are enumerated and provider/tool outcomes are independently reconciled; Public rebuilds create new attempts, stale projections never serve and route terminality/reactivation is guarded; Administration requires durable domain-owner receipts, same-key safe retry and append-only audit.
+
+Synchronized design documents: PDM 0.18.3; dictionary 0.13.3; lifecycle state machines 0.10.3; crosswalk/test matrix 0.11.4; event contracts 1.1.3; corrective design 0.7.3; WORKFLOWS 1.0.4; MODULE_CONTRACTS 1.0.5; audit 1.8.3; review report 1.2.3. LSM-XW-015..019 addressed at design level only. Future CT criteria specified, not executed.
+
+No new tables/columns, event schemas, receipt registries or cross-module writes approved. Physical field mapping and runtime evidence remain open. PM-AUD-005 Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress; ADR-005/009 and privacy/legal gates remain open. No SQL/DDL/migrations/runtime tests. Physical model not accepted. Next: P-05 (LSM-XW-020..025), then P-06 final field/registry/test reconciliation and repeat audit.
