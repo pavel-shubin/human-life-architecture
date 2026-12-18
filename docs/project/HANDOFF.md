@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.1.9  
+**Версия:** 1.2.0  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -14,7 +14,7 @@
 - Этап 2 «Архитектурная спецификация» — **Accepted 2026-12-17**; явная приёмка владельца получена.
 - Этап 3 «Модель данных» — **In Progress**; логическая модель принята, физическая модель Draft и не прошла аудит.
 - Все решения владельца DEC-01..DEC-12 — **Accepted**.
-- ADR-016 и ADR-017 — **Accepted**; ADR-017 фиксирует versioned role/permission catalogs (не lifecycle aggregates).
+- ADR-016, ADR-017 и ADR-018 — **Accepted**; ADR-017 фиксирует versioned role/permission catalogs, ADR-018 — IAM-02-OPEN-01..05.
 - Программирование production-системы не начиналось. Этап 2 принят; этап 3 активен.
 
 ## Принятые архитектурные ограничения
@@ -261,8 +261,16 @@ PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 синхронизиро�
 ## Текущий рабочий блок — IAM-02
 
 - IAM-01 принят: вариант B. См. docs/architecture/ADR/ADR-017-IAM-VERSIONED-ROLE-PERMISSION-CATALOGS.md.
-- PDM 0.10.0; physical dictionary 0.5.0; lifecycle crosswalk 0.2.0. LSM-XW-001 addressed at design level.
-- IAM-02 Draft: docs/data-model/IAM_ACCESS_CONTROL_MODEL.md 0.1.0. Owner decisions IAM-02-OPEN-01..05 ожидают подтверждения. LSM-XW-002 не закрывать до решения.
+- PDM 0.11.0; physical dictionary 0.6.0; lifecycle state machines 0.3.0; lifecycle crosswalk 0.3.0; typed refs 0.4.0; event contracts 0.6.0; module contracts 1.0.2; workflows 1.0.1; physical audit 1.5.0 NOT PASSED. LSM-XW-001 addressed at design level.
+- IAM-02: владелец принял IAM-02-OPEN-01..05; см. IAM_ACCESS_CONTROL_MODEL.md 0.2.0 и ADR-018. LSM-XW-002 addressed at design level. IAM-02-OPEN-06 (effect of policy supersession/retirement on existing assignments) remains open; TR-OPEN-004 service-principal identity and EVT-OPEN-006 implementation boundary remain open.
 - Предложение разделяет access_grant (выдаёт role/permission) и policy_assignment (применяет policy); exact version pinning, scopes, validity, policy combination semantics требуют подтверждения.
 - После подтверждения синхронизировать PDM, dictionary, state machines, crosswalk, event/typed-reference contracts; затем IAM-03 credential rotation.
 - Physical audit NOT PASSED; SQL/DDL/migrations запрещены до Passed audit + отдельной явной приёмки.
+
+
+## Следующий шаг
+
+- Закрыть IAM-02-OPEN-06: эффект Superseded/Retired policy version на уже активные policy assignments. Для согласования использовать кнопки выбора в следующем чате.
+- Затем IAM-03: credential rotation — отдельная terminal transition старого credential Compromised→Revoked и отдельная регистрация нового credential aggregate с общими operation_id/correlation_id.
+- Не закрывать TR-OPEN-004 (service_principal), EVT-OPEN-006 (точная sync/cache boundary), ADR-010 capability/role matrix и прочие audit gates без отдельных решений/проверок.
+- Этап 3 In Progress; physical audit NOT PASSED; SQL/DDL/migrations запрещены.
