@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.51  
+**Версия:** 1.3.52  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -686,3 +686,12 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Hero перестраивается с учётом высоты списка статей и мобильной ширины; обложка центрируется и не перекрывает контент.
 - Рабочая ветка: `fix/home-article-discovery-and-cover-link`. PR, проверки и Pages deployment — ожидаются. Не считать задачу опубликованной до merge и успешного deploy. Попросить владельца подтвердить визуальное отображение после публикации.
 - Stage 3 остаётся In Progress; physical model Draft; physical audit NOT PASSED. Эта UI-задача не меняет архитектурные/evidence статусы.
+
+
+## 2026-12-19 — PR #27 merged and GitHub Pages published
+
+- Пользователь одобрил пакетное изменение главной страницы; PR [#27](https://github.com/shubinlabs/human-life-architecture/pull/27) успешно влит в `main` merge commit `0a8748725416ed819b402e1bde4787c9febff082`.
+- GitHub Actions на merge SHA: Mermaid validation run [50408971138](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971138) (при последней проверке ещё выполнялся); evidence checks run [50408971145](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971145) — SUCCESS; Pages deploy run [50408971182](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971182) — SUCCESS, все шаги deploy завершены успешно.
+- Pages artifact `github-pages` ID `17275069137`, 116,968 bytes. Архив artifact был скачан и проверен: содержит `index.html`, `styles.css`, `src/ui/renderers.js`, `src/app.js`, article data и markdown для `01-01` и `01-02`; renderer содержит карточки статей и `data-book="01"`, CSS — стили карточек и интерактивной обложки.
+- GitHub Pages deployment job сообщил `Reported success!` и environment URL https://shubinlabs.github.io/human-life-architecture/ . Прямой внешний браузерный fetch через доступный web-инструмент вернул Internal Error; следовательно, успешная публикация и содержимое опубликованного артефакта подтверждены, но живое визуальное отображение на стороне браузера пользователя не подтверждено. Требуется пользовательская визуальная приёмка (обновить страницу без кеша и проверить обе статьи и обложку).
+- В `main` выполнен read-back renderer и CSS: изменения PR присутствуют. Этап 3, физическая модель и evidence gates по смыслу UI-задачи не меняются.
