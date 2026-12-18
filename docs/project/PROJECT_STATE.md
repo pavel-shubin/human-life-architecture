@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.27  
+**Версия документа:** 1.1.28  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -495,3 +495,14 @@ Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and 
 - Корневой `ARTICLE_CONTENT_POLICY.md` определён как нормативный; копия в `prototype/v0.6.1/` — исторический снимок прототипа.
 
 - Синтетические F-02..F-06 созданы в `docs/data-model/fixtures/adr005/` и прочитаны обратно из GitLab; F-05 прошла JSON parse. F-04 содержит Markdown editorial source и отдельный native HTML original. F-01 ожидает подтверждения provenance/разрешения. Это проверка артефактов, не serializer/round-trip tests.
+
+
+## 2026-12-18 — P-07 approved and evidence execution started
+
+Владелец утвердил P-07 как единый пакет закрытия независимых evidence gates. Создан и прочитан обратно docs/data-model/P07_EVIDENCE_GATE_REGISTER.md 0.2.0. Инвентаризация остаётся активной: ADR-009/010/011 не обнаружены как отдельные ADR-файлы в дереве docs; требуется трассировка их требований и decision scope. Подтверждены EVT-OPEN-001..008 Open, LDM-OPEN-011 Deferred, Stage 3 In Progress и физический аудит NOT PASSED.
+
+ADR-005: выполнен ограниченный isolated prototype run 001 на одной синтетической semantic-модели. B JSON tree и C hybrid прошли round-trip этой модели; текущий A Markdown prototype потерял Markdown link syntax и nested paragraph. F-02..F-06 отдельно прошли ограниченные syntax/boundary checks; это не полная corpus-wide сериализация. F-01 не использовалась — provenance/permission не подтверждены. Результаты: docs/data-model/ADR-005_COMPARISON_RUN_001.md; ADR-005 остаётся Open, PM-AUD-011 Open.
+
+Readiness: Python 3.13.5, Node.js 22.16.0, PyYAML 6.0.3, Mistune 3.2.1, Bleach 4.1.0, pytest 9.0.2 доступны; docker, psql и Mermaid CLI не обнаружены. DB constraints, Mermaid rendering, workload/ACL benchmarks, full authorization matrix and event transport tests не запускались. Обнаружен version/source-reference drift в зависимых физических документах; требуется reconciliation до финального аудита.
+
+Ни один gate не закрыт; P-07.1 inventory и P-07.2 readiness частично выполнены; P-07.3 начат по ADR-005. Stage 3 In Progress; audit NOT PASSED; отдельная приёмка физической модели не подготовлена. SQL/DDL/migrations не создавались и остаются запрещены до Passed audit + отдельной явной приёмки.
