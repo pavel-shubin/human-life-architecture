@@ -236,7 +236,7 @@ def run():
         record("PG-53 null Evidence parent rejected",null_evidence_parent,"reject")
         def restrict_evidence_delete():
             with conn.transaction(): conn.execute("DELETE FROM evidence_record WHERE id='EV3'")
-        record("PG-53 referenced Evidence delete restricted",restrict_evidence_delete,"reject")
+        record("PG-54 referenced Evidence delete restricted",restrict_evidence_delete,"reject")
         record("PG-08 valid K04 claim slot accepted",lambda: conn.execute("INSERT INTO scientific_profile_slot VALUES ('K1','K04','Claim','P1')"))
         def invalid_subtype():
             with conn.transaction(): conn.execute("INSERT INTO scientific_profile_slot VALUES ('K2','K04','Evidence','P2')")
