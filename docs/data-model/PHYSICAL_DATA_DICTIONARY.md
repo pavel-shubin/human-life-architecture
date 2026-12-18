@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.13.1  
+**Версия:** 0.13.2  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.1; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.3.
@@ -513,3 +513,15 @@ This owner-approved section defines logical field semantics only. It does not si
 | Emergency review obligation | Mandatory follow-up editorial review after emergency unpublish; reason, actor, time, outcome and audit evidence required. | Logical obligation only; map to existing owner-local workflow/audit mechanisms before any field addition. |
 
 Canonical state and transition details are authoritative in PHYSICAL_DATA_MODEL.md §26 and PHYSICAL_LIFECYCLE_STATE_MACHINES.md §16. Display labels must not be used as stored enum values. Exact snapshot tokens are immutable; no “latest” resolution is permitted. No new tables/columns, DDL or migrations are approved.
+
+## 4.13 P-03 Import & Data Quality owner contract — logical mapping constraints
+
+The existing Import aggregates remain unchanged. The accepted P-03 contract is represented logically through existing import_job, staging_record, reconciliation_result, import_approval, import_manifest, import_report and the existing owner-local operation/history/inbox mechanisms.
+
+- import_job retains its original identity and operation ID across retry/resume; its confirmed checkpoint and exact manifest/package fingerprint govern safe continuation.
+- Cancellation/rejection is terminally available only before Applying; after Applying, stop requests route to reconciliation and cannot erase or reverse owner effects.
+- Owner modules persist durable receipts locally. Import stores reconciliation outcomes/summaries, not owner receipts in a new central register and not foreign-module data.
+- A ReconciliationRequired staging record is resolved only against a matching owner receipt and stable idempotency key. Unknown outcomes remain unresolved; confirmed no-effect permits same-key retry only.
+- Reported requires final accounted outcomes for all staging records, confirmed owner operations, no open reconciliation/conflict, and an immutable report linked to the exact manifest fingerprint and approved preview snapshot.
+
+Receipt metadata must be mapped to already-approved owner-local records during field-level reconciliation. No new table/column, field, central receipt ledger or event schema is approved by this section. No physical field mapping is inferred from this logical contract.
