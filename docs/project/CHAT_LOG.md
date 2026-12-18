@@ -495,3 +495,8 @@ User confirmed that the project must be called **HLA**. Legacy `прежнее �
 ## 2026-12-19 — Перенос HLA в GitHub и восстановление evidence CI
 
 Пользователь подтвердил https://github.com/shubinlabs как окончательное место размещения HLA. В репозитории доступны docs/project/CHAT_LOG.md и WORK_LOG.md; это структурированные записи проектных обсуждений и работ, не дословный экспорт всех диалогов ChatGPT. Проверены две ветки и перенесённая Git-история; GitHub Pages deployment прошёл успешно. P-07.5 evidence workflow перенесён в GitHub Actions и после исправления двух дефектов harness завершился успешно (run 8). Machine artifact hla-p07-evidence-8 скачан и проверен; подробные результаты и ограничения внесены в HANDOFF.md, PROJECT_STATE.md, ROADMAP.md и WORK_LOG.md. Никакие evidence gates не закрыты; Stage 3 остаётся In Progress, physical audit NOT PASSED. Main branch protection ещё не настроена.
+
+
+## 2026-12-19 — P-07.5 evidence reconciliation and delta review
+
+После успешного GitHub Actions run 13 пользовательский проектный процесс продолжен по P-07.5. Добавлен P07_5_EXECUTION_CHECKPOINT_003.md; P07_EVIDENCE_GATE_REGISTER обновлён до 0.6.2, P07_UNIFIED_EXECUTION_PACKAGE — до 0.1.7. Дополнительные результаты отражены для P07-G01/G03/G04/G09 без закрытия gates. Проведён focused evidence delta review: PHYSICAL_MODEL_AUDIT 1.11.3 и PHYSICAL_MODEL_REVIEW_REPORT 1.2.27; PM-AUD-002/008/011 остаются Partially Addressed, общий verdict NOT PASSED. HANDOFF/PROJECT_STATE/ROADMAP/WORK_LOG синхронизированы. Следующий этап — read-back и продолжение оставшихся независимых evidence workstreams, затем integrated audit. Никаких SQL/DDL/migrations или physical acceptance.
