@@ -598,16 +598,18 @@ function renderArticlePage(state) {
 }
 
 function renderAuthorsPage() {
+  const libraryAuthors = authors.filter((author) => author.visualLibrary);
   return `
-    ${pageHeader('СПРАВОЧНИК АВТОРОВ', 'Авторы и мыслители', 'Люди и интеллектуальные традиции, чьи идеи помогают исследовать человеческую жизнь. Откройте карточку, чтобы познакомиться с автором подробнее.')}
-    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${authors.length} авторов в демонстрационном справочнике</span><span>Карточки открываются поверх страницы</span></div>
+    ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Авторы и мыслители', 'Исторические изображения из открытых коллекций. Для древних мыслителей это позднейшие художественные образы или изображения скульптур, а не достоверные прижизненные портреты.')}
+    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} портретов в библиотеке</span><span>Источник и статус изображения указаны в карточке</span></div>
     <div class="author-grid">
-      ${authors.map((author, index) => `
+      ${libraryAuthors.map((author, index) => `
         <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
-          <span class="author-portrait"><span>${escapeHtml(author.initials)}</span></span>
+          <span class="author-portrait has-portrait"><img src="${escapeHtml(author.portrait.src)}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait.label)}" loading="lazy"></span>
           <span class="author-card-copy">
             <strong>${escapeHtml(author.name)}</strong>
             <span class="author-years">${escapeHtml(author.years)} · ${escapeHtml(author.field)}</span>
+            <span class="author-image-historical">${escapeHtml(author.portrait.label)}</span>
             <span class="author-description">${escapeHtml(author.description)}</span>
             <span class="author-card-link">Открыть карточку <span aria-hidden="true">↗</span></span>
           </span>
@@ -623,7 +625,7 @@ function renderAuthorPage(state) {
     ${pageHeader('СПРАВОЧНИК АВТОРОВ', author.name, `${author.years} · ${author.field} · ${author.tradition}`)}
     <button class="back-link" data-page="authors" type="button">← К справочнику авторов</button>
     <div class="author-profile">
-      <div class="author-profile-mark"><span>${escapeHtml(author.initials)}</span></div>
+      <div class="author-profile-mark has-portrait"><img src="${escapeHtml(author.portrait?.src || '')}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait?.label || 'портрет')}"></div>
       <div class="author-profile-main">
         <span class="page-kicker">ИНТЕЛЛЕКТУАЛЬНАЯ БИОГРАФИЯ</span>
         <p class="author-profile-bio">${escapeHtml(author.biography)}</p>
