@@ -52,6 +52,10 @@ class AuthorVisualLibraryTests(unittest.TestCase):
                 "derivatives_allowed": True,
                 "processing_allowed": True,
                 "rights_evidence_ref": "permissions/test-grant.pdf",
+                "attribution": "Test portrait attribution",
+                "license": "CC0 1.0",
+                "source_page_url": "https://example.org/test-portrait",
+                "creator": "Test Photographer",
                 "original_sha256": digest
             }
             verified = avl.verify_asset(asset, original)
@@ -62,6 +66,11 @@ class AuthorVisualLibraryTests(unittest.TestCase):
             for output in outputs:
                 self.assertEqual(digest, output["input_sha256"])
                 self.assertTrue(Path(output["path"]).is_file())
+                with Image.open(output["path"]) as derivative:
+                    exif = derivative.getexif()
+                    self.assertEqual("Test Photographer", exif.get(315))
+                    self.assertEqual("Test portrait attribution", exif.get(270))
+                    self.assertEqual("CC0 1.0", exif.get(33432))
 
 
 if __name__ == "__main__":

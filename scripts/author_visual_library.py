@@ -105,6 +105,8 @@ def rights_gate(asset: dict[str, Any]) -> None:
             raise PermissionError(f"Processing gate closed: {field} must be true.")
     if not asset.get("rights_evidence_ref"):
         raise PermissionError("Processing gate closed: rights_evidence_ref is required.")
+    if not asset.get("attribution") or not asset.get("license") or not asset.get("source_page_url"):
+        raise PermissionError("Processing gate closed: attribution, license and source_page_url are required.")
 
 
 def inspect_image(path: Path) -> tuple[str, int, int]:
@@ -156,7 +158,14 @@ def process_asset(asset: dict[str, Any], input_path: Path, output_dir: Path) -> 
             derivative = image.copy()
             derivative.thumbnail((profile["max_edge"], profile["max_edge"]), Image.Resampling.LANCZOS)
             target = output_dir / f"{name}.webp"
-            derivative.save(target, format="WEBP", quality=profile["quality"], method=6)
+            # Build a clean rights/provenance EXIF block; do not copy device/location metadata.
+            exif = Image.Exif()
+            exif[270] = str(asset["attribution"])       # ImageDescription / credit line
+            if asset.get("creator"):
+                exif[315] = str(asset["creator"])       # Artist
+            exif[33432] = str(asset["license"])         # Copyright
+            exif[37510] = ("ASCII\\x00\\x00\\x00" + str(asset["source_page_url"])).encode("utf-8")
+            derivative.save(target, format="WEBP", quality=profile["quality"], method=6, exif=exif.tobytes())
             outputs.append({
                 "profile": name,
                 "path": str(target),
@@ -166,6 +175,7 @@ def process_asset(asset: dict[str, Any], input_path: Path, output_dir: Path) -> 
                 "sha256": sha256_file(target),
                 "input_sha256": verified["sha256"],
                 "tool": "Pillow",
+                "rights_metadata_embedded": True,
             })
     return outputs
 
