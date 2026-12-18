@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.13  
+**Версия:** 1.0.14  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -257,11 +257,23 @@
 
 | ID | Задача | Приоритет | Статус |
 |---|---|---|---|
-| AZH-DM-031 | Разработать candidate aggregate lifecycle state machines для всех 12 модулей — см. docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.1.0 | High | Draft 0.1.0 создан; требуется owner/contract crosswalk |
-| AZH-DM-032 | Сверить aggregate kinds, состояния и transition codes с полным physical dictionary и workflows | High | Open |
+| AZH-DM-031 | Разработать candidate aggregate lifecycle state machines для всех 12 модулей — см. docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.2.0 | High | Draft 0.2.0; 50/50 aggregate kinds structurally present |
+| AZH-DM-032 | Сверить aggregate kinds, состояния и transition codes с physical dictionary, module contracts и workflows | High | Выполнен structural crosswalk 50/50; 25 semantic findings LSM-XW-001..025 Open |
 | AZH-DM-033 | Уточнить IAM capability/COI/scope policy по ADR-010 | High | Open |
 | AZH-DM-034 | Согласовать transition-to-event mapping и typed-reference guards (EVT/TR open items) | High | Open |
-| AZH-DM-035 | Подготовить contract-test cases для каждого разрешённого/запрещённого перехода | High | Planned |
+| AZH-DM-035 | Подготовить contract-test cases для каждого разрешённого/запрещённого перехода | High | Test design 50 aggregate suites + 16 cross-cutting suites; execution blocked by unresolved contracts |
 | AZH-DM-036 | Повторить PM-AUD-005 и полный physical audit | High | Blocked by AZH-DM-032..035 and privacy/legal gate |
 
 PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. No DDL/migrations.
+
+## Обновление 2026-12-18 — lifecycle crosswalk and test matrix
+
+| ID | Задача | Приоритет | Статус |
+|---|---|---|---|
+| AZH-DM-037 | Разрешить LSM-XW-001..025 и обновить dictionary/state machines/workflows crosswalk | High | Open |
+| AZH-DM-038 | Зафиксировать canonical state/transition codes, field requirements, version/provenance and error taxonomy | High | Blocked by AZH-DM-037 and ADR-010 |
+| AZH-DM-039 | Согласовать TR-OPEN-001..008 and EVT-OPEN-001..008 against final transition registry | High | Open |
+| AZH-DM-040 | Freeze 50 aggregate contract suites and derive executable positive/negative test vectors | High | Design prepared; execution blocked until implementation and contracts |
+| AZH-DM-041 | Repeat PM-AUD-005 and full physical audit after all gates | High | Blocked |
+
+PM-AUD-005 remains Partially Addressed; no DDL/migrations.
