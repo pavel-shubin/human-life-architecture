@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -72,7 +72,15 @@ This inventory supersedes no normative model or owner decision.
 - Current static ER/constraint documents do not establish engine execution or Mermaid rendering.
 - Project status/handoff/backlog documents contain older checkpoint text relative to latest data-model artifact versions; synchronize after the authoritative evidence inventory, not by copying stale counters.
 
-## 6. Current P-07 status
+## 6. P-07 execution checkpoint — 2026-12-18
+
+- P-07.1 inventory: initial register committed and read back; full cross-document inventory remains in progress because authoritative source references and version drift must be reconciled.
+- P-07.2 readiness: partially assessed. Python 3.13.5 and Node.js 22.16.0 are available; PyYAML 6.0.3, Mistune 3.2.1, Bleach 4.1.0 and pytest 9.0.2 are available. No docker, psql or Mermaid CLI was found in PATH/global npm packages.
+- P-07.3 ADR-005: one isolated synthetic prototype run completed; see ADR-005_COMPARISON_RUN_001.md. B/C passed one model; A has a reproducible semantic-loss defect. F-02..F-06 received separate syntax/boundary checks only. No candidate selected.
+- Cross-document version drift identified between current PDM/dictionary/lifecycle artifacts and dependent document headers. Reconciliation is required before audit.
+- No database constraint execution, Mermaid rendering, workload/ACL benchmark, full authorization-matrix test, event transport test or privacy/legal closure has occurred.
+
+## 7. Current P-07 status
 
 - P-07 owner approval: **Accepted 2026-12-18**.
 - P-07.1 inventory: **In progress**; this register is the initial baseline, not the completed inventory.
