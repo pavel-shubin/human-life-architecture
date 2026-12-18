@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.14  
+**Версия:** 1.0.15  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -277,3 +277,10 @@ PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. No DD
 | AZH-DM-041 | Repeat PM-AUD-005 and full physical audit after all gates | High | Blocked |
 
 PM-AUD-005 remains Partially Addressed; no DDL/migrations.
+
+
+## 2026-12-18 — IAM decisions
+
+- [x] IAM-01: owner selected versioned configuration catalogs for roles/permissions; ADR-017 accepted and model docs synchronized at documentary level.
+- [ ] IAM-02: owner decisions IAM-02-OPEN-01..05 pending in docs/data-model/IAM_ACCESS_CONTROL_MODEL.md 0.1.0; LSM-XW-002 remains Open.
+- [ ] IAM-03: separate old-credential compromise/revocation transition from registration of a new credential aggregate; preserve operation/correlation linkage.
