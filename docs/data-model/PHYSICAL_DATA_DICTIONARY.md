@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.4.0  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
@@ -96,9 +96,9 @@
 | E-09 | editorial.publication_schedule | table | submission/revision/action/planned_at/state NOT NULL |
 | I-01 | iam.user_account | table | status/created_at NOT NULL; disabled_at optional |
 | I-02 | iam.external_identity | child | user/issuer/subject/linked_at NOT NULL; UNIQUE issuer+subject |
-| I-03 | iam.role | reference table | code/label/version/state NOT NULL |
-| I-04 | iam.permission | reference table | code/description/state NOT NULL |
-| I-05 | iam.access_grant | table | subject/target/scope/grantor/validity; Role XOR Permission |
+| I-03 | iam.role | versioned configuration reference | stable code + version_no + label + configuration_state; immutable version row; not lifecycle aggregate |
+| I-04 | iam.permission | versioned configuration reference | stable code + version_no + description + configuration_state; immutable version row; not lifecycle aggregate |
+| I-05 | iam.access_grant | table | subject/target/target_version/scope/grantor/validity/state; Role XOR Permission |
 | I-06 | Deferred pending organization/group domain approval | deferred | no table until scope approved |
 | I-07 | iam.user_session | table | user/issued/expires/fingerprint NOT NULL; revoked_at optional |
 | I-08 | iam.credential_reference | child | user/kind/secret_ref/state NOT NULL; secret bytes external |
@@ -143,6 +143,12 @@
 | O-05 | ops.health_observation + telemetry/backup adapters | operational record/projection | timestamp/component/check/result NOT NULL |
 
 **Coverage:** 101/101 IDs mapped. I-06 is explicitly deferred. M-10 is a model gap requiring addition to physical inventory. O-02 is owner-local governance metadata, not a centralized domain dictionary.
+
+### 3.1 IAM versioned configuration catalogs — I-03/I-04
+
+`iam.role` and `iam.permission` are versioned reference/configuration catalogs, not lifecycle aggregates. A stable `code` identifies the logical role or permission; each version is a distinct immutable row identified by its own stable row ID and `(code, version_no)`. Candidate configuration states are `Draft`, `Active`, `Deprecated`, and `Retired`; these describe a catalog version's usability, not an entity lifecycle. Only one version per code may be Active at a time. Activation is an audited owner command; activated versions and their role composition are immutable. A new version is created to change label/description or role composition. Deprecated/Retired versions cannot be newly granted or newly activated in assignments, but remain resolvable for historical grants and audit. The exact semantics of whether already-active grants continue using a deprecated version are explicitly pinned by the grant's `target_version_no`; revocation remains a separate grant command.
+
+`role_permission` is version-specific: a role version contains an immutable set of permission-version references. It must not silently float to the latest permission version. Changing composition creates a new role version. This section does not add role/permission to the lifecycle aggregate allowlist in PDM §21.1.
 
 ## 4. Детальные контракты критических структур
 
