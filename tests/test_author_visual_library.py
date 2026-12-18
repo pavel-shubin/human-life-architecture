@@ -29,6 +29,10 @@ class AuthorVisualLibraryTests(unittest.TestCase):
             "image_type": "ai_reconstruction",
             "source_page_url": None,
             "original_file_url": None,
+            "license": None,
+            "asset_status": "generated_pending_visual_review",
+            "is_primary": False,
+            "downloaded": False,
             "rights_status": "not_applicable",
             "generation_metadata": {
                 "provider_model": "OpenAI ChatGPT",
@@ -39,9 +43,10 @@ class AuthorVisualLibraryTests(unittest.TestCase):
                 "disclosure": "AI-реконструкция"
             }
         }
-        self.assertEqual([], [e for e in avl.validate_manifest({"assets": [asset]}) if "schema" not in e])
+        manifest = {"manifest_version": "test", "purpose": "test", "assets": [asset]}
+        self.assertEqual([], avl.validate_manifest(manifest))
         asset["generation_metadata"]["disclosure"] = "Historical photograph"
-        self.assertTrue(any("disclosure" in e for e in avl.validate_manifest({"assets": [asset]})))
+        self.assertTrue(any("disclosure" in e for e in avl.validate_manifest(manifest)))
 
     def test_manifest_save_round_trips_atomically(self):
         with tempfile.TemporaryDirectory() as tmp:
