@@ -496,3 +496,10 @@ Manifest is `1.0.0-draft.5` with 15 candidate records across ten authors. Rights
 Boas candidates have territorial-only rights assertions; Vygotsky's underlying photo chain is unresolved; Cassirer remains unclear/permission-dependent; Leontiev's TASS file is paid; Rubinstein's archive and reproductions lack an open licence. Continue only with freely reusable alternatives; do not contact rights holders or pay. Keep initials fallback.
 
 A direct HTTPS download attempt from this environment failed. Use a network-enabled runner/operator workstation with the repository's gated acquisition CLI. No UI/design, data-model, SQL/DDL/migration or main-branch changes. Draft MR remains open; CI currently has failed pipeline creation and zero jobs, so no tests are claimed as run.
+
+
+## 2026-12-19 — Latest pipeline hardening handoff
+
+The intake CLI now imports the JSON Schema validator explicitly, reports a clear missing-dependency error, and atomically persists manifest state after successful acquisition and processing. `acquire` records local SHA-256/path and acquired status; `process` records derivative outputs and leaves the asset pending human visual review. Receipt and manifest JSON newline handling was corrected. A manifest-save unit test was added and the fixture count updated to 15.
+
+CI remains blocked: GitLab pipeline creation returns HTTP 400 requiring account identity verification; zero jobs ran. No tests are claimed as executed. The current runtime also cannot fetch external image binaries, so network-enabled execution is still required.

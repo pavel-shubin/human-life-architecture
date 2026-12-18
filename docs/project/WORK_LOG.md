@@ -698,3 +698,11 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 - Added `FREE_REUSE_SOURCE_RESEARCH_2026-12-19.md`; revised acquisition plan and package README; updated manifest and test fixture count.
 - Network download attempt for the Elias original failed in the current execution environment. No original binaries, local SHA-256 values or derivatives exist; no primary assets are approved. No UI/model/SQL/DDL/migration changes.
 - Next: run controlled intake from a network-enabled runner/workstation, starting with Kant, Darwin, Scheler and Elias; resolve the IAS Geertz file endpoint; then perform local hashes, derivative processing and visual checks. Search remaining five authors only for open-licence/clear global-PD candidates; otherwise preserve initials.
+
+
+## 2026-12-19 — Intake pipeline hardening
+
+- Added missing `jsonschema` validator imports with a fail-closed dependency error; the previous validation path referenced the validator without importing it.
+- Added atomic manifest persistence. Successful `acquire` now writes downloaded state, local path and SHA-256 back to the manifest; successful `process` writes derivative records and a `processed_pending_visual_review` state. JSON receipts/manifests are newline-terminated correctly.
+- Added a manifest persistence unit test and updated the expected manifest record count to 15.
+- CI cannot be run: GitLab rejects pipeline creation with HTTP 400 because account identity verification is required. No tests have executed in CI; no test pass is claimed.

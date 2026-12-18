@@ -598,3 +598,11 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - Added source research report and revised acquisition plan/README; test manifest count updated to 15.
 - External image binary download failed in this execution environment. No original binaries, local SHA-256 hashes, derivatives, or primary-approved assets. Acquisition/processing/visual validation/final acceptance remain pending network-enabled execution.
 - No UI/design, canonical/physical model, SQL/DDL/migrations, or main-branch changes. Draft MR remains open.
+
+
+## 32. Author Visual Library intake tooling hardening (2026-12-19)
+
+- Fixed missing `jsonschema` imports in manifest validation and added explicit dependency failure handling.
+- Added atomic manifest persistence after acquisition and processing; local SHA-256, original path, acquisition state, derivative paths/hashes and processing state are recorded automatically.
+- Corrected newline handling in manifest/receipt JSON and added a persistence test; manifest test expects 15 candidate records.
+- CI execution remains blocked by GitLab identity verification (HTTP 400); no tests executed. External binary downloads remain unavailable in this runtime; no assets acquired or processed.
