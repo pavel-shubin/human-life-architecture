@@ -1,7 +1,7 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.7.0  
+**Версия:** 0.7.1  
 **Дата:** 2026-12-18  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
@@ -433,3 +433,16 @@ No new tables, columns, or context-registry physical schema are approved by this
 Owner-approved A decisions: (1) Frozen belongs only to content_revision, immutable/no thaw; correction creates new revision; one active line per content+locale; exact snapshot token pins revision/version/checksum/locale/reference manifest; Editorial alone controls unpublish/retract. (2) Scientific lifecycle, epistemic/evidence/consensus and Editorial publication are independent; Argument Complete is structural Premise+Conclusion only; Evidence assessment is separate/versioned; Evidence–Claim association is independent and pins both endpoints; Source Verified is identity/provenance only, no trust score. (3) Fixed eight relation groups; taxonomy changes require owner decision/new version; Graph sole owner; relation type semantic versions immutable; deprecation/retirement blocks new use without mass rewriting.
 
 No new tables/columns, branch registry, trust score, global assessment registry or taxonomy store approved. Reconcile snapshot/lineage, association/assessment scope and taxonomy version pins before materialization. No DDL/migrations.
+
+
+
+## 12. P-02 — Editorial Workflow corrective contract (2026-12-18)
+
+Owner accepted LSM-XW-011..013, option A throughout. Existing Editorial-owned aggregates remain authoritative; no parallel workflow or global registry is introduced.
+
+- Submission state codes and legal transitions are normative in PDM §26.1 and lifecycle state machines §16. Display labels are presentation-only. Return from triage/review uses ChangesRequested. Resubmission retains submission identity, creates a new review cycle and pins a new exact frozen revision/snapshot. Assignments are not reopened.
+- Appeal has immutable decision outcome Uphold/ReopenReview/Remand. Uphold leaves the original decision; ReopenReview starts a new review cycle; Remand returns the case to an authorized editor. No appeal outcome directly publishes. One appeal per immutable decision version; terminal appeal is not reopened.
+- Each publication_schedule identity represents one execution attempt. Retry creates a new attempt identity; Failed/Cancelled remain terminal. Republish after Unpublished is explicit and creates a new publication event/snapshot. Retracted is terminal.
+- Emergency unpublish is a distinct privileged Editorial operation with immediate fail-closed visibility suppression, reason, actor, timestamp, operation identity, durable audit and mandatory post-incident editorial review. It never auto-republishes. Exact capability key remains ADR-010; synchronous event/cache boundary remains EVT-OPEN-006.
+
+No new table, column, global attempt/appeal registry, global history store or cross-module FK is approved. Mapping appeal outcome, review cycle/snapshot linkage, attempt lineage and post-review obligation to existing owner-local fields/mechanisms is a required field-level reconciliation task before physical materialization. This is design-only; no DDL, migration or runtime tests.
