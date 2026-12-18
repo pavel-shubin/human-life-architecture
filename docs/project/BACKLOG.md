@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.22  
+**Версия:** 1.0.23  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -341,4 +341,16 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Synchronized PDM 0.17.0, dictionary 0.12.0, lifecycle 0.9.0, crosswalk 0.10.0, corrective design 0.6.0 and event contracts 1.0.0.
 - [x] Expanded future CT-CONT-03/04; tests not executed. No new tables/columns/context-registry schema approved; field mapping remains open.
 - [ ] LSM-XW-008 — define content_item/content_revision freeze ownership, coupling, reopen/new revision/branch and retire/publication snapshot behavior.
+- [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
+
+## 2026-12-18 — P-01 accepted; P-02 next
+
+- [x] Owner accepted all 11 P-01 decisions, option A.
+- [x] Reconciled revision-owned immutable freeze, new-revision correction, single working line, exact snapshot pinning and Editorial-owned publication withdrawal.
+- [x] Separated scientific lifecycle/epistemic/evidence/consensus/editorial; structural-only Argument Complete; independent Evidence–Claim; identity-only Source Verified.
+- [x] Fixed eight-group Graph taxonomy, Graph ownership, immutable type versions and non-cascading deprecation.
+- [x] Updated PDM 0.18.0, dictionary 0.13.0, lifecycle 0.10.0, crosswalk 0.11.0, corrective 0.7.0, events 1.1.0, audit 1.8.0, review 1.2.0.
+- [x] Added future CT-CONT-05..08, CT-SCI-01..05, CT-GRAPH-01..04; not executed; no new tables/columns.
+- [ ] P-02 — LSM-XW-011..013: editorial state codes, appeal outcomes, return/resubmission, publication attempts, republish and emergency unpublish.
+- [ ] Field-level mapping for snapshot/lineage, science association/assessment and taxonomy version pins.
 - [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
