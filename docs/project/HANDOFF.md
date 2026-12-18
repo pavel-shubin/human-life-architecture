@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.23  
+**Версия:** 1.3.24  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -470,3 +470,8 @@ WS-6: environment recheck found no PostgreSQL server/client/binaries, Docker/Pod
 WS-2 resolver test doubles, WS-3 additional IAM boundary tests, WS-4 event owner-decision reconciliation and WS-5 corpus/ACL correctness oracles remain to execute. EVT-OPEN-001..008 and LDM-OPEN-011 remain open/deferred. No owner policy, schema, event edge, permission mapping, workload baseline or engine choice inferred.
 
 Audit 1.10.5 and review report 1.2.19 remain NOT PASSED. Stage 3 In Progress; no gate closed; no physical-model acceptance; no SQL/DDL/migrations.
+
+
+## P-07.5 WS-3 supplementary IAM boundary probe — 2026-12-18
+
+The additional pure-function boundary probe returned 8/12 Pass and 4 Fail. The isolated evaluator/test double fails open when policy state is unknown, no applicable policy exists, the policy is expired, or global policy scope is malformed. This is a test-double conformance defect, not evidence of a production bypass. Correct against already accepted IAM-02 fail-closed rules and rerun. ADR-010 / PM-AUD-002 remain open; no permission matrix or provider decision inferred.
