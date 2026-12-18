@@ -319,7 +319,8 @@
                     "unknown",
                     "review",
                     "cleared",
-                    "blocked"
+                    "blocked",
+                    "not_applicable"
                   ]
                 }
               }
