@@ -1,6 +1,6 @@
 # HLA Author Visual Library 1.0 — Working Package
 
-This directory contains research, policy, acquisition, processing, validation, integration and acceptance controls for authentic historical author portraits.
+This directory contains research, policy, acquisition, processing, validation, integration and acceptance controls for authentic historical portraits and separately disclosed AI reconstructions.
 
 ## Documents
 
@@ -18,16 +18,21 @@ This directory contains research, policy, acquisition, processing, validation, i
 - `scripts/author_visual_library.py` — gated HTTPS acquisition, manifest/schema validation, SHA-256/source-checksum verification, image processing and integrity verification.
 - `scripts/requirements-author-visual-library.txt` — pinned Pillow and JSON Schema dependencies.
 - `tests/test_author_visual_library.py` — manifest, rights-gate, integrity, derivative and embedded-metadata tests.
-- `scripts/run_author_visual_library_intake.sh` — network-enabled operator runner for the four rights-cleared candidates with direct source file URLs. Run with `bash scripts/run_author_visual_library_intake.sh` after installing pinned dependencies.
+- `scripts/run_author_visual_library_intake.sh` — network-enabled operator runner for rights-cleared historical candidates with direct source file URLs. AI reconstruction assets use a separate generation/registration path and never pass through the historical acquisition gate.
 
 ## Execution status
 
 - Manifest `1.0.0-draft.5`: 15 candidate records across 10 authors.
 - Five current candidates have a qualifying rights basis identified: Kant (CC0), Darwin (PD/PDM), Scheler (CC BY 4.0), Elias (CC0), Geertz (CC BY 4.0). Geertz's file download endpoint remains to be resolved.
-- All candidate records remain `downloaded=false`; no local SHA-256 or derivative files exist. No primary portrait is approved.
-- Boas, Vygotsky, Cassirer, Leontiev and Rubinstein have no qualifying image in the current research pass; continue only with freely reusable sources or retain initials.
+- Historical candidate acquisition and visual approval are tracked per asset; AI reconstructions are tracked separately with mandatory generation provenance and disclosure. No primary portrait is approved solely by virtue of being generated.
+- Boas, Vygotsky, Cassirer, Leontiev and Rubinstein have no qualifying historical image in the current research pass; the owner has authorised a distinct AI-reconstruction class for these authors, subject to disclosure and provenance.
 - No permission requests or paid licences are in scope.
 - Current environment cannot retrieve external image binaries; controlled acquisition must run from a network-enabled runner/workstation.
 - Keep UI/design, author model, SQL/DDL, migrations and production integration unchanged.
 - GitLab CI pipeline creation/execution remains unverified; do not claim tests passed until a job actually runs.
 - Execution tracker: https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1.
+
+
+## AI reconstruction records
+
+Use `image_type: "ai_reconstruction"` only for original generated editorial illustrations. Every such record must include `generation_metadata` and the exact disclosure `AI-реконструкция`. These assets must not be described as archival photographs or carry invented photographer/archive/licence metadata. Historical rights checks remain unchanged.
