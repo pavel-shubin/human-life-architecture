@@ -490,3 +490,8 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 ## 2026-12-19 — Naming decision
 
 User confirmed that the project must be called **HLA**. Legacy `прежнее название`/`прежнее название` references were normalized in searchable text across both active GitLab branches. Historical Git history and the binary preview archive were retained unchanged.
+
+
+## 2026-12-19 — Перенос HLA в GitHub и восстановление evidence CI
+
+Пользователь подтвердил https://github.com/shubinlabs как окончательное место размещения HLA. В репозитории доступны docs/project/CHAT_LOG.md и WORK_LOG.md; это структурированные записи проектных обсуждений и работ, не дословный экспорт всех диалогов ChatGPT. Проверены две ветки и перенесённая Git-история; GitHub Pages deployment прошёл успешно. P-07.5 evidence workflow перенесён в GitHub Actions и после исправления двух дефектов harness завершился успешно (run 8). Machine artifact hla-p07-evidence-8 скачан и проверен; подробные результаты и ограничения внесены в HANDOFF.md, PROJECT_STATE.md, ROADMAP.md и WORK_LOG.md. Никакие evidence gates не закрыты; Stage 3 остаётся In Progress, physical audit NOT PASSED. Main branch protection ещё не настроена.
