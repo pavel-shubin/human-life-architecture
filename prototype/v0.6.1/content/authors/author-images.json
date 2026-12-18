@@ -1,5 +1,5 @@
 {
-  "manifest_version": "1.0.0-draft.4",
+  "manifest_version": "1.0.0-draft.5",
   "purpose": "Prototype content asset manifest; not a canonical database schema.",
   "created_on": "2026-12-18",
   "assets": [
@@ -38,8 +38,8 @@
       "source_institution": "University College London Digital Collection; file hosted on Wikimedia Commons",
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg",
       "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Charles_Darwin_seated.jpg",
-      "license": "Public domain",
-      "rights_scope": "Commons file page identifies PD in source country and US and applies Public Domain Mark 1.0. Original photographer Maull & Fox; source UCL Digital Collection record 18869.",
+      "license": "Public Domain / Public Domain Mark 1.0",
+      "rights_scope": "Commons file page states public domain in source country and United States and applies Public Domain Mark 1.0; source identifies Maull & Fox and UCL Digital Collection object 18869. Retain source credit. Reuse accepted for HLA acquisition under owner-approved worldwide free-reuse policy.",
       "attribution": "Maull & Fox, photograph of Charles Darwin, c.1854; source: UCL Digital Collection.",
       "modification_note": null,
       "asset_status": "candidate_rights_review",
@@ -51,7 +51,16 @@
         "height": 3456,
         "bytes": 1190000,
         "checksum": null
-      }
+      },
+      "rights_status": "cleared",
+      "acquisition_status": "approved_to_acquire",
+      "display_allowed": true,
+      "hosting_allowed": true,
+      "derivatives_allowed": true,
+      "processing_allowed": true,
+      "commercial_use_allowed": true,
+      "rights_evidence_ref": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg",
+      "acquisition_allowed": true
     },
     {
       "asset_id": "HLA-AIMG-SCHELER-001",
@@ -67,7 +76,7 @@
       "rights_scope": "Commons page explicitly claims expiry in the EU under anonymous-work rule only. No US PD tag / no evidence of US public-domain status. Do not publish to US-facing HLA unless separate rights clearance is obtained.",
       "attribution": "Max Scheler portrait, source: De katholieke encyclopaedie (1933–1939), via Wikimedia Commons.",
       "modification_note": null,
-      "asset_status": "blocked_us_rights_unverified",
+      "asset_status": "rejected_territorial_pd_only",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -76,7 +85,8 @@
         "height": 581,
         "bytes": 67000,
         "checksum": null
-      }
+      },
+      "rights_status": "blocked"
     },
     {
       "asset_id": "HLA-AIMG-BOAS-001",
@@ -92,7 +102,7 @@
       "rights_scope": "Commons page marks PD in source country and includes a US PD tag; verify Canadian Museum source record and underlying photographer/rights evidence before publication. File dimensions 442 × 554.",
       "attribution": "Franz Boas portrait; source and creator details to be completed from the original file record.",
       "modification_note": null,
-      "asset_status": "candidate_source_identified_rights_review",
+      "asset_status": "rejected_territorial_rights_unclear",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -101,7 +111,8 @@
         "height": 554,
         "bytes": 45000,
         "checksum": null
-      }
+      },
+      "rights_status": "blocked"
     },
     {
       "asset_id": "HLA-AIMG-VYGOTSKY-001",
@@ -117,7 +128,7 @@
       "rights_scope": "Commons page marks PD in source country and requires a US PD tag; verify underlying 1923 photograph's authorship/publication chain and local term before public release.",
       "attribution": "The Vygotsky Project, portrait of Lev Vygotsky; CC BY-SA 3.0.",
       "modification_note": "Preferred 1923 candidate, 1,581 × 2,137 PNG; Commons page identifies reproduction in Vygodskaya & Lifanova (1996), photographer unknown; supersedes the 225 × 321 Vygotsky Project thumbnail.",
-      "asset_status": "candidate_rights_review",
+      "asset_status": "held_rights_chain_unresolved",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -126,7 +137,8 @@
         "height": 2137,
         "bytes": 1010000,
         "checksum": null
-      }
+      },
+      "rights_status": "review"
     },
     {
       "asset_id": "HLA-AIMG-CASSIRER-001",
@@ -142,7 +154,7 @@
       "rights_scope": "Commons file page marks PD/PDM and includes US PD tag, but CARP source statement says images on its site may be CARP property, public domain, or reproduced by permission. The specific basis for this item is not demonstrated. Obtain CARP provenance/rights confirmation before publication.",
       "attribution": "Center for Advanced Research in Phenomenology (CARP), Ernst Cassirer portrait, c.1935; via Wikimedia Commons.",
       "modification_note": "Original available at 310 × 499; acceptable only as temporary small card candidate, not ideal for full profile.",
-      "asset_status": "candidate_blocked_pending_rights_confirmation",
+      "asset_status": "rejected_unclear_provenance",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -151,7 +163,8 @@
         "height": 499,
         "bytes": 134000,
         "checksum": null
-      }
+      },
+      "rights_status": "blocked"
     },
     {
       "asset_id": "HLA-AIMG-ELIAS-001",
@@ -163,8 +176,8 @@
       "source_institution": "Nationaal Archief; Wikimedia Commons",
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Norbert_Elias,_1987_(cropped).jpg",
       "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Norbert_Elias,_1987_(cropped).jpg",
-      "license": "CC0",
-      "rights_scope": "Commons page records CC0 1.0 dedication by rights holder; may copy, modify, distribute, including commercially. Source record: Nationaal Archief, Rob Bogaerts/Anefo, archive inventory 2.24.01.05, item 934-0168.",
+      "license": "CC0 1.0",
+      "rights_scope": "Rights holder dedicates the image to CC0 1.0; copying, adaptation and commercial redistribution permitted worldwide. Creator Rob Bogaerts / Anefo; source record Nationaal Archief, inventory 2.24.01.05, item 934-0168.",
       "attribution": "Rob Bogaerts / Nationaal Archief, Norbert Elias, 22 June 1987 (CC0).",
       "modification_note": "Commons file is a cropped derivative; retain its source relation and do not overwrite the original archive file if separately obtained.",
       "asset_status": "candidate_rights_cleared_pending_asset_intake",
@@ -179,7 +192,16 @@
           "algorithm": "SHA-1",
           "value": "1f856ea9eeb8eb9bc652e55e9a1504e6014cb61f"
         }
-      }
+      },
+      "rights_status": "cleared",
+      "acquisition_status": "approved_to_acquire",
+      "display_allowed": true,
+      "hosting_allowed": true,
+      "derivatives_allowed": true,
+      "processing_allowed": true,
+      "commercial_use_allowed": true,
+      "rights_evidence_ref": "https://commons.wikimedia.org/wiki/File:Norbert_Elias,_1987_(cropped).jpg",
+      "acquisition_allowed": true
     },
     {
       "asset_id": "HLA-AIMG-LEONTIEV-001",
@@ -195,7 +217,7 @@
       "rights_scope": "Net-Film/TASS lists 4,000 × 3,129 JPEG and individual licence at EUR 23. No purchase or licence grant obtained. Do not use until owner approves the cost and the exact licence terms are confirmed.",
       "attribution": "Vladimir Musaelyan / TASS; use subject to acquired licence terms.",
       "modification_note": null,
-      "asset_status": "blocked_purchase_and_license_approval",
+      "asset_status": "rejected_paid_license",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -204,7 +226,8 @@
         "height": 3129,
         "bytes": 2200000,
         "checksum": null
-      }
+      },
+      "rights_status": "blocked"
     },
     {
       "asset_id": "HLA-AIMG-RUBINSTEIN-001",
@@ -220,7 +243,7 @@
       "rights_scope": "Identity is supported by the ARAN person record, but the image's photographer, date, and reuse rights are not stated. Permission required before copying or publication.",
       "attribution": "Archive of the Russian Academy of Sciences (АРАН), portrait accompanying the Sergey L. Rubinstein person record; reuse permission pending.",
       "modification_note": null,
-      "asset_status": "candidate_permission_required",
+      "asset_status": "rejected_rights_not_open",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -229,7 +252,8 @@
         "height": null,
         "bytes": null,
         "checksum": null
-      }
+      },
+      "rights_status": "blocked"
     },
     {
       "asset_id": "HLA-AIMG-GEERTZ-001",
@@ -273,7 +297,7 @@
       "rights_scope": "AKG item AKG11334 identifies Max Scheler (philosopher), Munich c.1925, photographer L. Lechner. High-resolution file listed as 2,891×4,065 (11.2 MB); lossless 3,637×5,114 (17.7 MB). Requires direct quote and written licence scope for worldwide web display, hosting/CDN, derivatives, commercial use and attribution.",
       "attribution": "L. Lechner / akg-images, Max Scheler, Munich, circa 1925; exact credit line to be confirmed by licensor.",
       "modification_note": "Alternative to the anonymous 1933–1939 encyclopedia image; high-resolution commercial candidate. Do not acquire until licence and fee are approved.",
-      "asset_status": "candidate_paid_license_quote_required",
+      "asset_status": "rejected_paid_license",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -286,7 +310,8 @@
         "lossless_height": 5114,
         "lossless_bytes": 17700000,
         "reference_id": "AKG11334"
-      }
+      },
+      "rights_status": "blocked"
     },
     {
       "asset_id": "HLA-AIMG-BOAS-002",
@@ -302,7 +327,7 @@
       "rights_scope": "Portrait published in Popular Science Monthly Volume 72 (1908); Commons file page asserts US public domain. Author/photographer is unknown and the page cautions that status may differ outside the US. Candidate only for a US-territory release unless worldwide rights are independently established.",
       "attribution": "Franz Boas portrait, Popular Science Monthly, Volume 72 (1908); photographer/artist not identified.",
       "modification_note": "Alternative candidate, 781×1,114 PNG, 303,793 bytes. Higher resolution than the 1915 Canadian Museum candidate, but US-only rights assertion and unknown creator require territorial review.",
-      "asset_status": "candidate_us_pd_territorial_review",
+      "asset_status": "rejected_us_only_pd",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -314,7 +339,8 @@
           "algorithm": "SHA-1",
           "value": "0710337ef260e71cc6382a5947b965cf54531da9"
         }
-      }
+      },
+      "rights_status": "blocked"
     },
     {
       "asset_id": "HLA-AIMG-CASSIRER-002",
@@ -330,7 +356,7 @@
       "rights_scope": "DLA catalogue identifies portrait of Ernst Cassirer by photographer Minya Diez-Dührkoop, inventory B 2016.B 1.003.0001, digital object D20220708-207. Digital file is available only on DLA campus for licensing reasons. DLA states publication requires a written request; additional photographer/rightsholder permission may be needed.",
       "attribution": "Minya Diez-Dührkoop, portrait of Ernst Cassirer, probably late 1920s; Deutsches Literaturarchiv Marbach, inventory B 2016.B 1.003.0001. Final credit line subject to DLA confirmation.",
       "modification_note": "Alternative with identified photographer and archival object ID; request high-resolution reproduction and publication licence before acquisition.",
-      "asset_status": "candidate_permission_and_reproduction_quote_required",
+      "asset_status": "rejected_permission_required",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -341,9 +367,87 @@
         "checksum": null,
         "digital_object_id": "D20220708-207",
         "inventory_number": "B 2016.B 1.003.0001"
-      }
+      },
+      "rights_status": "blocked"
+    },
+    {
+      "asset_id": "HLA-AIMG-KANT-002",
+      "author_id": "kant",
+      "depicted_person": "Иммануил Кант",
+      "image_type": "engraving",
+      "creator": "Lambertus Antonius Claessens, after C. Vernet",
+      "date_created": "circa 1792–1808",
+      "source_institution": "Rijksmuseum, object RP-P-1886-A-10329",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Portret_van_Immanuel_Kant,_RP-P-1886-A-10329.jpg",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Portret_van_Immanuel_Kant%2C_RP-P-1886-A-10329.jpg",
+      "license": "CC0 1.0",
+      "rights_scope": "Rijksmuseum records copyright Public Domain; Commons file is explicitly dedicated under CC0 1.0 worldwide, including commercial reuse and derivatives without permission.",
+      "attribution": "Lambertus Antonius Claessens, after C. Vernet; Rijksmuseum, RP-P-1886-A-10329; CC0 1.0.",
+      "modification_note": null,
+      "asset_status": "candidate_rights_cleared_pending_asset_intake",
+      "is_primary": false,
+      "sha256": null,
+      "downloaded": false,
+      "rights_status": "cleared",
+      "acquisition_status": "approved_to_acquire",
+      "display_allowed": true,
+      "hosting_allowed": true,
+      "derivatives_allowed": true,
+      "processing_allowed": true,
+      "commercial_use_allowed": true,
+      "rights_evidence_ref": "https://commons.wikimedia.org/wiki/File:Portret_van_Immanuel_Kant,_RP-P-1886-A-10329.jpg",
+      "territory": "Worldwide (CC0 1.0)",
+      "expiration_date": null,
+      "source_file_metadata": {
+        "width": 3480,
+        "height": 5034,
+        "bytes": 4656705,
+        "checksum": {
+          "algorithm": "SHA-1",
+          "value": "c9d438176637adfeeb7144d15b9f1e60d0ffb97f"
+        }
+      },
+      "derivative_files": [],
+      "acquisition_allowed": true
+    },
+    {
+      "asset_id": "HLA-AIMG-SCHELER-003",
+      "author_id": "scheler",
+      "depicted_person": "Макс Шелер",
+      "image_type": "drawing",
+      "creator": "Rudolf Großmann; digital photograph by Axel Killian",
+      "date_created": "1925 (drawing)",
+      "source_institution": "Museum für Neue Kunst Freiburg; accession G 58/004 o",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Max_Scheler_(Zeitgenossen,_14)_-_Rudolf_Gro%C3%9Fmann_-_G_58_004_o_M_f_Neue_Kunst_Freiburg.png",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Max_Scheler_%28Zeitgenossen%2C_14%29_-_Rudolf_Gro%C3%9Fmann_-_G_58_004_o_M_f_Neue_Kunst_Freiburg.png",
+      "license": "CC BY 4.0",
+      "rights_scope": "Commons page identifies the 1925 drawing by Rudolf Großmann, Museum für Neue Kunst Freiburg, digital photograph by Axel Killian, and an explicit CC BY 4.0 license. Commercial redistribution and adaptation are permitted with attribution and indication of changes.",
+      "attribution": "Städtische Museen Freiburg, Foto: Axel Killian; Rudolf Großmann, Max Scheler (Zeitgenossen, 14), 1925; CC BY 4.0.",
+      "modification_note": "High-resolution PNG; visually inspect portrait crop and color/contrast before accepting.",
+      "asset_status": "candidate_rights_cleared_pending_asset_intake",
+      "is_primary": false,
+      "sha256": null,
+      "downloaded": false,
+      "rights_status": "cleared",
+      "acquisition_status": "approved_to_acquire",
+      "display_allowed": true,
+      "hosting_allowed": true,
+      "derivatives_allowed": true,
+      "processing_allowed": true,
+      "commercial_use_allowed": true,
+      "rights_evidence_ref": "https://commons.wikimedia.org/wiki/File:Max_Scheler_(Zeitgenossen,_14)_-_Rudolf_Gro%C3%9Fmann_-_G_58_004_o_M_f_Neue_Kunst_Freiburg.png",
+      "territory": "Worldwide (CC BY 4.0)",
+      "expiration_date": null,
+      "source_file_metadata": {
+        "width": 3620,
+        "height": 4502,
+        "bytes": 25261963,
+        "checksum": null
+      },
+      "derivative_files": [],
+      "acquisition_allowed": true
     }
   ],
-  "research_checked_on": "2026-12-18",
-  "acquisition_status": "Source metadata and direct links verified for candidates; image binaries not acquired in this execution environment."
+  "research_checked_on": "2026-12-19",
+  "acquisition_status": "Two new rights-cleared candidates added (Kant CC0 1.0, Scheler CC BY 4.0); Darwin and Elias rights gates cleared for acquisition. Binary acquisition could not be completed in the current execution environment; all candidates remain downloaded=false and sha256=null."
 }
