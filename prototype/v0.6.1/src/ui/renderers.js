@@ -560,11 +560,12 @@ function renderArticlePage() {
 }
 
 function renderAuthorsPage() {
+  const libraryAuthors = authors.filter((author) => author.visualLibrary);
   return `
-    ${pageHeader('СПРАВОЧНИК АВТОРОВ', 'Авторы и мыслители', 'Люди и интеллектуальные традиции, чьи идеи помогают исследовать человеческую жизнь. Откройте карточку, чтобы познакомиться с автором подробнее.')}
-    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${authors.length} авторов в демонстрационном справочнике</span><span>Карточки открываются поверх страницы</span></div>
+    ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Десять авторов и мыслителей', 'Исторические портреты и отдельно маркированные AI-реконструкции. Откройте карточку, чтобы познакомиться с автором подробнее.')}
+    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} авторов в визуальной библиотеке</span><span>Исторические изображения и AI-реконструкции обозначены отдельно</span></div>
     <div class="author-grid">
-      ${authors.map((author, index) => `
+      ${libraryAuthors.map((author, index) => `
         <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
           <span class="author-portrait${author.portrait ? ' has-portrait' : ''}">${author.portrait ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label) + '" loading="lazy">' : '<span>' + escapeHtml(author.initials) + '</span>'}</span>
           <span class="author-card-copy">
