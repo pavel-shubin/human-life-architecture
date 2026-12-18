@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.10  
+**Версия документа:** 1.1.11  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -58,10 +58,19 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-1. Разрешить LSM-XW-001..025: в первую очередь IAM role/permission and grant semantics, Knowledge lifecycle/merge, media scan-vs-rights, editorial appeal/republish, import retry/reconciliation, AI job edges and public projection requeue.
-2. Утвердить canonical state/transition codes, per-aggregate version/provenance requirements and test vectors; не выводить отсутствующие переходы по предположению.
-3. Закрыть ADR-010 permissions, TR-OPEN-001..008 and EVT-OPEN-001..008; сохранить LDM-OPEN-011 privacy/legal gate.
-4. Повторить PM-AUD-005 и полный physical audit после разрешения контрактных вопросов; DDL запрещён до Passed audit и отдельной явной приёмки.
+**Текущий checkpoint:** этап 3 находится в физическом проектировании и семантической сверке; логическая модель принята. Структурные сверки завершены: 101/101 catalog mappings; 104/104 candidate schema.table IDs и field lists; 12/12 module allowlists; 50/50 aggregate kinds. Подготовлены 50 aggregate-level и 16 cross-cutting future contract-test suites (не исполнялись). Из 25 LSM-XW findings LSM-XW-001..003 адресованы на уровне принятых IAM-01/02/03 решений; остаются LSM-XW-004..025 (22 findings).
+
+**Ближайший пакет — Knowledge Core:**
+1. LSM-XW-004: согласовать lifecycle состояния `knowledge_entity`, merge/retire/resolution semantics и resolver behavior.
+2. LSM-XW-005: согласовать state/uniqueness/verification contracts для aliases, external identifiers и duplicate candidates.
+3. LSM-XW-006: определить merge/retire operation transitions, обязательные consumer receipts, Completed guard и recovery для Failed.
+
+Затем идти пакетами: 3B Content/Media (007–008); 3C Scientific/Graph (009–010); 3D Editorial (011–013); 3E Import (014); 3F Search/Learning/AI/Public/Admin (015–019); 3G сквозные provenance/version, authorization, typed-reference, event и privacy contracts (020–025); 3H нормализация реестров, test vectors и полный аудит.
+
+Для каждого пакета: сверка source model + dictionary + module contracts + workflows → фиксация конкретных разрывов → варианты владельцу при необходимости → синхронизация артефактов → read-back → disposition finding → обновление future contract tests. Не повторять инвентаризацию 104 таблиц без изменения источника.
+
+**Gate выхода:** все aggregate lifecycle contracts согласованы; findings закрыты либо явно ограничены и согласованы; PM-AUD-001..012 имеют обоснованный disposition; физический аудит Passed; подготовлен и отдельно принят владельцем пакет физической модели. Только после этого разрешается переходить к этапу 4 и начинать утверждённую реализацию/DDL в соответствующем порядке. PM-AUD-005 сейчас Partially Addressed; общий аудит NOT PASSED. LDM-OPEN-011 privacy/legal остаётся отдельным deferred gate и не может быть замолчан.
+
 
 ## 7. Результат первого шага этапа 3 — каталог сущностей
 
