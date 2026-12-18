@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.16  
+**Версия:** 1.0.17  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -282,7 +282,7 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 ## 2026-12-18 — IAM decisions
 
 - [x] IAM-01: owner selected versioned configuration catalogs for roles/permissions; ADR-017 accepted and model docs synchronized at documentary level.
-- [x] IAM-02-OPEN-01..05: owner accepted; ADR-018 and canonical design documents synchronized; LSM-XW-002 addressed at design level.
-- [ ] IAM-02-OPEN-06: decide effect of Superseded/Retired policy versions on already-active assignments; IAM_ACCESS_CONTROL_MODEL.md 0.2.0.
+- [x] IAM-02-OPEN-01..06: owner accepted; ADR-018 and canonical design documents synchronized; LSM-XW-002 addressed at design level.
+- [ ] IAM-03-OPEN-01..05: review proposals in IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0 (local atomicity, proof-of-control/failure, compromise scope, session revocation, credential-kind multiplicity); LSM-XW-003 remains Open.
 - [ ] Resolve service-principal identity under TR-OPEN-004 and synchronous event/cache implementation boundary under EVT-OPEN-006.
-- [ ] IAM-03: separate old-credential compromise/revocation transition from registration of a new credential aggregate; preserve operation/correlation linkage.
+- [ ] After IAM-03 decisions, reconcile credential fields, lifecycle transitions, crosswalk and future contract-test suite; no DDL before Passed audit + explicit owner acceptance.
