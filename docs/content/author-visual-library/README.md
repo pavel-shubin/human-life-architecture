@@ -22,7 +22,7 @@ This directory contains research, policy, acquisition, processing, validation, i
 
 ## Execution status
 
-- Manifest `1.0.0-draft.5`: 15 candidate records across 10 authors.
+- Manifest `1.0.0-draft.6`: 20 records across 10 authors (15 historical candidates plus 5 AI reconstructions).
 - Five current candidates have a qualifying rights basis identified: Kant (CC0), Darwin (PD/PDM), Scheler (CC BY 4.0), Elias (CC0), Geertz (CC BY 4.0). Geertz's file download endpoint remains to be resolved.
 - Historical candidate acquisition and visual approval are tracked per asset; AI reconstructions are tracked separately with mandatory generation provenance and disclosure. No primary portrait is approved solely by virtue of being generated.
 - Boas, Vygotsky, Cassirer, Leontiev and Rubinstein have no qualifying historical image in the current research pass; the owner has authorised a distinct AI-reconstruction class for these authors, subject to disclosure and provenance.
