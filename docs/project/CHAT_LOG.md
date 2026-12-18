@@ -402,3 +402,8 @@ P-07.3 продолжен по независимым направлениям. 
 ## 2026-12-18 — P-07 final read-back
 
 Read-back подтверждён для harness и run-results (15/15), SQLite probe (8/8), IAM probe (23/23), event reconciliation, workload/ACL protocol, privacy inventory, audit/review и проектных регистров. Финальные версии: gate register 0.4.6; audit 1.9.9 NOT PASSED; review report 1.2.14 NOT PASSED; PROJECT_STATE 1.1.36; HANDOFF 1.3.17; ROADMAP 1.0.28; BACKLOG 1.0.42. Ни один gate не закрыт. Stage 3 In Progress. No SQL/DDL/migrations; physical acceptance not prepared.
+
+
+## 2026-12-18 — ADR-005 normative record synchronized
+
+ADR-005 обновлён до 0.4.0 и включает run 002 (15/15 synthetic round-trips, 51 assertions, 0 failures) с ограничениями. Аудит обновлён до 1.10.0 NOT PASSED; review report 1.2.15 NOT PASSED; P-07 register 0.4.7; PROJECT_STATE 1.1.37; HANDOFF 1.3.18; ROADMAP 1.0.29; BACKLOG 1.0.43. Формат A/B/C не выбран, ADR-005 остаётся Open. No gates closed; Stage 3 In Progress.
