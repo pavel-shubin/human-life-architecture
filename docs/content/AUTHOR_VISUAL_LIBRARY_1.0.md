@@ -9,7 +9,7 @@
 
 Create a provenance-first collection of authentic portraits for HLA author profiles, article references, and the future “Люди и идеи” gallery.
 
-Permitted image types: historical photographs, paintings, drawings, and engravings. AI-generated or reconstructed faces are prohibited. An image must never be published as an author's portrait unless the depicted person and the image's provenance are sufficiently established.
+Permitted image types are divided into two explicit classes: (1) authentic historical photographs, paintings, drawings, and engravings, subject to identity and rights verification; and (2) clearly labelled AI reconstructions, which are original synthetic editorial illustrations and must never be represented as historical photographs, archival objects, or documentary evidence. An AI reconstruction may depict a named author only as an interpretive visualisation; its generation provenance and disclosure are mandatory.
 
 This document is a content/asset register for the prototype and editorial workflow. It does not create or approve database tables, migrations, or a production data model.
 
@@ -21,13 +21,13 @@ The current project state records Stage 3 (data model) as In Progress and produc
 
 ## 3. Asset acceptance rules
 
-1. Authentic image only; no generated or synthetic face.
+1. Authentic historical assets and AI reconstructions are separate asset classes. AI reconstructions are allowed only when explicitly typed and labelled; they are never authentic historical evidence.
 2. Verify that the image actually depicts the intended author.
 3. Record the creator/photographer or explicitly record “unknown”; never infer authorship.
 4. Record the image date or a justified approximate date, source institution/archive, canonical source page, and exact reuse license/rights statement.
 5. Record jurisdictional limits. “Public domain” in one jurisdiction is not assumed to mean public domain worldwide.
 6. Preserve the downloaded source file unchanged. Derivatives (crop, resize, WebP/JPEG conversion) are separate files and must retain a link to the original asset.
-7. Do not download, mirror, or publish an image where the rights statement is unclear or a required licence has not been obtained.
+7. Do not download, mirror, or publish a third-party image where the rights statement is unclear or a required licence has not been obtained. AI reconstructions are original generated assets and use the dedicated AI provenance record, not a fabricated archive licence.
 8. Do not mark a candidate as the approved primary portrait until editorial and rights review is complete.
 9. Credit the photographer/artist and institution exactly as required by the licence; link to the licence and indicate modifications where required.
 10. Re-check source availability and licence terms before public release.
@@ -79,7 +79,7 @@ The content manifest records the following fields:
 - `author_id` — stable author identifier used by the prototype;
 - `asset_id` — stable identifier for the image record;
 - `depicted_person` — verified person depicted;
-- `image_type` — photograph, painting, drawing, or engraving;
+- `image_type` — photograph, painting, drawing, engraving, or `ai_reconstruction`;
 - `creator` — photographer/artist, or `unknown`;
 - `date_created` — exact or approximate image date, or null;
 - `source_institution` — archive, museum, library, or collection;
@@ -89,6 +89,7 @@ The content manifest records the following fields:
 - `rights_scope` — jurisdictions and limitations;
 - `attribution` — required credit statement;
 - `modification_note` — crop/resize/conversion disclosure;
+- `generation_metadata` — required for AI reconstructions: provider/model or system, creation date, prompt/reference summary, operator, and explicit synthetic-content disclosure; do not invent source institution, photographer, archival date, or historical licence.
 - `asset_status` — research/rights status;
 - `is_primary` — true only after editorial approval.
 
@@ -100,7 +101,7 @@ The accompanying JSON file is a prototype content manifest, not a canonical data
 - The full author page may show the full uncropped image and source/rights details.
 - Never stretch an image or crop out meaningful identifying context.
 - Provide descriptive alt text (for example, “Исторический фотографический портрет Льва Выготского”).
-- If no cleared portrait exists, retain the existing initials fallback. Never substitute a lookalike or generated image.
+- If no cleared historical portrait exists, HLA may use a separately registered `ai_reconstruction` asset with a visible “AI-реконструкция” label. If no approved reconstruction exists, retain the initials fallback. Never present a reconstruction as an authentic photograph.
 - A compact popover may show a small portrait; the full profile should expose source attribution and, where practical, a link to the original archive item.
 - Mobile bottom-sheet behavior remains as approved in design 0.5; portrait integration must not alter the interaction model.
 
@@ -155,3 +156,8 @@ The manifest is validated against `docs/content/author-visual-library/ASSET_MANI
 ## 14. Controlled acquisition command
 
 The CLI now supports an explicit `acquire` operation. It will only download an asset when the record has cleared rights, an owner-approved acquisition state, `acquisition_allowed=true`, a rights evidence reference, an HTTPS original URL, licence and attribution, and the operator supplies `--confirm-download`. It verifies image type, dimensions and any source-provided checksum, computes local SHA-256, preserves the original bytes and writes a JSON acquisition receipt. The current draft records do not satisfy this gate, so no image can be downloaded until each candidate is individually approved.
+
+
+## 15. Owner-approved AI reconstruction policy addendum (2026-12-19)
+
+The project owner explicitly authorises a distinct `ai_reconstruction` asset type. This does not relax third-party rights requirements for historical assets. AI assets must carry `generation_metadata` (provider/model, generation date, prompt/reference summary, operator, and disclosure text), must be labelled in every UI context where the image appears, and must not claim a photographer, archive, source institution, capture date, or third-party licence. Any supplied reference images must themselves be authorised for the intended use. Generated portraits are interpretive illustrations, not evidence of exact historical appearance. The existing initials fallback remains available when no approved asset exists.
