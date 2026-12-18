@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "generated_on": "2026-12-19",
+  "purpose": "Portrait gallery for ten authors already present in the current HLA main branch.",
+  "policy": "Historical artwork, sculpture photographs, and archival photographs are identified as such. Ancient figures do not have verified likenesses; later depictions must not be presented as contemporary photographs.",
+  "assets": [
+    {
+      "id": "HLA-AIMG-ARISTOTLE-001",
+      "author_id": "aristotle",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Aristotle.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Историческое изображение",
+      "note": "Portrait from Iconographie Grecque, 1808; Visconti."
+    },
+    {
+      "id": "HLA-AIMG-PLATO-001",
+      "author_id": "plato",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A_Day_in_Athens_with_Socrates_-_Plato.jpg",
+      "license": "Public Domain",
+      "label": "Историческое изображение",
+      "note": "Published 1884; depiction of a bust, not a verified likeness."
+    },
+    {
+      "id": "HLA-AIMG-CONFUCIUS-001",
+      "author_id": "confucius",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Confucius_by_Michinobu_Kano.jpg",
+      "license": "Public Domain (Japan; work dated 1784)",
+      "label": "Историческое изображение",
+      "note": "Later Japanese portrait painting; not a verified likeness."
+    },
+    {
+      "id": "HLA-AIMG-AUGUSTINE-001",
+      "author_id": "augustine",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Hippo.jpg",
+      "license": "Public Domain",
+      "label": "Историческое изображение",
+      "note": "17th-century painting."
+    },
+    {
+      "id": "HLA-AIMG-AQUINAS-001",
+      "author_id": "aquinas",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Историческое изображение",
+      "note": "Detail of an altarpiece by Carlo Crivelli, 15th century."
+    },
+    {
+      "id": "HLA-AIMG-DESCARTES-001",
+      "author_id": "descartes",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Rene_Descartes.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Историческое изображение",
+      "note": "17th-century portrait; Leiden University."
+    },
+    {
+      "id": "HLA-AIMG-LOCKE-001",
+      "author_id": "locke",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:John_Locke.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Историческое изображение",
+      "note": "Portrait by Godfrey Kneller, 1697."
+    },
+    {
+      "id": "HLA-AIMG-HUME-001",
+      "author_id": "hume",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:David_Hume.jpg",
+      "license": "Public Domain",
+      "label": "Историческое изображение",
+      "note": "Portrait by Allan Ramsay."
+    },
+    {
+      "id": "HLA-AIMG-DARWIN-001",
+      "author_id": "darwin",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Историческое изображение",
+      "note": "Photograph by Maull & Fox, circa 1854; UCL Digital Collection."
+    },
+    {
+      "id": "HLA-AIMG-EPICTETUS-001",
+      "author_id": "epictetus",
+      "type": "historical",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Epictetus.jpg",
+      "license": "Public Domain Mark 1.0",
+      "label": "Историческое изображение",
+      "note": "Later historical depiction; not a contemporary portrait."
+    }
+  ]
+}
