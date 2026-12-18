@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.15.0  
+**Версия:** 0.16.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -562,3 +562,43 @@ The three Knowledge Core adjunct aggregates remain distinct from canonical knowl
 - duplicate_candidate states: Open, UnderReview, Confirmed, Dismissed, Superseded. Canonical pair ordering is required and endpoints must be distinct. At most one non-terminal active candidate per unordered pair. Evidence and compared entity versions are pinned in an immutable snapshot. Confirmed records a review conclusion only; it is not merge authorization. Confirmed, Dismissed and Superseded are terminal. Reassessment creates a new candidate with optional supersedes_candidate_id; prior evidence and decisions are not rewritten.
 
 All commands require Knowledge Core ownership, authorization, expected-version checks, idempotency and append-only transition/provenance evidence. No cross-module FK or direct consumer writes are introduced. No additional table or field is implied except the explicitly identified supersedes_candidate_id relationship, whose physical field materialization remains subject to field-level audit; do not add it silently to the inventory. This is a documentary owner-approved design, not DDL or executed tests.
+
+
+
+## 23. LSM-XW-006 — merge/retire operation, receipt and recovery contract (2026-12-18)
+
+Owner accepted two choices: (A) retirement uses the same owner-local durable receipt principle as merge, with no dedicated retire-receipt table; (A) Failed is terminal, with recoverable work remaining in NeedsReconciliation and compensation required after Failed.
+
+### 23.1 Operation state machine
+
+Both `knowledge.merge_operation` and `knowledge.retire_operation` use the operation-state vocabulary: Proposed, Approved, Applying, NeedsReconciliation, Completed, Rejected, Cancelled, Failed. Their legal edges are operation-specific and enumerated in PHYSICAL_LIFECYCLE_STATE_MACHINES.md §12. Failed is terminal. There is no Failed→Applying retry edge.
+
+- Proposed may be rejected or cancelled; Approved may be cancelled only before any consumer-side effect is committed.
+- Applying may complete only after all required local producer effects and mandatory consumer dispositions are durably accounted for. A partial or uncertain outcome moves to NeedsReconciliation.
+- NeedsReconciliation may resume to Applying after current versions, authorization, manifest/registry version and already-recorded receipts are revalidated. Resume reprocesses only missing or explicitly retryable effects.
+- Failed is permitted only after a controlled reconciliation attempt establishes a terminally unrecoverable operation outcome and records the reason/evidence. It cannot conceal unknown or unaccounted partial effects. After Failed, correction is a separately authorized compensating operation with its own operation_id, provenance and history.
+- Completed, Rejected, Cancelled and Failed are terminal. Completed merge is never undone by direct source restoration; completed retire is never silently reversed. A correction uses a new compensating operation.
+
+### 23.2 Receipt and completion contract
+
+The immutable impact manifest pins the mandatory consumer modules and reference-contract families plus the registry/contract version used. Every mandatory family must produce a durable owner-local receipt with one explicit disposition: Preserved, RetargetedInNewVersion, ReviewRequired, Invalidated or NotApplicableApproved. ReviewRequired is a technical disposition only when a separately tracked review obligation has an owner, status and auditable follow-up; it is not equivalent to successful retargeting. NotApplicableApproved requires an explicit policy/authority decision. Blocked, Failed, missing, stale or ambiguous receipts are nonterminal and keep the operation in NeedsReconciliation.
+
+Receipts are written by the owning consumer module, never by Knowledge Core into consumer tables. The durable receipt uses the consumer's existing owner-local reconciliation/inbox/aggregate-history mechanisms; no dedicated retire receipt table and no new global receipt table are introduced. The consumer contract exposes a stable receipt identity, operation identity, consumer/reference-family identity, registry version, disposition, acknowledgement operation identity, resulting local aggregate version where applicable, recorded time and safe failure code. Exact physical storage fields are subject to field-level reconciliation; this decision does not silently add columns or tables.
+
+For merge, `knowledge.merge_consumer_status` remains Knowledge Core orchestration metadata keyed by merge operation + consumer module + reference family. It summarizes the owner receipt and does not replace it or mutate consumer data. For retire, no analogous dedicated status table is introduced: Knowledge Core evaluates owner-local receipts through the consumer contracts against the pinned retire impact manifest. The operation cannot complete while any mandatory receipt is absent, nonterminal, stale or inconsistent.
+
+Merge Completed requires: source redirect/resolution and source lifecycle transition committed atomically by Knowledge Core; each mandatory consumer family has a durable terminal receipt or a recorded owner-approved exception; all ReviewRequired obligations remain separately tracked; no unresolved consumer error or stale-version conflict remains.
+
+Retire Completed requires: no active protection or independent blocking hold; mandatory consumer dispositions durably receipted; no unresolved reconciliation; and one Knowledge Core local transaction atomically setting entity Active→Retired, setting retired_at, completing retire_operation and appending transition/version/provenance plus any applicable producer-local outbox event. Until this transaction commits, the entity remains Active and operation-derived locked while Applying/NeedsReconciliation.
+
+### 23.3 Idempotency, retries and cancellation
+
+- Stable operation_id is the idempotency key. Same ID + same canonical payload returns the existing operation/result without duplicate transitions, versions, receipts or events. Same ID + different payload is rejected as an idempotency conflict.
+- Each consumer acknowledgement has a stable acknowledgement operation identity. Duplicate delivery/replay returns the existing receipt and must not duplicate local effects.
+- Consumer inbox marker and local effect/receipt commit atomically in that consumer's local transaction. Producer aggregate mutation, immutable transition/version and producer-local outbox insert commit atomically in the producer's local transaction.
+- Delivery is at-least-once. No distributed transaction or exactly-once guarantee is claimed.
+- A transient failure, timeout or uncertain commit is not Failed; it is NeedsReconciliation until the consumer outcome is queried/replayed safely. Retry uses pinned manifest/registry version and current owner versions; stale/changed inputs require explicit revalidation or a new operation rather than silent manifest drift.
+- Cancellation is allowed only before any irreversible consumer effect. Once a consumer effect may have committed, cancellation is rejected and reconciliation must account for it. No blanket rollback across modules.
+- If a completed operation is later found incorrect, use a separately authorized compensating operation; preserve original receipts, transitions and snapshots.
+
+This section is a documentary contract. It adds no table and approves no unreviewed physical columns. Database-specific enforcement, event schemas/edges, runtime receipt storage, retries and tests remain unexecuted; ADR-009 remains Open and DDL/migrations remain prohibited.
