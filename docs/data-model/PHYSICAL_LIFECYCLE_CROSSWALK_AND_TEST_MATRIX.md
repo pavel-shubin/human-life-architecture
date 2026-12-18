@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.11.1  
+**Версия:** 0.11.2  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
@@ -308,3 +308,9 @@ Owner accepted LSM-XW-011..013, option A throughout. The PDM §26, dictionary §
 - Shared CT-X: idempotency/replay, expected-version, provenance, exact snapshot, event/outbox/inbox atomicity, projection invalidation and consumer reconciliation.
 
 No tests were executed. Overall physical audit remains NOT PASSED.
+
+
+
+## 17. P-03 decision checkpoint — P03-01 accepted
+
+Owner accepted option A for P03-01: retry resumes the existing import_job, preserving import_job_id and operation_id, and resumes from the last confirmed checkpoint. Previously completed owner operations are not replayed. Only unconfirmed idempotent owner commands may be retried, using their stable idempotency keys; a partially applied import remains in NeedsReconciliation until outcomes are reconciled. This is an accepted decision, not yet a complete P-03 contract or LSM-XW-014 closure. Exact checkpoint evidence, receipt mapping, legal transitions, cancellation boundary and final reporting gates remain pending the other P-03 decisions and field-level reconciliation. CT-ING future tests are not executed.
