@@ -18,6 +18,7 @@ This directory contains research, policy, acquisition, processing, validation, i
 - `scripts/author_visual_library.py` — gated HTTPS acquisition, manifest/schema validation, SHA-256/source-checksum verification, image processing and integrity verification.
 - `scripts/requirements-author-visual-library.txt` — pinned Pillow and JSON Schema dependencies.
 - `tests/test_author_visual_library.py` — manifest, rights-gate, integrity, derivative and embedded-metadata tests.
+- `scripts/run_author_visual_library_intake.sh` — network-enabled operator runner for the four rights-cleared candidates with direct source file URLs. Run with `bash scripts/run_author_visual_library_intake.sh` after installing pinned dependencies.
 
 ## Execution status
 

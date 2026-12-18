@@ -93,3 +93,8 @@ python scripts/author_visual_library.py acquire \
 ```
 
 The current research manifest intentionally has no acquisition approvals, so this command must fail closed for all current records.
+
+
+## 9. Network-enabled operator runner
+
+`scripts/run_author_visual_library_intake.sh` runs manifest validation, controlled acquisition and derivative generation for the four currently rights-cleared candidates with direct original-file URLs (Kant, Darwin, Scheler, Elias). It updates the manifest with local paths and SHA-256 values through the CLI. Geertz is intentionally excluded until the IAS binary endpoint is resolved. All generated records remain `processed_pending_visual_review`; human visual review is required before primary selection or integration readiness.
