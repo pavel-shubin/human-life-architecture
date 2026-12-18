@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.74  
+**Версия документа:** 1.1.75  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -792,3 +792,13 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 - Манифест `prototype/v0.6.1/content/authors/author-images-main.json` обновлён до 1.2.0: 16 портретных ассетов привязаны к 16 устойчивым `author_id`; для каждого сохранены страница источника и заявленный статус Public Domain/CC0. Правовой статус может зависеть от юрисдикции; на страницах Commons сохранены соответствующие оговорки. Остальным авторам интерфейс показывает инициалы вместо непроверенного изображения.
 - Изменения кода/манифеста: [6cc9443](https://github.com/shubinlabs/human-life-architecture/commit/6cc94434350087ad308eedca742cc08890c41e21), [f51b2b4](https://github.com/shubinlabs/human-life-architecture/commit/f51b2b4e4bca29a1ea5e2231d80f3b1ccc7a28b9), итоговая очистка дублей [2fb3cc6](https://github.com/shubinlabs/human-life-architecture/commit/2fb3cc674edca64450d69d1fac1e0f368b90db8d).
 - GitHub Pages deployment для SHA `2fb3cc6` завершён успешно: run [50409562166](https://github.com/shubinlabs/human-life-architecture/actions/runs/50409562166), artifact `github-pages` ID `17276367121`, deployment job сообщил `Reported success!`; опубликованная среда https://shubinlabs.github.io/human-life-architecture/. Внешняя проверка страницы через доступный web-fetch вернула Internal Error, поэтому код и успешная публикация подтверждены, но визуальное отображение галереи и загрузка изображений в браузере пользователя ещё требуют ручной приёмки. Это отдельная работа над прототипом и не меняет статус Stage 3, физической модели или evidence gates.
+
+
+
+## 2026-12-19 — Главная: компактная высота первого экрана
+
+- По обратной связи владельца уменьшена высота hero-блока главной: desktop/tablet ограничен viewport-aware высотой с компактными внутренними отступами и уменьшенной иллюстрацией; мобильная версия сохраняет естественную высоту, но уменьшает карточки статей и кликабельную обложку, чтобы сократить вертикальный стек без обрезания содержимого.
+- Сохранены обе карточки доступных статей, переход с обложки к оглавлению книги 01, адаптивность и keyboard focus states.
+- CSS cache key повышен до `20261219-7`.
+- Изменения кода в ветке `chat-fixes/homepage-hero-viewport-fit-v2`: CSS commit `ef7efa809ece5ebfaef7fc04204378290261ea8f`; HTML/cache-key commit `3b2948668980b357f736b34747df2f47e0599c2f`. PR/checks/deployment ожидаются; не считать исправление опубликованным до успешных проверок и Pages deployment.
+- Это корректировка UI-прототипа и не меняет Stage 3: In Progress; physical model Draft; physical audit NOT PASSED; independent evidence gates remain as recorded.
