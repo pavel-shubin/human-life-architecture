@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.6  
+**Версия документа:** 1.1.7  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.8.0 Draft (PostgreSQL candidate); lifecycle state machines 0.1.0 Draft (12/12 modules); corrective design 0.2.0 (CD-OPEN-001..010 Accepted); physical audit 1.3.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.9.0 Draft (PostgreSQL candidate); lifecycle state machines 0.2.0 Draft (50 aggregate kinds/12 modules); crosswalk & future contract-test matrix 0.1.0 (50/50 structurally matched, 25 findings); physical audit 1.4.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -332,3 +332,9 @@ CD-OPEN-001..010 Accepted by owner 2026-12-17. TR-OPEN-001..008, EVT-OPEN-001..0
 - PM-AUD-005 остаётся Partially Addressed; owner review, ADR-010 permissions, TR/EVT contracts, resolver/merge tests, privacy/legal gate and runtime enforcement remain open. Overall physical audit NOT PASSED.
 - 12 module-local state_transition tables and 104-table inventory unchanged. No SQL/DDL/migrations or production code created.
 - Следующий шаг: crosswalk aggregate/state vocabulary against full table/field contracts and workflows; review ambiguous transitions and event/typed-reference mappings; do not request physical-model acceptance until audit Passed.
+
+## 2026-12-18 — Строгая сверка lifecycle и contract-test design
+
+Создан `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0. Сверка подтвердила 50/50 aggregate kinds из PDM §21.1 в lifecycle matrix, 12/12 owner ledgers и неизменный inventory 104 таблиц. При этом выявлено 25 семантических/полевых/workflow findings LSM-XW-001..025.
+
+Подготовлены 50 будущих aggregate suites CT-*-01..N и 16 cross-cutting suites CT-X-001..016. Это design criteria, не выполненные тесты. Matrix обновлена до 0.2.0; PDM 0.9.0; lifecycle reconciliation 0.7.0; event contracts 0.5.0; audit 1.4.0. PM-AUD-005 остаётся Partially Addressed, overall NOT PASSED. SQL/DDL/migrations не создавались.
