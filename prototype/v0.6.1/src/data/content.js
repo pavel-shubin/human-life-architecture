@@ -1120,6 +1120,20 @@ const authorPortraits = {
     "label": "Историческое изображение",
     "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Xun_Zi.jpg",
     "license": "Public Domain (US; faithful reproduction of a public-domain painting)"
+  },
+  "augustine": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Augustinus_von_Hippo.jpg",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Hippo.jpg",
+    "license": "Public Domain Mark 1.0 (country-of-origin status; Commons page notes US-tag caveat)"
+  },
+  "aquinas": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/St-thomas-aquinas.jpg",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
+    "license": "Public Domain Mark 1.0 (US and source-country public domain stated on file page)"
   }
 };
 authors.forEach((author) => {
