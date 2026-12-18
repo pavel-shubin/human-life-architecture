@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.29  
+**Версия:** 1.0.30  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -420,3 +420,16 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Resolve or explicitly defer EVT-OPEN-001..008 with owner/stage/acceptance boundary.
 - [ ] Repeat audit PM-AUD-001..012 after owner decisions; current audit 1.8.5 remains NOT PASSED.
 - [ ] Issue physical-model acceptance package only after Passed audit; no DDL/SQL/migrations before separate owner acceptance.
+
+## P-06 owner decision completion — 2026-12-18
+
+- [x] Owner acceptance: all 13 recommendations A.
+- [x] Normalize five ambiguous transition-code cases; split retire_operation reject/cancel.
+- [x] Complete 306/306 per-transition applicability profiles.
+- [x] Resolve TR-OPEN-001..008 at design level; preserve 31 reference-field rows.
+- [x] Synchronize cross-document contracts and repeat static audit.
+- [ ] Execute lifecycle/resolver contract tests and database-specific validation after technology/security gates.
+- [ ] Resolve EVT-OPEN-001..008 and approve exact event schemas/edges.
+- [ ] Close ADR-005/009/010/011 and LDM-OPEN-011 with required evidence/approvals.
+- [ ] Mermaid render/relationship validation; workload/explain/ACL benchmarks; content round-trip evidence.
+- [ ] Physical audit Passed and separate explicit owner acceptance (required before SQL/DDL/migrations).
