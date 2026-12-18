@@ -1,6 +1,6 @@
 # AZH — P-07.5 Unified Evidence Closure & Physical Model Re-Audit
 
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Date:** 2026-12-18  
 **Status:** Prepared as one execution package; execution may proceed under the existing P-07 authorization  
 **Project:** Stage 3 — Physical Data Model  
@@ -246,3 +246,12 @@ A Passed audit is necessary but not sufficient for physical-model acceptance. Se
 - Deterministic corpus SHA-256: `fdf059bc610fdbbd4bab483f9fd9f0b222be2099da5d77e4b492c90e6e8cee5b`.
 - ACL correctness: **19/19 Pass**. Public serving requires one of the five owner-approved source kinds plus current + Published + Public state. Draft/retracted/private/restricted/stale/unknown/malformed cases deny. Protected access requires explicit owner-boundary allow; no role/capability mapping is modeled.
 - This is a bounded correctness smoke only, not a representative workload baseline, benchmark, EXPLAIN or SLO. No engine selected; ADR-011 remains Open; PM-AUD-008 remains Partially Addressed.
+
+
+## P-07.5 WS-2 bounded typed-reference resolver test-double run — 2026-12-18
+
+- Added `p07-resolver/typed_resolver_testdouble_probe.py`, machine result `typed-resolver-run-001.json` and report `P07_TYPED_RESOLVER_TESTDOUBLE_PROBE.md`.
+- Executed generic owner-adapter test doubles for **8/31 fields** with explicit finite owner-approved policies: Citation target, IAM grant subject/target, AI suggestion target, Search document/indexing sources, Public projection source and audit actor.
+- **100/100 synthetic assertions Pass** across allow/deny, missing reference/target, wrong owner resolution/type, lifecycle eligibility, visibility, authorization, ambiguity, adapter timeout and exact version pinning where required.
+- Remaining **23/31 fields are blocked from this executable subset**; their policy/resolver detail was not inferred. The exact registered module-code catalogue was not present in the reviewed contract, so no positive module scope was invented.
+- This is test-double evidence only, not production owner resolvers or full authorization. PM-AUD-002 remains Partially Addressed; ADR-010 remains Open.
