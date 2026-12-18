@@ -339,3 +339,7 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 Пользователь принял все 13 решений A. Пять неоднозначных групп transition codes нормализованы; retire_operation.reject/cancel разделены. В LSM добавлена полная матрица 306/306 per-transition field profiles по восьми полям envelope/event. TR-OPEN-001..008 зафиксированы как owner-approved finite policies; 31 field-specific reference rows без изменений. Обновлены физические спецификации и project registers.
 
 Повторный аудит после синхронизации: NOT PASSED; все независимые gates сохранены. PM-AUD-001/002/003/005/008/009/012 Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-004/006/007 documentary Addressed. Нет DDL/SQL/migrations, executable tests или физической приёмки.
+
+## 2026-12-18 — P-06 cross-document cleanup
+
+Устранены устаревшие формулировки по TR-OPEN-001..008 в Typed Reference Registry, ER Registry, Enforcement Design, Lifecycle, Crosswalk, IAM model, PDM и Audit. Все 12 изменённых проектных/спецификационных файлов прочитаны обратно из GitLab. Статические проверки: 306/306 профилей; 31 reference row; owner-approved allowlists согласованы. Resolver implementation/tests остаются открытыми; PM-AUD-002 Partially Addressed. Общий аудит NOT PASSED, Stage 3 In Progress.
