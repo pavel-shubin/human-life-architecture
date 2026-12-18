@@ -1,0 +1,75 @@
+# AZH — ADR-005 content-format comparison fixture manifest
+
+**Версия:** 0.1.0  
+**Дата:** 2026-12-18  
+**Статус:** Draft — test design only; no serializers or executable tests  
+**Связанные решения:** ADR-005; ARTICLE_CONTENT_POLICY.md (Option D accepted)
+
+## 1. Назначение
+
+Сопоставить три кандидата ADR-005 на одинаковых логических данных: A — Markdown + constrained metadata; B — structured JSON block tree; C — hybrid canonical envelope. Набор разделяет роль материала и его происхождение. Он не выбирает формат, физическую схему или production implementation.
+
+## 2. Fixture manifest
+
+| ID | Материал | Происхождение | Источник / подготовка | Ожидаемая область правила |
+|---|---|---|---|---|
+| F-01 | Длинная философская статья с YAML front matter, заголовками, списками, ссылками и author markers | Существующий материал прототипа AZH; происхождение и разрешение на использование должны быть подтверждены | `prototype/v0.6.1/content/books/01-philosophy/part-01/chapter-01/01-01-concept-of-human.md` | Кандидат на редакционную статью; сохранить исходный файл и проверить metadata, порядок, структуру и author markers |
+| F-02 | Импортированная статья, принятая в канонический редакционный корпус | Внешний импорт | Создать synthetic article с import provenance, editorial acceptance и revision identity | После принятия действует отдельный Markdown source-file rule; импортный оригинал сохраняется, если это требуется исходным форматом/правами |
+| F-03 | Внешняя авторская статья после редакционной обработки | Внешний автор | Synthetic article с attribution, citations, editorial changes и новой revision identity | После обработки и включения в корпус действует правило статьи; авторство и история изменений сохраняются |
+| F-04 | Материал с нативным не-Markdown форматом | Внешний источник | Synthetic HTML или другой фиксированный non-Markdown artifact; сохранить исходные байты и checksum | Оригинал обязателен к сохранению; Markdown не может его заменить |
+| F-05 | Комментарий/сообщение пользователя и структурированная запись | Пользовательский ввод / система | Synthetic boundary fixtures без реальных персональных данных | ARTICLE_CONTENT_POLICY не требует отдельного Markdown-файла; действует контракт соответствующего типа данных |
+| F-06 | Необработанный внешний файл до editorial acceptance | Внешний источник | Synthetic raw/quarantined source; можно использовать копию F-04 | Правило канонической статьи не применяется автоматически; действует контракт импорта и применимая privacy/legal policy |
+
+F-01 — единственная существующая content fixture, обнаруженная в текущем репозитории. Её использование условно: до тестирования подтвердить provenance и разрешение. F-02..F-06 должны быть синтетическими; не приписывать вымышленным фикстурам реальное происхождение AZH.
+
+## 3. Общая семантика фикстур
+
+Для каждой статьи подготовить expected-semantics manifest, независимый от A/B/C:
+- stable article/revision identity, title, locale and editorial status;
+- ordered block IDs, block types, nesting and parent-child order;
+- prose, headings, lists, quotations, tables and footnotes where supported;
+- citations, stable author markers, internal/external links;
+- media references and captions;
+- metadata and provenance;
+- source artifact identity/checksum where an original file exists;
+- explicit relation between source original, canonical candidate serialization and rendered output.
+
+F-05/F-06 дополнительно фиксируют, какие требования article policy к ним **не применимы**.
+
+## 4. Comparative protocol
+
+Run identical logical fixtures through isolated serializers:
+- **A:** Markdown body + constrained versioned metadata envelope and explicit extension grammar.
+- **B:** versioned JSON block tree with stable block IDs and typed inline nodes.
+- **C:** versioned hybrid envelope with stable block IDs, typed structural nodes and constrained Markdown prose leaves.
+
+Для каждого прогона записывать версии инструментов/библиотек, конфигурацию, input/output checksums, измеренное время, warnings, failures и review notes. Первичное сравнение не требует production DB или внешних сервисов.
+
+## 5. Required assertions
+
+1. **Semantic round-trip:** import → candidate canonical form → export/import preserves meaning and supported structures.
+2. **Identity/order/nesting:** stable IDs, order, parent-child relationships and revision identity survive.
+3. **Reference preservation:** citations, author markers, links, locale, media references and metadata survive without silent rewriting.
+4. **Source-original preservation:** F-04/F-06 native source artifacts remain byte-identical; Markdown derivative is explicitly derived and never replaces the original.
+5. **Policy boundary:** F-02/F-03 become subject to article Markdown source rule only after editorial acceptance; F-05/F-06 do not acquire it merely because they are stored by the platform.
+6. **Determinism:** repeated serialization of identical input under pinned versions produces byte-identical output or documented canonical equivalence.
+7. **Safe rendering:** HTML/script injection, unsafe URLs, malformed markup and unsupported extensions are rejected or safely rendered under a documented allowlist.
+8. **Malformed/unknown versions:** fail safely or preserve opaque source under an explicit compatibility path; never silently drop content.
+9. **Migration:** demonstrate at least one format/schema-version migration and backward compatibility in the isolated harness.
+10. **Review ergonomics:** compare diff readability, merge-conflict behavior and separation of content changes from metadata/structure changes.
+
+## 6. Decision record template
+
+For each candidate and fixture record Pass/Fail/Not Applicable, evidence link, defect ID, severity, semantic loss, workaround, operational/editorial cost and unresolved risk. Never aggregate away a failure affecting citations, attribution, source preservation or stable identity.
+
+The final ADR-005 recommendation weighs semantic fidelity, authoring ergonomics, deterministic rendering, migration complexity, validation, portability, reviewability and implementation burden. The owner selects the canonical representation only after reviewing measured evidence.
+
+## 7. Current evidence status
+
+- Fixture categories and assertions: **specified**.
+- F-01 source path: **located**; provenance/permission to use as fixture not yet confirmed.
+- F-02..F-06: **synthetic fixtures required; not yet created**.
+- Candidate serializers and isolated harness: **not implemented**.
+- Round-trip, safety, determinism and migration tests: **not executed**.
+- ADR-005: **Open**; PM-AUD-011: **Open**.
+- No payload type, physical schema, SQL, DDL or migration is selected or authorized.
