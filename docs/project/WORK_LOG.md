@@ -627,3 +627,8 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 ## 2026-12-18 — ADR-005 decision-record and audit synchronization
 
 Updated normative ADR-005 to 0.4.0 with the bounded run 002 results and explicit remaining gaps. Updated PHYSICAL_MODEL_AUDIT to 1.10.0 NOT PASSED, PHYSICAL_MODEL_REVIEW_REPORT to 1.2.15 NOT PASSED, P07_EVIDENCE_GATE_REGISTER to 0.4.7, PROJECT_STATE to 1.1.37, HANDOFF to 1.3.18, ROADMAP to 1.0.29 and BACKLOG to 1.0.43. Read-back completed for the current versions. ADR-005 remains Open; no canonical format selected; Stage 3 In Progress; no gate closed; no SQL/DDL/migrations or physical-model acceptance.
+
+
+## P-07.3 SQLite extended evidence — 2026-12-18
+
+Environment rechecked: Python 3.13.5, SQLite 3.46.1, FTS5 enabled; PostgreSQL server/client, Docker/Podman and PostgreSQL drivers unavailable. Executed p07-db-probes/sqlite_extended_probe.py: 6/6 synthetic checks passed (hierarchy cycle guard; deferred NO ACTION commit timing; immediate RESTRICT; two-writer serialization; FTS5 Cyrillic exact-token smoke; savepoint rollback). Created report P07_SQLITE_EXTENDED_PROBE.md 0.1.0 and machine results sqlite-extended-run.json; all three artifacts read back. Updated P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0, P07_EVIDENCE_GATE_REGISTER 0.4.8 and PHYSICAL_MODEL_AUDIT 1.10.1 (NOT PASSED). No PostgreSQL comparison, no full AZH schema validation, no gate closure, no SQL/DDL/migrations.
