@@ -1,7 +1,7 @@
 # AZH — реестр типизированных межмодульных ссылок
 
 **Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — owner-approved merge principles applied; final field allowlists and contract review remain open  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0.
@@ -37,9 +37,9 @@
 | learning.learning_step.target_kind/ref | knowledge_entity, content_revision | Knowledge Core / Content | Pin target version when path version is published; current availability rechecked at read | Candidate — excludes undefined Learning Activity target |
 | learning.learning_progress.path_ref | learning_path | Learning | Path version at progress event; stable path identity in current summary | Candidate — owner-local |
 | learning.learning_progress.step_ref | learning_step | Learning | Step version/path version captured by progress event | Candidate — owner-local |
-| iam.access_grant.subject_kind/ref | user_account, service_principal | Identity & Access / service identity registry | Principal identity stable; grant validity interval recorded | Candidate — service_principal schema must be specified |
-| iam.access_grant.target_kind/ref | role, permission | Identity & Access | Role/policy version where grant semantics depend on it | Constrained by approved Role XOR Permission invariant |
-| iam.access_grant.scope_kind/ref and iam.policy_assignment.scope_kind/ref | global, module, resource | IAM scope resolver + relevant owner resolver | Scope version/identity required for resource scope | Candidate — scope taxonomy not yet approved; no implicit tenant/org scope |
+| iam.access_grant.subject_kind/ref | user_account; service_principal remains candidate | Identity & Access / service identity registry | Principal identity stable; grant validity interval recorded | Partial — user account resolver; service_principal remains TR-OPEN-004 |
+| iam.access_grant.target_kind/ref | role, permission | Identity & Access | Exact target version_no required; role version resolves to exact pinned permission versions | Constrained by approved Role XOR Permission and IAM-02-OPEN-01 |
+| iam.access_grant.scope_kind/ref and iam.policy_assignment.scope_kind/ref | global, module, resource | IAM scope resolver + relevant owner resolver | global => NULL ref; module => registered module code; resource => stable typed ref resolved by owning module | Owner-approved taxonomy 2026-12-18; organization/group/tenant excluded |
 | ai.ai_job.scenario_ref | ai_scenario | AI Assistance | Exact scenario version | Candidate — owner-local |
 | ai.ai_suggestion.target_kind/ref | knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Exact context snapshot and source versions required; acceptance re-resolves and reauthorizes | Candidate — owner decision on suggestion targets required |
 | ai.ai_tool_invocation.result_ref | registered tool-result artifact kinds only | owning tool adapter / AI Assistance | Tool version, invocation ID and result checksum | Open — result artifact model not fully catalogued |
@@ -51,6 +51,10 @@
 | admin.audit_event.actor_kind/ref | user_account, service_principal, system_process | IAM / service registry | Immutable actor identity snapshot | Candidate — system principal registry required |
 | admin.audit_event.subject_kind/ref | registered aggregate roots across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Candidate — registry and exact aggregate-root list required |
 | admin.governance_request.target_kind/ref | relation_type, relation_group, assessment_method, role, permission, ai_scenario | Graph, Science, IAM, AI owners | Target version and requested change snapshot | Candidate — delegated governance only; admin never writes target tables |
+
+### 2.1 Owner-approved IAM scope semantics — 2026-12-18
+
+The owner approved exactly three scope kinds: global, module and resource. Global scope MUST carry NULL scope_ref. Module scope uses one of the registered 12 module codes. Resource scope carries a stable typed reference and is resolved by the owning module; the resolver checks exact type, lifecycle eligibility, visibility and authorization. Malformed kind/ref pairs, unknown module codes, unresolved/stale resource references and insufficient authorization fail closed. No organization/group/tenant scope is implied. The subject principal allowlist is a separate decision: service_principal identity remains unresolved under TR-OPEN-004.
 
 ## 3. Excluded targets and prohibited behavior
 
@@ -70,7 +74,7 @@
 | TR-OPEN-001 | Which exact target types are citeable by science.citation? | Confirm whether the four candidate kinds are complete; specify whether individual scientific records/assessments are citeable independently of their canonical node. |
 | TR-OPEN-002 | Which exact target types are editorially submittable and publishable? | Separate submission target allowlist from publication target allowlist; approve policy per target type and workflow. |
 | TR-OPEN-003 | Are Learning Paths the only Learning objects eligible for editorial publication? | Confirm no other Learning aggregate is a publication target; do not invent an Activity entity. |
-| TR-OPEN-004 | What are the registered IAM principal and scope kinds? | Define service principal ownership and scope taxonomy; organization/tenant scope remains unapproved. |
+| TR-OPEN-004 | What are the registered IAM principal kinds and service-principal identity? | Scope taxonomy is owner-approved (global/module/resource); define service-principal ownership, stable identity and resolver contract before allowing it as an active grant subject. Organization/group/tenant scope remains excluded. |
 | TR-OPEN-005 | Which targets may AI suggestions address? | Approve proposal target families and exact owner commands/permissions; AI never writes canonical targets directly. |
 | TR-OPEN-006 | What is the complete aggregate-root registry for audit subjects? | Derive from the final 12-module physical inventory; avoid arbitrary table-level audit subjects. |
 | TR-OPEN-007 | What are supported indexable/public projection source kinds? | Reconcile with publication and visibility policy; exclude private or non-public states. |
