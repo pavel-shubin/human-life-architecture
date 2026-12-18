@@ -747,3 +747,14 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 ## 2026-12-19 — Усиление визуальной правки и сброс кеша
 
 После сообщения пользователя о том, что изменение не отображается, исправление усилено: hero-контейнер получил `isolation: isolate`, иллюстрация — `z-index: 4`, нижняя линия — `z-index: 2`. В `index.html` добавлен параметр версии к URL CSS, чтобы браузер запросил свежий файл. Первоначальный GitHub Pages deployment был успешным, но фактическое отображение у пользователя не подтвердилось; новый deployment ожидает проверки.
+
+
+## 2026-12-19 — GitHub account rename and branch workflow
+
+- Verified authenticated GitHub profile login shubinlabs and account ID 52544144; previous login was pavel-shubin. Same account identity; no owner transfer or organization migration.
+- Confirmed canonical public repository https://github.com/shubinlabs/human-life-architecture, Public visibility, default branch main, admin/push permissions, and published site https://shubinlabs.github.io/human-life-architecture/.
+- Verified both imported branch names (main, docs/author-visual-library-1.0) and existence of the known GitLab checkpoint commit SHAs on GitHub.
+- Created maintenance/github-account-rename-v2 for account/reference and governance documentation synchronization. Created stage-03/mermaid-er-audit from main for the next Stage 3 task.
+- Adopted branch policy: one stage-<number>/<work-package> branch per stage/work package; independent parallel-chat corrections use separate chat-fixes/<topic> branches based on the active stage branch and PR back to it; independent project-wide fixes use a chat-fixes/<topic> from main; maintenance uses maintenance/<topic>. Completed stage work merges to main only through PR after checks, audit and acceptance.
+- GitHub currently reports branch protection disabled; enabling main ruleset and required checks remains pending. The policy is not yet technically enforced.
+- Historical pavel-shubin references remain only as dated provenance; current canonical references use shubinlabs.

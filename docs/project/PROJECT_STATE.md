@@ -684,3 +684,14 @@ Pipeline could not execute jobs because GitLab identity verification is required
 ## 17. Визуальная корректировка главной страницы — 2026-12-19
 
 В `prototype/v0.6.1/styles.css` повышен `z-index` контейнера `.hero-art` до `3`; декоративная `.hero-bottomline` остаётся на уровне `2`. Иллюстрация первой книги поднята на `z-index: 4`, для hero-контейнера задан `isolation: isolate`, а нижняя линия явно оставлена на `z-index: 2`. В `index.html` добавлен параметр версии CSS `?v=20261219-2`, чтобы исключить использование браузером старой таблицы стилей. GitHub Pages workflow после первого изменения завершился успешно; после усиления исправления требуется подтвердить новый deployment.
+
+
+## 18. GitHub identity, canonical location and branch workflow — 2026-12-19
+
+- GitHub account login was renamed from pavel-shubin to shubinlabs; the authenticated account ID remains 52544144. Account type is User. This is not a transfer to a different owner or an organization.
+- Canonical repository: https://github.com/shubinlabs/human-life-architecture (Public); default integration branch: main. Canonical public site: https://shubinlabs.github.io/human-life-architecture/.
+- Current project references and new links must use shubinlabs. Historical pavel-shubin references may remain in dated migration records and historical GitLab provenance; historical Git commits are not rewritten.
+- Branch governance: per-stage/work-package stage-<number>/<work-package> based on main; independent corrections from parallel chats use separate chat-fixes/<topic> branches based on the active stage branch and PR back to that stage branch; unrelated project-wide fixes use a separate chat-fixes/<topic> based on main and PR into main; maintenance uses maintenance/<topic>. Integrate a completed stage into main only through a Pull Request after checks, audit and acceptance.
+- Active Stage 3 Mermaid/ER audit branch: stage-03/mermaid-er-audit. Account/reference synchronization branch: maintenance/github-account-rename-v2.
+- GitHub API currently reports branch protection disabled (protected=false) on existing branches. Enabling main protection/ruleset and required status checks remains pending; until then the no-direct-main-commit rule is procedural, not enforced by GitHub.
+- Project stage/evidence status is unchanged: Stage 3 In Progress; physical audit NOT PASSED; independent evidence gates remain open; no SQL/DDL/migrations or physical-model acceptance.
