@@ -572,7 +572,7 @@ function renderAuthorsPage() {
             <strong>${escapeHtml(author.name)}</strong>
             <span class="author-years">${escapeHtml(author.years)} · ${escapeHtml(author.field)}</span>
             <span class="author-description">${escapeHtml(author.description)}</span>
-${author.portrait?.type === 'ai_reconstruction' ? '<span class="author-image-disclosure">AI-реконструкция</span>' : author.portrait?.type === 'historical' ? '<span class="author-image-historical">Историческое изображение</span>' : ''}
+${author.portrait?.type === 'ai_reconstruction' ? '<span class="author-image-disclosure">AI-реконструкция</span>' : author.portrait?.type === 'historical' ? '<span class="author-image-historical">Историческое изображение</span>' : author.portraitStatus === 'historical_pending' ? '<span class="author-image-pending">Исторический портрет ожидает загрузки</span>' : ''}
             <span class="author-card-link">Открыть карточку <span aria-hidden="true">↗</span></span>
           </span>
         </button>
