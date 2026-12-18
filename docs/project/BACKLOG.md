@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.25  
+**Версия:** 1.0.26  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -380,3 +380,15 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] P03-04 staging_record ReconciliationRequired recovery.
 - [ ] P03-05 Reported completion gate.
 - [ ] Complete P-03 contract, synchronize specifications and future CT-ING tests, read-back, then reassess LSM-XW-014.
+
+## 2026-12-18 — P-03 accepted; P-04 next
+
+- [x] P03-01 — retry/resume preserves import_job_id and operation_id; resumes from last confirmed checkpoint; confirmed owner operations are not replayed; unconfirmed commands retry with the same idempotency key.
+- [x] P03-02 — cancel/reject only before Applying; after boundary, stop dispatch and reconcile all in-flight/uncertain commands; no global rollback.
+- [x] P03-03 — durable receipts are owner-local; Import stores only its own reconciliation summary; no central receipt registry or foreign writes.
+- [x] P03-04 — ReconciliationRequired resolves only with matching owner evidence; confirmed no-effect permits same-key retry; unknown results remain unresolved.
+- [x] P03-05 — Reported gate requires final accounting, no open reconciliation/conflicts, exact fingerprint/preview and complete immutable report.
+- [x] Synchronized PDM/dictionary/lifecycle/crosswalk/corrective/events/workflows/module contracts and audit/review disposition; read-back and cross-document checks completed.
+- [ ] P-04 — LSM-XW-015..019: Search, Learning, AI, Public and Administration lifecycle/recovery contracts.
+- [ ] P-05 — LSM-XW-020..025 cross-cutting contracts.
+- [ ] P-06 — final registry/field/test reconciliation, repeat physical audit and separate owner acceptance.
