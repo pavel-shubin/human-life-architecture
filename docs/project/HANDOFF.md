@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.40  
+**Версия:** 1.3.41  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 
@@ -588,3 +588,12 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 ## 2026-12-19 — Визуальная правка главной страницы
 
 В `prototype/v0.6.1/styles.css` установлен `.hero-art { z-index: 3; }`, чтобы обложка первой книги перекрывала `.hero-bottomline` (z-index 2), а не скрывалась за декоративной полосой. Изменение ограничено порядком наложения элементов. CSS и документация записаны в GitHub; read-back выполнен. Браузерная визуальная проверка не запускалась.
+
+
+## 2026-12-19 — GitHub account rename and branch governance
+
+- GitHub login changed from `pavel-shubin` to `shubinlabs`; authenticated profile confirms the same account ID 52544144. This is a username change on the same User account, not a transfer to another account or an organization migration.
+- Canonical repository remains https://github.com/shubinlabs/human-life-architecture; canonical public site: https://shubinlabs.github.io/human-life-architecture/.
+- Current references use `shubinlabs`. Historical `pavel-shubin` references are retained only where they document the former GitLab/GitHub path or migration history; do not rewrite historical commits or logs.
+- Branch policy: one `stage-<number>/<work-package>` branch per project stage/work package; independent changes from parallel chats use separate `chat-fixes/<topic>` branches; maintenance uses `maintenance/<topic>`. Merge to `main` only by reviewed Pull Request after tests, audit as applicable, and read-back.
+- Created `stage-03/mermaid-er-audit` for the next independent Stage 3 task and `maintenance/github-account-rename` for this synchronization. GitHub reports both existing branches and main as unprotected; repository ruleset/branch protection and required checks remain a configuration action, not yet enforced.
