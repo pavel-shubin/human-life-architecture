@@ -467,3 +467,16 @@ CI validation is configured but GitLab blocked pipeline creation because identit
 
 
 Official contact routing and institutional rights guidance have been added to `PERMISSION_REQUESTS.md` and `RIGHTS_CLEARANCE_PLAN.md`. UCL Special Collections reuse requires written permission; IAS warns that archival custody does not necessarily include third-party copyright; Canadian Museum of History differentiates museum-owned and third-party rights. No requests have been sent. Derivative pipeline now embeds clean EXIF attribution/rights metadata; its tests are written but CI remains blocked by GitLab identity verification. Continue by resolving sender mailbox/identity, sending requests, and executing CI after verification.
+
+
+## 2026-12-18 — Latest controlled-acquisition handoff
+
+Manifest is `1.0.0-draft.4`: 13 candidate records across ten authors. New alternatives:
+- Scheler: AKG11334, L. Lechner, c.1925, high-res commercial licence quote required.
+- Boas: 1908 *Popular Science Monthly* portrait, US-PD claim only; no global clearance inferred.
+- Cassirer: DLA Marbach portrait by Minya Diez-Dührkoop, publication permission required.
+The 1881 Boas dissertation scan was visually inspected and rejected as a title page, not a portrait.
+
+The CLI now includes `acquire` with a fail-closed rights/owner-approval gate, explicit `--confirm-download`, HTTPS-only redirects, size/type/dimension/source-checksum checks, local SHA-256, and a JSON receipt. Schema validation now runs against the versioned JSON Schema. The original Pages deployment job has been preserved alongside the new validation job.
+
+CI is configured but GitLab pipeline creation is blocked by account identity verification; no tests have executed. All 13 assets remain unacquired. No permission emails have been sent; no paid licence purchased. Main HLA Stage 3 remains In Progress; no UI/model/SQL/DDL/migration changes.

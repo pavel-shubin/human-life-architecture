@@ -667,3 +667,15 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 - Rights contact research added official routing contacts for ARAN, Canadian Museum of History, IAS Archives Center, World Phenomenology Institute, Net-Film and UCL Special Collections. Important refinement: UCL states Special Collections images require written permission for reuse; verify Darwin's UCL item directly despite Commons PD/PDM claim. IAS notes archival custody does not automatically convey third-party copyright. Canadian Museum differentiates museum-owned material from third-party and requires written permission for commercial reproduction. These are routing/policy findings, not permissions.
 - Updated rights plan and permission request directory. No emails sent; sender identity/reply-to not confirmed.
 - Asset derivative pipeline was strengthened to embed a clean EXIF rights/provenance block (credit, creator where known, licence, source URL) while avoiding copying device/location metadata. Test updated to verify those tags. CI remains unexecuted due GitLab identity verification requirement.
+
+
+## 2026-12-18 — Alternative candidates and controlled acquisition implementation
+
+- Expanded the draft manifest to `1.0.0-draft.4`: 13 candidate assets across 10 authors. Added AKG11334 Max Scheler (L. Lechner, c.1925; commercial licence quote required), Franz Boas 1908 *Popular Science Monthly* portrait (US-PD assertion only; unknown creator), and DLA Marbach portrait of Ernst Cassirer by Minya Diez-Dührkoop (publication permission required).
+- Added `ALTERNATIVE_SOURCE_RESEARCH.md`; inspected and rejected `Boas1881.jpg` because it is a dissertation title page, not a portrait.
+- Implemented a gated `acquire` command: requires cleared rights, owner-approved acquisition flag, approved-to-acquire status, evidence reference, HTTPS source and explicit `--confirm-download`; rejects insecure redirects, oversized/non-image responses, dimension/source-checksum mismatches and overwrites; writes original bytes plus JSON acquisition receipt and SHA-256.
+- Added `acquisition_allowed` to the manifest schema and tests for fail-closed acquisition gates. Manifest validation now checks the JSON Schema as well as structural invariants.
+- Preserved the existing default-branch GitLab Pages deployment while adding the author-visual-library validation job in a separate CI stage.
+- GitLab CI remains blocked at pipeline creation by account identity verification (HTTP 400). No tests have executed; no pass is claimed.
+- No original image binaries have been acquired. All 13 candidate records remain `downloaded=false`, `sha256=null`, `is_primary=false`. No permissions requests have been sent and no paid licence has been purchased.
+- Next: complete GitLab identity verification and run CI; confirm sender mailbox/identity; send the prepared rights requests; close individual rights gates; then acquire and verify originals in a network-enabled environment.

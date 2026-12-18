@@ -21,7 +21,8 @@ This directory contains the implementation plan and controls for acquiring, clea
 
 ## Safety and execution notes
 
-- The current prototype manifest remains a research draft; all current records are unacquired.
+- The current prototype manifest is draft.4 with 13 candidate assets across 10 authors; all remain unacquired.
+- Use the `acquire` command only after rights and owner-approval gates pass; it requires `--confirm-download` and records an acquisition receipt.
 - The tooling fails closed unless explicit rights flags and acquisition state are present in the manifest.
 - Do not store confidential correspondence, invoices, private contact details, or unlicensed image binaries in a public repository.
 - No production UI or canonical/physical data model change is part of this package.

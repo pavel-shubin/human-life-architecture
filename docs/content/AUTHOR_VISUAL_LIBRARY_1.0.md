@@ -150,3 +150,8 @@ The derivative pipeline now embeds a clean EXIF rights/provenance block in WebP 
 The manifest is now `1.0.0-draft.4` and contains 13 candidate asset records across the same ten authors. Three alternatives were added: AKG11334 for Max Scheler (paid licence quote required), a 1908 *Popular Science Monthly* portrait for Franz Boas (US public-domain claim only; unknown creator), and a Minya Diez-Dührkoop portrait of Ernst Cassirer at DLA Marbach (written publication permission required). The separate alternative-source research file records why the Boas dissertation title page was rejected and why the new candidates remain unapproved.
 
 The manifest is validated against `docs/content/author-visual-library/ASSET_MANIFEST.schema.json`. The CI job runs schema/structural validation and unit tests. The existing default-branch GitLab Pages deployment is preserved as a separate job. CI execution remains pending GitLab account identity verification.
+
+
+## 14. Controlled acquisition command
+
+The CLI now supports an explicit `acquire` operation. It will only download an asset when the record has cleared rights, an owner-approved acquisition state, `acquisition_allowed=true`, a rights evidence reference, an HTTPS original URL, licence and attribution, and the operator supplies `--confirm-download`. It verifies image type, dimensions and any source-provided checksum, computes local SHA-256, preserves the original bytes and writes a JSON acquisition receipt. The current draft records do not satisfy this gate, so no image can be downloaded until each candidate is individually approved.

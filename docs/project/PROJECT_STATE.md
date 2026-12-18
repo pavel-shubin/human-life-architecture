@@ -569,3 +569,13 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 
 - Added official contact routing and source-policy findings to rights documentation (ARAN, Canadian Museum of History, IAS Archives Center, World Phenomenology Institute, Net-Film, UCL Special Collections). These findings are not rights grants. UCL's published guidance requires written permission for reuse of Special Collections images, so Darwin's UCL source record remains a direct verification gate; IAS states archive custody does not automatically convey third-party copyright; Canadian Museum guidance distinguishes museum-owned and third-party content.
 - Enhanced image processing to embed a clean EXIF attribution/rights block (credit, creator where known, licence and source URL) without copying device/location metadata; test coverage added. CI execution remains blocked until GitLab identity verification is completed. No emails sent, no image binaries acquired, no paid licence purchased.
+
+
+## 29. HLA Author Visual Library — alternative research and acquisition tooling
+
+- Manifest advanced to `1.0.0-draft.4`: 13 candidate assets across 10 authors. Added Scheler AKG11334 (paid licence quote), Boas 1908 *Popular Science Monthly* portrait (US-PD-only assertion), and Cassirer DLA Marbach portrait by Minya Diez-Dührkoop (written publication permission required). `Boas1881.jpg` was visually inspected and rejected as a dissertation title page.
+- Added alternative-source research record and official contact routing for AKG/DLA as well as prior archives.
+- Added gated HTTPS `acquire` CLI command with explicit owner-approved acquisition status and `--confirm-download`, HTTPS-only redirects, size/type/dimension/source-checksum checks, SHA-256 and acquisition receipt.
+- Manifest validation now includes JSON Schema validation; test coverage includes fail-closed acquisition, rights metadata and preservation of originals.
+- Existing default-branch Pages deployment preserved; new asset validation job added as a separate CI stage. GitLab blocked pipeline creation because account identity verification is required; no tests executed.
+- All 13 candidate assets remain unacquired, no permission requests sent, no paid licences purchased, no primary portraits approved. No UI, canonical/physical model, SQL/DDL/migrations, or main-branch changes. Stage 3 remains In Progress.

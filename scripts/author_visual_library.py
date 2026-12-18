@@ -3,6 +3,7 @@
 
 Commands:
   validate --manifest PATH
+  acquire --manifest PATH --asset-id ID --output-dir DIR --confirm-download
   process --manifest PATH --asset-id ID --input PATH --output-dir DIR
   verify --manifest PATH --asset-id ID --input PATH
 
