@@ -1,98 +1,118 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "generated_on": "2026-12-19",
-  "purpose": "Ten original author portrait illustrations created for HLA and stored locally in the repository.",
-  "policy": "All portraits in this set are original stylized illustrations created for HLA. They are interpretive artwork, not documentary or verified historical likenesses. No external image license or hotlinked image source is required.",
+  "purpose": "Ten open-use historical portraits and later artistic depictions selected for the HLA author library.",
+  "policy": "Images are sourced from Wikimedia Commons and are marked Public Domain or CC0 on their file pages. Ancient authors are represented by later artistic depictions, not verified likenesses. Source and rights-status records are retained per asset.",
   "assets": [
     {
       "id": "HLA-AIMG-ARISTOTLE-001",
       "author_id": "aristotle",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "Aristotle, from The Story of Philosophy (1926)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Aristotle,_from_The_Story_of_Philosophy.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Aristotle%2C_from_The_Story_of_Philosophy.jpg",
+      "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Портрет из издания 1926 года; позднее изображение, не прижизненный портрет."
     },
     {
       "id": "HLA-AIMG-PLATO-001",
       "author_id": "plato",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "Plato (transparent)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Plato_(transparent).png",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Plato_%28transparent%29.png",
+      "license": "CC0 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Изображение античного бюста; автор S. Perquin."
     },
     {
       "id": "HLA-AIMG-CONFUCIUS-001",
       "author_id": "confucius",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "Portrait of Confucius by Michinobu Kano",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Confucius_by_Michinobu_Kano.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Portrait_of_Confucius_by_Michinobu_Kano.jpg",
+      "license": "Public Domain (Japan)",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Исторический портрет 1784 года, автор Кано Митинобу."
     },
     {
       "id": "HLA-AIMG-AUGUSTINE-001",
       "author_id": "augustine",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "Augustinus von Hippo",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Hippo.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Augustinus_von_Hippo.jpg",
+      "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Гравированный портрет, автор Egbert van Panderen."
     },
     {
       "id": "HLA-AIMG-AQUINAS-001",
       "author_id": "aquinas",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "St-thomas-aquinas",
+      "source_page": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
+      "asset_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/St-thomas-aquinas.jpg/3840px-St-thomas-aquinas.jpg",
+      "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Алтарный образ Карло Кривелли, XV век."
     },
     {
       "id": "HLA-AIMG-DESCARTES-001",
       "author_id": "descartes",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "Rene Descartes",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Rene_Descartes.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Rene_Descartes.jpg",
+      "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Портрет XVII века из Leiden University."
     },
     {
       "id": "HLA-AIMG-LOCKE-001",
       "author_id": "locke",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "John Locke",
+      "source_page": "https://commons.wikimedia.org/wiki/File:John_Locke.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/John_Locke.jpg",
+      "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Портрет Джона Локка работы Годфри Кнеллера, 1697."
     },
     {
       "id": "HLA-AIMG-HUME-001",
       "author_id": "hume",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "David Hume",
+      "source_page": "https://commons.wikimedia.org/wiki/File:David_Hume.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/David_Hume.jpg",
+      "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Портрет кисти Аллана Рамсея, 1766."
     },
     {
       "id": "HLA-AIMG-DARWIN-001",
       "author_id": "darwin",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "Charles Darwin seated",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Charles_Darwin_seated.jpg",
+      "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Фотография Maull & Fox, около 1854 года."
     },
     {
       "id": "HLA-AIMG-EPICTETUS-001",
       "author_id": "epictetus",
       "type": "historical",
-      "source_page": "Created for HLA",
-      "license": "Original artwork created for HLA",
+      "title": "Epictetus",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Epictetus.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Epictetus.jpg",
+      "license": "Public Domain Mark 1.0",
       "label": "Историческое изображение",
-      "note": "Original stylized illustration stored locally in the HLA repository; not a verified historical likeness."
+      "note": "Поздняя художественная реконструкция, не прижизненное изображение."
     }
   ]
 }
