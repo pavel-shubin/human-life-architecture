@@ -69,10 +69,10 @@ export class AuthorPopover {
       image.alt = `${author.name} — ${author.portrait.label || 'портрет'}`;
       image.loading = 'lazy';
       portrait.append(image);
-      if (author.portrait.type === 'ai_reconstruction') {
+      if (author.portrait.label) {
         const disclosure = document.createElement('span');
-        disclosure.className = 'portrait-disclosure';
-        disclosure.textContent = 'AI-реконструкция';
+        disclosure.className = author.portrait.type === 'ai_reconstruction' ? 'portrait-disclosure' : 'portrait-historical-disclosure';
+        disclosure.textContent = author.portrait.label;
         portrait.append(disclosure);
       }
     } else {
