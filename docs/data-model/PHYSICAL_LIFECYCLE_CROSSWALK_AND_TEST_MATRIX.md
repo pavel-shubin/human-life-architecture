@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.11.9  
+**Версия:** 0.11.10  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
@@ -84,7 +84,7 @@
 | Finding | Severity | Scope | Evidence / discrepancy | Required resolution before test baseline |
 |---|---|---|---|---|
 | LSM-XW-001 | High | IAM roles/permissions | Owner decision IAM-01: `iam.role` and `iam.permission` are versioned configuration reference catalogs, not lifecycle aggregates. | Addressed at design level: stable code + immutable version rows; controlled configuration-state activation/deprecation; role composition pins exact permission versions. No role/permission state machine or `state_transition` aggregate kind is added. Runtime authorization and DB enforcement remain unverified. |
-| LSM-XW-002 | High | IAM grants/policies | Owner accepted IAM-02-OPEN-01..06 on 2026-12-18. PDM 0.12.0, dictionary 0.7.0 and IAM_ACCESS_CONTROL_MODEL.md 0.3.0 define direct grants vs policy assignments, exact version pins, scopes, validity, explicit commands, deny precedence and Superseded/Retired effects. | Addressed at design level. Residual TR-OPEN-004 service-principal identity, ADR-010 capability/role matrix and EVT-OPEN-006 synchronous boundary remain open. No DDL/runtime tests. |
+| LSM-XW-002 | High | IAM grants/policies | Owner accepted IAM-02-OPEN-01..06 and P-06 TR-OPEN-004 on 2026-12-18. Direct grants vs policy assignments, version pins, global/module/resource scopes and service_principal exclusion are documented. | Addressed at design level. ADR-010 capability/role matrix, policy retirement effect and EVT-OPEN-006 synchronous boundary remain open. No DDL/runtime tests. |
 | LSM-XW-003 | High | Credential rotation | Lifecycle candidate includes Compromised→Revoked and a separate new credential ∅→PendingVerification; legacy rotate wording incorrectly combines two aggregates. | Addressed at design level: owner accepted IAM-03-OPEN-01..05 and IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 defines paired local-transaction transitions, proof-of-control and failure semantics, exact-credential scope, revoke-all-active-sessions and multiple Active credentials per kind. Provider provisioning/reconciliation, credential-kind/proof allowlists and runtime enforcement remain open/unverified. |
 | LSM-XW-004 | High | Knowledge lifecycle | Owner selected variant C on 2026-12-18: canonical states Active, Protected, Retired, Merged; Retiring belongs only to retire_operation. | Addressed at design level: exact state/field contract, operation-derived in-flight retirement lock, Protected hold semantics, terminal states, retired_at iff Retired, atomic Active→Merged + entity_resolution activation, canonical-target/cycle guards and resolver output are synchronized across PDM/dictionary/lifecycle/corrective design. Retire-operation recovery/receipt details are addressed separately under LSM-XW-006; runtime enforcement/tests not executed. |
 | LSM-XW-005 | Medium | Knowledge alias/identifier/duplicate | Owner accepted the full state, uniqueness and verification contracts on 2026-12-18. | Addressed at design level: entity_alias PendingReview/Active/Rejected/Retired with normalized Active-key uniqueness; external_identifier PendingVerification/Active/Rejected/Revoked with provider-scoped uniqueness and proof; duplicate_candidate Open/UnderReview/Confirmed/Dismissed/Superseded with canonical pair, pinned evidence/versions and no implicit merge. Terminal reconsideration creates a new aggregate. Field-level representation caveats remain explicitly deferred; CT-KNOW-02..04 criteria updated, not executed. |
@@ -374,13 +374,13 @@ These are future acceptance criteria, not executed tests. Per-aggregate field ma
 - 101/101 Entity Catalog IDs mapped in the physical dictionary.
 - 12/12 owner-local transition ledgers and module allowlists.
 - 50/50 aggregate kinds match across PDM allowlists, lifecycle state-machine rows, aggregate crosswalk and future aggregate test suites.
-- 296 transition edges are present across the 50 aggregate kinds. Five code-normalization ambiguities remain; see PHYSICAL_LIFECYCLE_STATE_MACHINES.md §19.
+- 306 normalized transition codes are present across the 50 aggregate kinds; five ambiguity groups were resolved by owner decisions; see PHYSICAL_LIFECYCLE_STATE_MACHINES.md §20.
 - 31 field-specific typed-reference rows match TR-001..TR-031; eight TR-OPEN-001..008 owner decisions are accepted at design level; resolver evidence remains open.
 - 31 candidate event names and 141 candidate producer/consumer assignments are inventoried; eight EVT-OPEN-001..008 decisions remain open. Candidate assignments are not approved event edges.
 - 79 unique future contract-test identifiers are present in this matrix: 50 aggregate suites plus 29 cross-cutting/extension suites. CT-XC-01..06 extend P-05; all are criteria only, not executed.
 
 ### Remaining field and policy gates
-Per-transition Required/Optional/NotApplicable profiles are not final until the five transition-code ambiguities are resolved. The 31 typed-reference fields still require owner approval of the eight target-policy decisions. Exact event schemas, producer/consumer edges, delivery modes and durable audit semantics remain under EVT-OPEN-001..008. ADR-010, ADR-009, ADR-005 and LDM-OPEN-011 remain separate gates.
+Per-transition Required/Optional/NotApplicable profiles are complete for 306/306 transition codes. The 31 typed-reference fields have owner-approved target-kind policies; resolver implementation and tests remain open. Exact event schemas, producer/consumer edges, delivery modes and durable audit semantics remain under EVT-OPEN-001..008. ADR-010, ADR-009, ADR-005 and LDM-OPEN-011 remain separate gates.
 
 ### P-06 audit disposition
 Structural coverage checks pass at documentary level. Semantic/field-level completion is not yet sufficient for physical audit Passed: PM-AUD-002 and PM-AUD-005 remain Partially Addressed; PM-AUD-009 and PM-AUD-012 remain Partially Addressed; PM-AUD-001/003/008 retain DB/workload gates; PM-AUD-010 is Deferred; PM-AUD-011 remains Open. No executable tests, Mermaid rendering, DDL or database validation are claimed. Stage 3 remains In Progress.
