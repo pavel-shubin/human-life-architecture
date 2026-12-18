@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.10.3  
+**Версия:** 0.10.4  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.5; WORKFLOWS.md 1.0.4; PHYSICAL_DATA_MODEL.md 0.18.3; PHYSICAL_DATA_DICTIONARY.md 0.13.3; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.3.
@@ -554,3 +554,30 @@ The following transitions and guards supersede any less-specific wording in the 
 - admin_setting remains restricted to allowlisted non-domain settings. audit_event is append-only with no update/delete lifecycle.
 
 These are design-level transitions; physical field mapping and executable enforcement remain open. No new tables/columns are approved.
+
+## 18. P-05 — cross-cutting transition contract
+
+Owner accepted all six P-05 recommendations A. The following rules apply to the 12 owner-local lifecycle ledgers and aggregate commands as design constraints, without adding fields or closing independent policy gates.
+
+### 18.1 Per-transition field applicability (LSM-XW-020)
+- Mandatory base: owner aggregate identity, transition_code, actor_kind/ref, occurred_at, recorded_at, and resulting aggregate_version_after for mutable versioned aggregates.
+- operation_id is mandatory for side-effecting, retryable, multi-step or reconcilable commands. correlation_id is mandatory for multi-step/cross-module orchestration. causation_id is mandatory for command/event-derived transitions and omitted only for an independently initiated transition.
+- reason_code/text, decision_ref and context_snapshot_ref have per-transition applicability. The final registry must declare Required/Optional/NotApplicable for each; privileged, terminal, exception, merge/retire/revoke/retract transitions require reason; formal decision transitions require decision_ref; snapshot-bound transitions require exact snapshot identity.
+- Event applicability is declared separately as Required/Conditional/None. No event is inferred from state mutation alone.
+
+### 18.2 Authorization guards (LSM-XW-021)
+All protected transitions require server-side authorization at the owner boundary, default deny, deny-overrides-allow and all mandatory constraints. Evaluate principal, action/capability, exact resource, lifecycle/visibility, scope and grant validity. Self-grant/self-escalation/self-approval are denied; SoD/COI guards apply to sensitive decisions. Emergency access requires a distinct time-bounded grant, step-up, reason, durable audit and post-use review. Exact capability/role/scope assignments remain ADR-010 work.
+
+### 18.3 Typed-reference guards (LSM-XW-022)
+Every referenced object is resolved by its owner using a field-specific target-kind allowlist and exact version/snapshot rules. Wrong kind/subtype, missing/ambiguous/stale target, resolver failure or insufficient permission fails closed. Historical refs are immutable; canonical resolution is separate from stored requested identity. TR-OPEN-001..008 remain open until field-level decisions are approved and tested.
+
+### 18.4 Event applicability (LSM-XW-023)
+A transition emits only events explicitly registered for its transition code and approved producer/consumer edge. No event is inferred by convention. Consumers validate schema/producer/version and recheck authorization/visibility at the enforcement boundary. Existing local outbox/inbox and at-least-once idempotent processing remain constraints where an approved async edge exists; no exactly-once guarantee is made. EVT-OPEN-001..008 remain open.
+
+### 18.5 Version and provenance (LSM-XW-024)
+Mutable aggregates have one owner-controlled monotonic version and expected-version guard; immutable facts use fact identity/revision; derived projections use build generation plus source watermark. Child facts pin exact parent snapshot when semantically dependent. Event schema version, aggregate version and source snapshot revision are distinct. Exact aggregate-by-aggregate mapping remains for P-06.
+
+### 18.6 Privacy and retention (LSM-XW-025)
+No retention durations, erasure/anonymization procedures or legal-hold semantics are introduced. Operational expiry is not personal-data erasure. Minimize personal data in event, audit, transition and snapshot context; never store secrets there. LDM-OPEN-011 remains deferred and blocking for personal-data lifecycle implementation.
+
+Future shared test criteria must cover field applicability, deny/SoD/COI/emergency guards, typed resolver fail-closed behavior, event opt-in/edge allowlists, version monotonicity/snapshot pinning and privacy minimization. No tests are executed by this design update.
