@@ -66,6 +66,8 @@ export class AuthorPopover {
     if (author.portrait?.src) {
       const image = document.createElement('img');
       image.src = author.portrait.src;
+      image.referrerPolicy = 'no-referrer';
+      image.loading = 'lazy';
       image.alt = `${author.name} — ${author.portrait.label || 'портрет'}`;
       portrait.append(image);
       const label = document.createElement('span');
