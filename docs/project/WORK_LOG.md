@@ -601,3 +601,12 @@ Implemented and executed the reproducible ADR-005 harness against synthetic F-02
 ## 2026-12-18 — P-07.3 SQLite engine behavior probe
 
 Executed isolated SQLite 3.46.1 in-memory synthetic checks: deferred composite FK ordering and commit failure, subtype XOR CHECK, partial unique active-root index, duplicate key, rollback atomicity and FK enforcement pragma. Result 8/8 Pass, zero failures. Probe source, machine output and P07_SQLITE_CONSTRAINT_PROBE report committed. This is selected engine behavior evidence only; no full AZH schema validation, PostgreSQL comparison, hierarchy-cycle, concurrency/merge, backup/restore or workload testing. ADR-009 and P07-G07 remain Open. No production SQL/DDL/migrations.
+
+
+## 2026-12-18 — P-07.3 IAM invariant, event and workload/ACL workstreams
+
+Created and executed a pure-function probe derived from accepted IAM-02 rules: 23/23 checks passed (deny-by-default, exact version, validity boundaries, deny-overrides-allow, scope fail-closed, Superseded/Retired, account/session disablement, evaluator error, self-grant/self-approval and synchronous revocation over cached allow). This is not a complete permissions matrix or runtime owner boundary; ADR-010 remains Open.
+
+Created P07_EVENT_GATE_RECONCILIATION.md 0.1.0. It maps EVT-OPEN-001..008 to current documentary evidence and gaps. The 31 event names/141 consumer assignments remain candidates; 306 lifecycle event profiles remain NotApplicable; no schema/edge approved. PM-AUD-009 remains Partially Addressed.
+
+Created P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md 0.1.0 from the candidate index-to-query map and accepted IAM/visibility rules. Workload families, ACL cases, required dataset parameters and measurement methodology are defined; no numeric volumes/SLOs or benchmark results are invented. PM-AUD-008 remains Partially Addressed.
