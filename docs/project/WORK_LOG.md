@@ -632,3 +632,8 @@ Updated normative ADR-005 to 0.4.0 with the bounded run 002 results and explicit
 ## P-07.3 SQLite extended evidence — 2026-12-18
 
 Environment rechecked: Python 3.13.5, SQLite 3.46.1, FTS5 enabled; PostgreSQL server/client, Docker/Podman and PostgreSQL drivers unavailable. Executed p07-db-probes/sqlite_extended_probe.py: 6/6 synthetic checks passed (hierarchy cycle guard; deferred NO ACTION commit timing; immediate RESTRICT; two-writer serialization; FTS5 Cyrillic exact-token smoke; savepoint rollback). Created report P07_SQLITE_EXTENDED_PROBE.md 0.1.0 and machine results sqlite-extended-run.json; all three artifacts read back. Updated P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0, P07_EVIDENCE_GATE_REGISTER 0.4.8 and PHYSICAL_MODEL_AUDIT 1.10.1 (NOT PASSED). No PostgreSQL comparison, no full AZH schema validation, no gate closure, no SQL/DDL/migrations.
+
+
+## P-07.4 resolver contract coverage design — 2026-12-18
+
+Создан P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md 0.1.0 на основе текущего PHYSICAL_TYPED_REFERENCE_REGISTRY 0.4.5: 31/31 field-specific rows перечислены, 20 common conformance vectors определены; production resolver и executable vectors не заявляются. P07_IAM_CAPABILITY_INVENTORY обновлён до 0.1.1. P07_EVIDENCE_GATE_REGISTER 0.4.9; PHYSICAL_MODEL_AUDIT 1.10.2 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.16 NOT PASSED. Read-back выполняется; никаких новых permission codes/allowlists/identity provider decisions не принято.
