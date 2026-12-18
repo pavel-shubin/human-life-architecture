@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.14.0  
+**Версия:** 0.15.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -551,3 +551,14 @@ During retire_operation Applying or NeedsReconciliation, the entity lifecycle re
 retired_at is non-NULL if and only if lifecycle_state = Retired; it remains NULL for Active, Protected and Merged. Merged entities are resolved through the active entity_resolution record, never through alias fields. Resolver output preserves requested ID separately from canonical resolved ID and includes lifecycle/resolution status and resolution version. Historical reads by requested ID remain possible subject to authorization/privacy policy; new references to Retired or Merged source IDs are rejected or canonicalized only through the registered field-specific resolver. Protected and policy-unclear entities fail closed for public exposure and new external bindings.
 
 This is a documentary design contract only. No DDL, trigger, runtime lock, resolver implementation or contract test has been executed.
+
+
+## 21.5 Knowledge identity adjuncts — owner decision LSM-XW-005 (2026-12-18)
+
+The three Knowledge Core adjunct aggregates remain distinct from canonical knowledge_entity identity and from one another. They do not perform entity merge and do not establish public URL routing.
+
+- entity_alias states: PendingReview, Active, Rejected, Retired. Creation enters PendingReview; approval enters Active; rejection enters Rejected; withdrawal of Active enters Retired. Rejected and Retired are terminal; a renewed proposal creates a new alias ID. An Active alias is unique by namespace + normalized_value + locale. Normalization is deterministic, namespace-specific and versioned. Collision fails closed for review; no arbitrary winner. Alias target must be an eligible canonical entity. Public route aliases remain owned by public_view.
+- external_identifier states: PendingVerification, Active, Rejected, Revoked. Registration enters PendingVerification; verified proof/authoritative provider confirmation enters Active; definitive failure enters Rejected; withdrawal of Active enters Revoked. Rejected and Revoked are terminal; retry creates a new aggregate. Identity key is namespace + provider + normalized identifier value. Uniqueness is enforced only where the provider's documented scope guarantees it, and must cover PendingVerification as well as Active to prevent races. Where uniqueness is not guaranteed, multiple records may exist but ambiguous resolution fails closed. Matching external identifiers never triggers merge.
+- duplicate_candidate states: Open, UnderReview, Confirmed, Dismissed, Superseded. Canonical pair ordering is required and endpoints must be distinct. At most one non-terminal active candidate per unordered pair. Evidence and compared entity versions are pinned in an immutable snapshot. Confirmed records a review conclusion only; it is not merge authorization. Confirmed, Dismissed and Superseded are terminal. Reassessment creates a new candidate with optional supersedes_candidate_id; prior evidence and decisions are not rewritten.
+
+All commands require Knowledge Core ownership, authorization, expected-version checks, idempotency and append-only transition/provenance evidence. No cross-module FK or direct consumer writes are introduced. No additional table or field is implied except the explicitly identified supersedes_candidate_id relationship, whose physical field materialization remains subject to field-level audit; do not add it silently to the inventory. This is a documentary owner-approved design, not DDL or executed tests.
