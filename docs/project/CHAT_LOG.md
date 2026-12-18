@@ -213,3 +213,10 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-17 — Результат статической сверки 104 таблиц
 
 После одобрения CD-OPEN-001..010 и добавления 14 корректирующих структур выполнена точная сверка PDM, ER registry и lifecycle matrix. Во всех трёх документах по 104 уникальных schema.table IDs; PDM↔registry и PDM↔lifecycle совпадают 104/104, missing/extra/duplicate=0. Field lists PDM↔registry совпадают 104/104, mismatch=0. Это закрывает документарный inventory crosswalk, но не PM-AUD-005 целиком: per-aggregate state machines, provenance applicability, resolver/consumer contracts, TR/EVT and runtime enforcement остаются. Общий audit NOT PASSED; DDL запрещён.
+
+
+## 2026-12-18 — Проектирование lifecycle-состояний агрегатов
+
+Пользователь определил следующий рабочий шаг: разработать подробную матрицу lifecycle-состояний, разрешённых переходов, условий и полномочий для всех 12 модулей. Создан `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.1.0 Draft. Матрица охватывает aggregate kinds, состояния, transition allowlists, логические capability keys, guards, operation/version/idempotency, terminality/reversibility, provenance, cross-module consumer invariants и будущие contract tests.
+
+Обновлены PDM 0.8.0, physical dictionary 0.4.0, lifecycle reconciliation 0.6.0, event contracts 0.4.0 и physical audit 1.3.0. PM-AUD-005 остаётся Partially Addressed; документарная матрица не является owner-approved policy или runtime evidence. Этап 3 In Progress; общий физический аудит NOT PASSED; SQL/DDL/migrations не создавались.
