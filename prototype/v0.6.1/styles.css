@@ -1148,3 +1148,5 @@ body.reader-wide-layout .article-main {
 .author-popover .author-portrait { width: 90px; height: auto; min-height: 76px; display: flex; flex-direction: column; align-items: stretch; gap: 3px; overflow: visible; }
 .author-popover .author-portrait img { width: 68px; height: 76px; border-radius: 9px; }
 .author-popover .portrait-disclosure, .author-popover .portrait-historical-disclosure { width: 90px; justify-content: center; margin: 0; padding: 2px 3px; font-size: 7px; }
+
+.author-image-pending { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 6px; background: #f2eee5; color: #74654c; font-size: 10px; font-weight: 650; line-height: 1.3; }
