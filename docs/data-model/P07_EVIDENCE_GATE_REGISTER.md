@@ -315,7 +315,7 @@ Created P07_OWNER_DECISION_BATCH.md 0.1.0 consolidating OD-01..OD-08: ADR-005 fo
 - IAM and workload/ACL remain at their previously verified evidence: IAM 35/35 pure-function assertions; workload/ACL 19/19 synthetic correctness assertions. These were not re-executed in this checkpoint.
 - ADR-005, resolver, IAM, workload/ACL and all other independent gates remain Open. Physical audit remains NOT PASSED; Stage 3 In Progress. No owner decision, production schema, SQL/DDL or migration was created.
 
-**Gate disposition:** P07-G01..G12 remain Open. New ADR-005 and resolver probes are committed but not executed. Existing 8/31 resolver, IAM 35/35 and workload/ACL 19/19 results remain historical, unchanged evidence. No gate is closed by CI configuration or script presence.
+**Gate disposition:** P07-G01..G11 remain Open. New ADR-005 and resolver probes are committed but not executed. Existing 8/31 resolver, IAM 35/35 and workload/ACL 19/19 results remain historical, unchanged evidence. No gate is closed by CI configuration or script presence.
 
 
 ## Checkpoint 002 amendment — machine-result persistence
