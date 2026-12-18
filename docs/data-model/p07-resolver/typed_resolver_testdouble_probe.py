@@ -57,6 +57,25 @@ check('resource scope requires owner resolver success',resolve_scope('resource',
 check('resource scope fails closed on resolver failure',not resolve_scope('resource','resource-1',False))
 check('unknown scope kind denies',not resolve_scope('tenant','tenant-1'))
 
+def authorize_iam(session_active, grant_active, policy_current, scope_valid, requester_is_subject, requester_is_approver):
+    # Bounded test-double for accepted IAM-02 deny-by-default and SoD guards.
+    if session_active is not True: return 'DENY'
+    if grant_active is not True: return 'DENY'
+    if policy_current is not True: return 'DENY'
+    if scope_valid is not True: return 'DENY'
+    if requester_is_subject is True: return 'DENY'
+    if requester_is_approver is True: return 'DENY'
+    return 'ALLOW'
+
+iam_base=(True,True,True,True,False,False)
+check('IAM decision allows only fully valid synthetic context',authorize_iam(*iam_base)=='ALLOW')
+check('IAM decision denies expired session',authorize_iam(False,*iam_base[1:])=='DENY')
+check('IAM decision denies revoked grant',authorize_iam(iam_base[0],False,*iam_base[2:])=='DENY')
+check('IAM decision denies stale policy version',authorize_iam(iam_base[0],iam_base[1],False,*iam_base[3:])=='DENY')
+check('IAM decision denies invalid owner scope',authorize_iam(*iam_base[:3],False,*iam_base[4:])=='DENY')
+check('IAM decision denies self-grant',authorize_iam(*iam_base[:4],True,iam_base[5])=='DENY')
+check('IAM decision denies self-approval',authorize_iam(*iam_base[:5],True)=='DENY')
+
 result={'run':'P07-TYPED-RESOLVER-TESTDOUBLE-001','status':'PASS' if all(x['status']=='PASS' for x in checks) else 'FAIL',
  'environment':{'python':sys.version.split()[0],'runtime':'in-memory test doubles only'},
  'registry_fields_total':31,'fields_executed':len(POLICIES),'fields_blocked_policy_not_in_this_executable_subset':31-len(POLICIES),
