@@ -1,6 +1,6 @@
 # AZH — P-07.5 Unified Evidence Closure & Physical Model Re-Audit
 
-**Version:** 0.1.3  
+**Version:** 0.1.4  
 **Date:** 2026-12-18  
 **Status:** Prepared as one execution package; execution may proceed under the existing P-07 authorization  
 **Project:** Stage 3 — Physical Data Model  
@@ -263,3 +263,8 @@ A Passed audit is necessary but not sufficient for physical-model acceptance. Se
 - Correctly reconciled **31 candidate event families / 141 candidate producer-consumer assignments**; header row excluded. No event schema, event edge or subscription is approved.
 - The batch groups all eight open gates EVT-OPEN-001..008 and presents the decision boundaries for command/transition mapping, payload/versioning, exact edges, durable audit, merge reconciliation, synchronous IAM revocation, retry/poison/retention and transport/replay.
 - Recommended disposition: review event families and edges individually; do not blanket-approve all 141 candidate assignments. All eight gates remain Open; 306 lifecycle event applicability values remain NotApplicable.
+
+
+## P-07.5 consolidated owner decision batch — 2026-12-18
+
+Created P07_OWNER_DECISION_BATCH.md 0.1.0 consolidating OD-01..OD-08: ADR-005 format; ADR-009 engine; ADR-010 authorization matrix; remaining typed-reference policies; EVT-OPEN-001..008; ADR-011 workload baseline; LDM-OPEN-011 privacy/legal; and separate physical-model acceptance. Recommended package disposition is to continue evidence work under already approved contracts and keep all unresolved gates open. The owner may accept this package-level disposition or amend individual rows. No architecture decision is assumed or approved by the batch.
