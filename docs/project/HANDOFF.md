@@ -378,3 +378,8 @@ The policy-scope question is resolved, but ADR-005 remains OPEN and PM-AUD-011 r
 ## ADR-005 fixture protocol — 2026-12-18
 
 Prepared `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0. It defines F-01..F-06, policy-boundary cases and ten comparative assertions for A/B/C. F-01 is an existing prototype article pending provenance/permission confirmation; F-02..F-06 are synthetic fixtures still to be created. The root `ARTICLE_CONTENT_POLICY.md` is normative; the copy under `prototype/v0.6.1/` is a historical snapshot. Next: validate F-01 provenance, create synthetic fixtures, then implement isolated serializers/harness and execute comparisons. No tests have run; ADR-005 and PM-AUD-011 remain open.
+
+
+## ADR-005 fixture artifacts — 2026-12-18
+
+Synthetic fixtures F-02..F-06 have been created under `docs/data-model/fixtures/adr005/` and read back successfully. F-05 JSON parsing passed. F-04 pairs the required Markdown editorial source with a separately retained native HTML original. F-01 remains conditional pending provenance/permission confirmation. Next: verify fixture semantics and prepare isolated A/B/C serializer harness; no comparative tests have run. ADR-005/PM-AUD-011 remain open.
