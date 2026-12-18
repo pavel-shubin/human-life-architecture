@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.38  
+**Версия:** 1.3.39  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 
@@ -55,8 +55,9 @@
 
 - `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.7 — единый execution envelope; шесть потоков.
 - `P07_EVIDENCE_GATE_REGISTER.md` 0.6.2 — все независимые gates; ни один не закрыт.
-- WS-1: `ADR-005_COMPONENT_PROPERTY_PROBE.md`; 420/420 component assertions; ADR-005 0.4.2 remains Open.
-- WS-2: `P07_TYPED_REFERENCE_RESOLVER_TESTDOUBLE_PROBE.md`; 8/31 fields, 100/100 test-double assertions; 23 fields blocked.
+- `P07_5_EXECUTION_CHECKPOINT_003.md` — GitHub Actions run 13, artifact read-back и evidence limits.
+- WS-1: corpus 51 assertions; component 420/420; parser/security 29/29; serializer-linked renderer/sanitizer 87/87; ADR-005 0.4.2 remains Open.
+- WS-2: `P07_TYPED_REFERENCE_RESOLVER_TESTDOUBLE_PROBE.md`; 8/31 fields, 100/100 test-double assertions; resolver policy boundary 88/88; 23 fields blocked.
 - WS-3: `P07_IAM_BOUNDARY_PROBE.md` (initial 8/12 fail retained) and `P07_IAM_BOUNDARY_PROBE_002.md` (baseline 23/23 + boundary 12/12 Pass); test-double only.
 - WS-4: `P07_EVENT_OWNER_DECISION_BATCH.md` 0.1.2; 31 candidate events / 141 candidate edges; EVT-OPEN-001..008 Open.
 - WS-5: `P07_WORKLOAD_ACL_CORRECTNESS_001.md`; 19/19 correctness assertions; no performance baseline.
