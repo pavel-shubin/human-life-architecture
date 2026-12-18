@@ -385,3 +385,8 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 Выполнен полный ограниченный прогон A/B/C по синтетическим F-02..F-06: 15/15 round-trips Pass, 51 assertions, 0 failures. Option A исправлен через сохранение точного Markdown source body; F-03 содержит nested paragraph edge case. Созданы reproducible harness, pinned requirements, README, machine result и comparison report. F-01 исключена до подтверждения provenance/permission. ADR-005 не закрыт и формат не выбран.
 
 Дополнительно SQLite 3.46.1 in-memory synthetic probe: 8/8 выбранных engine-behavior checks Pass. Это не полная проверка AZH-модели и не выбор движка. ADR-009/P07-G07 остаются Open. Physical audit 1.9.4 NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations; physical-model acceptance не готовилась.
+
+
+## 2026-12-18 — P-07.3 IAM, event and workload/ACL
+
+Проведён ограниченный pure-function probe принятых IAM-02 инвариантов: 23/23 Pass; полный permission matrix и runtime authorization boundary остаются открытыми. Создана сверка EVT-OPEN-001..008; candidate events/edges не утверждались, все 306 event applicability остаются NotApplicable. Подготовлен workload/ACL benchmark protocol на основе query map; benchmark не запускался, численные цели не назначались. LDM-OPEN-011 остаётся Deferred. Audit 1.9.6 NOT PASSED, Stage 3 In Progress.
