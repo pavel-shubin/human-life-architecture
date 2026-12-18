@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.2.9  
+**Версия:** 1.3.0  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -329,3 +329,9 @@ P-02 принят полностью: LSM-XW-011..013, все 11 решений 
 Ключевые правила: canonical submission machine codes; return из triage/review через ChangesRequested; resubmission сохраняет submission ID, но создаёт новый review cycle и pin нового Frozen snapshot; appeal outcomes Uphold/ReopenReview/Remand immutable; один publication_schedule ID на attempt, retry — новый ID; republish создаёт новый publication_event/snapshot; emergency unpublish — отдельная привилегированная fail-closed операция с durable audit и mandatory post-review. Новых таблиц/колонок не утверждено. Field mapping outcome/cycle/snapshot/attempt/post-review остаётся открытым.
 
 Статический read-back и междокументная сверка выполнены для затронутых документов; no DDL/SQL/migrations/runtime tests. LSM-XW-011..013 Addressed at design level. PM-AUD-005 Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress. ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002, LDM-OPEN-011 remain open/deferred. Следующий пакет: P-03 Import (LSM-XW-014), затем P-04 (015–019), P-05 (020–025), P-06 final reconciliation/audit. DDL/migrations запрещены до Passed audit и отдельной приёмки.
+
+
+
+## P-03 checkpoint — 2026-12-18
+
+P03-01 accepted, option A: retry resumes the existing import_job with the same import_job_id and operation_id, from the last confirmed checkpoint. Completed owner operations are not replayed; retry only unconfirmed idempotent commands. Partial apply remains NeedsReconciliation until owner receipts/results are reconciled. P03-02, P03-03, P03-04 and P03-05 are still awaiting owner decisions. Do not mark LSM-XW-014 addressed or synchronize a final contract until all decisions and cross-document checks are complete. No DDL/SQL/migrations/runtime tests. Stage 3 In Progress; physical audit NOT PASSED.
