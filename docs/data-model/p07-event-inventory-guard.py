@@ -3,9 +3,8 @@
 from __future__ import annotations
 import json, re, sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-DATA=ROOT
-ARCH=ROOT.parent/"architecture"
+DATA=Path(__file__).resolve().parent
+ARCH=DATA.parent/"architecture"
 EVENTS=DATA/"PHYSICAL_EVENT_CONTRACTS.md"
 BATCH=DATA/"P07_EVENT_OWNER_DECISION_BATCH.md"
 LIFECYCLE=DATA/"PHYSICAL_LIFECYCLE_STATE_MACHINES.md"
