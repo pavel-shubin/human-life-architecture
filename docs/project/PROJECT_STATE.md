@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.20  
+**Версия документа:** 1.1.21  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -440,3 +440,11 @@ Owner accepted all five recommended P-04 decisions A: Search retry resumes only 
 Synchronized design documents: PDM 0.18.3; dictionary 0.13.3; lifecycle state machines 0.10.3; crosswalk/test matrix 0.11.4; event contracts 1.1.3; corrective design 0.7.3; WORKFLOWS 1.0.4; MODULE_CONTRACTS 1.0.5; audit 1.8.3; review report 1.2.3. LSM-XW-015..019 addressed at design level only. Future CT criteria specified, not executed.
 
 No new tables/columns, event schemas, receipt registries or cross-module writes approved. Physical field mapping and runtime evidence remain open. PM-AUD-005 Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress; ADR-005/009 and privacy/legal gates remain open. No SQL/DDL/migrations/runtime tests. Physical model not accepted. Next: P-05 (LSM-XW-020..025), then P-06 final field/registry/test reconciliation and repeat audit.
+
+## 24. P-05 — owner decisions and design synchronization (2026-12-18)
+
+Owner accepted all six recommended P-05 decisions A. LSM-XW-020..025 are addressed at design level: (020) deterministic per-transition Required/Optional/NotApplicable field applicability; (021) server-side owner-boundary deny-by-default/deny-overrides-allow authorization, SoD/COI and bounded emergency access; (022) field-specific typed-reference allowlists/resolvers with fail-closed behavior; (023) explicit opt-in transition/event/producer/consumer edges; (024) owner-controlled monotonic aggregate versions, immutable fact revisions and projection source watermarks; (025) privacy minimization without inventing retention/erasure/legal-hold rules.
+
+Synchronized: PDM 0.18.4; dictionary 0.13.4; lifecycle state machines 0.10.4; lifecycle crosswalk/test matrix 0.11.5; typed reference registry 0.4.1; provenance reconciliation 0.7.1; event contracts 1.1.4; IAM access model 0.3.1; WORKFLOWS 1.0.5; MODULE_CONTRACTS 1.0.6; audit 1.8.4; review report 1.2.4. Future CT-XC-01..06 criteria specified, not executed.
+
+Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011. Exact per-aggregate field mapping and runtime/DB evidence remain for P-06/audit. PM-AUD-005 Partially Addressed; PM-AUD-002/009 remain partial/open as applicable; overall physical audit NOT PASSED; Stage 3 In Progress. No new tables/columns/event schemas, SQL/DDL/migrations or runtime tests. Physical model not accepted. Next: P-06 final registry/field/test reconciliation and repeat audit.
