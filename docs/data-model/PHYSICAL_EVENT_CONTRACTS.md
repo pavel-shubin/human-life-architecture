@@ -1,15 +1,15 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 1.1.4  
+**Версия:** 1.1.5  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.5; WORKFLOWS.md 1.0.4; PHYSICAL_DATA_MODEL.md 0.18.3; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
 
 ## 1. Границы и гарантии
 
-- Domain event is emitted by the owning module only after its local aggregate command succeeds.
-- Aggregate mutation, immutable version/history append and producer-local outbox insert commit in one local transaction. Outbox failure rolls back that aggregate command.
+- A domain event is emitted by the owning module only after its local aggregate command succeeds and only when an explicitly approved transition/event/producer/consumer edge applies. A transition without an approved edge emits no event.
+- Aggregate mutation, immutable version/history append and an applicable producer-local outbox insert commit in one local transaction. If no approved event edge applies, no outbox event is inserted. Failure of a required outbox insert rolls back that aggregate command.
 - Consumer-local inbox dedup marker and consumer-local effect commit atomically.
 - Delivery is at-least-once. No exactly-once or distributed transaction claim.
 - Event ID is stable and unique; consumers deduplicate by producer + event_id. Aggregate version is monotonic within aggregate. operation_id and correlation_id link orchestrations.
@@ -90,11 +90,11 @@ Event payloads must not carry secrets, credentials, unrestricted personal data o
 | Public Experience | Conditional — projection state events only when consumed | Yes — receives publication/source invalidation events | Public read models must fail closed on visibility changes. |
 | Administration & Audit | Yes — only if a separate audit-event consumer is registered | Yes — receives privileged owner audit facts/events | Audit is a canonical sink; avoid event recursion. |
 
-Outbox/inbox tables are not to be added mechanically to all modules. Final placement is derived from approved event edges and implementation transport. ops remains limited to migration history, backup catalog and health snapshots.
+The Yes/Conditional entries above describe candidate placement only, not an approved deployment decision. Outbox/inbox tables are not to be added mechanically to all modules. Final placement is derived from approved event edges and implementation transport. ops remains limited to migration history, backup catalog and health snapshots.
 
 ## 5. Mandatory delivery and recovery semantics
 
-1. Producer transaction: authorize → validate → mutate aggregate → append version/lifecycle/provenance → insert outbox event → commit.
+1. Producer transaction: authorize → validate → mutate aggregate → append version/lifecycle/provenance → conditionally insert an outbox event only for an explicitly approved edge → commit. Without an approved edge, no event is emitted.
 2. Publisher: claim committed outbox rows; deliver at least once; record delivery attempt without changing canonical event payload.
 3. Consumer transaction: insert unique inbox dedup key → validate event schema/producer/aggregate version → apply local idempotent effect → commit inbox marker and effect together.
 4. Duplicate event: acknowledge without repeating effect.
@@ -252,3 +252,11 @@ Owner accepted P-05-01..06, option A. Event production remains opt-in per transi
 Existing producer-local outbox and consumer-local inbox/effect atomicity, at-least-once delivery and idempotent replay remain applicable where an approved asynchronous edge exists. No exactly-once, distributed transaction, universal event-per-transition or automatic fan-out is implied. Event schema version, aggregate version and source snapshot revision are distinct.
 
 Payloads must be minimized and exclude secrets. Do not include unnecessary personal data, full context snapshots or credentials. No retention duration, payload retention policy or erasure exception is introduced; LDM-OPEN-011 and operational policy remain gates. EVT-OPEN-001..008 remain open for exact event names/schemas/edges, durable audit failure, IAM synchronous boundary, transport ordering/replay and operational retry values. No event schema or new table is approved.
+
+## 18. P-06 — candidate event and consumer-edge reconciliation
+
+The candidate inventory contains **31 distinct event names** and **141 candidate producer/consumer assignments**. These are design candidates, not approved event schemas or production subscriptions. The consumer list in §3 is a candidate edge inventory only; each edge still requires exact transition code, producer, consumer, sync/async mode, minimum payload, schema version, ordering/replay and failure semantics.
+
+EVT-OPEN-001..008 remain open. In particular, candidate consumer assignments do not imply authorization to subscribe, and event delivery never replaces synchronous owner-side authorization or owner command execution. Event applicability remains None unless and until a transition/event/producer/consumer edge is explicitly approved. Once approved, only that edge may cause a producer-local outbox insert; no universal event-per-transition rule applies.
+
+The 12 module outbox/inbox rows in §4 are placement candidates, not a decision to create tables. No new event schema, outbox/inbox table, transport, retry value, retention duration or cross-module write is approved by this reconciliation. LDM-OPEN-011 remains a separate privacy/legal gate.
