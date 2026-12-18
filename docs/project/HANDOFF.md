@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.58  
+**Версия:** 1.3.59  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -718,3 +718,11 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - На merge SHA `870f178a7247578ce3828653cc3fd2332f449837` успешно завершились все три workflow: HLA Mermaid validation [run #357](https://github.com/shubinlabs/human-life-architecture/actions/runs/50411512171) — SUCCESS; HLA evidence checks [run #126](https://github.com/shubinlabs/human-life-architecture/actions/runs/50411512065) — SUCCESS; Deploy HLA to GitHub Pages [run #127](https://github.com/shubinlabs/human-life-architecture/actions/runs/50411512058) — SUCCESS. Pages job: все 8 шагов, включая Prepare website, Upload artifact и Deploy, завершились успешно.
 - GitHub Pages artifact `github-pages` ID `17277348236`, размер 119,516 bytes, SHA-256 `a494a0f9277eb2744cd40c7c472c9714117fe2f4436698d5e3dd5ea4475c76b3`. Опубликованный сайт: https://shubinlabs.github.io/human-life-architecture/ . Доступные проверки подтверждают успешный deploy и созданный Pages artifact; содержимое архива отдельно не распаковывалось, а live browser rendering не подтверждался. Требуется визуальная приёмка владельца после hard refresh.
 - Read-back `main` подтвердил CSS `styles.css` с viewport-aware hero и ограниченным min-height для коротких экранов, а также `index.html` с cache key `20261219-7`. Все четыре PCS-файла обновляются этим итогом; UI-задача не меняет статус Stage 3, physical model, physical audit или independent evidence gates.
+
+
+## 2026-12-19 — PR #32 merged: homepage hero original height restored
+
+- По явному разрешению владельца объединён PR [#32](https://github.com/shubinlabs/human-life-architecture/pull/32), merge commit [6289a87c402f9dc946157f37c0091f88f40e8d2a](https://github.com/shubinlabs/human-life-architecture/commit/6289a87c402f9dc946157f37c0091f88f40e8d2a). PR закрыт с merged=true; read-back ветки main подтвердил совпадение HEAD с merge commit.
+- В `prototype/v0.6.1/styles.css` восстановлена исходная минимальная высота hero 560px, `height:auto` позволяет блоку расширяться по содержимому и не обрезать карточки статей; сохранены responsive overrides. `prototype/v0.6.1/index.html` использует CSS cache key `20261219-8`. Read-back main подтвердил CSS blob `7e991eb72ad2b083c27e4593b328f6bff7bd5be9` и HTML blob `659f63461b1431bfa56865efd166f0a41ae0f33a`.
+- На merge SHA `6289a87c402f9dc946157f37c0091f88f40e8d2a` HLA Mermaid validation [run #387](https://github.com/shubinlabs/human-life-architecture/actions/runs/50413707693) — SUCCESS; HLA evidence checks [run #131](https://github.com/shubinlabs/human-life-architecture/actions/runs/50413707702) — SUCCESS; Deploy HLA to GitHub Pages [run #132](https://github.com/shubinlabs/human-life-architecture/actions/runs/50413707883) — SUCCESS. Pages artifact `github-pages` ID `17277844402`, 119,450 bytes. Опубликованный сайт: https://shubinlabs.github.io/human-life-architecture/ . Успешный Pages job и артефакт подтверждены; live browser rendering не подтверждён, требуется визуальная приёмка владельца после hard refresh.
+- Эта UI-корректировка не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
