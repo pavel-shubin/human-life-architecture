@@ -775,7 +775,7 @@ No new physical structure, event schema, cross-module FK or direct cross-module 
 
 Static reconciliation against the current source documents confirms:
 - Base inventory: 90/90 table IDs in PDM and ER Registry (87 domain-owned + 3 ops-owned); 14/14 corrective structures in PDM, ER Registry and lifecycle/provenance reconciliation; total **104/104** unique candidate schema.table IDs.
-- The seven stale base key/reference summaries in ER Registry were identified for correction against the authoritative PDM inventory: iam.role, iam.permission, iam.role_permission, iam.access_grant, iam.access_policy, iam.policy_assignment and content.media_asset. The 14 corrective field lists match exactly.
+- Seven stale base key/reference summaries in ER Registry were synchronized to the authoritative PDM inventory: iam.role, iam.permission, iam.role_permission, iam.access_grant, iam.access_policy, iam.policy_assignment and content.media_asset. The 14 corrective field lists match exactly.
 - Catalog mapping: **101/101** Entity Catalog IDs appear in the physical dictionary mapping.
 - Aggregate coverage: **50/50** aggregate kinds match across the twelve PDM owner-local allowlists, lifecycle state machines, aggregate crosswalk and future aggregate test suites.
 - The lifecycle matrix contains **296 transition edges** across 50 aggregate kinds. Five code-normalization ambiguities remain: media_asset create/ingest; import_job partial/uncertain apply; ai_suggestion accept/reject; governance_request approve/reject; staging_record confirmed owner receipt vs confirmed no-effect. These are not silently assigned final transition codes.
