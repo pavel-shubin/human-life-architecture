@@ -412,3 +412,8 @@ ADR-005 обновлён до 0.4.0 и включает run 002 (15/15 synthetic
 ## P-07.3 SQLite extended probe — 2026-12-18
 
 Дополнительный SQLite probe: 6/6 synthetic checks Pass на SQLite 3.46.1; подтверждены cycle guard, NO ACTION/RESTRICT timing, single-writer contention, FTS5 exact Cyrillic token и savepoint rollback. PostgreSQL runtime недоступен; full model validation и engine choice не выполнены. ADR-009/011 остаются Open; physical audit NOT PASSED.
+
+
+## P-07.4 resolver test-plan design — 2026-12-18
+
+Создан план тестирования resolver для всех 31 typed-reference fields с 20 positive/negative vectors. Это подготовка, не исполнение; точная permissions matrix и owner adapters остаются open. Новых архитектурных решений не принималось.
