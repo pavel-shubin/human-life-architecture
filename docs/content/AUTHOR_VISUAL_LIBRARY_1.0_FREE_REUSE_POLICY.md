@@ -16,7 +16,7 @@ Accepted rights bases:
 Rejected:
 - permission-required, research-only, educational-only, non-commercial (NC), no-derivatives (ND), paid stock, archive terms requiring a request, unclear or conflicting rights statements, and public-domain status limited to one territory where worldwide reuse is not established.
 - no direct hotlinking to third-party image files in author cards.
-- no AI-generated, reconstructed, or lookalike portraits.
+- no unlabelled AI-generated, reconstructed, or lookalike portraits. AI reconstructions are permitted only as a separate, owner-authorised asset class under the mandatory disclosure and provenance controls in §7.
 
 A source page being publicly viewable, downloadable, or hosted on Wikimedia Commons is not by itself a reuse license. Record the exact license/rights statement and its URL for each chosen file. Attribution must be retained where required. HLA will preserve source files and create derivatives only where the applicable license permits it.
 
@@ -41,7 +41,11 @@ This table is a research triage, not final legal approval or proof that HLA has 
 | Sergei Rubinstein | ARAN archive record does not state a reusable license: https://isaran.ru/?guid=D5DFEF4D-A960-AF17-923C-6011872DA16F&q=ru/person | Reject archive candidate absent an explicit open license. Search for openly licensed alternative; otherwise initials. |
 | Clifford Geertz | IAS archive identifies a CC BY license with attribution for its 1985 portrait: https://albert.ias.edu/entities/archivalmaterial/eefde79c-c0d9-4adb-a014-0abe3212610c. Commons dust-jacket portrait claims US book-jacket PD: https://commons.wikimedia.org/wiki/File:Photo_of_Clifford_Geertz_on_dust_jacket_of_The_Interpretation_of_Cultures.jpg | Prefer IAS CC BY candidate only after confirming the source's CC BY grant is the standard license and does not impose a separate research-only restriction. Reject US-only book-jacket PD for worldwide use. |
 
-## 4. Asset intake and processing gates
+## 4. AI reconstruction policy (separate from free-reuse historical assets)
+
+The owner has authorised an additional `ai_reconstruction` asset type. This is not a historical source and is not governed by an invented archive licence. Each record must identify the generation provider/model (or disclose that it is unknown), generation date, operator, concise prompt/reference summary, and the exact disclosure `AI-реконструкция`. The UI must show that disclosure adjacent to the image and include it in accessible text. Do not state or imply that the image is a photograph, an archival reproduction, or an exact likeness. Do not invent a photographer, historical image date, source institution, source page, or third-party rights grant. If third-party reference material was used, its rights must be independently cleared. Store the generated original and its derivatives with SHA-256 and provenance receipts; allow derivatives only as a technical processing permission for the generated asset. The initials fallback remains valid.
+
+## 5. Asset intake and processing gates
 
 For each selected image:
 1. Save the canonical source page, direct original-file URL, creator, image date, depicted-person identification, and exact license/rights statement.
@@ -68,3 +72,8 @@ This decision does not authorize UI/design changes, author data-model changes, S
 ## 2026-12-19 research addendum
 
 The initial candidate triage is superseded by the current manifest `1.0.0-draft.5` and `docs/content/author-visual-library/FREE_REUSE_SOURCE_RESEARCH_2026-12-19.md`. New qualifying candidates: Kant, Rijksmuseum RP-P-1886-A-10329 (CC0 1.0); Max Scheler, Rudolf Großmann 1925 drawing (CC BY 4.0). Darwin and Elias remain qualifying PD/PDM and CC0 candidates. Geertz IAS 1992 portrait is listed CC BY 4.0, with binary endpoint pending. Boas, Vygotsky, Cassirer, Leontiev and Rubinstein remain without an accepted asset in this research pass. Rights-cleared status is not asset acquisition or final visual approval.
+
+
+## 7. Owner decision record — AI reconstructions
+
+On 2026-12-19 the project owner expressly approved AI reconstructions as a distinct, explicitly disclosed asset category. This is a scoped exception to the former authentic-historical-only rule, not a waiver of the free-reuse requirements for third-party historical material. The five authors without accepted historical portraits may receive generated editorial reconstructions after provenance and visual review.
