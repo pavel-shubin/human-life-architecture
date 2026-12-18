@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.0  
+**Версия:** 1.2.1  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.13.0  
@@ -159,3 +159,11 @@ The owner accepted all five IAM-03 decisions. IAM_CREDENTIAL_ROTATION_MODEL.md 0
 ## 18. P-01 owner decision reconciliation — 2026-12-18
 
 Owner accepted all eleven P-01 decisions, option A throughout. Content freeze is revision-owned/immutable; correction creates new revision; one active working line; exact snapshot pinning; Editorial owns publication withdrawal. Scientific lifecycle, epistemic/evidence/consensus and publication are separate; Argument Complete is structural only; Evidence–Claim is independent/versioned; Source Verified means identity/provenance only. Graph retains fixed eight-group taxonomy, Graph ownership, immutable type versions and non-cascading deprecation/retirement. LSM-XW-008..010 Addressed at design level; future suites specified but not run; field mapping open; no new tables/columns. Review remains NOT PASSED; PM-AUD-005 partially addressed; no DDL/migrations/runtime evidence.
+
+
+
+## 19. P-02 owner decision reconciliation — 2026-12-18
+
+Owner accepted all eleven P-02 decisions, option A throughout. LSM-XW-011..013 are addressed at design level in PDM 0.18.1 §26, dictionary 0.13.1 §4.12, lifecycle state machines 0.10.1 §16, crosswalk 0.11.1 §16, corrective design 0.7.1 §12, event contracts 1.1.1 §16, WORKFLOWS 1.0.2 §1.6 and MODULE_CONTRACTS 1.0.3. Future CT-EDIT-05..09 are specified, not executed.
+
+No new tables/columns or DDL are approved. Field-level reconciliation remains for appeal outcome representation, review-cycle/snapshot linkage, attempt lineage and emergency-review obligation. ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002 and LDM-OPEN-011 remain open/deferred. PM-AUD-005 remains Partially Addressed; overall review and physical audit remain NOT PASSED. No runtime/DB/security/concurrency tests were performed.
