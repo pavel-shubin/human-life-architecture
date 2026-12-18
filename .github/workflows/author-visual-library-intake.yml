@@ -1,6 +1,7 @@
 name: Author Visual Library Historical Intake
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - docs/author-visual-library-1.0
@@ -11,10 +12,6 @@ on:
 
 permissions:
   contents: write
-
-concurrency:
-  group: author-visual-library-intake
-  cancel-in-progress: false
 
 jobs:
   acquire-and-process:
