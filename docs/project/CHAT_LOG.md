@@ -417,3 +417,8 @@ ADR-005 обновлён до 0.4.0 и включает run 002 (15/15 synthetic
 ## P-07.4 resolver test-plan design — 2026-12-18
 
 Создан план тестирования resolver для всех 31 typed-reference fields с 20 positive/negative vectors. Это подготовка, не исполнение; точная permissions matrix и owner adapters остаются open. Новых архитектурных решений не принималось.
+
+
+## P-07.3 ADR-005 parser/sanitizer probe — 2026-12-18
+
+Дополнительный компонентный прогон ADR-005: 29/29 Pass — Markdown parser edge cases, hostile HTML/URL sanitizer matrix, PyYAML SafeLoader rejection. Это не полное serializer/fuzz/security/migration доказательство. Формат A/B/C не выбран, ADR-005 Open.
