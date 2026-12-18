@@ -600,8 +600,8 @@ function renderArticlePage(state) {
 function renderAuthorsPage() {
   const libraryAuthors = authors.filter((author) => author.visualLibrary);
   return `
-    ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Авторы и мыслители', 'Исторические изображения из открытых коллекций. Для древних мыслителей это позднейшие художественные образы или изображения скульптур, а не достоверные прижизненные портреты.')}
-    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} портретов в библиотеке</span><span>Источник и статус изображения указаны в карточке</span></div>
+    ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Авторы и мыслители', 'Оригинальные художественные иллюстрации, созданные для библиотеки HLA. Это авторские образы мыслителей, а не документальные исторические портреты.')}
+    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} портретов в библиотеке</span><span>Авторские иллюстрации HLA</span></div>
     <div class="author-grid">
       ${libraryAuthors.map((author, index) => `
         <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
