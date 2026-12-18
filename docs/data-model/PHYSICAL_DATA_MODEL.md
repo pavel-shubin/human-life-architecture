@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.18.4  
+**Версия:** 0.18.5  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -478,7 +478,7 @@ Common candidate columns for each owner-local ledger:
 - `reason_code/reason_text` required for privileged, terminal, merge, retire, revoke, retract and exception transitions; `decision_ref` where a formal decision is involved.
 - `aggregate_version_after` required and monotonic per aggregate; optional `context_schema_version`, `context_snapshot_ref` and `context_checksum` only where reproducibility requires them.
 
-Candidate constraints: PK(transition_id); finite module-specific aggregate_kind CHECK; UNIQUE(aggregate_kind, aggregate_ref, aggregate_version_after); append-only privileges; no updated_at. Each owner command commits current-state projection, transition row, aggregate version and producer-local outbox event in one local transaction. State transition records are not a replacement for admin.audit_event; the latter remains central audit.
+Candidate constraints: PK(transition_id); finite module-specific aggregate_kind CHECK; UNIQUE(aggregate_kind, aggregate_ref, aggregate_version_after); append-only privileges; no updated_at. Each owner command commits current-state projection, transition row and aggregate version in one local transaction. A producer-local outbox event is included in that same transaction only when an explicitly approved event contract applies to the transition; no event is inferred from a state change. State transition records are not a replacement for admin.audit_event; the latter remains central audit.
 
 ### 21.2 Knowledge Core merge structures
 
@@ -501,21 +501,21 @@ The common operation context is a logical contract, not a new shared table. Add/
 
 ### 21.4 Transaction and event constraints
 
-Owner command transaction: authorize → validate → update aggregate/current projection → append immutable version/provenance/transition → insert producer-local outbox → commit. Consumer transaction: unique inbox marker → validate schema/producer/version → apply owner-local effect and reconciliation record → commit. At-least-once delivery; idempotent replay; no distributed transaction or exactly-once guarantee. Merge Completed requires terminal disposition for every mandatory consumer family or explicit owner-approved exception. Historical references/snapshots are never rewritten; current retarget requires owner command and new aggregate version.
+Owner command transaction: authorize → validate → update aggregate/current projection → append immutable version/provenance/transition → conditionally insert producer-local outbox only for an explicitly approved event edge → commit. Consumer transaction: unique inbox marker → validate schema/producer/version → apply owner-local effect and reconciliation record → commit. At-least-once delivery; idempotent replay; no distributed transaction or exactly-once guarantee. Transitions without an approved event edge emit no event. Merge Completed requires terminal disposition for every mandatory consumer family or explicit owner-approved exception. Historical references/snapshots are never rewritten; current retarget requires owner command and new aggregate version.
 
 **Inventory delta:** 12 owner-local state_transition tables + 2 Knowledge Core merge-support tables = 14 additional candidate tables. The previous 90-table inventory becomes 104 candidate tables. This delta must be reflected in ER registry and lifecycle/provenance reconciliation before claiming source-to-registry completeness. No SQL/DDL/migrations are created.
 
 
 ### 21.5 Aggregate lifecycle state-machine cross-reference — 2026-12-18
 
-The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.4.0. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
+The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.10.5. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
 
-The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. IAM-02-OPEN-01..06 are accepted design constraints; ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and other owner reviews remain open. IAM-03 credential rotation is under design. Capability names and transitions remain Draft candidates. No DDL or migration is authorized.
+The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. IAM-02-OPEN-01..06 are accepted design constraints; ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and other owner reviews remain open. IAM-03 credential rotation is accepted at design level; provider-specific provisioning and runtime evidence remain open. Capability names and transitions remain Draft candidates. No DDL or migration is authorized.
 
 
 ### 21.6 Lifecycle crosswalk and future contract-test baseline — 2026-12-18
 
-See [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.3.0 for the 50/50 aggregate crosswalk against the physical dictionary, module contracts and workflows, remaining findings, and future owner-module contract-test suite IDs. The crosswalk does not change table inventory or authorize DDL. Ambiguous transitions remain blocked from executable specification until the relevant owner decision/contract is resolved.
+See [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.11.6 for the 50/50 aggregate crosswalk against the physical dictionary, module contracts and workflows, remaining findings, and future owner-module contract-test suite IDs. The crosswalk does not change table inventory or authorize DDL. Ambiguous transitions remain blocked from executable specification until the relevant owner decision/contract is resolved.
 
 
 ## 22. IAM-03 accepted credential-rotation contract — 2026-12-18
@@ -770,3 +770,16 @@ Owner accepted all six recommended P-05 decisions A on 2026-12-18. This section 
 - Any future erasure/retention exception must be explicitly grounded in approved privacy/legal policy and mapped to affected aggregates, projections, backups and audit records.
 
 No new physical structure, event schema, cross-module FK or direct cross-module write is approved. These rules require field-level mapping and future contract tests; they do not constitute physical-model acceptance.
+
+## 29. P-06 — final static reconciliation checkpoint (2026-12-18)
+
+Static reconciliation against the current source documents confirms:
+- Base inventory: 90/90 table IDs in PDM and ER Registry (87 domain-owned + 3 ops-owned); 14/14 corrective structures in PDM, ER Registry and lifecycle/provenance reconciliation; total **104/104** unique candidate schema.table IDs.
+- The seven stale base key/reference summaries in ER Registry were identified for correction against the authoritative PDM inventory: iam.role, iam.permission, iam.role_permission, iam.access_grant, iam.access_policy, iam.policy_assignment and content.media_asset. The 14 corrective field lists match exactly.
+- Catalog mapping: **101/101** Entity Catalog IDs appear in the physical dictionary mapping.
+- Aggregate coverage: **50/50** aggregate kinds match across the twelve PDM owner-local allowlists, lifecycle state machines, aggregate crosswalk and future aggregate test suites.
+- The lifecycle matrix contains **296 transition edges** across 50 aggregate kinds. Five code-normalization ambiguities remain: media_asset create/ingest; import_job partial/uncertain apply; ai_suggestion accept/reject; governance_request approve/reject; staging_record confirmed owner receipt vs confirmed no-effect. These are not silently assigned final transition codes.
+- Typed references: 31 field-specific candidate entries are present; the eight TR-OPEN decisions remain separate owner gates. Event inventory: 31 candidate events and 141 candidate producer/consumer assignments; the eight EVT-OPEN decisions remain open and candidate edges are not approved production contracts.
+- Per-transition field applicability still requires the final normalized transition-code registry and explicit Required/Optional/NotApplicable profiles. No physical fields or tables are added by this checkpoint.
+
+The P-05 event rule is normative: outbox insertion is conditional on an explicitly approved event edge. No event is inferred from every lifecycle transition. ADR-009, ADR-005, ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 remain independent gates. This is static design reconciliation only; no Mermaid renderer, DDL, database catalog, runtime or executable contract tests were run. Overall physical audit remains NOT PASSED and the model remains Draft.
