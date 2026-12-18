@@ -1,7 +1,7 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Дата:** 2026-12-18  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
@@ -411,3 +411,19 @@ Merge completion requires atomic source merge/resolution plus all mandatory rece
 Stable operation_id + same payload is idempotent; same ID + different payload is rejected. Consumer acknowledgement IDs are idempotent. Producer aggregate + transition/version + outbox and consumer inbox marker + local effect + receipt are each atomic within their own local transaction. Delivery is at-least-once; no distributed transaction/exactly-once claim. Retry from NeedsReconciliation revalidates current versions/authorization and processes only missing/retryable effects. Cancel is permitted only before any consumer effect may have committed. After Failed or Completed, correction uses a new compensating operation; history and receipts remain immutable.
 
 Future suites CT-KNOW-05..07 are expanded in the lifecycle state-machine and crosswalk documents. This closes LSM-XW-006 at design level only; no DDL, runtime behavior or tests are claimed. EVT-OPEN-001..008, TR-OPEN-001..008, ADR-009/010 and LDM-OPEN-011 remain separate gates.
+
+
+
+## 10. LSM-XW-007 — orthogonal media safety, rights and availability (2026-12-18)
+
+Owner selected contextual availability (option A). The former single media_asset state machine is replaced at design level by independent scan assessment, rights decision and asset lifecycle dimensions plus a derived contextual availability result.
+
+- Scan statuses: Pending, Scanning, Passed, Failed, Error, Stale. Results immutable and bound to exact checksum and scanner/policy version; only current Passed clears safety gate. Error/timeout/missing scanner is not safe. Changed bytes/policy make old result Stale; new assessment does not overwrite history.
+- Rights statuses: Unknown, PendingReview, Granted, Restricted, Denied, Revoked, Expired. Versioned/evidenced scoped decisions. Denied/Revoked/Expired terminal for that decision version; reconsideration creates a new evidenced version. Rights never inferred from scan.
+- Asset lifecycle: Active/Retired. Retired terminal. Quarantine is ingestion/storage handling, not lifecycle.
+- Availability is per typed use_context and is derived, not independently written or persisted as one global media_asset state. States: Available, Restricted, Pending, Unavailable. Hard deny/hold→Unavailable; otherwise missing/indeterminate required evidence→Pending; otherwise conditional permission→Restricted; otherwise Available. Hard deny wins over Pending. Restricted requires explicit enforceable limitations and a caller/context satisfying them.
+- Evaluation inputs include checksum-bound current scan result, rights decision/scope, lifecycle, storage retrievability/integrity, holds, usage purpose and policy/context version. Purpose is mandatory; audience/territory/channel/transformation/time apply when specified by rights evidence. Resolve typed contexts through finite approved registry; no free-text bypass.
+- Rights revocation blocks every context relying on that decision immediately; security threat and changed checksum invalidate the prior safety result; storage loss blocks availability. No rights/scan/lifecycle history is erased.
+- content_asset_reference activation and serving evaluate its actual usage_role/context. No automatic blanket cascade or rewrite of frozen revision. Serving/render/publication rechecks availability; owner modules invalidate/rebuild projections.
+
+No new tables, columns, or context-registry physical schema are approved by this decision. Existing media_asset candidate fields rights_state/scan_state are semantically superseded by rights_status/scan_status; availability_state is a derived contextual result, not a global stored column; lifecycle_state narrows to Active/Retired. Exact evidence/version/context field mapping requires field-level reconciliation before physical materialization. Future CT-CONT-03/04 defined; not executed. LSM-XW-007 Addressed at design level only.
