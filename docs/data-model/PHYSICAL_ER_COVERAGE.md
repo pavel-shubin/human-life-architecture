@@ -1,9 +1,9 @@
 # HLA — сверка покрытия физических ER views
 
 **Документ:** HLA-PHYSICAL-ER-COVERAGE  
-**Версия:** 0.4.2  
+**Версия:** 0.4.3  
 **Дата:** 2026-12-19  
-**Статус:** Draft — sections 1–8 are historical snapshots; section 9 is the current 0.18.9/0.4.2 reconciliation; Mermaid render pending CI
+**Статус:** Draft — sections 1–8 are historical snapshots; section 9 is the current 0.18.9/0.4.2 reconciliation; Mermaid render passed 9/9 blocks in GitHub Actions run 16
 
 > **Важно:** количественные данные разделов 1–8 относятся к версиям документов на 2026-12-17. Для текущего состояния использовать исключительно раздел 9.
 
@@ -282,7 +282,7 @@ This coverage report preserves the historical compact-view snapshot against PHYS
 - `search.search_document`
 - `search.state_transition`
 
-**Ограничения:** Mermaid render job добавлен, но до фактического успешного CI run рендеринг не считается проверенным. Нет DB/DDL validation, runtime FK enforcement или production schema. PM-AUD-012 остаётся Partially Addressed; общий физический аудит остаётся NOT PASSED.
+**Результат рендеринга:** pinned Mermaid CLI 11.4.2 успешно отрендерил 9/9 Mermaid blocks в GitHub Actions run 16; SVG artifact hla-mermaid-rendered-16 (ID 17268252467) загружен. Нет DB/DDL validation, runtime FK enforcement или production schema. PM-AUD-012 остаётся Partially Addressed; общий физический аудит остаётся NOT PASSED.
 
 
 ### 9.1 Relationship-edge crosswalk
@@ -293,3 +293,8 @@ Static reconciliation with PHYSICAL_INTEGRITY_MATRIX.md 0.5.0:
 - Six lines are conceptual typed-reference associations, not FKs: knowledge.knowledge_entity → science.claim_profile, science.hypothesis_profile, science.argument_record and science.evidence_record; content.content_item → editorial.publication_event; learning.learning_path → learning.learning_progress.
 - Nine unique local-FK pairs are not separately shown in the compact diagrams: science.evidence_component → science.evidence_assessment; science.citation → science.source_locator; graph.relation_type → graph.relation_version; editorial.publication_event → editorial.publication_notice; editorial.submission → editorial.publication_schedule; ingest.import_job → ingest.quarantine_object; ingest.staging_record → ingest.validation_result; ingest.import_job → ingest.data_quality_issue; ingest.staging_record → ingest.data_quality_issue.
 - Do not equate Mermaid relationship lines with the FK constraint count. PHYSICAL_INTEGRITY_MATRIX.md and PHYSICAL_FK_COLUMN_RECONCILIATION.md remain authoritative for FK details; conceptual typed refs are not cross-schema FKs.
+
+
+### 9.2 Mermaid render evidence — 2026-12-19
+
+GitHub Actions run 16 завершился успешно. Pinned Mermaid CLI 11.4.2 отрендерил 9/9 fenced Mermaid blocks во всём репозитории (6 архитектурных + 3 ER views). Artifact: hla-mermaid-rendered-16, ID 17268252467, 49,220 bytes. Статическая проверка ER coverage также прошла: 63/63 diagram entities map to the 104-table registry. Это не заменяет DB/DDL или runtime FK validation; PM-AUD-012 закрыт только в bounded documentary/render scope, общий физический аудит остаётся NOT PASSED.
