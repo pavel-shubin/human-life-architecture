@@ -371,3 +371,7 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 Первый ограниченный ADR-005 prototype run: B/C прошли round-trip одной синтетической semantic-модели; текущий A prototype теряет link syntax и вложенную структуру. Это не выбор формата и не закрытие ADR-005. Фикстуры F-02..F-06 отдельно проверены на синтаксис/границы, F-01 не использована без подтверждения provenance/permission. Результат зафиксирован в ADR-005_COMPARISON_RUN_001.md.
 
 В первичной readiness-проверке не обнаружены docker, psql и Mermaid CLI; следовательно, DB constraints и Mermaid rendering не запускались. Выявлен version/source-reference drift в физических спецификациях. ADR-009/010/011, EVT-OPEN-001..008 и LDM-OPEN-011 остаются открытыми/отложенными; Stage 3 In Progress; physical audit NOT PASSED; no SQL/DDL/migrations.
+
+## 2026-12-18 — P-07.1 сверка реестра ADR и IAM решений
+
+Проверено, что ADR-009/010/011 присутствуют как нормативные разделы docs/architecture/ADR/README.md. Реестр обновлён до 1.2.1; исправлен устаревший статус ADR-018 по IAM-02-OPEN-06, который владелец уже принял. IAM_ACCESS_CONTROL_MODEL синхронизирован до 0.3.3 с принятыми IAM-03-OPEN-01..05 из IAM_CREDENTIAL_ROTATION_MODEL 0.2.0. Сверены актуальные source-reference headers физических артефактов и проверяемый список audit; read-back выполнен. Новые архитектурные решения не принимались.
