@@ -567,3 +567,8 @@ Read-back всех 12 обновлённых документов успешен
 ## 2026-12-18 — ADR-005 comparative fixture manifest
 
 Создан `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0: F-01..F-06, различение редакционной роли и происхождения, семантический manifest и 10 проверок для A/B/C. F-01 найден в prototype/v0.6.1, но provenance/разрешение на использование требует подтверждения; F-02..F-06 — synthetic, пока не созданы. Корневой ARTICLE_CONTENT_POLICY.md объявлен нормативным, копия в prototype/v0.6.1 сохранена как исторический снимок. Serializer/harness не реализованы, тесты не запускались; PM-AUD-011 Open.
+
+
+## 2026-12-18 — Создание и read-back ADR-005 synthetic fixtures
+
+Созданы F-02..F-06 в `docs/data-model/fixtures/adr005/`; все файлы прочитаны обратно из GitLab. F-05 прошла JSON parse. F-04 состоит из Markdown editorial source и отдельного native HTML original; root policy уточнена: Markdown editorial file обязателен для статьи корпуса, native non-Markdown original хранится дополнительно. F-01 — существующая статья прототипа, её provenance/разрешение требуют подтверждения. Это не serializer/round-trip evidence; PM-AUD-011 Open.
