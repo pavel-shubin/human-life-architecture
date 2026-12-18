@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.31  
+**Версия документа:** 1.1.32  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.7 Draft (PostgreSQL candidate); dictionary 0.13.7; lifecycle state machines 0.10.7 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.8 (50/50 aggregate kinds; P-01..P-06 owner decisions accepted at design level); physical audit 1.8.6 NOT PASSED; P-06 owner decision/synchronization complete, independent evidence gates remain |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.9.4 NOT PASSED; P-07 active — ADR-005 corpus run 002 and SQLite behavior probe executed; independent gates remain open |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -510,3 +510,13 @@ Readiness: Python 3.13.5, Node.js 22.16.0, PyYAML 6.0.3, Mistune 3.2.1, Bleach 4
 P-07.1 cross-document reconciliation: ADR registry updated to 1.2.1 (ADR-018 IAM-02-OPEN-06 stale status corrected); IAM_ACCESS_CONTROL_MODEL updated to 0.3.3 to align its IAM-03 section with accepted IAM-03-OPEN-01..05 in IAM_CREDENTIAL_ROTATION_MODEL 0.2.0. Current physical source-reference headers were reconciled across PDM, dictionary, corrective design, ER registry, lifecycle/provenance, typed refs, events, enforcement, integrity, FK reconciliation, traceability and ER views; read-back of all 14 relevant artifact headers and audit source list passed. This is documentary synchronization only, not runtime verification.
 
 P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-005 0.3.0; fixture manifest 0.3.0; comparison run 0.2.0; IAM access model 0.3.3; physical audit 1.9.3; review report 1.2.9. Added database/search evidence, IAM capability inventory and privacy data inventory. Header source-reference alignment subtask is read-back verified; semantic audit, DB/renderer/workload/auth/event tests and legal review remain open. Stage 3 In Progress; no gate closures or physical-model acceptance.
+
+## P-07.3 execution checkpoint — 2026-12-18
+
+- ADR-005: reproducible harness committed under docs/data-model/adr005-harness; dependencies pinned; canonical synthetic fixtures F-02..F-06 read from docs/data-model/fixtures/adr005.
+- Corpus run 002: 15/15 A/B/C fixture round-trips Pass; 51 assertions; 0 failures. F-03 includes a nested paragraph edge case. F-04 native HTML original and F-06 quarantined HTML are preserved.
+- Candidate A defect corrected in the prototype by preserving exact Markdown source body with constrained YAML metadata; this does not select Option A as canonical format.
+- PM-AUD-011 Partially Addressed; ADR-005 remains Open pending F-01 provenance/permission and broader grammar, fuzz/security, migration/backward-compatibility and editorial ergonomics evidence.
+- SQLite 3.46.1 in-memory synthetic probe: 8/8 engine behavior checks Pass. This is not AZH full-schema validation and does not select SQLite. ADR-009/P07-G07 remain Open.
+- Gate closures: none. Authorization matrix/resolver, full DB constraints, PostgreSQL comparison, event gates, workload/ACL, Mermaid and privacy/legal evidence remain outstanding.
+- Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress; physical acceptance not prepared. No production SQL/DDL/migrations.
