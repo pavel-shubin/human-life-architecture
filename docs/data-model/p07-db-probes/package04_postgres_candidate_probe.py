@@ -97,9 +97,9 @@ def reset(conn):
       );
       CREATE TABLE lock_probe(id integer PRIMARY KEY, value integer NOT NULL);
     """)
-    conn.execute("INSERT INTO content_item VALUES ('C1'),('C2'),('C3'),('C4')")
-    conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2')")
-    conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1')")
+    conn.execute("INSERT INTO content_item VALUES ('C1'),('C2'),('C3'),('C4'),('C5')")
+    conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2'),('R3','C5')")
+    conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1'),('E6','R3',NULL))
     conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2'),('N4','C3',NULL)")
     conn.execute("INSERT INTO content_entity_binding VALUES ('B1','C4')")
     conn.execute("INSERT INTO evidence_record VALUES ('EV1'),('EV2')")
@@ -128,6 +128,20 @@ def run():
             with conn.transaction(): conn.execute("UPDATE hierarchy_node SET parent_id='N3' WHERE id='N1'")
         record("PG-06 multi-level hierarchy cycle rejected",cycle,"reject")
         record("PG-07 valid reparent accepted",lambda: conn.execute("UPDATE hierarchy_node SET parent_id=NULL WHERE id='N3'"))
+        record("PG-25 valid revision content accepted",lambda: conn.execute("INSERT INTO content_revision VALUES ('R4','C5')"))
+        def missing_revision_content():
+            with conn.transaction(): conn.execute("INSERT INTO content_revision VALUES ('R5','MISSING')")
+        record("PG-26 missing revision content rejected",missing_revision_content,"reject")
+        def restrict_revision_content_delete():
+            with conn.transaction(): conn.execute("DELETE FROM content_item WHERE id='C5'")
+        record("PG-27 referenced revision content delete restricted",restrict_revision_content_delete,"reject")
+        record("PG-28 valid revision element accepted",lambda: conn.execute("INSERT INTO content_element VALUES ('E7','R3',NULL)"))
+        def missing_revision_element():
+            with conn.transaction(): conn.execute("INSERT INTO content_element VALUES ('E8','MISSING',NULL)")
+        record("PG-29 missing revision element rejected",missing_revision_element,"reject")
+        def restrict_revision_delete():
+            with conn.transaction(): conn.execute("DELETE FROM content_revision WHERE id='R3'")
+        record("PG-30 referenced revision delete restricted",restrict_revision_delete,"reject")
         record("PG-20 valid content binding accepted",lambda: conn.execute("INSERT INTO content_entity_binding VALUES ('B2','C4')"))
         def missing_binding_content():
             with conn.transaction(): conn.execute("INSERT INTO content_entity_binding VALUES ('B3','MISSING')")
@@ -179,7 +193,7 @@ def run():
         value=conn.execute("SELECT value FROM lock_probe WHERE id=1").fetchone()[0]
         if value!=1: raise AssertionError("unexpected concurrent writer final value "+str(value))
         version=conn.execute("SHOW server_version").fetchone()[0]
-    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-003-FK019-FK020","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
+    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-004-FK015-FK017-FK019-FK020","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
     out=json.dumps(result,ensure_ascii=False,indent=2)
     Path(__file__).with_name("package04-postgres-candidate-run.json").write_text(out+"\n",encoding="utf-8")
     print(out)
