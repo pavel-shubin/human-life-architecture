@@ -1,6 +1,6 @@
-# AZH — физическая трассировка FR/NFR
+# HLA — физическая трассировка FR/NFR
 
-**Документ:** AZH-PHYSICAL-TRACEABILITY  
+**Документ:** HLA-PHYSICAL-TRACEABILITY  
 **Версия:** 0.1.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — physical candidate mapping; not implementation evidence  

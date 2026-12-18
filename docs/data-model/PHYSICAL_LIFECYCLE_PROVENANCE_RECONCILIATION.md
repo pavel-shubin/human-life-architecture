@@ -1,6 +1,6 @@
-# AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
+# HLA — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
-**Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
+**Документ:** HLA-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
 **Версия:** 0.7.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — 104-row static reconciliation complete; per-aggregate semantics and full audit remain  

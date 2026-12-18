@@ -1,6 +1,6 @@
-# AZH — аудит физической модели данных
+# HLA — аудит физической модели данных
 
-**Документ:** AZH-PHYSICAL-MODEL-AUDIT  
+**Документ:** HLA-PHYSICAL-MODEL-AUDIT  
 **Версия:** 1.10.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — P-07 evidence checkpoint; NOT PASSED; owner acceptance not requested  
@@ -442,13 +442,13 @@ Current source-reference headers were synchronized and read back across the phys
 
 - An isolated in-memory SQLite 3.46.1 probe executed 8 synthetic checks: composite deferred FK, deferred failure at commit, subtype XOR CHECK, partial unique root index, primary-key failure, transaction rollback and FK pragma. Result 8/8 Pass, 0 Fail.
 - Probe source and machine result are stored under p07-db-probes/.
-- This is selected SQLite engine-behavior evidence only. It does not validate AZH's 60 local FK constraints, all composite relationships, hierarchy cycles, same-revision parent invariants, concurrent merge/idempotency, PostgreSQL behavior, workload or operations. ADR-009 remains Open; P07-G07 remains Open/Partially evidenced.
+- This is selected SQLite engine-behavior evidence only. It does not validate HLA's 60 local FK constraints, all composite relationships, hierarchy cycles, same-revision parent invariants, concurrent merge/idempotency, PostgreSQL behavior, workload or operations. ADR-009 remains Open; P07-G07 remains Open/Partially evidenced.
 - No production SQL, DDL, migrations, ORM schema or production database objects were created.
 
 ### Overall disposition
 
 - PM-AUD-011: Partially Addressed at isolated synthetic corpus level.
-- PM-AUD-001/003/006: prior statuses unchanged; selected SQLite behaviors now have limited engine evidence, but AZH-specific DB validation remains incomplete.
+- PM-AUD-001/003/006: prior statuses unchanged; selected SQLite behaviors now have limited engine evidence, but HLA-specific DB validation remains incomplete.
 - Other findings retain their prior dispositions unless separately supported by evidence.
 - Overall physical audit: **NOT PASSED**. Stage 3: **In Progress**. Physical-model acceptance: not prepared.
 

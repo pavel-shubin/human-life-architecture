@@ -1,6 +1,6 @@
-# AZH — матрица lifecycle-состояний и переходов агрегатов
+# HLA — матрица lifecycle-состояний и переходов агрегатов
 
-**Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
+**Документ:** HLA-PHYSICAL-LIFECYCLE-STATE-MACHINES  
 **Версия:** 0.10.8  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  

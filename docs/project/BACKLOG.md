@@ -1,4 +1,4 @@
-# AZH — бэклог
+# HLA — бэклог
 
 **Версия:** 1.0.42  
 **Дата:** 2026-12-18
@@ -7,16 +7,16 @@
 
 | ID | Задача | Приоритет | Статус |
 |---|---|---|---|
-| AZH-AUD-001 | Проверить навигацию четырёх статей первой главы | High | Done — дефект AZH-DEF-001 подтверждён, не исправлен |
-| AZH-AUD-002 | Проверить темы и навигацию | High | Done — пользователь сообщил успешную проверку |
-| AZH-AUD-003 | Проверить карточки авторов, Escape и focus | High | Done — пользовательская проверка успешна; формальный WCAG audit не заявлен |
-| AZH-AUD-004 | Проверить настройки чтения/persistence | High | Done — пользовательская проверка успешна |
-| AZH-AUD-005 | Проверить редактор/сохранение/export | High | Done по пользовательскому результату; round-trip риски сохранены |
-| AZH-AUD-006 | Проверить keyboard navigation/accessibility | High | Done по пользовательскому результату; формальная сертификация не заявлена |
-| AZH-AUD-007 | Проверить безопасность локального черновика | High | Done по пользовательскому результату; независимый penetration test не заявлен |
-| AZH-AUD-008 | Сформировать реестр findings/evidence | High | Accepted |
-| AZH-AUD-009 | Сохранить оригинальный ZIP и импортировать дерево | High | Verified in GitLab; byte-identical comparison не выполнен |
-| AZH-AUD-010 | Подготовить отчёт и принять этап 1 | High | Accepted 2026-12-17 |
+| HLA-AUD-001 | Проверить навигацию четырёх статей первой главы | High | Done — дефект HLA-DEF-001 подтверждён, не исправлен |
+| HLA-AUD-002 | Проверить темы и навигацию | High | Done — пользователь сообщил успешную проверку |
+| HLA-AUD-003 | Проверить карточки авторов, Escape и focus | High | Done — пользовательская проверка успешна; формальный WCAG audit не заявлен |
+| HLA-AUD-004 | Проверить настройки чтения/persistence | High | Done — пользовательская проверка успешна |
+| HLA-AUD-005 | Проверить редактор/сохранение/export | High | Done по пользовательскому результату; round-trip риски сохранены |
+| HLA-AUD-006 | Проверить keyboard navigation/accessibility | High | Done по пользовательскому результату; формальная сертификация не заявлена |
+| HLA-AUD-007 | Проверить безопасность локального черновика | High | Done по пользовательскому результату; независимый penetration test не заявлен |
+| HLA-AUD-008 | Сформировать реестр findings/evidence | High | Accepted |
+| HLA-AUD-009 | Сохранить оригинальный ZIP и импортировать дерево | High | Verified in GitLab; byte-identical comparison не выполнен |
+| HLA-AUD-010 | Подготовить отчёт и принять этап 1 | High | Accepted 2026-12-17 |
 
 Этап 1 принят с ограничениями. См. docs/audit/DEFECT_REGISTER.md и docs/audit/STAGE_01_ACCEPTANCE.md.
 
@@ -24,14 +24,14 @@
 
 | ID | Задача | Приоритет | Статус |
 |---|---|---|---|
-| AZH-ARCH-001 | Сверить подтверждённую базу пяти архитектурных пакетов | High | Partially verified — подробные оригиналы не обнаружены; реконструкция не выдаётся за оригинал |
-| AZH-ARCH-002 | Определить цели, границы, акторов и внешние взаимодействия | High | Draft complete; re-audit |
-| AZH-ARCH-003 | Сформировать FR/NFR и критерии проверки | High | 25 FR / 20 NFR; row-level traceability; re-audit |
-| AZH-ARCH-004 | Определить слои, 12 модулей, ownership и contracts | High | Draft complete; re-audit |
-| AZH-ARCH-005 | Описать deployment, security, data and integration views | High | Draft complete; re-audit |
-| AZH-ARCH-006 | Устранить/диспозиционировать ARCH-FND-001..011 | High | Re-audit in progress |
-| AZH-ARCH-007 | Подготовить ADR и open decision register | High | ADR-001..016 reconciled; some technical details Open |
-| AZH-ARCH-008 | Повторный аудит, отчёт и пакет приёмки | High | In Progress |
+| HLA-ARCH-001 | Сверить подтверждённую базу пяти архитектурных пакетов | High | Partially verified — подробные оригиналы не обнаружены; реконструкция не выдаётся за оригинал |
+| HLA-ARCH-002 | Определить цели, границы, акторов и внешние взаимодействия | High | Draft complete; re-audit |
+| HLA-ARCH-003 | Сформировать FR/NFR и критерии проверки | High | 25 FR / 20 NFR; row-level traceability; re-audit |
+| HLA-ARCH-004 | Определить слои, 12 модулей, ownership и contracts | High | Draft complete; re-audit |
+| HLA-ARCH-005 | Описать deployment, security, data and integration views | High | Draft complete; re-audit |
+| HLA-ARCH-006 | Устранить/диспозиционировать ARCH-FND-001..011 | High | Re-audit in progress |
+| HLA-ARCH-007 | Подготовить ADR и open decision register | High | ADR-001..016 reconciled; some technical details Open |
+| HLA-ARCH-008 | Повторный аудит, отчёт и пакет приёмки | High | In Progress |
 
 ### Артефакты этапа 2
 
@@ -61,7 +61,7 @@
 - Архитектурный комплект 1.0.0 сформирован: 12 модулей/contracts; domain model; editorial/import/search/graph/AI workflows; deployment/trust boundaries; 25 FR и 20 NFR; полная трассировка; ADR-001..016.
 - Повторный документарный аудит выполнен; ARCH-FND-001..011 получили disposition в ARCHITECTURE_AUDIT.md.
 - Создан docs/architecture/STAGE_02_ACCEPTANCE.md — Ready for owner acceptance.
-- AZH-ARCH-008: Ready for owner acceptance; ожидается явная приёмка.
+- HLA-ARCH-008: Ready for owner acceptance; ожидается явная приёмка.
 - Этап 2 не переводится в Accepted автоматически. Этап 3/программирование не начинать до решения владельца.
 
 
@@ -85,60 +85,60 @@
 
 | ID | Задача | Приоритет | Статус |
 |---|---|---|---|
-| AZH-DM-001 | Проверить ENTITY_CATALOG против 25 FR | High | Done — 17 Covered, 8 Partial; findings в DATA_MODEL_AUDIT.md |
-| AZH-DM-002 | Проверить ENTITY_CATALOG против 20 NFR | High | Done — 7 Covered, 6 Partial, 7 Cross-cutting |
-| AZH-DM-003 | Сверить ownership с 12 module contracts | High | Done — выявлены несогласованности DM-AUD-002..007 |
-| AZH-DM-004 | Назначить каждой каталожной записи класс K/D/V/R/P | High | Done — 101/101 rows classified |
-| AZH-DM-005 | Устранить Source / Claim / Argument / Evidence identity ambiguities | High | Done — canonical identities and scientific profiles separated |
-| AZH-DM-006 | Устранить audit/provenance/reference-data ownership conflicts | High | Done — P-08 canonical; provenance and dictionaries owner-bound |
-| AZH-DM-007 | Уточнить visibility, route и operational boundaries | Medium | Done — visibility, IAM ACL, routes and Infrastructure & Operations separated |
-| AZH-DM-008 | Повторить FR/NFR и ownership audit; принять каталог 1.0.0 | High | Done — DATA_MODEL_AUDIT.md 0.2.0 Passed |
-| AZH-DM-009 | Создать LOGICAL_DATA_MODEL.md после прохождения аудита | High | Done — LOGICAL_DATA_MODEL.md 0.1.0 Draft |
+| HLA-DM-001 | Проверить ENTITY_CATALOG против 25 FR | High | Done — 17 Covered, 8 Partial; findings в DATA_MODEL_AUDIT.md |
+| HLA-DM-002 | Проверить ENTITY_CATALOG против 20 NFR | High | Done — 7 Covered, 6 Partial, 7 Cross-cutting |
+| HLA-DM-003 | Сверить ownership с 12 module contracts | High | Done — выявлены несогласованности DM-AUD-002..007 |
+| HLA-DM-004 | Назначить каждой каталожной записи класс K/D/V/R/P | High | Done — 101/101 rows classified |
+| HLA-DM-005 | Устранить Source / Claim / Argument / Evidence identity ambiguities | High | Done — canonical identities and scientific profiles separated |
+| HLA-DM-006 | Устранить audit/provenance/reference-data ownership conflicts | High | Done — P-08 canonical; provenance and dictionaries owner-bound |
+| HLA-DM-007 | Уточнить visibility, route и operational boundaries | Medium | Done — visibility, IAM ACL, routes and Infrastructure & Operations separated |
+| HLA-DM-008 | Повторить FR/NFR и ownership audit; принять каталог 1.0.0 | High | Done — DATA_MODEL_AUDIT.md 0.2.0 Passed |
+| HLA-DM-009 | Создать LOGICAL_DATA_MODEL.md после прохождения аудита | High | Done — LOGICAL_DATA_MODEL.md 0.1.0 Draft |
 
 
 ## Этап 3 — логическая модель
 
 | ID | Задача | Приоритет | Статус |
 |---|---|---|---|
-| AZH-DM-010 | Зафиксировать ENTITY_CATALOG.md 1.0.0 после повторного аудита | High | Done — DATA_MODEL_AUDIT.md 0.2.0 Passed |
-| AZH-DM-011 | Согласовать ownership clarifications в MODULE_CONTRACTS.md | High | Done — версия 1.0.1, read-back подтверждён |
-| AZH-DM-012 | Создать первую логическую модель и ER diagrams | High | Done — LOGICAL_DATA_MODEL.md 0.1.0 Draft |
-| AZH-DM-013 | Проверить logical model против 12 module contracts и 25 FR/20 NFR | High | Done — 12/12 ownership, 25/25 FR, 20/20 NFR mapped; findings in LOGICAL_MODEL_AUDIT.md |
-| AZH-DM-014 | Разрешить/disposition LDM-OPEN-001..013 | High | Done — 001/003/013 confirmed by owner; 011 deferred with privacy/legal gate |
-| AZH-DM-015 | Выполнить logical model audit, cardinality/integrity review | High | Done — LOGICAL_MODEL_AUDIT.md 0.3.0 Passed (documentary/static) |
-| AZH-DM-016 | Подготовить словарь данных и финальные ER views | High | Done — DATA_DICTIONARY.md 0.2.0; ER views statically reconciled; renderer not run |
-| AZH-DM-017 | Подготовить физическую модель-кандидат после принятия логической модели | High | Blocked by AZH-DM-013..016 |
-| AZH-DM-018 | Подготовить migration/test design после физической модели | High | Blocked by AZH-DM-017 |
+| HLA-DM-010 | Зафиксировать ENTITY_CATALOG.md 1.0.0 после повторного аудита | High | Done — DATA_MODEL_AUDIT.md 0.2.0 Passed |
+| HLA-DM-011 | Согласовать ownership clarifications в MODULE_CONTRACTS.md | High | Done — версия 1.0.1, read-back подтверждён |
+| HLA-DM-012 | Создать первую логическую модель и ER diagrams | High | Done — LOGICAL_DATA_MODEL.md 0.1.0 Draft |
+| HLA-DM-013 | Проверить logical model против 12 module contracts и 25 FR/20 NFR | High | Done — 12/12 ownership, 25/25 FR, 20/20 NFR mapped; findings in LOGICAL_MODEL_AUDIT.md |
+| HLA-DM-014 | Разрешить/disposition LDM-OPEN-001..013 | High | Done — 001/003/013 confirmed by owner; 011 deferred with privacy/legal gate |
+| HLA-DM-015 | Выполнить logical model audit, cardinality/integrity review | High | Done — LOGICAL_MODEL_AUDIT.md 0.3.0 Passed (documentary/static) |
+| HLA-DM-016 | Подготовить словарь данных и финальные ER views | High | Done — DATA_DICTIONARY.md 0.2.0; ER views statically reconciled; renderer not run |
+| HLA-DM-017 | Подготовить физическую модель-кандидат после принятия логической модели | High | Blocked by HLA-DM-013..016 |
+| HLA-DM-018 | Подготовить migration/test design после физической модели | High | Blocked by HLA-DM-017 |
 
 
 ### Обновление этапа 3 — logical model review
 
 - Созданы LOGICAL_MODEL_AUDIT.md 0.2.0, DATA_DICTIONARY.md 0.1.0, LOGICAL_MODEL_ACCEPTANCE.md 0.2.0.
 - LOGICAL_DATA_MODEL.md обновлён до 0.2.0; LMA-001..014 corrective changes документированы.
-- AZH-DM-013 завершена документарно.
-- AZH-DM-014..016 остаются In Progress до подтверждения LDM-OPEN-001/003/013 и повторного аудита.
-- AZH-DM-017/018 заблокированы до приёмки логической модели.
+- HLA-DM-013 завершена документарно.
+- HLA-DM-014..016 остаются In Progress до подтверждения LDM-OPEN-001/003/013 и повторного аудита.
+- HLA-DM-017/018 заблокированы до приёмки логической модели.
 
 
 ### Обновление 2026-12-17 — решения владельца и повторный аудит
 
-- AZH-DM-014 — Done: LDM-OPEN-001/003/013 подтверждены; LDM-OPEN-011 deferred с privacy/legal gate.
-- AZH-DM-015 — Done: LOGICAL_MODEL_AUDIT.md 0.3.0 Passed (documentary/static).
-- AZH-DM-016 — Done: DATA_DICTIONARY.md 0.2.0; диаграммы согласованы статически с текстом.
-- AZH-DM-017 — Blocked до явной приёмки логической модели.
-- AZH-DM-018 — Blocked до утверждения физической модели.
+- HLA-DM-014 — Done: LDM-OPEN-001/003/013 подтверждены; LDM-OPEN-011 deferred с privacy/legal gate.
+- HLA-DM-015 — Done: LOGICAL_MODEL_AUDIT.md 0.3.0 Passed (documentary/static).
+- HLA-DM-016 — Done: DATA_DICTIONARY.md 0.2.0; диаграммы согласованы статически с текстом.
+- HLA-DM-017 — Blocked до явной приёмки логической модели.
+- HLA-DM-018 — Blocked до утверждения физической модели.
 
 
-### AZH-DM-019..024 — физическая модель
+### HLA-DM-019..024 — физическая модель
 
 | ID | Задача | Priority | Status |
 |---|---|---|---|
-| AZH-DM-019 | Подготовить физический словарь данных (типы, nullability, keys, constraints) | High | In Progress — PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft; critical structures specified, exhaustive per-column detail remains |
-| AZH-DM-020 | Сопоставить 101 каталожную запись с таблицами/value objects/projections/storage ports/deferred | High | Done at mapping level — 101/101 mapped in PHYSICAL_DATA_DICTIONARY.md; detailed audit continues |
-| AZH-DM-021 | Уточнить polymorphic target registries и integrity enforcement | High | In Progress — target families/resolver rules drafted; exact allowlists and tests remain |
-| AZH-DM-022 | Подготовить FK/delete/update/deferrability matrix и composite/root constraints | High | In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.1.0 created; reconcile inventory and validate DB-specific behavior |
-| AZH-DM-023 | Подготовить row-level FR/NFR traceability, ER views и index-to-query map | High | In Progress — PHYSICAL_TRACEABILITY.md 0.1.0, PHYSICAL_ER_VIEWS.md 0.1.0 created; renderer/workload validation pending |
-| AZH-DM-024 | Повторный аудит физической модели и пакет приёмки | High | Blocked by AZH-DM-019..023 |
+| HLA-DM-019 | Подготовить физический словарь данных (типы, nullability, keys, constraints) | High | In Progress — PHYSICAL_DATA_DICTIONARY.md 0.1.0 Draft; critical structures specified, exhaustive per-column detail remains |
+| HLA-DM-020 | Сопоставить 101 каталожную запись с таблицами/value objects/projections/storage ports/deferred | High | Done at mapping level — 101/101 mapped in PHYSICAL_DATA_DICTIONARY.md; detailed audit continues |
+| HLA-DM-021 | Уточнить polymorphic target registries и integrity enforcement | High | In Progress — target families/resolver rules drafted; exact allowlists and tests remain |
+| HLA-DM-022 | Подготовить FK/delete/update/deferrability matrix и composite/root constraints | High | In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.1.0 created; reconcile inventory and validate DB-specific behavior |
+| HLA-DM-023 | Подготовить row-level FR/NFR traceability, ER views и index-to-query map | High | In Progress — PHYSICAL_TRACEABILITY.md 0.1.0, PHYSICAL_ER_VIEWS.md 0.1.0 created; renderer/workload validation pending |
+| HLA-DM-024 | Повторный аудит физической модели и пакет приёмки | High | Blocked by HLA-DM-019..023 |
 
 
 ## Обновление физической модели — 2026-12-17
@@ -156,17 +156,17 @@
 
 ## Третий цикл физической модели — 2026-12-17
 
-- AZH-DM-021: In Progress — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 задаёт slot XOR и typed target resolver pattern; финальные allowlists и DB tests остаются.
-- AZH-DM-022: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 сверена со всеми 59 FK-marked columns; DB-engine-specific enforcement и final root-index strategy остаются.
-- AZH-DM-023: In Progress — PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0 показывает 22/90 table nodes в обзорных ER views; 68 таблиц пока не визуализированы.
-- AZH-DM-024: Blocked — PM-AUD-001..012 не закрыты; audit 0.3.0 Draft / review required.
+- HLA-DM-021: In Progress — PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0 задаёт slot XOR и typed target resolver pattern; финальные allowlists и DB tests остаются.
+- HLA-DM-022: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 сверена со всеми 59 FK-marked columns; DB-engine-specific enforcement и final root-index strategy остаются.
+- HLA-DM-023: In Progress — PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_COVERAGE.md 0.1.0 показывает 22/90 table nodes в обзорных ER views; 68 таблиц пока не визуализированы.
+- HLA-DM-024: Blocked — PM-AUD-001..012 не закрыты; audit 0.3.0 Draft / review required.
 - Event atomicity: producer-local outbox + consumer-local inbox design описан; event contracts и module placement inventory требуют уточнения.
 - SQL/DDL/migrations не создавались.
 
 
 ## Повторный аудит физической модели — 2026-12-17
 
-- AZH-DM-024: Blocked — PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0 verdict NOT PASSED; owner acceptance package not issued.
+- HLA-DM-024: Blocked — PHYSICAL_MODEL_REVIEW_REPORT.md 0.1.0 verdict NOT PASSED; owner acceptance package not issued.
 - Blocking high findings PM-AUD-001/002/003/005 remain partially addressed.
 - PM-AUD-009 and PM-AUD-012 require further closure; PM-AUD-010 deferred; PM-AUD-011 open.
 - No SQL/DDL/migrations until Passed audit + explicit owner acceptance.
@@ -174,21 +174,21 @@
 
 ## Четвёртый цикл физической модели — 2026-12-17
 
-- AZH-DM-021: In Progress — создан PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 с field-specific candidate allowlists; TR-OPEN-001..008 остаются открытыми, final approval отсутствует.
-- AZH-DM-022: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 содержит статическую сверку 59 FK-marked columns; machine-generated exhaustive verification и DB-specific enforcement остаются.
-- AZH-DM-023: In Progress — PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 covers 90/90 ER registry rows; PHYSICAL_EVENT_CONTRACTS.md 0.1.0 remains candidate; ER overview remains 22/90 by owner-approved compact design, full registry coverage 90/90; Mermaid renderer validation pending.
-- AZH-DM-024: Blocked — PHYSICAL_MODEL_AUDIT.md 0.5.0 remains NOT PASSED; no acceptance package.
+- HLA-DM-021: In Progress — создан PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 с field-specific candidate allowlists; TR-OPEN-001..008 остаются открытыми, final approval отсутствует.
+- HLA-DM-022: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.3.0 содержит статическую сверку 59 FK-marked columns; machine-generated exhaustive verification и DB-specific enforcement остаются.
+- HLA-DM-023: In Progress — PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1 covers 90/90 ER registry rows; PHYSICAL_EVENT_CONTRACTS.md 0.1.0 remains candidate; ER overview remains 22/90 by owner-approved compact design, full registry coverage 90/90; Mermaid renderer validation pending.
+- HLA-DM-024: Blocked — PHYSICAL_MODEL_AUDIT.md 0.5.0 remains NOT PASSED; no acceptance package.
 - LPR-001..008, TR-OPEN-001..008 and EVT-OPEN-001..008 are tracked in the new review artifacts.
 - Stage 3 remains In Progress. ADR-009/ADR-005 remain Open; LDM-OPEN-011 remains deferred.
 - No SQL/DDL/migrations or runtime infrastructure were created.
 
 
-- AZH-DM-022 уточнение: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 дедуплицирована (7 duplicate rows removed); 69 unique relationship/reference rows, 60 local-FK candidate rows, 9 typed/no-direct-FK rows. Reconcile these counts with 59 previously reported FK-marked columns at column level; do not claim completeness yet.
+- HLA-DM-022 уточнение: In Progress — PHYSICAL_INTEGRITY_MATRIX.md 0.4.0 дедуплицирована (7 duplicate rows removed); 69 unique relationship/reference rows, 60 local-FK candidate rows, 9 typed/no-direct-FK rows. Reconcile these counts with 59 previously reported FK-marked columns at column level; do not claim completeness yet.
 
 
 ## Пятый цикл физической модели — ER registry, 2026-12-17
 
-- AZH-DM-023: In Progress — владелец согласовал три компактных тематических ER views + исчерпывающий статический реестр.
+- HLA-DM-023: In Progress — владелец согласовал три компактных тематических ER views + исчерпывающий статический реестр.
 - Создан PHYSICAL_ER_REGISTRY.md 0.1.0: 90/90 таблиц; 60 local-FK relationship rows; 40 field-specific typed-reference contracts; 9 typed/no-direct-FK crosswalk rows.
 - PHYSICAL_ER_COVERAGE.md 0.2.0 и PHYSICAL_ER_VIEWS.md 0.2.0 обновлены; 22/90 node coverage в overview diagrams — intentional, полное inventory coverage — 90/90.
 - Статические проверки: 90 unique schema.table IDs; 60 unique FK row IDs; 40 unique typed-reference row IDs; table classes 41/17/9/23, sum 90.
@@ -199,7 +199,7 @@
 
 ## Шестой цикл физической модели — FK column reconciliation, 2026-12-17
 
-- AZH-DM-022: Static/documentary FK column reconciliation **Done**. PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact set equality: 60 distinct inventory child columns = 60 expanded matrix columns; 0 missing/extra/duplicate. 60 constraints (57 simple + 3 composite), 63 memberships.
+- HLA-DM-022: Static/documentary FK column reconciliation **Done**. PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact set equality: 60 distinct inventory child columns = 60 expanded matrix columns; 0 missing/extra/duplicate. 60 constraints (57 simple + 3 composite), 63 memberships.
 - Physical inventory correction: `science.evidence_assessment.component_id` explicitly marked nullable composite FK; previous `component_ref` naming was inconsistent with dictionary/matrix.
 - PM-AUD-006 addressed at static/documentary level. DB-engine syntax, FK action/deferrability execution, DDL compile and runtime tests remain deferred until ADR-009 and implementation.
 - PM-AUD-006 does not make overall audit Passed. Stage 3 In Progress; ADR-009/ADR-005 Open; LDM-OPEN-011 deferred; no SQL/DDL/migrations.
@@ -207,13 +207,13 @@
 
 ## Седьмой цикл — lifecycle/provenance row coverage, 2026-12-17
 
-- AZH-DM-025: Table-level provenance/lifecycle/versioning/alias-merge reconciliation coverage complete for 90/90 PHYSICAL_ER_REGISTRY entries; artifact PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1.
+- HLA-DM-025: Table-level provenance/lifecycle/versioning/alias-merge reconciliation coverage complete for 90/90 PHYSICAL_ER_REGISTRY entries; artifact PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1.
 - This does not close PM-AUD-005. Remaining corrective design: shared owner-local operation/history envelope; complete state-transition ledgers; immutable version/snapshot scope; canonical alias/external identifier/public route resolver history; idempotent merge reconciliation commands per consumer.
 - PM-AUD-005 remains Partially Addressed; PHYSICAL_MODEL_AUDIT.md 0.9.1 and review report 0.4.1 remain NOT PASSED.
 - ADR-009/ADR-005 Open; LDM-OPEN-011 Deferred; no SQL/DDL/migrations.
 
 
-- Дополнительная проверка AZH-DM-025: 87/87 domain table IDs и field lists совпадают между physical inventory и ER registry; 3 ops-owned tables дополняют реестр до 90; lifecycle reconciliation 90/90, missing/extra/duplicate = 0. PM-AUD-005 всё ещё Partially Addressed.
+- Дополнительная проверка HLA-DM-025: 87/87 domain table IDs и field lists совпадают между physical inventory и ER registry; 3 ops-owned tables дополняют реестр до 90; lifecycle reconciliation 90/90, missing/extra/duplicate = 0. PM-AUD-005 всё ещё Partially Addressed.
 
 
 ## Корректирующее проектирование PM-AUD-005 — 2026-12-17
@@ -257,12 +257,12 @@
 
 | ID | Задача | Приоритет | Статус |
 |---|---|---|---|
-| AZH-DM-031 | Разработать candidate aggregate lifecycle state machines для всех 12 модулей — см. docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.2.0 | High | Draft 0.2.0; 50/50 aggregate kinds structurally present |
-| AZH-DM-032 | Сверить aggregate kinds, состояния и transition codes с physical dictionary, module contracts и workflows | High | Выполнен structural crosswalk 50/50; 25 semantic findings LSM-XW-001..025 Open |
-| AZH-DM-033 | Уточнить IAM capability/COI/scope policy по ADR-010 | High | Open |
-| AZH-DM-034 | Согласовать transition-to-event mapping и typed-reference guards (EVT/TR open items) | High | Open |
-| AZH-DM-035 | Подготовить contract-test cases для каждого разрешённого/запрещённого перехода | High | Test design 50 aggregate suites + 16 cross-cutting suites; execution blocked by unresolved contracts |
-| AZH-DM-036 | Повторить PM-AUD-005 и полный physical audit | High | Blocked by AZH-DM-032..035 and privacy/legal gate |
+| HLA-DM-031 | Разработать candidate aggregate lifecycle state machines для всех 12 модулей — см. docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.2.0 | High | Draft 0.2.0; 50/50 aggregate kinds structurally present |
+| HLA-DM-032 | Сверить aggregate kinds, состояния и transition codes с physical dictionary, module contracts и workflows | High | Выполнен structural crosswalk 50/50; 25 semantic findings LSM-XW-001..025 Open |
+| HLA-DM-033 | Уточнить IAM capability/COI/scope policy по ADR-010 | High | Open |
+| HLA-DM-034 | Согласовать transition-to-event mapping и typed-reference guards (EVT/TR open items) | High | Open |
+| HLA-DM-035 | Подготовить contract-test cases для каждого разрешённого/запрещённого перехода | High | Test design 50 aggregate suites + 16 cross-cutting suites; execution blocked by unresolved contracts |
+| HLA-DM-036 | Повторить PM-AUD-005 и полный physical audit | High | Blocked by HLA-DM-032..035 and privacy/legal gate |
 
 PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. No DDL/migrations.
 
@@ -270,11 +270,11 @@ PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. No DD
 
 | ID | Задача | Приоритет | Статус |
 |---|---|---|---|
-| AZH-DM-037 | Разрешить LSM-XW-001..025 и обновить dictionary/state machines/workflows crosswalk | High | Open |
-| AZH-DM-038 | Зафиксировать canonical state/transition codes, field requirements, version/provenance and error taxonomy | High | Blocked by AZH-DM-037 and ADR-010 |
-| AZH-DM-039 | Согласовать TR-OPEN-001..008 and EVT-OPEN-001..008 against final transition registry | High | Open |
-| AZH-DM-040 | Freeze 50 aggregate contract suites and derive executable positive/negative test vectors | High | Design prepared; execution blocked until implementation and contracts |
-| AZH-DM-041 | Repeat PM-AUD-005 and full physical audit after all gates | High | Blocked |
+| HLA-DM-037 | Разрешить LSM-XW-001..025 и обновить dictionary/state machines/workflows crosswalk | High | Open |
+| HLA-DM-038 | Зафиксировать canonical state/transition codes, field requirements, version/provenance and error taxonomy | High | Blocked by HLA-DM-037 and ADR-010 |
+| HLA-DM-039 | Согласовать TR-OPEN-001..008 and EVT-OPEN-001..008 against final transition registry | High | Open |
+| HLA-DM-040 | Freeze 50 aggregate contract suites and derive executable positive/negative test vectors | High | Design prepared; execution blocked until implementation and contracts |
+| HLA-DM-041 | Repeat PM-AUD-005 and full physical audit after all gates | High | Blocked |
 
 PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 
@@ -457,7 +457,7 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 
 - [x] Owner approves Option D: Markdown source-file rule applies to all articles in the canonical editorial corpus regardless of origin.
 - [x] Scope exclusions and retention of native non-Markdown originals recorded in ARTICLE_CONTENT_POLICY.md and ADR-005.
-- [ ] Prepare versioned fixture manifest with AZH-authored, imported/editorially accepted, externally authored/editorially processed articles, native non-Markdown originals and non-article boundary controls.
+- [ ] Prepare versioned fixture manifest with HLA-authored, imported/editorially accepted, externally authored/editorially processed articles, native non-Markdown originals and non-article boundary controls.
 - [ ] Define executable semantic-equivalence assertions for IDs/order/nesting/citations/author markers/links/localization/media/metadata and source-original preservation.
 - [ ] Build isolated serializers/harness for A/B/C and execute round-trip, deterministic serialization, safe-rendering, malformed/unknown-version and schema-migration tests.
 - [ ] Record measured comparison and defects; owner selects canonical representation only after evidence review. PM-AUD-011 remains Open until then.
@@ -494,7 +494,7 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Correct Option A prototype to preserve exact Markdown body and add nested paragraph fixture coverage.
 - [x] Record 15/15 corpus round-trips and 51 assertions; keep ADR-005 Open pending broader security/fuzz/migration/editorial evidence.
 - [x] Execute isolated SQLite engine-behavior probe (8/8 synthetic checks); record limitations.
-- [ ] Execute PostgreSQL comparison and full AZH-specific DB constraint/relationship tests.
+- [ ] Execute PostgreSQL comparison and full HLA-specific DB constraint/relationship tests.
 - [ ] Complete ADR-010 permission matrix and executable resolver/security tests.
 - [ ] Reconcile EVT-OPEN-001..008 without inventing unapproved schemas/edges.
 - [ ] Establish workload/ACL baseline and execute repeatable benchmarks.

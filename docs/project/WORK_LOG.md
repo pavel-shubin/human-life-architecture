@@ -1,4 +1,4 @@
-# AZH — журнал работ
+# HLA — журнал работ
 
 ## 2026-12-17 — Инициализация GitLab-репозитория
 
@@ -27,7 +27,7 @@
 ## 2026-12-17 — Загрузка ZIP и импорт дерева исходников в GitLab
 
 - Пользователь загрузил оригинальный ZIP через GitLab UI в корень репозитория. Наличие файла на `main` подтверждено метаданными GitLab: 104 539 байт, blob `132d74349f3b0d2e4fcbcf5cd1fcea9d3229a8fa`.
-- Пользователь клонировал репозиторий на macOS, распаковал исходное дерево в `prototype/v0.6.1/` и подготовил локальный коммит `755612d` (`chore(azh): import prototype v0.6.1 source files`).
+- Пользователь клонировал репозиторий на macOS, распаковал исходное дерево в `prototype/v0.6.1/` и подготовил локальный коммит `755612d` (`chore(hla): import prototype v0.6.1 source files`).
 - Первый push получил HTTP 403 из-за использованных учётных данных без права записи. После принудительного отключения credential helper Git запросил данные повторно; push завершился успешно.
 - Подтверждение push: `540915d..755612d main -> main`.
 - После push GitLab Repository Tree прочитан для `prototype/v0.6.1/`: обнаружены ожидаемые каталоги и 19 tracked file blobs.
@@ -66,9 +66,9 @@
 
 ## 2026-12-17 — Формирование единого реестра дефектов и рисков
 
-- Создан `docs/audit/DEFECT_REGISTER.md` — Markdown-реестр AZH-DEF-001..009, AZH-SCOPE-001..003, архитектурных рисков, зависимостей и критериев исправления.
-- AZH-DEF-001: подтверждено пользователем, что все четыре ссылки первой главы открывают одну статью; статическая причина — обработчик не передаёт article ID.
-- AZH-SCOPE-001..003: карта знаний, образовательные маршруты и исследования классифицированы как Planned / визуальные заглушки, не как регрессия работающих функций.
+- Создан `docs/audit/DEFECT_REGISTER.md` — Markdown-реестр HLA-DEF-001..009, HLA-SCOPE-001..003, архитектурных рисков, зависимостей и критериев исправления.
+- HLA-DEF-001: подтверждено пользователем, что все четыре ссылки первой главы открывают одну статью; статическая причина — обработчик не передаёт article ID.
+- HLA-SCOPE-001..003: карта знаний, образовательные маршруты и исследования классифицированы как Planned / визуальные заглушки, не как регрессия работающих функций.
 - Обновлены BACKLOG.md, PROJECT_STATE.md, HANDOFF.md, AUDIT_REPORT.md и AUDIT_REPORT_SUMMARY.md.
 - Статусы бэклога уточнены по фактически проведённым пользовательским проверкам; незавершённые проверки не отмечены как Done.
 - Этап 1 остаётся In Progress; прототип не исправлялся, аудит отделён от будущей реализации.
@@ -86,7 +86,7 @@
 - Получено явное решение владельца проекта: «Принимаю этап 1».
 - Приёмка отражена в пакете `docs/audit/STAGE_01_ACCEPTANCE.md`; известные дефекты, scope gaps и ограничения baseline сохранены.
 - Дорожная карта обновлена: этап 1 — Accepted, этап 2 «Архитектурная спецификация» — In Progress; порядок этапов 1–16 не менялся.
-- В бэклог добавлены задачи AZH-ARCH-001..008 для этапа 2.
+- В бэклог добавлены задачи HLA-ARCH-001..008 для этапа 2.
 - Production implementation не начиналась; текущий код в репозитории — исходный прототип v0.6.1.
 
 
@@ -109,7 +109,7 @@ GitLab create-file API вернул успешные ответы для трё�
 - `docs/architecture/MODULE_CONTRACTS.md` — предложенное владение данными, контракты и правила зависимостей для 12 модулей;
 - ADR-016 — proposed module boundaries.
 
-Устранены документальные несогласованности статуса этапа 1 в DEFECT_REGISTER и BACKLOG; уточнены статусы AZH-AUD-010 и задач этапа 2; FR-001 и FR-002 приведены к статусу Approved principle в соответствии с утверждённой базой устойчивых ID и единого реестра сущностей. HANDOFF и PROJECT_STATE обновлены.
+Устранены документальные несогласованности статуса этапа 1 в DEFECT_REGISTER и BACKLOG; уточнены статусы HLA-AUD-010 и задач этапа 2; FR-001 и FR-002 приведены к статусу Approved principle в соответствии с утверждённой базой устойчивых ID и единого реестра сущностей. HANDOFF и PROJECT_STATE обновлены.
 
 Проверка read-back: все 11 целевых файлов повторно прочитаны из GitLab `main`; содержимое получено как строка, длины и контрольные маркеры подтверждены. Аудит выявил, что этап 2 пока не готов к приёмке. Решения владельца ожидаются. Программирование не начиналось.
 
@@ -162,7 +162,7 @@ GitLab create-file API вернул успешные ответы для трё�
 
 ## 2026-12-17 — Первый рабочий артефакт этапа 3
 
-- По архитектурным документам этапа 2 выполнена первичная инвентаризация доменных сущностей AZH.
+- По архитектурным документам этапа 2 выполнена первичная инвентаризация доменных сущностей HLA.
 - Создан `docs/data-model/ENTITY_CATALOG.md` версии 0.1.0 Draft. Каталог охватывает 9 типов узлов, отношения, контент, научный аппарат, provenance/versioning, editorial, identity/access, import, search, learning, AI, public projections и administration/audit.
 - Явно разделены канонические сущности, доменные записи, value objects, справочники и производные/операционные записи.
 - Не подтверждённые продуктовые области вынесены в отдельный список; каталог не превращён в преждевременную схему таблиц.
@@ -220,7 +220,7 @@ GitLab create-file API вернул успешные ответы для трё�
 
 ## 2026-12-17 — Логическая модель принята; создан физический кандидат
 
-Владелец явно принял логическую модель 0.3.0. Обновлён LOGICAL_MODEL_ACCEPTANCE.md 0.4.0 (LMA-ACC-13 Accepted). Созданы PHYSICAL_DATA_MODEL.md 0.1.0 и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. PostgreSQL используется только как кандидат; ADR-009 остаётся Open. Начальные PM-AUD-001..012 описывают XOR enforcement, typed refs, composite ownership/root uniqueness, mapping 101 catalog records, provenance/lifecycle traceability, FK actions, FR/NFR mapping, index workload evidence, outbox/inbox, privacy/retention, content format, ER verification. Следующие задачи AZH-DM-019..024 внесены в backlog. SQL/DDL/миграции не создавались; privacy/legal gate сохранён.
+Владелец явно принял логическую модель 0.3.0. Обновлён LOGICAL_MODEL_ACCEPTANCE.md 0.4.0 (LMA-ACC-13 Accepted). Созданы PHYSICAL_DATA_MODEL.md 0.1.0 и PHYSICAL_MODEL_AUDIT.md 0.1.0 Draft. PostgreSQL используется только как кандидат; ADR-009 остаётся Open. Начальные PM-AUD-001..012 описывают XOR enforcement, typed refs, composite ownership/root uniqueness, mapping 101 catalog records, provenance/lifecycle traceability, FK actions, FR/NFR mapping, index workload evidence, outbox/inbox, privacy/retention, content format, ER verification. Следующие задачи HLA-DM-019..024 внесены в backlog. SQL/DDL/миграции не создавались; privacy/legal gate сохранён.
 
 
 ## 2026-12-17 — Физический словарь и 101-entry mapping
@@ -561,7 +561,7 @@ Read-back всех 12 обновлённых документов успешен
 
 ## 2026-12-18 — ADR-005 scope decision and policy synchronization
 
-Пользователь утвердил Option D. Правило ARTICLE_CONTENT_POLICY.md ограничено статьями, принятыми в канонический редакционный корпус AZH, независимо от происхождения; необработанные внешние исходники, произвольные сообщения/комментарии/обсуждения, технические записи, метаданные и структурированные данные исключены. Если исходник не-Markdown, оригинал сохраняется и не заменяется конвертацией. Решение синхронизировано в ARTICLE_CONTENT_POLICY.md и ADR-005. Это не выбор A/B/C и не закрытие ADR-005: PM-AUD-011 остаётся Open до сравнительных serializer/round-trip/safety/determinism/migration tests. Следующий шаг — fixture manifest и test protocol; тесты ещё не запускались.
+Пользователь утвердил Option D. Правило ARTICLE_CONTENT_POLICY.md ограничено статьями, принятыми в канонический редакционный корпус HLA, независимо от происхождения; необработанные внешние исходники, произвольные сообщения/комментарии/обсуждения, технические записи, метаданные и структурированные данные исключены. Если исходник не-Markdown, оригинал сохраняется и не заменяется конвертацией. Решение синхронизировано в ARTICLE_CONTENT_POLICY.md и ADR-005. Это не выбор A/B/C и не закрытие ADR-005: PM-AUD-011 остаётся Open до сравнительных serializer/round-trip/safety/determinism/migration tests. Следующий шаг — fixture manifest и test protocol; тесты ещё не запускались.
 
 
 ## 2026-12-18 — ADR-005 comparative fixture manifest
@@ -600,7 +600,7 @@ Implemented and executed the reproducible ADR-005 harness against synthetic F-02
 
 ## 2026-12-18 — P-07.3 SQLite engine behavior probe
 
-Executed isolated SQLite 3.46.1 in-memory synthetic checks: deferred composite FK ordering and commit failure, subtype XOR CHECK, partial unique active-root index, duplicate key, rollback atomicity and FK enforcement pragma. Result 8/8 Pass, zero failures. Probe source, machine output and P07_SQLITE_CONSTRAINT_PROBE report committed. This is selected engine behavior evidence only; no full AZH schema validation, PostgreSQL comparison, hierarchy-cycle, concurrency/merge, backup/restore or workload testing. ADR-009 and P07-G07 remain Open. No production SQL/DDL/migrations.
+Executed isolated SQLite 3.46.1 in-memory synthetic checks: deferred composite FK ordering and commit failure, subtype XOR CHECK, partial unique active-root index, duplicate key, rollback atomicity and FK enforcement pragma. Result 8/8 Pass, zero failures. Probe source, machine output and P07_SQLITE_CONSTRAINT_PROBE report committed. This is selected engine behavior evidence only; no full HLA schema validation, PostgreSQL comparison, hierarchy-cycle, concurrency/merge, backup/restore or workload testing. ADR-009 and P07-G07 remain Open. No production SQL/DDL/migrations.
 
 
 ## 2026-12-18 — P-07.3 IAM invariant, event and workload/ACL workstreams
