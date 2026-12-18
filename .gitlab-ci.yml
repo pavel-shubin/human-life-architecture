@@ -1,12 +1,31 @@
 # The Docker image that will be used to build your app
 image: node:lts
+
 create-pages:
   pages:
-    # The folder that contains the files to be exposed at the Page URL
     publish: public
   rules:
-    # This ensures that only pushes to the default branch will trigger
-    # a pages deploy
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
   script:
     - mkdir -p public && cp -a prototype/v0.6.1/. public/
+
+p07-evidence:
+  image: python:3.13-slim
+  stage: test
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - python -m pip install --disable-pip-version-check -r docs/data-model/adr005-harness/requirements.txt
+  script:
+    - cd docs/data-model/adr005-harness && python serializer_harness.py && python component_property_probe.py && python parser_security_probe.py && python serializer_linked_probe.py
+    - cd ../../.. && python docs/data-model/p07-resolver/typed_resolver_testdouble_probe.py && python docs/data-model/p07-resolver/resolver_policy_boundary_probe.py
+    - python docs/data-model/p07-iam-probes/iam_boundary_probe_run002.py
+    - python docs/data-model/p07-workload/synthetic_workload_generator.py --entities 40 --relations 50 --documents 100 --users 8 --seed 20261218
+  artifacts:
+    when: always
+    paths:
+      - docs/data-model/adr005-harness/run-results.json
+      - docs/data-model/adr005-harness/serializer-linked-run.json
+      - docs/data-model/p07-resolver/typed-resolver-run-001.json
+      - docs/data-model/p07-resolver/resolver-policy-boundary-run-002.json
+    expire_in: 30 days
