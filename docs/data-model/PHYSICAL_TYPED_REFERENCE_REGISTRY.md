@@ -4,7 +4,7 @@
 **Версия:** 0.4.5  
 **Дата:** 2026-12-17  
 **Статус:** Draft — eight owner allowlist decisions accepted at design level; resolver evidence and contract review remain open  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; MODULE_CONTRACTS.md 1.0.6; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.5.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; MODULE_CONTRACTS.md 1.0.6; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.5.
 
 ## 1. Правила
 
