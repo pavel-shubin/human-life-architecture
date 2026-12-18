@@ -1,7 +1,7 @@
-name: HLA Package 4 FK-019/FK-020 simple FK follow-up
+name: HLA Package 4 FK-022/FK-023 simple FK follow-up
 on:
   push:
-    branches: [stage-03/pkg04-fk019-020-simple-probes-001]
+    branches: [stage-03/pkg04-fk022-023-simple-probes-001]
   pull_request:
     branches: [main]
 permissions:
@@ -19,7 +19,7 @@ jobs:
       - name: Upload SQLite result
         uses: actions/upload-artifact@v4
         with:
-          name: hla-package-04-fk019-020-sqlite-${{ github.run_number }}
+          name: hla-package-04-fk022-023-sqlite-${{ github.run_number }}
           path: docs/data-model/p07-db-probes/package04-sqlite-candidate-run.json
           if-no-files-found: error
   postgres:
@@ -53,6 +53,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hla-package-04-fk019-020-postgres-${{ github.run_number }}
+          name: hla-package-04-fk022-023-postgres-${{ github.run_number }}
           path: docs/data-model/p07-db-probes/package04-postgres-candidate-run.json
           if-no-files-found: warn
