@@ -388,7 +388,7 @@ Owner accepted the full entity_alias, external_identifier and duplicate_candidat
 
 ## 2026-12-18 — LSM-XW-006 принят и синхронизирован
 
-Владелец выбрал: (A) retirement использует owner-local durable receipts без отдельной receipt-таблицы; (A) Failed — терминальное состояние, восстановление возможно через NeedsReconciliation до Failed, после Failed — только отдельная compensating operation. Синхронизированы PDM 0.16.0 (§23), physical dictionary 0.11.0 (§4.9), lifecycle state machines 0.8.0 (§12), crosswalk/test matrix 0.9.0 (§13 и LSM-XW-006 row), event contracts 0.9.0 (§13), corrective design 0.5.0 (§9).
+Владелец выбрал: (A) retirement использует owner-local durable receipts без отдельной receipt-таблицы; (A) Failed — терминальное состояние, восстановление возможно через NeedsReconciliation до Failed, после Failed — только отдельная compensating operation. Синхронизированы PDM 0.16.0 (§23), physical dictionary 0.11.0 (§4.9), lifecycle state machines 0.8.0 (§12), crosswalk 0.9.1 (§13 и LSM-XW-006 row), event contracts 0.9.0 (§13), corrective design 0.5.0 (§9).
 
 Зафиксированы operation edges, mandatory consumer/reference-family receipt gate, пять dispositions, отдельный учёт ReviewRequired, authorized NotApplicableApproved, идемпотентность operation/acknowledgement, NeedsReconciliation retry, ограничения cancellation, terminal Failed и compensation. Для retire не добавлена таблица receipts; consumer остаётся владельцем receipt/effect, Knowledge Core проверяет его через owner contract. Точное физическое размещение receipt metadata оставлено на field-level reconciliation; новые поля/таблицы не утверждены.
 
