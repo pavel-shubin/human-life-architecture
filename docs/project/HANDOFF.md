@@ -2,11 +2,11 @@
 
 **Версия:** 1.3.36  
 **Актуально на:** 2026-12-19  
-**Репозиторий:** pavel-shubin/human-life-architecture · branch main
+**Репозиторий:** shubinlabs/human-life-architecture · branch main
 
 ## Обязательный протокол
 
-В начале сессии читать HANDOFF.md → PROJECT_STATE.md → ROADMAP.md, затем только относящиеся к задаче спецификации. В процессе фиксировать решения, изменения, проверки и дефекты в GitLab. В конце обновлять PROJECT_STATE.md, HANDOFF.md, WORK_LOG.md и CHAT_LOG.md. Не считать запись успешной без read-back.
+В начале сессии читать HANDOFF.md → PROJECT_STATE.md → ROADMAP.md, затем только относящиеся к задаче спецификации. В процессе фиксировать решения, изменения, проверки и дефекты в GitHub. В конце обновлять PROJECT_STATE.md, HANDOFF.md, WORK_LOG.md и CHAT_LOG.md. Не считать запись успешной без read-back.
 
 ## Текущая точка
 
@@ -534,7 +534,7 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 - IAM and workload/ACL remain at their previously verified evidence: IAM 35/35 pure-function assertions; workload/ACL 19/19 synthetic correctness assertions. These were not re-executed in this checkpoint.
 - ADR-005, resolver, IAM, workload/ACL and all other independent gates remain Open. Physical audit remains NOT PASSED; Stage 3 In Progress. No owner decision, production schema, SQL/DDL or migration was created.
 
-Next action: complete GitLab identity verification, run pipeline 3219823364's evidence job (or a new pipeline for current main), inspect all machine outputs, then update gate register/audit and perform final read-back. Do not claim P-07.5 closure before execution and audit.
+Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, inspect all machine outputs, then update the gate register/audit and perform final read-back. Do not claim P-07.5 closure before execution and audit.
 
 
 ## Checkpoint 002 amendment — machine-result persistence
@@ -549,3 +549,13 @@ Next action: complete GitLab identity verification, run pipeline 3219823364's ev
 - Canonical project name: **HLA — Human Life Architecture**.
 - Current searchable text, project-facing identifiers and references use HLA across both active repository branches.
 - Historical Git commits and the binary preview ZIP remain archival artifacts; neither was rewritten. Project stage and evidence status are unchanged.
+
+
+## 2026-12-19 — Переход на GitHub как основную платформу
+
+- Канонический репозиторий: https://github.com/shubinlabs/human-life-architecture; default branch: main; репозиторий Public.
+- Подтверждены ветки main и docs/author-visual-library-1.0; Git-история main продолжает перенесённую историю HLA.
+- GitHub Pages workflow Deploy HLA to GitHub Pages выполнен успешно (run 1, все шаги Pass).
+- P-07.5 evidence workflow перенесён в .github/workflows/evidence.yml (commit 38e3ba2017c99a6f5cb69e4b49366a4e5e70484d); runtime result ожидает завершения первого запуска. Результаты тестов до получения machine artifacts не утверждать.
+- Ветки GitHub на момент проверки не защищены (protected=false); branch protection/ruleset требуется настроить отдельно.
+- GitLab считается историческим источником/архивом, а не основной платформой разработки.
