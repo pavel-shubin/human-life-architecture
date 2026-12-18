@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.16  
+**Версия:** 1.0.17  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -197,3 +197,7 @@ P-01..P-05 уже приняты и синхронизированы на уро
 Статическая сверка обнаружила и устранила документарные несогласованности: семь устаревших key/reference summaries синхронизированы в ER Registry; неверный подсчёт 40 typed-reference contracts исправлен на 31 field-specific entries плюс восемь отдельных TR-OPEN decisions; producer-local outbox insertion явно сделан conditional on approved event edge. Проверены 104/104 table IDs, 101/101 catalog mappings, 50/50 aggregate kinds, 296 transition edges, 31 typed references, 31 candidate events/141 candidate consumer assignments и 79 future test IDs.
 
 Пять transition-code ambiguities и owner policy gates остаются открытыми. Audit 1.8.5 NOT PASSED; review 1.2.5 NOT PASSED. P-06 In Progress; этап 3 In Progress. No DDL/SQL/migrations/runtime or executable tests.
+
+## P-06 checkpoint update — 2026-12-18
+
+P-06 owner decision set is accepted in full (13/13). Transition normalization and 306 per-code field profiles are synchronized. Eight typed-reference policy questions are resolved at design level. Repeat physical audit remains NOT PASSED due independent DB/runtime/resolver/test/event/workload/content-format/privacy gates. Stage 3 remains In Progress; no DDL/SQL/migrations.
