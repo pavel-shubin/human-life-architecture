@@ -1,0 +1,68 @@
+import hashlib
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "author_visual_library.py"
+SPEC = importlib.util.spec_from_file_location("author_visual_library", SCRIPT)
+avl = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(avl)
+
+
+class AuthorVisualLibraryTests(unittest.TestCase):
+    def test_current_manifest_is_structurally_valid(self):
+        path = Path(__file__).resolve().parents[1] / "prototype/v0.6.1/content/authors/author-images.json"
+        manifest = avl.load_manifest(path)
+        self.assertEqual([], avl.validate_manifest(manifest))
+        self.assertEqual(10, len(manifest["assets"]))
+
+    def test_rights_gate_fails_closed_for_research_record(self):
+        asset = {"asset_id": "HLA-AIMG-TEST-001", "asset_status": "candidate_rights_review"}
+        with self.assertRaises(PermissionError):
+            avl.rights_gate(asset)
+
+    def test_rights_gate_requires_all_explicit_permissions(self):
+        asset = {
+            "rights_status": "cleared",
+            "acquisition_status": "acquired_verified",
+            "derivatives_allowed": True,
+            "processing_allowed": True,
+            "rights_evidence_ref": "permissions/test-grant.pdf"
+        }
+        avl.rights_gate(asset)
+        asset["processing_allowed"] = False
+        with self.assertRaises(PermissionError):
+            avl.rights_gate(asset)
+
+    def test_verify_and_process_preserve_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = root / "original.png"
+            Image.new("RGB", (900, 600), "white").save(original)
+            digest = hashlib.sha256(original.read_bytes()).hexdigest()
+            before = original.read_bytes()
+            asset = {
+                "asset_id": "HLA-AIMG-TEST-001",
+                "rights_status": "cleared",
+                "acquisition_status": "acquired_verified",
+                "derivatives_allowed": True,
+                "processing_allowed": True,
+                "rights_evidence_ref": "permissions/test-grant.pdf",
+                "original_sha256": digest
+            }
+            verified = avl.verify_asset(asset, original)
+            self.assertEqual(digest, verified["sha256"])
+            outputs = avl.process_asset(asset, original, root / "derivatives")
+            self.assertEqual(2, len(outputs))
+            self.assertEqual(before, original.read_bytes())
+            for output in outputs:
+                self.assertEqual(digest, output["input_sha256"])
+                self.assertTrue(Path(output["path"]).is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

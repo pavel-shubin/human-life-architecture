@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://human-life-architecture.org/schemas/author-visual-library-1.0.schema.json",
+  "title": "HLA Author Visual Library Asset Manifest",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "purpose",
+    "assets"
+  ],
+  "properties": {
+    "manifest_version": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "created_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "author_id",
+          "depicted_person",
+          "image_type",
+          "source_page_url",
+          "license",
+          "asset_status",
+          "is_primary",
+          "downloaded"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^HLA-AIMG-[A-Z0-9-]+$"
+          },
+          "author_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "depicted_person": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_type": {
+            "enum": [
+              "photograph",
+              "painting",
+              "drawing",
+              "engraving",
+              "other"
+            ]
+          },
+          "creator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date_created": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_institution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_page_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "original_file_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rights_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "attribution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "modification_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "asset_status": {
+            "type": "string"
+          },
+          "is_primary": {
+            "type": "boolean"
+          },
+          "downloaded": {
+            "type": "boolean"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "original_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "local_original_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rights_status": {
+            "enum": [
+              "unknown",
+              "review",
+              "cleared",
+              "blocked"
+            ]
+          },
+          "acquisition_status": {
+            "enum": [
+              "not_acquired",
+              "approved_to_acquire",
+              "acquired_unverified",
+              "acquired_verified"
+            ]
+          },
+          "display_allowed": {
+            "type": "boolean"
+          },
+          "hosting_allowed": {
+            "type": "boolean"
+          },
+          "derivatives_allowed": {
+            "type": "boolean"
+          },
+          "processing_allowed": {
+            "type": "boolean"
+          },
+          "commercial_use_allowed": {
+            "type": "boolean"
+          },
+          "rights_evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "territory": {
+            "type": [
+              "string",
+              "array",
+              "null"
+            ]
+          },
+          "expiration_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "source_file_metadata": {
+            "type": "object"
+          },
+          "derivative_files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "profile",
+                "path",
+                "sha256",
+                "input_sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{64}$"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{64}$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
