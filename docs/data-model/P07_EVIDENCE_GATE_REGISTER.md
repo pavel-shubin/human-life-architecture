@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -30,7 +30,7 @@ P-07 объединяет независимые проверки в один у
 - IAM_ACCESS_CONTROL_MODEL.md version 0.3.2 is a design baseline; it explicitly does not approve the full permissions matrix, identity provider or DDL.
 - ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md version 0.1.0 has synthetic F-02..F-06 fixtures; F-01 provenance/permission remains unconfirmed; serializers and executable tests are absent.
 - PHYSICAL_ER_VIEWS.md version 0.3.0 documents Mermaid source but states renderer/DB were not executed.
-- No standalone ADR-009, ADR-010 or ADR-011 files were found in docs/architecture/ADR or the recursive docs tree at this checkpoint. Their actual decision criteria and supporting requirements must be traced from architecture/requirements and existing model documents before creating or changing normative decisions. This is a documentation gap, not permission to invent decisions.
+- ADR-009, ADR-010 and ADR-011 are present as normative sections in docs/architecture/ADR/README.md; they do not have separate standalone files. ADR-009 is Open for technology selection; ADR-010 has accepted principles but exact capability/role matrix and provider/session/MFA remain Open; ADR-011 has accepted evaluation policy but engine selection remains Open. Do not create duplicate ADRs unless later governance requires them.
 - Some project registers lag the latest specification versions and contain older P-06 descriptions. P-07 must reconcile them only after authoritative current documents and read-back are established.
 
 This inventory supersedes no normative model or owner decision.
@@ -65,12 +65,13 @@ This inventory supersedes no normative model or owner decision.
 ## 5. Initial blockers and decision boundaries
 
 - F-01 fixture provenance/permission is unconfirmed. Do not use it in comparative tests until confirmed; continue with synthetic F-02..F-06 and add a synthetic F-01 replacement if needed, clearly labelled synthetic.
-- ADR-009/010/011 do not currently have standalone ADR files in the inspected tree. Trace source requirements and create decision records only after verifying their intended scope; do not silently promote a candidate into a decision.
+- ADR-009/010/011 are normative sections in ADR/README.md, not separate files. Trace each current section to its evidence and preserve its status; do not create duplicate records or silently promote a candidate into a decision.
 - The IAM model contains useful owner-approved security invariants but is not a complete permission matrix or runtime implementation.
 - Event contract candidates are not owner-approved event contracts. Do not create event schemas/edges merely to make the inventory complete.
 - LDM-OPEN-011 is a hard policy gate. Technical minimization is not a substitute for retention/legal policy.
 - Current static ER/constraint documents do not establish engine execution or Mermaid rendering.
 - Project status/handoff/backlog documents contain older checkpoint text relative to latest data-model artifact versions; synchronize after the authoritative evidence inventory, not by copying stale counters.
+- ADR registry reconciliation found ADR-018 still marked IAM-02-OPEN-06 Open although the owner had accepted it; ADR README version 1.2.1 now records IAM-02-OPEN-01..06 as accepted and current linked artifact versions. This is a correction of an existing owner decision, not a new decision.
 
 ## 6. P-07 execution checkpoint — 2026-12-18
 
@@ -91,3 +92,8 @@ This inventory supersedes no normative model or owner decision.
 - Stage 3: **In Progress**.
 - Physical-model acceptance: **Not prepared / not requested**.
 - SQL/DDL/migrations: **Not created; prohibited until Passed audit and separate explicit owner acceptance**.
+
+
+## P-07.1 ADR registry reconciliation — 2026-12-18
+
+Read-back of docs/architecture/ADR/README.md established that ADR-009/010/011 are normative sections in the registry, not missing decisions. ADR-009 remains Open; ADR-010 is accepted at principle level with capability/role matrix and provider/session/MFA still Open; ADR-011 evaluation policy is accepted while engine selection remains Open. The registry contained a stale ADR-018 statement that IAM-02-OPEN-06 remained Open. It has been corrected to reflect the owner's accepted Superseded/Retired semantics and the current linked artifact versions. ADR README 1.2.1 has been read back. No new technology, authorization mapping or search engine was selected.
