@@ -99,7 +99,7 @@ def reset(conn):
     """)
     conn.execute("INSERT INTO content_item VALUES ('C1'),('C2'),('C3'),('C4'),('C5')")
     conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2'),('R3','C5')")
-    conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1'),('E6','R3',NULL))
+    conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1'),('E6','R3',NULL)")
     conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2'),('N4','C3',NULL)")
     conn.execute("INSERT INTO content_entity_binding VALUES ('B1','C4')")
     conn.execute("INSERT INTO evidence_record VALUES ('EV1'),('EV2')")
