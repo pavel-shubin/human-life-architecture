@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.68  
+**Версия документа:** 1.1.69  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -755,3 +755,8 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - GitHub Pages deployment: [run 50406216027](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216027) — SUCCESS. HLA evidence checks: [run 50406216074](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216074) — SUCCESS.
 - Scope note: image files are currently served from Wikimedia's direct static image host rather than mirrored into the Git repository; this avoids the previous Commons page/redirect URLs but leaves image delivery dependent on Wikimedia availability. Visual rendering on the live page still needs owner confirmation.
 - This prototype update does not change Stage 3 status, physical-model audit status, or any Stage 3 evidence gate.
+
+
+## 2026-12-19 — Прямой переход к читаемой статье с главной
+
+В актуальную версию `main` повторно перенесена кнопка «Читать статью» в hero-блок `prototype/v0.6.1`; она ведёт к статье `01-02` «Человек в системе научного и философского знания», доступной для чтения. Существующий переход к библиотеке сохранён. Перенос выполнен поверх актуального `main`, содержащего более новые изменения галереи портретов; они сохранены. PR #23 обновляется после обнаруженного Git merge conflict. До повторной проверки PR и merge изменение не считать опубликованным.

@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.48  
+**Версия:** 1.3.49  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -659,3 +659,12 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - GitHub Pages deployment: [run 50406216027](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216027) — SUCCESS. HLA evidence checks: [run 50406216074](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216074) — SUCCESS.
 - Scope note: image files are currently served from Wikimedia's direct static image host rather than mirrored into the Git repository; this avoids the previous Commons page/redirect URLs but leaves image delivery dependent on Wikimedia availability. Visual rendering on the live page still needs owner confirmation.
 - This prototype update does not change Stage 3 status, physical-model audit status, or any Stage 3 evidence gate.
+
+
+## 2026-12-19 — PR #23: разрешение конфликта с актуальным main
+
+- Пользователь разрешил merge PR #23 после проверок deployment и публикации.
+- Первая попытка merge была отклонена GitHub из-за конфликтов: `main` продвинулся после создания PR и получил обновление галереи портретов.
+- Ветка `chat-fixes/homepage-article-entry` обновляется переносом кнопки `data-article="01-02"` поверх актуального `main`; актуальная версия `renderers.js` взята из `main`, чтобы сохранить недавние изменения портретной галереи.
+- `PROJECT_STATE.md`, `HANDOFF.md`, `WORK_LOG.md`, `CHAT_LOG.md` дополнены на основе актуальных версий `main`, чтобы не перезаписывать свежую документацию.
+- Следующие действия: read-back и проверки; проверить mergeability PR #23, затем выполнить merge по уже полученному разрешению пользователя; дождаться GitHub Pages workflow и проверить фактическую публикацию.

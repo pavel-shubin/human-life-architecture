@@ -793,3 +793,8 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 - GitHub Pages deployment: [run 50406216027](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216027) — SUCCESS. HLA evidence checks: [run 50406216074](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216074) — SUCCESS.
 - Scope note: image files are currently served from Wikimedia's direct static image host rather than mirrored into the Git repository; this avoids the previous Commons page/redirect URLs but leaves image delivery dependent on Wikimedia availability. Visual rendering on the live page still needs owner confirmation.
 - This prototype update does not change Stage 3 status, physical-model audit status, or any Stage 3 evidence gate.
+
+
+## 2026-12-19 — Синхронизация PR #23 с актуальным main
+
+Первая попытка merge PR #23 была отклонена GitHub (HTTP 405, merge conflicts): `main` продвинулся и включил обновления галереи портретов авторов после создания PR. Для сохранения этих изменений рабочая ветка синхронизируется путём повторного применения только кнопки «Читать статью» к актуальному `prototype/v0.6.1/src/ui/renderers.js`. Проектные журналы дополняются на основе актуальных версий `main`, не заменяя свежие записи. После переноса требуются read-back, повторные проверки и подтверждение mergeability.

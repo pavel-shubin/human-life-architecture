@@ -52,7 +52,8 @@ function renderHomePage() {
         <p>Открытая библиотека, которая помогает лучше понимать человека, осмыслять собственную жизнь и видеть связи между личным и общим.</p>
         <div class="hero-actions">
           <button class="primary-button" data-page="library" type="button">Перейти к книгам <span aria-hidden="true">→</span></button>
-          <span class="hero-note">12 книг · единая система знаний</span>
+          <button class="secondary-button" data-article="01-02" type="button">Читать статью <span aria-hidden="true">↗</span></button>
+          <span class="hero-note">Доступна для чтения: «Человек в системе научного и философского знания» · около 18 минут</span>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
