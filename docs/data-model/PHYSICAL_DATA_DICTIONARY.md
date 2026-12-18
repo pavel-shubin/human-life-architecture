@@ -1,10 +1,10 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.13.4  
+**Версия:** 0.13.5  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.18.3; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.5.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.6.
 
 ## 1. Назначение и ограничения
 
@@ -544,4 +544,12 @@ No field additions or physical storage mapping are approved by this addendum. No
 - Typed reference fields require a field-specific target-kind allowlist and owner resolver. Generic G-REF is notation only, not permission to accept arbitrary target kinds. Resolver failure, stale/wrong target or authorization uncertainty fails closed.
 - Event emission is separately declared per transition code and approved producer/consumer edge. No universal event-per-transition rule is implied.
 - Privacy minimization applies to transition context, event payload, audit and snapshots. No retention duration, erasure or legal-hold semantics are assigned; LDM-OPEN-011 remains deferred.
-- These semantics do not add or imply physical columns. Existing field inventory remains unchanged pending P-06 field-level reconciliation.
+- These semantics do not add or imply physical columns. Existing field inventory remains unchanged; P-06 reconciles the 31 typed-reference field entries and the 104-table inventory, while per-transition Required/Optional/NotApplicable profiles and unresolved owner allowlists remain open.
+
+## 4.15 P-06 — dictionary and inventory reconciliation
+
+- The physical dictionary continues to map **101/101** Entity Catalog IDs; no catalog row or physical structure is added by P-06.
+- The authoritative PDM inventory contains 90 base tables plus 14 corrective structures (104 total). Typed-reference candidates are 31 field entries; the eight TR-OPEN decisions are policy gates, not additional reference fields.
+- Field applicability for lifecycle transition context is deterministic by transition code. The common base fields and conditional operation/correlation/causation/reason/decision/snapshot fields follow PDM §28 and LSM §18; exact per-code profiles remain a P-06 owner-review item.
+- No retention duration, erasure, anonymization or legal-hold rule is introduced. LDM-OPEN-011 remains blocking for personal-data lifecycle implementation.
+- This is documentary mapping only. No DDL, database catalog, runtime or executable test evidence is claimed.
