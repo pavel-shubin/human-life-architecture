@@ -34,6 +34,10 @@ def reset(conn):
         id text PRIMARY KEY, content_id text NOT NULL,
         FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT
       );
+      CREATE TABLE content_body(
+        revision_id text PRIMARY KEY, body text NOT NULL,
+        FOREIGN KEY(revision_id) REFERENCES content_revision(id) ON DELETE RESTRICT
+      );
       CREATE TABLE content_element(
         id text PRIMARY KEY, revision_id text NOT NULL, parent_element_id text,
         UNIQUE(id,revision_id),
@@ -98,7 +102,7 @@ def reset(conn):
       CREATE TABLE lock_probe(id integer PRIMARY KEY, value integer NOT NULL);
     """)
     conn.execute("INSERT INTO content_item VALUES ('C1'),('C2'),('C3'),('C4'),('C5')")
-    conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2'),('R3','C5')")
+    conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2'),('R3','C5'),('R6','C5')")
     conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1'),('E6','R3',NULL)")
     conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2'),('N4','C3',NULL)")
     conn.execute("INSERT INTO content_entity_binding VALUES ('B1','C4')")
@@ -128,6 +132,13 @@ def run():
             with conn.transaction(): conn.execute("UPDATE hierarchy_node SET parent_id='N3' WHERE id='N1'")
         record("PG-06 multi-level hierarchy cycle rejected",cycle,"reject")
         record("PG-07 valid reparent accepted",lambda: conn.execute("UPDATE hierarchy_node SET parent_id=NULL WHERE id='N3'"))
+        record("PG-31 valid body revision accepted",lambda: conn.execute("INSERT INTO content_body VALUES ('R6','body')"))
+        def missing_body_revision():
+            with conn.transaction(): conn.execute("INSERT INTO content_body VALUES ('MISSING','body')")
+        record("PG-32 missing body revision rejected",missing_body_revision,"reject")
+        def restrict_body_revision_delete():
+            with conn.transaction(): conn.execute("DELETE FROM content_revision WHERE id='R6'")
+        record("PG-33 referenced body revision delete restricted",restrict_body_revision_delete,"reject")
         record("PG-25 valid revision content accepted",lambda: conn.execute("INSERT INTO content_revision VALUES ('R4','C5')"))
         def missing_revision_content():
             with conn.transaction(): conn.execute("INSERT INTO content_revision VALUES ('R5','MISSING')")
@@ -193,7 +204,7 @@ def run():
         value=conn.execute("SELECT value FROM lock_probe WHERE id=1").fetchone()[0]
         if value!=1: raise AssertionError("unexpected concurrent writer final value "+str(value))
         version=conn.execute("SHOW server_version").fetchone()[0]
-    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-004-FK015-FK017-FK019-FK020","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
+    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-005-FK015-FK016-FK017-FK019-FK020","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
     out=json.dumps(result,ensure_ascii=False,indent=2)
     Path(__file__).with_name("package04-postgres-candidate-run.json").write_text(out+"\n",encoding="utf-8")
     print(out)
