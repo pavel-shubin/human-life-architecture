@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.34  
+**Версия документа:** 1.1.35  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.9.8 NOT PASSED; P-07 active — ADR-005 corpus run 002 and SQLite behavior probe executed; independent gates remain open |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.9.9 NOT PASSED; P-07 active — ADR-005 corpus run 002 and SQLite behavior probe executed; independent gates remain open |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -530,4 +530,4 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - EVT/P07-G05: documentary reconciliation created. 31 event names/141 producer-consumer assignments remain candidates; 306 lifecycle event applicability values remain NotApplicable; EVT-OPEN-001..008 Open.
 - ADR-011/P07-G04: workload/ACL benchmark protocol created; no benchmark, dataset baseline or numeric target executed/selected.
 - LDM-OPEN-011 remains Deferred; no legal review or policy closure.
-- P07_EVIDENCE_GATE_REGISTER 0.4.4; PHYSICAL_MODEL_AUDIT 1.9.8 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.13 NOT PASSED. No gate closed; Stage 3 In Progress; physical acceptance not prepared; no SQL/DDL/migrations.
+- P07_EVIDENCE_GATE_REGISTER 0.4.5; PHYSICAL_MODEL_AUDIT 1.9.9 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.14 NOT PASSED. No gate closed; Stage 3 In Progress; physical acceptance not prepared; no SQL/DDL/migrations.
