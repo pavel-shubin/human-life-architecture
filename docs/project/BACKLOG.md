@@ -464,3 +464,7 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 
 - [x] Create ADR-005 fixture manifest and comparative assertions: `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0.
 - [ ] Confirm provenance/permission for F-01 existing prototype article; create synthetic F-02..F-06; implement isolated A/B/C serializers/harness and execute the defined tests.
+
+- [x] Создать синтетические F-02..F-06; read-back всех файлов пройден, JSON F-05 разобран успешно.
+- [x] Для F-04 подготовить пару Markdown editorial source + сохранённый native HTML original.
+- [ ] Подтвердить provenance/разрешение F-01; выполнить семантическую валидацию фикстур; создать isolated A/B/C serializer harness и запустить сравнение.
