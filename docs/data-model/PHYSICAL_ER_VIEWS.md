@@ -8,7 +8,7 @@
 
 ## 1. Scope and evidence
 
-Диаграммы показывают физические candidate structures и локальные FK. Межмодульные typed references намеренно показаны пунктиром или в комментариях: cross-schema FK запрещены. Это не исчерпывающая схема всех колонок и не доказательство исполнимости Mermaid/DDL. Renderer и PostgreSQL не запускались.
+Диаграммы показывают локальные FK relationships и отдельные conceptual associations через typed references; cross-schema FK запрещены. Поэтому Mermaid relationship line сама по себе не доказывает наличие физического FK: тип связи должен читаться вместе с пояснением к соответствующему view и с PHYSICAL_INTEGRITY_MATRIX.md. Это не исчерпывающая схема всех колонок и не доказательство исполнимости DDL.
 
 ## 2. Knowledge, scientific profiles and graph
 
@@ -88,7 +88,7 @@ erDiagram
   AI_SUGGESTION ||--o{ AI_REVIEW_OUTCOME : decisions
 ```
 
-**Typed refs, not FK:** Submission target, Learning step target, Grant subject/scope and AI context are owner-resolved typed references. Audit Event target is an opaque stable reference. No cross-module FK is implied.
+**Typed refs, not FK:** Submission target, Learning step target, Learning progress path_ref, Grant subject/scope and AI context are owner-resolved typed references. The LEARNING_PATH → LEARNING_PROGRESS edge is a conceptual path_ref association, not a local FK. Audit Event target is an opaque stable reference. No cross-module FK is implied.
 
 ## 5. Candidate index-to-query map
 
@@ -164,3 +164,21 @@ The static FK column crosswalk is maintained in `PHYSICAL_FK_COLUMN_RECONCILIATI
 - Compact-view omission: 41/104 registry tables are not separate diagram nodes by design; the exhaustive registry remains the completeness source. No decision to expand the diagrams was made.
 - The 56 diagram relationship lines are overview/cardinality assertions, not a one-to-one rendering of all 60 local-FK constraints. Exact FK-column reconciliation remains in PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; typed references and cross-module conceptual links must not be interpreted as cross-schema FKs.
 - Mermaid render execution, PostgreSQL/DDL validation, and runtime referential-integrity tests remain pending. No database validity is claimed.
+
+
+## 10.1 FK-edge crosswalk and conceptual associations — 2026-12-19
+
+A static comparison of the three ER views with PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 found:
+- 60 local-FK constraint rows, representing 58 unique parent/child table pairs.
+- 56 Mermaid relationship lines and 55 unique table pairs; the two DUPLICATE_CANDIDATE edges represent the two distinct candidate_a/candidate_b roles.
+- Six diagram associations are conceptual typed references, not local FKs:
+  - knowledge.knowledge_entity → science.claim_profile;
+  - knowledge.knowledge_entity → science.hypothesis_profile;
+  - knowledge.knowledge_entity → science.argument_record;
+  - knowledge.knowledge_entity → science.evidence_record;
+  - content.content_item → editorial.publication_event;
+  - learning.learning_path → learning.learning_progress.
+- Nine unique local-FK parent/child pairs are intentionally not shown as separate diagram edges: science.evidence_component → science.evidence_assessment; science.citation → science.source_locator; graph.relation_type → graph.relation_version; editorial.publication_event → editorial.publication_notice; editorial.submission → editorial.publication_schedule; ingest.import_job → ingest.quarantine_object; ingest.staging_record → ingest.validation_result; ingest.import_job → ingest.data_quality_issue; ingest.staging_record → ingest.data_quality_issue.
+- The integrity matrix and FK-column reconciliation remain authoritative for exact constraints and columns. Compact ER views are not a complete FK drawing; the exhaustive registry is the table-inventory completeness source.
+
+This is static documentary reconciliation only. No database catalog, DDL execution or runtime referential-integrity test was performed.
