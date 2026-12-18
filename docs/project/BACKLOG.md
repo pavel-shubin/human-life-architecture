@@ -461,3 +461,6 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Define executable semantic-equivalence assertions for IDs/order/nesting/citations/author markers/links/localization/media/metadata and source-original preservation.
 - [ ] Build isolated serializers/harness for A/B/C and execute round-trip, deterministic serialization, safe-rendering, malformed/unknown-version and schema-migration tests.
 - [ ] Record measured comparison and defects; owner selects canonical representation only after evidence review. PM-AUD-011 remains Open until then.
+
+- [x] Create ADR-005 fixture manifest and comparative assertions: `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0.
+- [ ] Confirm provenance/permission for F-01 existing prototype article; create synthetic F-02..F-06; implement isolated A/B/C serializers/harness and execute the defined tests.
