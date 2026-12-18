@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.7.0  
+**Версия:** 0.8.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -174,3 +174,8 @@ EVT-OPEN-001..008 remain open. The lifecycle matrix does not approve event schem
 The aggregate crosswalk in `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0 identified unresolved transition/event prerequisites. No event mapping is promoted to approved by that review. In particular, transition codes must first be normalized for editorial return-to-author/appeal/emergency publication, import retry/reconciliation, merge/retire completion, AI job/provider/tool outcomes and projection rebuild attempts.
 
 EVT-OPEN-001..008 remain open. Events remain opt-in per approved producer/consumer contract; no event is inferred solely from a state transition. No transport, payload schema, retry policy or runtime delivery test is approved by this update.
+
+
+## 9. IAM-03 accepted design boundary — 2026-12-18
+
+The owner accepted IAM-03-OPEN-01..05. Credential rotation is performed by separate old/new aggregate transitions in one local IAM transaction after external secret provisioning, sharing operation/correlation identity. Confirmed compromise synchronously revokes all active sessions for the affected user at the IAM authorization/session boundary. This decision does **not** define a new domain event, producer/consumer edge, event payload or transport guarantee. Existing event contracts remain subject to EVT-OPEN-001..008; in particular EVT-OPEN-006 cache consistency and downstream invalidation details remain open. No asynchronous event may substitute for immediate IAM enforcement. Secret material remains excluded from all event payloads.
