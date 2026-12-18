@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.21  
+**Версия:** 1.3.22  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -71,11 +71,11 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-P-07.3 active. ADR-005 corpus run 002 completed: F-02..F-06 × A/B/C = 15/15 round-trips Pass, 51 assertions, zero failures. Option A preserves the exact Markdown body with constrained YAML metadata; F-03 covers nested paragraph structure. F-01 remains excluded pending provenance/permission. ADR-005 remains Open pending broader grammar, security/fuzz, migration/backward-compatibility and editorial ergonomics evidence.
+P-07.5 unified execution package active. ADR-005 corpus run 002 completed: F-02..F-06 × A/B/C = 15/15 round-trips Pass, 51 assertions, zero failures. Option A preserves the exact Markdown body with constrained YAML metadata; F-03 covers nested paragraph structure. F-01 remains excluded pending provenance/permission. ADR-005 remains Open pending broader grammar, security/fuzz, migration/backward-compatibility and editorial ergonomics evidence.
 
 SQLite 3.46.1 isolated in-memory probe passed 8/8 synthetic engine-behavior checks. This does not validate the full AZH candidate model and does not select SQLite. Continue P-07.3 with independent DB, authorization/resolver, event, workload/ACL, Mermaid and privacy/legal workstreams. Keep all owner-decision boundaries intact.
 
-Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress. Physical-model acceptance package is not ready. SQL/DDL/migrations remain prohibited until Passed audit and separate explicit owner acceptance.
+Physical audit 1.10.4 remains NOT PASSED; Stage 3 In Progress. Physical-model acceptance package is not ready. SQL/DDL/migrations remain prohibited until Passed audit and separate explicit owner acceptance.
 
 ## Ограничения достоверности
 
@@ -427,3 +427,14 @@ Additional P-07.3 artifacts:
 ## P-07.3 ADR-005 supplementary test checkpoint — 2026-12-18
 
 ADR-005 0.4.1 now records supplementary parser/sanitizer probe 29/29 (16 parser edge samples, 12 hostile HTML/URL cases, 1 SafeLoader rejection). Harness source/result/report are committed. This is not serializer-linked security/fuzz/migration evidence. Continue with property/fuzz tests, metadata/schema validation and serializer round-trip extension; preserve F-01 exclusion pending provenance/permission. Current gate register 0.5.0; physical audit 1.10.3 NOT PASSED; review 1.2.17 NOT PASSED. Resolver test plan covers 31 fields/20 vectors but has not been executed. SQLite extended probe 6/6; PostgreSQL unavailable. No gate closed; Stage 3 In Progress; no DDL/SQL/migrations or physical acceptance.
+
+
+## ## P-07.5 — единый пакет исполнения и точка продолжения
+
+Единый пакет: `docs/data-model/P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0. Он объединяет шесть workstreams: ADR-005 content serializer/property/fuzz/security/migration evidence; typed-reference resolver doubles и vectors для 31 полей; IAM authorization evidence; EVT-OPEN-001..008 reconciliation; workload/search/ACL corpus and benchmark readiness; DB constraint/ER/Mermaid/engine validation. Выполнять независимые задачи параллельно, где нет зависимостей; вести общий evidence index, machine results, read-back и единый integrated re-audit. P-07 approval позволяет проверки в пределах уже утверждённых контрактов, но не заменяет owner decisions.
+
+Актуальный baseline: ADR-005 0.4.1; parser/sanitizer probe 29/29; A/B/C corpus run 002 15/15 round-trips / 51 assertions; SQLite synthetic probes 8/8 + 6/6; resolver plan 31/31 fields, 20 vectors (не исполнен); P07_EVIDENCE_GATE_REGISTER 0.5.1; PHYSICAL_MODEL_AUDIT 1.10.4 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.18 NOT PASSED. PostgreSQL runtime отсутствовал в последней проверке; workload assumptions не утверждены; LDM-OPEN-011 Deferred. EVT-OPEN-001..008 и ADR-005/009/010/011 остаются Open.
+
+Продолжать P-07.5 без отдельного запроса на каждый поток. Когда возникают решения владельца — готовить один пакетный decision batch с возможностью принять/изменить отдельные пункты. Не угадывать allowlists, permission matrix, event schemas/edges, workload/SLO, engine или legal policy. При внешнем блокере зафиксировать resumption condition и продолжать независимые потоки. После завершения доступных проверок выполнить integrated re-audit; если NOT PASSED, продолжить corrective P-07.5.x в том же пакете.
+
+Этап 3 In Progress; physical model Draft; отдельная приёмка не подготовлена. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки физической модели.
