@@ -1156,3 +1156,7 @@ body.reader-wide-layout .article-main {
   .article-body table { display: block; overflow-x: auto; }
   .article-body th, .article-body td { min-width: 145px; }
 }
+
+
+/* На первом экране обложка книги должна перекрывать нижнюю декоративную линию. */
+.hero-art { z-index: 3; }
