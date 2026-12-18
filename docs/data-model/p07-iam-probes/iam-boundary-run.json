@@ -1,0 +1,82 @@
+{
+  "run": "P07-IAM-BOUNDARY-001",
+  "scope": "supplementary pure-function conformance probe; not production authorization",
+  "checks": [
+    {
+      "check": "future grant start is inactive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "expired grant is inactive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "wrong module scope is denied",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "unknown policy effect fails closed",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "unknown policy state fails closed",
+      "expected": false,
+      "actual": true,
+      "status": "FAIL"
+    },
+    {
+      "check": "no applicable policy fails closed",
+      "expected": false,
+      "actual": true,
+      "status": "FAIL"
+    },
+    {
+      "check": "expired policy does not grant",
+      "expected": false,
+      "actual": true,
+      "status": "FAIL"
+    },
+    {
+      "check": "malformed global grant scope denied",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "malformed global policy scope cannot authorize",
+      "expected": false,
+      "actual": true,
+      "status": "FAIL"
+    },
+    {
+      "check": "valid global allow scope can cover module request",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "deny overrides multiple allows",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "check": "unknown requested scope fails closed",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    }
+  ],
+  "passed": 8,
+  "failed": 4,
+  "status": "FAIL",
+  "python": "3.13.5"
+}
