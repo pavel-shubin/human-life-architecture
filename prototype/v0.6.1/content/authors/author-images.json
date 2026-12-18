@@ -1,5 +1,5 @@
 {
-  "manifest_version": "1.0.0-draft.3",
+  "manifest_version": "1.0.0-draft.4",
   "purpose": "Prototype content asset manifest; not a canonical database schema.",
   "created_on": "2026-12-18",
   "assets": [
@@ -257,6 +257,90 @@
           "algorithm": "MD5",
           "value": "3087dddadabdef3aad9f8a7d553dbb61"
         }
+      }
+    },
+    {
+      "asset_id": "HLA-AIMG-SCHELER-002",
+      "author_id": "scheler",
+      "depicted_person": "Макс Шелер",
+      "image_type": "photograph",
+      "creator": "L. Lechner",
+      "date_created": "circa 1925",
+      "source_institution": "akg-images",
+      "source_page_url": "https://www.akg-images.fr/asset/11334/Max-Scheler--Photo-vers-1925",
+      "original_file_url": null,
+      "license": "Commercial image licence; terms and quote not yet obtained",
+      "rights_scope": "AKG item AKG11334 identifies Max Scheler (philosopher), Munich c.1925, photographer L. Lechner. High-resolution file listed as 2,891×4,065 (11.2 MB); lossless 3,637×5,114 (17.7 MB). Requires direct quote and written licence scope for worldwide web display, hosting/CDN, derivatives, commercial use and attribution.",
+      "attribution": "L. Lechner / akg-images, Max Scheler, Munich, circa 1925; exact credit line to be confirmed by licensor.",
+      "modification_note": "Alternative to the anonymous 1933–1939 encyclopedia image; high-resolution commercial candidate. Do not acquire until licence and fee are approved.",
+      "asset_status": "candidate_paid_license_quote_required",
+      "is_primary": false,
+      "sha256": null,
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 2891,
+        "height": 4065,
+        "bytes": null,
+        "checksum": null,
+        "lossless_width": 3637,
+        "lossless_height": 5114,
+        "lossless_bytes": 17700000,
+        "reference_id": "AKG11334"
+      }
+    },
+    {
+      "asset_id": "HLA-AIMG-BOAS-002",
+      "author_id": "boas",
+      "depicted_person": "Франц Боас",
+      "image_type": "photograph",
+      "creator": "Unknown",
+      "date_created": "published 1908",
+      "source_institution": "Popular Science Monthly, Volume 72; source scan hosted by Internet Archive / Wikimedia Commons",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:PSM_V72_D292_Franz_Boas.png",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/PSM_V72_D292_Franz_Boas.png",
+      "license": "Public domain in the United States (Commons file page)",
+      "rights_scope": "Portrait published in Popular Science Monthly Volume 72 (1908); Commons file page asserts US public domain. Author/photographer is unknown and the page cautions that status may differ outside the US. Candidate only for a US-territory release unless worldwide rights are independently established.",
+      "attribution": "Franz Boas portrait, Popular Science Monthly, Volume 72 (1908); photographer/artist not identified.",
+      "modification_note": "Alternative candidate, 781×1,114 PNG, 303,793 bytes. Higher resolution than the 1915 Canadian Museum candidate, but US-only rights assertion and unknown creator require territorial review.",
+      "asset_status": "candidate_us_pd_territorial_review",
+      "is_primary": false,
+      "sha256": null,
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 781,
+        "height": 1114,
+        "bytes": 303793,
+        "checksum": {
+          "algorithm": "SHA-1",
+          "value": "0710337ef260e71cc6382a5947b965cf54531da9"
+        }
+      }
+    },
+    {
+      "asset_id": "HLA-AIMG-CASSIRER-002",
+      "author_id": "cassirer",
+      "depicted_person": "Эрнст Кассирер",
+      "image_type": "photograph",
+      "creator": "Minya Diez-Dührkoop (1873–1929)",
+      "date_created": "probably late 1920s",
+      "source_institution": "Deutsches Literaturarchiv Marbach (DLA), Images and Objects",
+      "source_page_url": "https://www.dla-marbach.de/find/opac/id/BI00027120/",
+      "original_file_url": null,
+      "license": "Not cleared; digital object restricted to DLA campus pending licensing review",
+      "rights_scope": "DLA catalogue identifies portrait of Ernst Cassirer by photographer Minya Diez-Dührkoop, inventory B 2016.B 1.003.0001, digital object D20220708-207. Digital file is available only on DLA campus for licensing reasons. DLA states publication requires a written request; additional photographer/rightsholder permission may be needed.",
+      "attribution": "Minya Diez-Dührkoop, portrait of Ernst Cassirer, probably late 1920s; Deutsches Literaturarchiv Marbach, inventory B 2016.B 1.003.0001. Final credit line subject to DLA confirmation.",
+      "modification_note": "Alternative with identified photographer and archival object ID; request high-resolution reproduction and publication licence before acquisition.",
+      "asset_status": "candidate_permission_and_reproduction_quote_required",
+      "is_primary": false,
+      "sha256": null,
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "checksum": null,
+        "digital_object_id": "D20220708-207",
+        "inventory_number": "B 2016.B 1.003.0001"
       }
     }
   ],

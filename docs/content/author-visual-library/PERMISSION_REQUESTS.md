@@ -160,3 +160,30 @@ Before sending:
 4. Do not include sensitive personal details or private account information.
 5. Send one request per institution; archive the sent message and full reply in restricted storage.
 6. Do not treat an automated acknowledgement or silence as permission.
+
+
+## H. Additional alternative-source requests
+
+### AKG Images — Max Scheler (philosopher), item AKG11334
+
+Use the AKG asset page to request a quote and licence from the sales representative:
+https://www.akg-images.fr/asset/11334/Max-Scheler--Photo-vers-1925
+
+The record identifies the philosopher Max Scheler, Munich c.1925, photographer L. Lechner. It lists 2,891 × 4,065 high resolution and a 3,637 × 5,114 lossless version. The public page does not expose a direct original URL or complete price/scope. Ask for worldwide web use, hosting/CDN, derivatives, attribution, commercial use, term, fee, and delivery of the licensed original. No purchase is authorised.
+
+### Deutsches Literaturarchiv Marbach — Ernst Cassirer, object B 2016.B 1.003.0001
+
+- Catalogue: https://www.dla-marbach.de/find/opac/id/BI00027120/
+- Images and Objects: bilder-und-objekte@dla-marbach.de
+- Publication/reproduction service: difo@dla-marbach.de
+
+Request a high-resolution reproduction of digital object D20220708-207 and written publication permission. The DLA states that the digital object is campus-only for licensing reasons and publication requires a written request; any third-party photographer rights must also be cleared. Do not treat an access copy as a publication licence.
+
+### Boas — Popular Science Monthly 1908 alternative
+
+- File record: https://commons.wikimedia.org/wiki/File:PSM_V72_D292_Franz_Boas.png
+- Source: Popular Science Monthly, Volume 72 (1908)
+- Current source dimensions: 781 × 1,114 PNG
+- Commons rights statement: US public domain only; author/photographer unknown.
+
+This may be considered for a US-only release, but it is not cleared for worldwide use. The separate `Boas1881.jpg` file was inspected and rejected: it is the title page of Boas's dissertation, not a portrait.

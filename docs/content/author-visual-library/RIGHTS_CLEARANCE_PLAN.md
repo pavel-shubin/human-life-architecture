@@ -70,3 +70,11 @@ Official institutional guidance has been checked for the first permission round:
 Sources: ARAN contacts https://arran.ru/contacts; Canadian Museum rights https://www.historymuseum.ca/copyright and reproduction https://www.historymuseum.ca/research-and-collections/request-a-reproduction; IAS permissions https://www.ias.edu/library/guide-permissions-and-copyright-special-collections; WPI contact https://phenomenology.org/contact; Net-Film licence https://www.net-film.ru/info/license/; UCL publication guidance https://www.ucl.ac.uk/library/collections/special-collections/about-us/photography-and-publication.
 
 These contacts have not been emailed by this workstream. The sender identity and reply-to details must be confirmed before sending.
+
+## Additional alternative candidates found (2026-12-18)
+
+- **Scheler — AKG11334:** AKG identifies Max Scheler (philosopher), portrait by L. Lechner, Munich c.1925. Available source specifications: 2,891×4,065 high (11.2 MB) and 3,637×5,114 lossless (17.7 MB). Commercial licence/quote required; original file URL not yet available. This is a stronger identity/resolution candidate than the anonymous encyclopedia image, but remains blocked until exact licence scope and cost are approved.
+- **Cassirer — DLA Marbach B 2016.B 1.003.0001:** portrait by Minya Diez-Dührkoop, probably late 1920s; digital object D20220708-207. DLA marks digital access campus-only for licensing reasons and says publication requires a written request; photographer/rightsholder permission may also be required. This is a documented alternative, not cleared.
+- **Boas — Popular Science Monthly 1908:** 781×1,114 portrait, unknown author, Commons file page asserts US public domain. It is potentially usable only if the release territory is restricted to the US or global rights are independently established. The 1881 dissertation scan previously found is not a portrait and has been rejected.
+
+Source records: AKG https://www.akg-images.fr/asset/11334/Max-Scheler--Photo-vers-1925; DLA catalogue https://www.dla-marbach.de/find/opac/id/BI00027120/ and publication guidance https://www.dla-marbach.de/en/informationen/service/photo-and-digitisation-orders/; Boas 1908 Commons file page https://commons.wikimedia.org/wiki/File:PSM_V72_D292_Franz_Boas.png.
