@@ -1,6 +1,6 @@
-# AZH — модель ротации учётных данных (IAM-03)
+# HLA — модель ротации учётных данных (IAM-03)
 
-**Документ:** AZH-IAM-CREDENTIAL-ROTATION-MODEL  
+**Документ:** HLA-IAM-CREDENTIAL-ROTATION-MODEL  
 **Версия:** 0.2.0  
 **Дата:** 2026-12-18  
 **Статус:** Accepted design baseline — IAM-03 owner decisions accepted; not approved for DDL

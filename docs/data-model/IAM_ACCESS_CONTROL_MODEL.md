@@ -1,6 +1,6 @@
-# AZH — модель выдачи прав и назначения политик (IAM-02)
+# HLA — модель выдачи прав и назначения политик (IAM-02)
 
-**Документ:** AZH-IAM-ACCESS-CONTROL-MODEL  
+**Документ:** HLA-IAM-ACCESS-CONTROL-MODEL  
 **Версия:** 0.3.3  
 **Дата:** 2026-12-18  
 **Статус:** Design baseline — IAM-02-OPEN-01..06 and IAM-03-OPEN-01..05 Accepted by owner on 2026-12-18; ADR-010 exact permissions matrix/provider remain Open; not approved for DDL
