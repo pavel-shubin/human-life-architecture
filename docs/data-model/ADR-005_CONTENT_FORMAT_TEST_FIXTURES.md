@@ -68,8 +68,19 @@ The final ADR-005 recommendation weighs semantic fidelity, authoring ergonomics,
 
 - Fixture categories and assertions: **specified**.
 - F-01 source path: **located**; provenance/permission to use as fixture not yet confirmed.
-- F-02..F-06: **synthetic fixtures required; not yet created**.
+- F-02..F-06: **synthetic fixtures created in `docs/data-model/fixtures/adr005/` and read-back pending**.
 - Candidate serializers and isolated harness: **not implemented**.
 - Round-trip, safety, determinism and migration tests: **not executed**.
 - ADR-005: **Open**; PM-AUD-011: **Open**.
 - No payload type, physical schema, SQL, DDL or migration is selected or authorized.
+
+
+## 8. Created synthetic fixture artifacts — 2026-12-18
+
+- F-02: `fixtures/adr005/F-02-imported-editorial-article.md` — imported and editorially accepted article.
+- F-03: `fixtures/adr005/F-03-external-editorially-processed-article.md` — external-author article after editorial revision.
+- F-04: `fixtures/adr005/F-04-native-html-original.html` (native original) plus `fixtures/adr005/F-04-native-html-editorial-representation.md` (Markdown article representation); both must remain linked, and the HTML original must not be overwritten.
+- F-05: `fixtures/adr005/F-05-non-article-boundary.json` — comment and structured record boundary controls.
+- F-06: `fixtures/adr005/F-06-raw-external-source.html` — raw/quarantined non-Markdown source before editorial acceptance.
+
+F-02..F-06 are synthetic test artifacts, not real user or external-author content. F-01 remains a real prototype sample pending provenance/permission confirmation. These files are fixtures only; candidate serializers and executable tests remain unimplemented.
