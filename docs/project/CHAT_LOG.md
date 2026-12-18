@@ -257,3 +257,9 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-18 — LSM-XW-004: Knowledge Entity lifecycle variant C
 
 Пользователь выбрал вариант C. Принят lifecycle enum knowledge_entity: Active, Protected, Retired, Merged; Retiring отражается только в retire_operation. Зафиксированы guards защиты/снятия защиты, операция-обусловленная блокировка на время retire, атомарное завершение Active→Retired с retired_at, атомарный merge source Active→Merged вместе с entity_resolution, ограничения canonical target и resolver contract. Решение синхронизировано в пяти физических спецификациях и проектных регистрах. LSM-XW-004 закрыт на уровне design reconciliation; LSM-XW-006 остаётся отдельным открытым вопросом. Это не приёмка физической модели и не разрешение на DDL; runtime/tests не выполнялись.
+
+
+
+## 2026-12-18 — LSM-XW-005 принято владельцем
+
+Пользователь принял предложенную модель entity_alias, external_identifier и duplicate_candidate целиком. Согласованы конечные состояния, переходы, правила уникальности, проверка внешних идентификаторов, сохранение evidence/version snapshots, терминальность и запрет неявного merge. Решение материализовано в PDM 0.15.0, physical dictionary 0.10.0, lifecycle state machines 0.7.0, crosswalk 0.7.0 и corrective design 0.4.0. Добавлены будущие критерии CT-KNOW-02..04; тесты не запускались. Потенциальные дополнительные поля оставлены на field-level reconciliation, новые таблицы не утверждались. Следующая задача — LSM-XW-006.
