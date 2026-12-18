@@ -8,11 +8,11 @@ A package can be accepted as **Ready for Integration** only when all mandatory c
 - [ ] Every selected image depicts the intended person; identity evidence is recorded.
 - [ ] Creator/photographer is recorded or explicitly unknown.
 - [ ] Original source institution, object ID, canonical page, and acquisition route are recorded.
-- [ ] No AI-generated, reconstructed, lookalike, or wrong-person image is included.
+- [ ] No unlabelled AI-generated or lookalike image is included. Any generated portrait is typed `ai_reconstruction`, explicitly disclosed in the UI, and accompanied by complete generation metadata.
 
 ## B. Free-reuse rights
 
-- [ ] Every selected image is CC0 1.0, CC BY / CC BY-SA allowing commercial use and derivatives, or sufficiently clear worldwide Public Domain.
+- [ ] Every selected historical image is CC0 1.0, CC BY / CC BY-SA allowing commercial use and derivatives, or sufficiently clear worldwide Public Domain. AI reconstructions are exempt from third-party historical-source licensing only when original generation is documented and no uncleared reference material was used.
 - [ ] Licence/rights statement applies to the exact image/object and its binary.
 - [ ] Commercial reuse, public display, hosting, redistribution and derivatives are permitted under the applicable licence.
 - [ ] Required attribution, licence link, and modification notice are recorded.
@@ -50,7 +50,7 @@ A package can be accepted as **Ready for Integration** only when all mandatory c
 
 ## F. Integration readiness
 
-- [ ] Each author has one approved primary portrait or a documented no-image disposition.
+- [ ] Each author has one approved primary historical portrait, one approved and visibly labelled AI reconstruction, or a documented no-image disposition.
 - [ ] The UI integration contract is complete.
 - [ ] Public asset paths are HLA-controlled; no runtime dependency on external archive URLs remains.
 - [ ] Attribution data is available to the UI.
@@ -63,3 +63,14 @@ A package can be accepted as **Ready for Integration** only when all mandatory c
 - [ ] Open non-blocking issues are listed with owner and due condition.
 - [ ] Final report identifies exact manifest version, asset count, acquired count, rights-cleared count, no-image count, and checksums.
 - [ ] Owner explicitly accepts the package for the stated release scope.
+
+
+## H. AI reconstruction-specific acceptance
+
+- [ ] `image_type` is exactly `ai_reconstruction`.
+- [ ] `generation_metadata` records provider/model, creation date, operator, concise prompt/reference summary, and disclosure text.
+- [ ] The exact visible label `AI-реконструкция` appears adjacent to the image and is included in accessible text/alt text.
+- [ ] No photographer, archive, source institution, historical capture date, or third-party licence is fabricated.
+- [ ] Any reference material used has its own documented rights basis.
+- [ ] Generated original and derivatives have verified SHA-256 hashes and reproducible processing records.
+- [ ] Editorial review confirms the image is a respectful interpretive visualisation and not represented as a verified likeness.
