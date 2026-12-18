@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path(os.environ.get("MERMAID_OUTPUT_DIR", str(ROOT / "artifacts" / "mermaid-rendered")))
+PUPPETEER_CONFIG = ROOT / "scripts" / "mermaid-puppeteer-config.json"
 FENCE = re.compile(r"^\x60\x60\x60mermaid[ \t]*\r?\n(.*?)^\x60\x60\x60[ \t]*$", re.MULTILINE | re.DOTALL)
 SKIP_PARTS = {".git", "node_modules", "artifacts"}
 
@@ -42,7 +43,7 @@ def main() -> int:
             output_file = OUTPUT / f"{stem}.svg"
             input_file.write_text(source.strip() + "\n", encoding="utf-8")
             result = subprocess.run(
-                [renderer, "-i", str(input_file), "-o", str(output_file)],
+                [renderer, "-p", str(PUPPETEER_CONFIG), "-i", str(input_file), "-o", str(output_file)],
                 text=True,
                 capture_output=True,
                 check=False,
