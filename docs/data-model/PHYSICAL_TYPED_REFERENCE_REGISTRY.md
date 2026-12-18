@@ -1,9 +1,9 @@
 # AZH — реестр типизированных межмодульных ссылок
 
 **Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
-**Версия:** 0.4.2  
+**Версия:** 0.4.3  
 **Дата:** 2026-12-17  
-**Статус:** Draft — owner-approved merge principles applied; final field allowlists and contract review remain open  
+**Статус:** Draft — eight owner allowlist decisions accepted at design level; resolver evidence and contract review remain open  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; MODULE_CONTRACTS.md 1.0.6; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.5.
 
 ## 1. Правила
@@ -117,3 +117,18 @@ The field-specific registry contains **31 candidate reference fields**. Exact fi
 All 31 entries remain candidate or constrained design rows, not an approved production allowlist. Owner resolution, exact allowed target kinds, target-version/snapshot semantics, visibility and authorization checks, missing/ambiguous/stale behavior and test evidence must be completed per field. Unknown kinds, wrong subtypes, unresolved/stale targets, resolver failure and authorization uncertainty fail closed.
 
 TR-OPEN-004 has been narrowed: the global/module/resource scope taxonomy is already owner-approved; only service-principal identity and resolver ownership remain open. TR-OPEN-001..008 remain open as applicable. This registry is not Approved; no new target kind, table, column or cross-module FK is authorized.
+
+## 11. P-06 — owner-approved resolution of TR-OPEN-001..008 (2026-12-18)
+
+Owner accepted all eight recommended decisions A. The finite target policies are normative for this design baseline:
+
+1. **TR-OPEN-001 — Citation:** `science.citation.target_kind` permits exactly `knowledge_entity`, `content_revision`, `relation_version`, `publication_event`. Each target is resolved by its owner; mutable targets require exact version/snapshot; immutable revision/event identities remain version-bound. No standalone scientific record/assessment target is added.
+2. **TR-OPEN-002 — Submission vs Publication:** keep separate finite allowlists; no union or inheritance. Retain the current candidate sets in §2 rows for `editorial.submission.target_kind/ref` and `editorial.publication_event.target_kind/ref`, without expansion. Each path applies its own snapshot, publication and visibility checks.
+3. **TR-OPEN-003 — Learning:** only `learning_path` is directly eligible for editorial publication. `learning_step` and learner progress are not publication targets.
+4. **TR-OPEN-004 — IAM principal/scope:** `service_principal` is disallowed as an active grant subject until an IAM-owned stable identity registry and resolver are approved. Scope remains exactly global/module/resource; organization/group/tenant are excluded.
+5. **TR-OPEN-005 — AI suggestions:** retain the finite nine-kind set in §2: `knowledge_entity`, `content_item`, `content_revision`, `relation`, `claim_profile`, `hypothesis_profile`, `argument_record`, `evidence_record`, `learning_path`. Acceptance/rejection requires the target owner's authorized command; AI never writes canonical domain data.
+6. **TR-OPEN-006 — Audit subjects:** only the 50 registered aggregate kinds are valid audit subjects. Arbitrary tables, columns and non-root records are excluded.
+7. **TR-OPEN-007 — Search/Public:** retain the five finite source kinds in §2: `knowledge_entity`, `content_revision`, `relation`, `learning_path`, `publication_event`. Public projections expose only current Published and visible source state; stale/private/unauthorized states fail closed.
+8. **TR-OPEN-008 — System/tool identity:** `system_process` is a registered actor kind. Tool results are opaque adapter-owned artifact references keyed by tool identity, invocation identity and checksum; arbitrary URL/path/artifact kinds are forbidden. `service_principal` remains deferred under TR-OPEN-004.
+
+These decisions close owner-decision questions, not resolver implementation or test evidence. All 31 field rows remain subject to owner resolver, authorization, lifecycle/visibility, stale/ambiguous/timeout behavior and future contract tests. Registry remains Draft pending those checks. No new reference fields, tables, columns or cross-module FKs are approved.
