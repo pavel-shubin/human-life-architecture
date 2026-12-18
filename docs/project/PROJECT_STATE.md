@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.76  
+**Версия документа:** 1.1.77  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -800,5 +800,5 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 
 - Подготовлена корректировка hero-блока главной: desktop/tablet используют viewport-aware высоту и компактные внутренние отступы; мобильная версия сохраняет естественную высоту, но уменьшает карточки статей и кликабельную обложку. Обе карточки статей, переход с обложки к оглавлению книги 01, адаптивность и keyboard focus states сохранены.
 - CSS cache key повышен до `20261219-7`. Для низких desktop/tablet viewport минимальная высота hero ограничена доступной высотой экрана, чтобы min-height не отменял viewport constraint.
-- Кодовые commits исходной ветки: CSS `ac3a0a3b7c7cde5487db1e3fe9c2abd97953d3a2`, HTML/cache key `2a535f60dcc0a4937fe07dfd9dde3ae97101f3ec`; актуальная ветка `chat-fixes/homepage-hero-viewport-fit-v2`, PR [#31](https://github.com/shubinlabs/human-life-architecture/pull/31). После синхронизации повторно выполнить CI; Pages deployment и браузерная визуальная приёмка остаются после merge.
+- Кодовые commits исходной ветки: CSS `ac3a0a3b7c7cde5487db1e3fe9c2abd97953d3a2`, HTML/cache key `2a535f60dcc0a4937fe07dfd9dde3ae97101f3ec`; актуальная ветка `chat-fixes/homepage-hero-viewport-fit-v2`, PR [#31](https://github.com/shubinlabs/human-life-architecture/pull/31). После синхронизации HLA Mermaid validation run [50410977180](https://github.com/shubinlabs/human-life-architecture/actions/runs/50410977180) завершился SUCCESS: проверка ER-view coverage и рендер всех Mermaid-блоков прошли; artifact `hla-mermaid-rendered-347` (49,220 bytes, SHA-256 `eaf85dc7a6aa3c4b9dfad22acfe5247e081e864d04bd0c3f66f4fa5e15049fe3`). Это Mermaid CI, не browser/website test. Pages deployment и браузерная визуальная приёмка остаются после merge.
 - Это UI-корректировка и не меняет Stage 3: In Progress; physical model Draft; physical audit NOT PASSED; independent evidence gates остаются без изменений.
