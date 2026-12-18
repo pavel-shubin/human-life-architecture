@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.9.0  
+**Версия:** 0.10.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -95,14 +95,14 @@ All listed FKs are within the owning schema. References to other modules are typ
 | external_identity | id, user_id FK, issuer, subject, linked_at | UNIQUE(issuer, subject); index(user_id) |
 | credential_reference | id, user_id FK, credential_kind, secret_ref, status_code | Secret reference only; never secret material |
 | user_session | id, user_id FK, issued_at, expires_at, revoked_at, session_fingerprint | Unique fingerprint; index(user_id, expires_at); no raw session secret |
-| role | id, code, label, version_no, state_code | UNIQUE(code, version_no) |
-| permission | id, code, description, state_code | UNIQUE(code) |
-| role_permission | role_id FK, permission_id FK | Composite PK(role_id, permission_id) |
-| access_grant | id, subject_kind/ref, target_kind/ref, scope_kind/ref, grantor actor, validity, revoked_at | CHECK target_kind in role/permission; active-equivalence partial unique index; indexes subject/target/scope |
-| access_policy | id, policy_code, version_no, rules_schema_version, rules_payload, state_code | UNIQUE(policy_code, version_no) |
-| policy_assignment | id, policy_id FK, scope_kind/ref, priority, active interval | Scope index; deny precedence in evaluator |
+| role | id, code, version_no, label, configuration_state, created_at, created_by | UNIQUE(code,version_no); immutable version row; no independent lifecycle aggregate |
+| permission | id, code, version_no, description, configuration_state, created_at, created_by | UNIQUE(code,version_no); immutable version row; no independent lifecycle aggregate |
+| role_permission | role_id FK, permission_id FK, role_version_no, permission_version_no | Composite keys pin one role version to explicit permission versions; immutable composition per role version |
+| access_grant | id, subject_kind/ref, target_kind/ref, target_version_no, scope_kind/ref, grantor actor, valid_from, valid_until, revoked_at, grant_state, created_at | CHECK target_kind in role/permission; target version is explicit; validity interval; active-equivalence uniqueness excludes expired/revoked grants; indexes subject/target/scope |
+| access_policy | id, policy_code, version_no, rules_schema_version, rules_payload, policy_state, created_at, created_by | UNIQUE(policy_code,version_no); immutable version after activation; state is version-configuration state |
+| policy_assignment | id, policy_id FK, policy_version_no, scope_kind/ref, priority, valid_from, valid_until, assignment_state, assigned_by, created_at, revoked_at | Pins exact policy version; scope/time indexes; deny precedence in evaluator |
 
-Membership is excluded until organization/group scope is approved. Grant target is Role XOR Permission.
+`role` and `permission` are versioned configuration catalogs, not lifecycle aggregates. A code identifies the logical catalog entry; each row is an immutable version. Prior versions remain addressable and are not rewritten. `role_permission` belongs to a specific role version and records explicit permission versions. Membership is excluded until organization/group scope is approved. Grant target is Role XOR Permission.
 
 ### 4.2 Knowledge Core — knowledge
 
