@@ -271,6 +271,7 @@ export const authors = [
   },
   {
     id: 'kant',
+    portrait: { src: 'assets/author-visual-library/derivatives/HLA-AIMG-KANT-002/primary.webp', type: 'historical', label: 'Исторический портрет' },
     visualLibrary: true,
     initials: 'ИК',
     name: 'Иммануил Кант',
@@ -342,6 +343,7 @@ export const authors = [
   },
   {
     id: 'scheler',
+    portrait: { src: 'assets/author-visual-library/derivatives/HLA-AIMG-SCHELER-003/primary.webp', type: 'historical', label: 'Исторический портрет' },
     visualLibrary: true,
     initials: 'МШ',
     name: 'Макс Шелер',
@@ -1001,6 +1003,7 @@ export const authors = [
   },
   {
     id: 'darwin',
+    portrait: { src: 'assets/author-visual-library/derivatives/HLA-AIMG-DARWIN-001/primary.webp', type: 'historical', label: 'Исторический портрет' },
     visualLibrary: true, initials: 'ЧД', name: 'Чарльз Дарвин', years: '1809–1882', field: 'Естествознание', tradition: 'Эволюционная биология',
     description: 'Натуралист, сформулировавший теорию эволюции посредством естественного отбора.',
     biography: 'Чарльз Дарвин — английский натуралист, чьи исследования изменили представления о разнообразии и происхождении живых организмов.',
@@ -1009,6 +1012,7 @@ export const authors = [
   },
   {
     id: 'elias',
+    portrait: { src: 'assets/author-visual-library/derivatives/HLA-AIMG-ELIAS-001/primary.webp', type: 'historical', label: 'Исторический портрет' },
     visualLibrary: true, initials: 'НЭ', name: 'Норберт Элиас', years: '1897–1990', field: 'Социология', tradition: 'Историческая социология',
     description: 'Социолог, исследовавший долгосрочные процессы общественных изменений.',
     biography: 'Норберт Элиас разработал процессуальный подход к обществу и исследовал взаимозависимости людей, формирование социальных норм и историческую динамику цивилизационных процессов.',
