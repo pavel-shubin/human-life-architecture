@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.8.3  
+**Версия:** 1.8.4  
 **Дата:** 2026-12-18  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.5; PHYSICAL_DATA_MODEL.md 0.18.3; PHYSICAL_DATA_DICTIONARY.md 0.13.3; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.1 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.3; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.3; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.4; IAM_ACCESS_CONTROL_MODEL.md 0.3.0; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017 and ADR-018.
@@ -321,3 +321,9 @@ LSM-XW-014 is addressed at design level only. Receipt field mapping to existing 
 Owner accepted P-04-01..05, option A throughout. LSM-XW-015..019 are addressed at design level by the synchronized PDM, dictionary, lifecycle matrix, crosswalk/test criteria, event contracts, corrective design, workflows and module contracts. This does not close PM-AUD-005: field-level invocation/build-attempt/receipt mapping, final typed-reference and event contracts, ADR-010 authorization policy, EVT-OPEN-006, privacy/legal gate LDM-OPEN-011, database enforcement and runtime evidence remain outstanding.
 
 Future CT-SRCH/CT-LRN/CT-AI/CT-PUB/CT-ADM criteria are specified but not executed. Overall physical audit remains NOT PASSED; Stage 3 remains In Progress; no owner acceptance package is issued. No SQL/DDL/migrations or runtime implementation/tests are authorized or claimed.
+
+## P-05 audit disposition — 2026-12-18
+
+Owner accepted all six P-05 recommendations A. LSM-XW-020..025 are addressed at design level only by the cross-cutting field applicability, authorization, typed-reference resolver, event-edge, version/provenance and privacy-boundary contracts synchronized across the physical model, dictionary, lifecycle matrix, typed-reference registry, provenance reconciliation, IAM model, event contracts, workflows and module contracts.
+
+This does not close the independent gates: ADR-010 exact capability/role/scope policy; TR-OPEN-001..008 field-specific allowlists and resolver evidence; EVT-OPEN-001..008 exact schemas/edges, synchronous IAM and durable audit semantics; LDM-OPEN-011 privacy/legal retention/erasure/legal-hold policy; per-aggregate field mapping; database/runtime enforcement. Future shared contract-test criteria are specified, not executed. PM-AUD-005 remains Partially Addressed; PM-AUD-002/009 remain partial/open as applicable; overall physical audit remains NOT PASSED; Stage 3 remains In Progress. No SQL/DDL/migrations, runtime implementation or executable tests are authorized or claimed.
