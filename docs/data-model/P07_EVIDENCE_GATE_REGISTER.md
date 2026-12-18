@@ -1,6 +1,6 @@
 # HLA — P-07 evidence gate register
 
-**Версия:** 0.6.9  
+**Версия:** 0.6.10  
 **Дата:** 2026-12-19  
 **Статус:** Active — inventory and closure criteria; P07-G08 Passed, remaining gates open/deferred  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -402,3 +402,12 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - Package 1 evidence remains bounded synthetic evidence (962/962 assertions; artifact `17273172002`); ADR-005 and P07-G01 remain Open. No content format selected.
 - Package 3 evidence remains static inventory consistency (8/8 assertions; exact PR-head artifact `17273242337`); 31 event families, 141 candidate consumer assignments, 12 producer modules and 306 lifecycle rows reconciled; zero approved event edges. EVT-OPEN-001..008 remain Open.
 - **No P-07 gate is closed by these merges.** Stage 3 remains In Progress. Packages 2, 4, 5 and 6 and the integrated physical audit remain outstanding. No production SQL/DDL/ORM schema/migrations/provisioning or physical-model acceptance is authorized.
+
+
+## P-07.1 current audit-source reconciliation — 2026-12-19
+
+- Read-back found stale current-source references in the physical audit and review report: both referenced P-07 register 0.6.5 although the authoritative register is now 0.6.9.
+- Updated `PHYSICAL_MODEL_AUDIT.md` to 1.11.8 and `PHYSICAL_MODEL_REVIEW_REPORT.md` to 1.2.32; both now reference this register version 0.6.10.
+- Corrected the review report's current summary rows: FK coverage is 60 distinct child columns across 60 constraints (57 simple + 3 composite) and 63 memberships; ER views show 63/104 entities with 41 intentionally omitted, 63/63 map to the exhaustive registry, and 9/9 Mermaid blocks rendered with pinned CLI 11.4.2.
+- Historical dated sections and snapshots are preserved as history. No model structure, constraints, owner decision, gate disposition or implementation permission changed.
+- P07-G10 remains NOT PASSED; P07-G11 remains not prepared; Stage 3 remains In Progress. No P-07 gate closed.
