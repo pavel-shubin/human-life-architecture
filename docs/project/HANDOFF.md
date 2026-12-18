@@ -427,3 +427,14 @@ Repository inspection confirmed `prototype/v0.6.1/src/data/content.js` holds aut
 Image research status: no assets are approved as primary and no image binaries have been added. Kant, Darwin, Elias and Geertz have promising candidates; Scheler's PD status is jurisdiction-limited; Boas needs provenance completion; Vygotsky candidate is low-resolution; Cassirer has a Commons PD-marked candidate but remains pending provenance review; Leontiev requires an unacquired paid licence; Rubinstein remains unsourced. The manifest intentionally preserves these distinctions.
 
 Next: continue image provenance and territorial rights verification, obtain original files only where reuse is cleared, record checksums/attribution/derivatives, then prepare a separate UI integration change with regression and accessibility checks. Do not modify the physical data model or create SQL/DDL/migrations as part of this content workstream.
+
+
+## 2026-12-18 — Asset Acquisition & Verification checkpoint
+
+Updated artifacts on `docs/author-visual-library-1.0`:
+- `docs/content/AUTHOR_VISUAL_LIBRARY_1.0.md` — source/rights dispositions revised, acquisition limitation documented.
+- `prototype/v0.6.1/content/authors/author-images.json` — manifest v1.0.0-draft.2, direct original URLs and per-author rights status added; every record explicitly has `downloaded: false`, null SHA-256, `is_primary: false`.
+
+Key research changes: Vygotsky has a higher-resolution 1923 candidate (1,581x2,137); Boas is tied to Canadian Museum of History collection item 79-796; Rubinstein portrait URL is exposed by ARAN but rights are unstated; Scheler is only explicitly PD in EU and is blocked for US-facing use; Cassirer CARP provenance/rights basis remains unclear; Leontiev's TASS/Net-Film image is EUR 23 and requires explicit purchase/licence approval. Kant, Darwin, Elias and Geertz have stronger rights/source records (PD/PDM, PD/PDM, CC0, CC BY 4.0 respectively), but no binary files were downloaded.
+
+Execution constraint: outbound network/DNS is unavailable from the repository/container workspace. No image binaries, optimized derivatives, or SHA-256 checksums were produced. Do not represent web previews or source URLs as acquired files. Continue acquisition in a permitted network-enabled environment; retain initials fallback for unresolved authors.
