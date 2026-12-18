@@ -622,3 +622,8 @@ Synchronized P07_EVIDENCE_GATE_REGISTER 0.4.5, PHYSICAL_MODEL_AUDIT 1.9.9 NOT PA
 ## 2026-12-18 — P-07 final read-back checkpoint
 
 Read-back confirmed the ADR-005 harness, pinned requirements, README, machine result JSON (15 rows, all Pass), SQLite probe source/result (8/8 Pass), IAM probe source/result (23/23 Pass), event reconciliation, workload/ACL protocol, privacy inventory, physical audit 1.9.9 NOT PASSED, review report 1.2.14 NOT PASSED, and project registers. Final register versions: P07_EVIDENCE_GATE_REGISTER 0.4.6; PROJECT_STATE 1.1.36; HANDOFF 1.3.17; ROADMAP 1.0.28; BACKLOG 1.0.42. No gate closed; Stage 3 In Progress; no physical-model acceptance; no SQL/DDL/migrations.
+
+
+## 2026-12-18 — ADR-005 decision-record and audit synchronization
+
+Updated normative ADR-005 to 0.4.0 with the bounded run 002 results and explicit remaining gaps. Updated PHYSICAL_MODEL_AUDIT to 1.10.0 NOT PASSED, PHYSICAL_MODEL_REVIEW_REPORT to 1.2.15 NOT PASSED, P07_EVIDENCE_GATE_REGISTER to 0.4.7, PROJECT_STATE to 1.1.37, HANDOFF to 1.3.18, ROADMAP to 1.0.29 and BACKLOG to 1.0.43. Read-back completed for the current versions. ADR-005 remains Open; no canonical format selected; Stage 3 In Progress; no gate closed; no SQL/DDL/migrations or physical-model acceptance.
