@@ -1,6 +1,6 @@
 # AZH — P-07.5 consolidated owner decision batch
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-18  
 **Status:** Prepared — no new architecture decision assumed  
 **Package:** P-07.5 Unified Evidence Closure & Physical Model Re-Audit  
@@ -42,3 +42,8 @@ This package-level disposition can be accepted as one choice. Each OD-01..OD-08 
 ## 5. Next execution after owner review
 
 Continue unblocked WS-1..WS-6 work. Resume decision-dependent vectors only after the relevant owner/external input is recorded and read back. Preserve the initial failing IAM test-double run and corrected run as separate evidence artifacts. Re-run the integrated physical audit only after the next evidence synchronization checkpoint.
+
+
+## P-07.5 consolidated owner decision batch — 2026-12-18
+
+Created P07_OWNER_DECISION_BATCH.md 0.1.0 consolidating OD-01..OD-08: ADR-005 format; ADR-009 engine; ADR-010 authorization matrix; remaining typed-reference policies; EVT-OPEN-001..008; ADR-011 workload baseline; LDM-OPEN-011 privacy/legal; and separate physical-model acceptance. Recommended package disposition is to continue evidence work under already approved contracts and keep all unresolved gates open. The owner may accept this package-level disposition or amend individual rows. No architecture decision is assumed or approved by the batch.
