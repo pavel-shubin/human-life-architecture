@@ -827,3 +827,13 @@ Implemented on `fix/home-article-discovery-and-cover-link`: replaced the single 
 ## 2026-12-19 — Публикация каталога авторов
 
 Итоговый commit каталога и портретов `2fb3cc674edca64450d69d1fac1e0f368b90db8d` опубликован GitHub Pages: deploy run `50409562166` SUCCESS; все 8 шагов job завершены успешно; `Reported success!`; artifact `github-pages` ID `17276367121` (118,318 bytes). Environment URL: https://shubinlabs.github.io/human-life-architecture/. Evidence checks run `50409562357` SUCCESS. Mermaid validation run `50409562552` cancelled во время установки Mermaid CLI; этот workflow не проверяет JS-прототип и не является failed. Внешний web-fetch опубликованной страницы вернул Internal Error, поэтому live visual rendering не подтверждён. Read-back GitHub подтверждает 43 уникальные карточки, 39 ссылок статьи 01.2 без unresolved IDs, 16 image records и manifest 1.2.0. Ручная визуальная приёмка в браузере остаётся открытой.
+
+
+
+## 2026-12-19 — Главная: компактная высота первого экрана
+
+- По обратной связи владельца уменьшена высота hero-блока главной: desktop/tablet ограничен viewport-aware высотой с компактными внутренними отступами и уменьшенной иллюстрацией; мобильная версия сохраняет естественную высоту, но уменьшает карточки статей и кликабельную обложку, чтобы сократить вертикальный стек без обрезания содержимого.
+- Сохранены обе карточки доступных статей, переход с обложки к оглавлению книги 01, адаптивность и keyboard focus states.
+- CSS cache key повышен до `20261219-7`.
+- Изменения кода в ветке `chat-fixes/homepage-hero-viewport-fit`: CSS commit `ac3a0a3b7c7cde5487db1e3fe9c2abd97953d3a2`; HTML/cache-key commit `2a535f60dcc0a4937fe07dfd9dde3ae97101f3ec`. PR/checks/deployment ожидаются; не считать исправление опубликованным до успешных проверок и Pages deployment.
+- Это корректировка UI-прототипа и не меняет Stage 3: In Progress; physical model Draft; physical audit NOT PASSED; independent evidence gates remain as recorded.
