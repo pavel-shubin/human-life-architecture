@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.10.5  
+**Версия:** 0.10.6  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5.
@@ -655,3 +655,356 @@ All other extracted action labels are lowercase snake_case and unique within the
 - CT-LIFE-04: event applicability is None unless an explicitly approved producer/consumer edge is registered; no transition implicitly emits an event.
 
 This index verifies structural coverage of all 50 aggregate kinds and all 296 transition edges. It does not close the five normalization cases, field-profile completion, owner allowlist gates, runtime tests or PM-AUD-005. No SQL/DDL/migration or physical-model acceptance is authorized.
+
+## 20. P-06 — owner-approved transition normalization and per-transition field profiles
+
+Owner decision recorded 2026-12-18: all five transition-code recommendations A are accepted. The five ambiguous groups are normalized as follows:
+
+| Aggregate | Stable transition code | Exact edge / semantics |
+|---|---|---|
+| `media_asset` | `create` | ∅→Active; new asset identity and initial metadata. |
+| `media_asset` | `ingest` | ∅→Active; ingestion entry path, distinct command from create. |
+| `import_job` | `partial_apply` | Applying→NeedsReconciliation; partial/unknown owner-command outcome. |
+| `import_job` | `uncertain_apply` | Applying→NeedsReconciliation; effect cannot be established from current evidence. |
+| `ai_suggestion` | `accept` | AwaitingHumanDecision→Accepted; authorized owner command; AI does not write canonical target. |
+| `ai_suggestion` | `reject` | AwaitingHumanDecision→Rejected; immutable human decision. |
+| `governance_request` | `approve` | UnderReview→Approved. |
+| `governance_request` | `reject` | UnderReview→Rejected. |
+| `staging_record` | `owner_receipt_applied` | Applying→Applied; matching owner-local durable receipt confirms application. |
+| `staging_record` | `owner_receipt_skipped` | Applying→Skipped; matching owner-local durable receipt confirms approved skip. |
+| `staging_record` | `confirm_no_effect` | ReconciliationRequired→Approved; matching owner evidence proves no effect, allowing same-key retry only. |
+
+`retire_operation.reject` and `retire_operation.cancel` are separate stable commands, both legal only before Applying.
+
+### 20.1 Per-transition field applicability
+
+Profiles use `Required`, `Optional`, or `NotApplicable`. Required fields reject commands when absent; NotApplicable fields are omitted rather than populated with defaults. These profiles do not add physical columns.
+
+| Aggregate | Transition code | operation_id | correlation_id | causation_id | reason | decision_ref | snapshot_ref | aggregate_version_after | event |
+|---|---|---|---|---|---|---|---|---|---|
+| `user_account` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `user_account` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `user_account` | `suspend` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `user_account` | `reinstate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `user_account` | `lock` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `user_account` | `unlock` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `user_account` | `deactivate` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `credential_reference` | `register` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `credential_reference` | `verify` | Required | Optional | Required | Optional | Required | Optional | Required | NotApplicable* |
+| `credential_reference` | `expire` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `credential_reference` | `revoke` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `credential_reference` | `compromise` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `credential_reference` | `revoke_compromised` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `access_grant` | `request` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `access_grant` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `access_grant` | `suspend` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `access_grant` | `reinstate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `access_grant` | `revoke` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `access_grant` | `expire` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `access_policy` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `access_policy` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `access_policy` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `access_policy` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `policy_assignment` | `assign` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `policy_assignment` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `policy_assignment` | `suspend` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `policy_assignment` | `reinstate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `policy_assignment` | `revoke` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `policy_assignment` | `expire` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `user_session` | `establish` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `user_session` | `revoke` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `user_session` | `expire` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `knowledge_entity` | `register` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `knowledge_entity` | `protect` | Required | Optional | Optional | Required | Required | Optional | Required | NotApplicable* |
+| `knowledge_entity` | `unprotect` | Required | Optional | Optional | Required | Required | Optional | Required | NotApplicable* |
+| `knowledge_entity` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `knowledge_entity` | `merge_source` | Required | Required | Required | Required | Required | Required | Required | NotApplicable* |
+| `entity_alias` | `propose` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `entity_alias` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `entity_alias` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `entity_alias` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `external_identifier` | `register` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `external_identifier` | `verify` | Required | Optional | Required | Optional | Required | Optional | Required | NotApplicable* |
+| `external_identifier` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `external_identifier` | `revoke` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `duplicate_candidate` | `detect` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `duplicate_candidate` | `review` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `duplicate_candidate` | `confirm` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `duplicate_candidate` | `dismiss` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `duplicate_candidate` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `merge_operation` | `propose` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `merge_operation` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `merge_operation` | `start` | Required | Required | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `merge_operation` | `partial` | Required | Required | Optional | Required | Optional | Required | Required | NotApplicable* |
+| `merge_operation` | `resume` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `merge_operation` | `complete` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `merge_operation` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `merge_operation` | `cancel` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `merge_operation` | `fail` | Required | Required | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `retire_operation` | `propose` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `retire_operation` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `retire_operation` | `apply` | Required | Required | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `retire_operation` | `partial` | Required | Required | Optional | Required | Optional | Required | Required | NotApplicable* |
+| `retire_operation` | `resume` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `retire_operation` | `complete` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `retire_operation` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `retire_operation` | `cancel` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `merge_consumer_status` | `begin` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `merge_consumer_status` | `acknowledge` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `merge_consumer_status` | `block` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `merge_consumer_status` | `fail` | Required | Required | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `merge_consumer_status` | `retry` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `content_item` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `content_item` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `content_item` | `freeze` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `content_item` | `reopen` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `content_item` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `content_revision` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `content_revision` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `content_revision` | `freeze` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `content_revision` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `content_revision` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `media_asset` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `media_asset` | `ingest` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `media_asset` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `content_asset_reference` | `attach` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `content_asset_reference` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `content_asset_reference` | `invalidate` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `content_asset_reference` | `remove` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `localization_lineage` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `localization_lineage` | `start` | Required | Required | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `localization_lineage` | `submit_review` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `localization_lineage` | `align` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `localization_lineage` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `localization_lineage` | `discontinue` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `claim_profile` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `claim_profile` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `claim_profile` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `claim_profile` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `hypothesis_profile` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `hypothesis_profile` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `hypothesis_profile` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `hypothesis_profile` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `argument_record` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `argument_record` | `validate_complete` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `argument_record` | `submit_review` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `argument_record` | `accept` | Required | Optional | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `argument_record` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `argument_record` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `evidence_record` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `evidence_record` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `evidence_record` | `assess` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `evidence_record` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `evidence_record` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `evidence_claim_association` | `propose` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `evidence_claim_association` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `evidence_claim_association` | `challenge` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `evidence_claim_association` | `resolve` | Required | Required | Optional | Required | Required | Optional | Required | NotApplicable* |
+| `evidence_claim_association` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `source_profile` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `source_profile` | `verify` | Required | Optional | Required | Optional | Required | Optional | Required | NotApplicable* |
+| `source_profile` | `restrict` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `source_profile` | `reinstate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `source_profile` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `source_profile` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `assessment_method` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `assessment_method` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `assessment_method` | `deprecate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `assessment_method` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `relation_group` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `relation_group` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `relation_group` | `deprecate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `relation_group` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `relation_type` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `relation_type` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `relation_type` | `deprecate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `relation_type` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `relation` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `relation` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `relation` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `relation` | `challenge` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `relation` | `resolve` | Required | Required | Optional | Required | Required | Optional | Required | NotApplicable* |
+| `relation` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `relation` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `submission` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `submission` | `submit` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `submission` | `triage` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `submission` | `start_review` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `submission` | `request_changes` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `submission` | `resubmit` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `submission` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `submission` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `submission` | `schedule` | Required | Required | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `submission` | `publish` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `submission` | `correct` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `submission` | `publish_corrected` | Required | Required | Required | Required | Required | Required | Required | NotApplicable* |
+| `submission` | `retract` | Required | Required | Required | Required | Required | Required | Required | NotApplicable* |
+| `submission` | `unpublish` | Required | Required | Required | Required | Required | Required | Required | NotApplicable* |
+| `submission` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `editorial_assignment` | `assign` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `editorial_assignment` | `accept` | Required | Optional | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `editorial_assignment` | `complete` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `editorial_assignment` | `revoke` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `editorial_assignment` | `block_conflict` | Required | Optional | Optional | Required | Required | Optional | Required | NotApplicable* |
+| `appeal` | `submit` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `appeal` | `triage` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `appeal` | `admit` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `appeal` | `reject_inadmissible` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `appeal` | `decide` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `appeal` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `publication_schedule` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `publication_schedule` | `schedule` | Required | Required | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `publication_schedule` | `cancel` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `publication_schedule` | `execute` | Required | Required | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `publication_schedule` | `fail` | Required | Required | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `publication_schedule` | `retry` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `import_job` | `receive` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_job` | `quarantine` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_job` | `inspect` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_job` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `import_job` | `stage` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_job` | `preview` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_job` | `request_approval` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_job` | `apply` | Required | Required | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `import_job` | `applied` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `import_job` | `report` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `import_job` | `cancel` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `import_job` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `import_job` | `partial_apply` | Required | Required | Optional | Required | Optional | Required | Required | NotApplicable* |
+| `import_job` | `uncertain_apply` | Required | Required | Optional | Required | Optional | Required | Required | NotApplicable* |
+| `import_job` | `resume` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `import_job` | `terminal_failure` | Required | Required | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `quarantine_object` | `receive` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `quarantine_object` | `inspect` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `quarantine_object` | `clear` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `quarantine_object` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `quarantine_object` | `expire` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `staging_record` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `staging_record` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `staging_record` | `conflict` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `staging_record` | `resolve` | Required | Required | Optional | Required | Required | Optional | Required | NotApplicable* |
+| `staging_record` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `staging_record` | `apply` | Required | Required | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `staging_record` | `owner_receipt_applied` | Required | Required | Required | Required | Optional | Required | Required | NotApplicable* |
+| `staging_record` | `owner_receipt_skipped` | Required | Required | Required | Required | Optional | Required | Required | NotApplicable* |
+| `staging_record` | `uncertain` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `staging_record` | `confirm_no_effect` | Required | Required | Required | Required | Required | Required | Required | NotApplicable* |
+| `import_preview` | `build` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_preview` | `ready` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_preview` | `invalidate` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `import_preview` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `import_approval` | `request` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `import_approval` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `import_approval` | `revoke` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `import_approval` | `expire` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `import_approval` | `consume` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `data_quality_issue` | `detect` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `data_quality_issue` | `triage` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `data_quality_issue` | `plan` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `data_quality_issue` | `resolve` | Required | Required | Optional | Required | Required | Optional | Required | NotApplicable* |
+| `data_quality_issue` | `accept_risk` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `data_quality_issue` | `reopen` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `indexing_job` | `enqueue` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `indexing_job` | `start` | Required | Required | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `indexing_job` | `complete` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `indexing_job` | `partial` | Required | Required | Optional | Required | Optional | Required | Required | NotApplicable* |
+| `indexing_job` | `retry` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `indexing_job` | `retryable_failure` | Required | Required | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `indexing_job` | `terminal_failure` | Required | Required | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `indexing_job` | `cancel` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `indexing_job` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `search_config_version` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `search_config_version` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `search_config_version` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `search_config_version` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `search_config_version` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `learning_path` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `learning_path` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `learning_path` | `publish` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `learning_path` | `suspend` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `learning_path` | `reinstate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `learning_path` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `learning_path` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `learning_step` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `learning_step` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `learning_step` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `learning_step` | `suspend` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `learning_step` | `reinstate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `learning_step` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `learning_step` | `remove` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `ai_scenario` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `ai_scenario` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `ai_scenario` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `ai_scenario` | `suspend` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `ai_scenario` | `reinstate` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `ai_scenario` | `retire` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `ai_job` | `enqueue` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `ai_job` | `retrieve` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `ai_job` | `invoke` | Required | Required | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `ai_job` | `provider_started` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `ai_job` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `ai_job` | `complete` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `ai_job` | `retryable_failure` | Required | Required | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `ai_job` | `terminal_failure` | Required | Required | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `ai_job` | `retry` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `ai_job` | `cancel` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `ai_job` | `deny` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `ai_suggestion` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `ai_suggestion` | `validate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `ai_suggestion` | `request_decision` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `ai_suggestion` | `accept` | Required | Optional | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `ai_suggestion` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `ai_suggestion` | `expire` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `ai_suggestion` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `public_page_projection` | `request_build` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `public_page_projection` | `start` | Required | Required | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `public_page_projection` | `complete` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `public_page_projection` | `source_changed` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `public_page_projection` | `invalidate` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `public_page_projection` | `fail` | Required | Required | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `public_route_alias` | `propose` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `public_route_alias` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `public_route_alias` | `redirect` | Required | Optional | Optional | Required | Optional | Required | Required | NotApplicable* |
+| `public_route_alias` | `disable` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `public_route_alias` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `public_route_alias` | `reactivate` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `sitemap_entry` | `enqueue` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `sitemap_entry` | `include` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `sitemap_entry` | `exclude` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `sitemap_entry` | `source_changed` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `sitemap_entry` | `invalidate` | Required | Optional | Required | Required | Optional | Optional | Required | NotApplicable* |
+| `governance_request` | `create` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `governance_request` | `submit` | Required | Optional | Optional | Optional | Optional | Required | Required | NotApplicable* |
+| `governance_request` | `review` | Required | Optional | Optional | Optional | Required | Optional | Required | NotApplicable* |
+| `governance_request` | `approve` | Required | Required | Optional | Optional | Required | Required | Required | NotApplicable* |
+| `governance_request` | `reject` | Required | Optional | Optional | Required | Required | Required | Required | NotApplicable* |
+| `governance_request` | `withdraw` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+| `governance_request` | `owner_receipt` | Required | Required | Required | Optional | Required | Required | Required | NotApplicable* |
+| `governance_request` | `terminal_owner_failure` | Required | Required | Required | Required | Required | Optional | Required | NotApplicable* |
+| `governance_request` | `unknown_outcome` | Required | Required | Required | Optional | Optional | Required | Required | NotApplicable* |
+| `governance_request` | `matching_receipt` | Required | Required | Required | Optional | Required | Required | Required | NotApplicable* |
+| `governance_request` | `confirmed_no_effect` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `admin_setting` | `propose` | Required | Optional | Optional | Optional | Optional | Optional | Required | NotApplicable* |
+| `admin_setting` | `activate` | Required | Optional | Required | Optional | Optional | Optional | Required | NotApplicable* |
+| `admin_setting` | `supersede` | Required | Optional | Required | Required | Optional | Required | Required | NotApplicable* |
+| `admin_setting` | `disable` | Required | Optional | Optional | Required | Optional | Optional | Required | NotApplicable* |
+
+* `event = NotApplicable` for every row because EVT-OPEN-001..008 remain unresolved and no event edge has been approved. Recompute only after an explicit transition/event/producer/consumer edge is owner-approved; never infer an event from a state transition.
+
+Field classification policy:
+- `operation_id`: Required for every state-changing command; stable idempotency identity. Exact replay returns the prior outcome; same key with changed payload is rejected.
+- `correlation_id`: Required for multi-step, cross-module or owner-orchestrated operations; Optional for self-contained owner-local transitions.
+- `causation_id`: Required when caused by a specific prior command, event or owner receipt; Optional for independently initiated commands.
+- `reason`: Required for privileged, exceptional, terminal, revocation, retirement, merge, retraction, override and emergency paths; Optional otherwise. The logical reason_code/text pair must not be defaulted.
+- `decision_ref`: Required for formal governance/editorial/scientific/security decisions and owner-receipt outcomes; Optional for routine lifecycle commands.
+- `snapshot_ref`: Required when a command depends on an exact source revision, policy, manifest, preview, provider/tool input or decision context; Optional otherwise.
+- `aggregate_version_after`: Required for every mutable aggregate transition and projection generation transition; immutable facts use their stable fact/revision identity outside this lifecycle registry.
+
+### 20.2 Future acceptance tests — specified, not executed
+- CT-LIFE-01: each normalized code maps to one exact aggregate/from_state/to_state command edge; duplicate/ambiguous codes are rejected.
+- CT-LIFE-02: legal edges succeed and unlisted edges fail without mutation.
+- CT-LIFE-03: all 306 transition codes have a complete Required/Optional/NotApplicable profile; missing Required and supplied NotApplicable values are rejected.
+- CT-LIFE-04: no event is emitted without an explicitly approved event edge; current event profile is NotApplicable pending EVT decisions.
+- CT-LIFE-05: same operation_id and identical payload is idempotent; same key with changed payload conflicts.
+
+These are future criteria only. No tests were executed and no DDL/SQL/migration is created or authorized by this section.
