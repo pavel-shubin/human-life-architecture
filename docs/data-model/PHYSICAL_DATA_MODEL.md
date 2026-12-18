@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.17.0  
+**Версия:** 0.18.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -647,3 +647,15 @@ Revoking rights immediately makes every context relying on the revoked decision 
 ### 24.6 Physical-model boundary
 
 The current candidate row `media_asset(id, checksum_algorithm, checksum_value, media_kind, rights_state, source_ref, scan_state, storage_ref, lifecycle_state)` is semantically superseded: `rights_state` and `scan_state` are normalized to the logical dimensions above; `lifecycle_state` is constrained to Active/Retired; contextual `availability_state` is derived and is not persisted as a single global field. This design does not approve new tables, columns, context registry schema or scan/rights evidence table shapes. Existing source_ref/provenance and owner-local version/transition records must be reconciled before physical field materialization. No DDL/migrations are authorized. Future tests CT-CONT-03 and CT-CONT-04 are specified in lifecycle matrix; none executed.
+
+## 25. P-01 owner-approved contracts — LSM-XW-008..010 (2026-12-18)
+
+Design-only; 104-table inventory unchanged; no new tables/columns or DDL approved.
+
+**Content (XW-008).** content_item lifecycle is Draft/Active/Retired; Retired is terminal and blocks new edits/revisions/publication authorization. content_revision alone owns Draft/Validated/Frozen/Superseded/Withdrawn. Frozen is immutable, cannot be thawed/reopened; corrections create a new revision ID. One active working line per content+locale; stale concurrent edits fail version guard; no branch/merge model. Freeze commits an immutable token bound to exact revision ID/version, checksum, locale and required reference manifest. Editorial, AI and Import pin the exact token. Publication binds exact Frozen revision and editorial decision; Editorial Workflow alone owns publish/unpublish/retract. Retiring an item does not fabricate an editorial decision or silently rewrite existing publication; projections fail closed on ineligibility.
+
+**Science (XW-009).** Lifecycle, epistemic assessment, evidence quality, consensus/support and editorial publication are independent dimensions. Argument states Draft/Complete/Superseded/Withdrawn; Complete requires at least one Premise and one Conclusion and means structural completeness only. Evidence states Draft/Validated/Superseded/Withdrawn; Validated means structural/provenance checks, not truth. Evidence assessment is separate, immutable, method-pinned, versioned and Evidence-scoped. Evidence–Claim association is independent/versioned (Proposed/Active/Challenged/Superseded/Withdrawn), pins both eligible endpoint versions and has no implicit cascade. Source Profile Verified means identity/provenance only, not reliability; use restrictions are separate scoped policy decisions; no trust score. K-04 XOR remains scientific_profile_slot; K-07 identity remains Knowledge Core-owned. Corrections append versions/facts.
+
+**Graph (XW-010).** Fixed eight-group baseline. Add/remove/rename/redefine requires explicit owner decision and new taxonomy version. Graph is sole taxonomy owner/executor; Administration & Audit can only initiate delegated governance. relation_group/relation_type use Draft/Active/Deprecated/Retired. New relations require Active group/type. Semantic changes create immutable type versions; existing relations pin exact type/group version. Deprecated/Retired blocks new use but does not rewrite, invalidate or mass-transition existing relations. Migration is a separately authorized, audited relation revision with endpoint validation and rationale.
+
+All consumers pin exact snapshots; owner-local at-least-once/idempotent event processing remains. No distributed transaction/exactly-once claim. LDM-OPEN-011 remains Deferred. Exact snapshot/lineage, association/assessment and taxonomy-version field mapping remains open; no DDL/migrations.
