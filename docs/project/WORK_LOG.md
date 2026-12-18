@@ -380,3 +380,12 @@ GitLab create-file API вернул успешные ответы для трё�
 - PM-AUD-005 re-reviewed and remains Partially Addressed: structural coverage complete, semantic/field/workflow contracts incomplete. Overall physical audit NOT PASSED.
 - No SQL/DDL/migrations, runtime code or tests were created/executed. ADR-010, TR-OPEN, EVT-OPEN remain open; LDM-OPEN-011 Deferred.
 - Next: resolve findings in dependency order; freeze canonical state/transition registry; only then derive executable test vectors and repeat audit.
+
+
+## 2026-12-18 — IAM-01 decision and IAM-02 proposal
+
+- Владелец выбрал вариант B для IAM-01: iam.role и iam.permission — versioned configuration reference catalogs, не lifecycle aggregates.
+- Создан ADR-017; обновлены ADR/README.md, PHYSICAL_DATA_MODEL.md 0.10.0, PHYSICAL_DATA_DICTIONARY.md 0.5.0, PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.2.0. LSM-XW-001 addressed at design level; role/permission не добавлялись в IAM transition allowlist.
+- Все пять изменённых файлов повторно прочитаны из GitLab main; read-back exact-match passed.
+- Подготовлен IAM_ACCESS_CONTROL_MODEL.md 0.1.0 Draft для IAM-02. Разделены direct grants, policy definitions and policy assignments; сформированы IAM-02-OPEN-01..05. Owner approval pending; LSM-XW-002 остаётся Open.
+- SQL/DDL/migrations/runtime tests не выполнялись; physical audit остаётся NOT PASSED.
