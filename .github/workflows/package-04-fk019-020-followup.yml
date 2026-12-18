@@ -2,6 +2,8 @@ name: HLA Package 4 FK-019/FK-020 simple FK follow-up
 on:
   push:
     branches: [stage-03/pkg04-fk019-020-simple-probes-001]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
