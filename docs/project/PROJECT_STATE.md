@@ -58,10 +58,10 @@ ADR-016 Accepted. Приняты 12 модулей, ownership и contracts; 9 т
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-1. Получить отдельную явную приёмку логической модели владельцем по пакету `LOGICAL_MODEL_ACCEPTANCE.md` 0.3.0.
-2. После приёмки начать физическую модель-кандидат и закрыть соответствующие ADR/технические решения, сохраняя privacy/legal gate для retention/erasure.
-3. Только после физической модели подготовить migration/test design.
-4. Не создавать SQL/DDL/миграции до соответствующего gate.
+1. Сверить все 12 модульных state machines и 50 candidate aggregate kinds с полным physical dictionary, module contracts и workflows; устранить неоднозначности состояний/переходов.
+2. Уточнить capability/COI/scope policy по ADR-010; согласовать typed-reference and transition-to-event mappings (TR-OPEN-001..008; EVT-OPEN-001..008).
+3. Подготовить owner-local contract-test matrix, resolver/merge consumer test design и privacy/legal disposition; затем повторить PM-AUD-005 и полный physical audit.
+4. Не создавать SQL/DDL/миграции до Passed physical audit и отдельной явной приёмки.
 
 ## 7. Результат первого шага этапа 3 — каталог сущностей
 
