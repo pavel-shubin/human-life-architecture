@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.1.0  
+**Версия:** 1.2.0  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.13.0  
@@ -155,3 +155,7 @@ PM-AUD-005 remains Partially Addressed. No executable tests, DB/runtime validati
 ## 17. IAM-03 owner decisions accepted — 2026-12-18
 
 The owner accepted all five IAM-03 decisions. IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 and the PDM/dictionary/lifecycle/crosswalk/event artifacts record: atomic paired old/new credential transitions in one local IAM transaction after external provisioning; PendingVerification proof/failure rules; exact-credential compromise scope; revoke-all-active-sessions for the affected user with synchronous IAM enforcement; and multiple Active credentials per kind with exact-ID rotation. LSM-XW-003 is addressed at design level only. PM-AUD-005 remains Partially Addressed and overall physical audit remains NOT PASSED. No DDL, migrations, runtime code or tests are authorized or claimed.
+
+## 18. P-01 owner decision reconciliation — 2026-12-18
+
+Owner accepted all eleven P-01 decisions, option A throughout. Content freeze is revision-owned/immutable; correction creates new revision; one active working line; exact snapshot pinning; Editorial owns publication withdrawal. Scientific lifecycle, epistemic/evidence/consensus and publication are separate; Argument Complete is structural only; Evidence–Claim is independent/versioned; Source Verified means identity/provenance only. Graph retains fixed eight-group taxonomy, Graph ownership, immutable type versions and non-cascading deprecation/retirement. LSM-XW-008..010 Addressed at design level; future suites specified but not run; field mapping open; no new tables/columns. Review remains NOT PASSED; PM-AUD-005 partially addressed; no DDL/migrations/runtime evidence.
