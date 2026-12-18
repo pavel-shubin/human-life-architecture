@@ -26,6 +26,8 @@ p07-evidence:
     paths:
       - docs/data-model/adr005-harness/run-results.json
       - docs/data-model/adr005-harness/serializer-linked-run.json
-      - docs/data-model/p07-resolver/typed-resolver-run-001.json
+      - docs/data-model/p07-resolver/typed-resolver-run-002.json
       - docs/data-model/p07-resolver/resolver-policy-boundary-run-002.json
+      - docs/data-model/p07-iam-probes/iam-boundary-run-002.json
+      - docs/data-model/p07-workload/workload-acl-run-002.json
     expire_in: 30 days

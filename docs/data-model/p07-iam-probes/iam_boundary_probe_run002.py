@@ -29,5 +29,7 @@ check('valid global allow scope can cover module request',evaluate(req,[grant],[
 check('deny overrides multiple allows',evaluate(req,[grant],[allow,allow,{**allow,'effect':'deny'}]))
 check('unknown requested scope fails closed',evaluate({**req,'scope':{'kind':'tenant','ref':'x'}},[grant],[allow]))
 result={'run':'P07-IAM-BOUNDARY-002','scope':'supplementary pure-function conformance probe; not production authorization','baseline':{'passed':baseline['passed'],'failed':baseline['failed']},'checks':checks,'passed':sum(x['status']=='PASS' for x in checks),'failed':sum(x['status']=='FAIL' for x in checks),'status':'PASS' if all(x['status']=='PASS' for x in checks) and baseline['failed']==0 else 'FAIL','python':sys.version.split()[0]}
-print(json.dumps(result,ensure_ascii=False,indent=2))
+out=json.dumps(result,ensure_ascii=False,indent=2)
+(Path(__file__).with_name('iam-boundary-run-002.json')).write_text(out+'\n',encoding='utf-8')
+print(out)
 raise SystemExit(0 if result['failed']==0 and baseline['failed']==0 else 1)

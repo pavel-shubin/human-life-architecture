@@ -62,5 +62,7 @@ result={'run':'P07-TYPED-RESOLVER-TESTDOUBLE-001','status':'PASS' if all(x['stat
  'vectors_executed':len(checks),'passed':sum(x['status']=='PASS' for x in checks),'failed':sum(x['status']=='FAIL' for x in checks),
  'field_contracts':{k:sorted(v[0]) for k,v in POLICIES.items()},'checks':checks,
  'limitations':['Only eight fields with explicit finite owner-approved policies were executed.','Remaining 23 fields are not inferred; they remain blocked from this subset pending exact policy/resolver details.','The exact registered module-code catalogue was not present in the reviewed contract, so no positive module-scope code was invented; only fail-closed behavior was tested.','Generic owner adapters are test doubles, not production owner-module resolvers.','No complete permissions matrix, database, runtime, cross-module access or concurrency behavior is tested.']}
-print(json.dumps(result,ensure_ascii=False,indent=2))
+out=json.dumps(result,ensure_ascii=False,indent=2)
+(Path(__file__).with_name('typed-resolver-run-002.json')).write_text(out+'\n',encoding='utf-8')
+print(out)
 raise SystemExit(0 if result['failed']==0 else 1)

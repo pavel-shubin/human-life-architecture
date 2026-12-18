@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Parameter-driven synthetic workload corpus and ACL correctness oracle; no benchmark."""
 import argparse, hashlib, json, random, sys
+from pathlib import Path
 from collections import Counter
 
 ALLOWED_PUBLIC_SOURCES={'knowledge_entity','content_revision','relation','learning_path','publication_event'}
@@ -77,4 +78,8 @@ if __name__=='__main__':
     a=p.parse_args()
     if any(getattr(a,n)<0 for n in ('entities','relations','documents','users')): p.error('counts must be nonnegative')
     if a.relations>0 and a.entities==0: p.error('relations require at least one entity')
-    result=run(a); print(json.dumps(result,ensure_ascii=False,indent=2)); raise SystemExit(0 if result['failed']==0 else 1)
+    result=run(a)
+out=json.dumps(result,ensure_ascii=False,indent=2)
+(Path(__file__).with_name('workload-acl-run-002.json')).write_text(out+'\n',encoding='utf-8')
+print(out)
+raise SystemExit(0 if result['failed']==0 else 1)
