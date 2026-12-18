@@ -357,3 +357,8 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 ## 2026-12-18 — ADR-005 test corpus preparation
 
 Создан manifest `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0 с шестью классами фикстур и десятью сравнительными assertions. Найден существующий Markdown article sample в prototype/v0.6.1; его происхождение и разрешение на использование требуют подтверждения. Остальные тестовые случаи должны быть синтетическими. Уточнено, что корневая ARTICLE_CONTENT_POLICY.md — нормативная, а копия в prototype — исторический снимок. Тесты не запускались.
+
+
+## 2026-12-18 — ADR-005 synthetic fixture set created
+
+Созданы F-02..F-06, read-back пройден; F-05 JSON syntax validated. F-04 проверяет отдельное хранение Markdown editorial source и native HTML original. F-01 остаётся условной из-за необходимости подтвердить provenance/разрешение. Сравнительные сериализаторы и round-trip tests ещё не запускались.
