@@ -159,7 +159,7 @@
 | id | uuid | NO | PK |
 | public_id | text | NO | UNIQUE |
 | node_type_code | varchar(16) | NO | CHECK K-01..K-09 |
-| lifecycle_state | varchar(32) | NO | owner-controlled |
+| lifecycle_state | varchar(32) | NO | CHECK Active/Protected/Retired/Merged; exact allowlist is owner-controlled |
 | created_at | timestamptz | NO | immutable creation time |
 | created_by_kind | varchar(24) | NO | actor allowlist |
 | created_by_id | text | NO | actor reference |
