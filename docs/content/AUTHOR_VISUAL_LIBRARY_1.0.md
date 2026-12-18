@@ -67,7 +67,8 @@ This research pass has not yet produced ten cleared primary portraits. The regis
 No “10 of 10 approved” claim is made. The initial shortlist is:
 - high-priority candidates: Kant, Darwin, Elias, Geertz;
 - candidates requiring further source/territory review: Scheler, Boas, Vygotsky;
-- blocked or not yet sourced: Cassirer, Leontiev, Rubinstein.
+- candidate requiring provenance review: Cassirer;
+- blocked or not yet sourced: Leontiev (commercial licence not acquired), Rubinstein (no verified reusable source yet).
 
 ## 6. Metadata contract for each asset
 
