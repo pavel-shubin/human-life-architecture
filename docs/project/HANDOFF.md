@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.2.4  
+**Версия:** 1.2.5  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -293,3 +293,9 @@ PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 синхронизиро�
 ## Обновление 2026-12-18 — LSM-XW-004 принят владельцем
 
 Владелец выбрал вариант C: knowledge_entity states = Active, Protected, Retired, Merged; Retiring существует только в retire_operation. Синхронизированы PDM 0.14.0, dictionary 0.9.0, lifecycle state machines 0.6.0, crosswalk 0.6.0, corrective design 0.3.0 и project registers. LSM-XW-004 Addressed at design level. Следующий шаг — LSM-XW-005, затем LSM-XW-006. Операционные retry/receipt детали не закрыты; PM-AUD-005 remains Partially Addressed, overall physical audit NOT PASSED. No DDL/runtime/tests.
+
+
+
+## Current continuation — LSM-XW-006
+
+LSM-XW-005 is owner-accepted and addressed at design level. Current data-model versions: PDM 0.15.0; dictionary 0.10.0; lifecycle state machines 0.7.0; crosswalk 0.7.0; corrective design 0.4.0. Future suites CT-KNOW-02..04 added (not executed). Next inspect exact LSM-XW-006 crosswalk row and relevant merge/retire operation, consumer receipt, event and module workflow contracts. Resolve state transitions, mandatory receipt dispositions, partial failure, retry/idempotency, cancellation and recovery. Do not infer exactly-once or distributed transactions. Physical audit remains NOT PASSED; SQL/DDL/migrations prohibited.
