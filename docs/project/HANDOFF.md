@@ -412,3 +412,18 @@ Additional P-07.3 artifacts:
 - `P07_EVENT_GATE_RECONCILIATION.md` 0.1.0; EVT-OPEN-001..008 remain Open; 31 candidate events / 141 candidate consumer assignments; all 306 lifecycle event applicability values remain NotApplicable.
 - `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` 0.1.0; workload and ACL scenarios specified, no benchmark run or numeric targets selected.
 - `P07_SQLITE_CONSTRAINT_PROBE.md` 0.1.0; SQLite 3.46.1 synthetic probe 8/8 Pass; no full AZH schema or PostgreSQL comparison.
+
+
+## 2026-12-18 — HLA Author Visual Library 1.0 handoff
+
+A parallel editorial/content workstream was started on branch `docs/author-visual-library-1.0`.
+
+Artifacts:
+- `docs/content/AUTHOR_VISUAL_LIBRARY_1.0.md` — draft standard, candidate register, metadata/display rules and acceptance gates.
+- `prototype/v0.6.1/content/authors/author-images.json` — ten-record draft content manifest; JSON read-back/parse passed.
+
+Repository inspection confirmed `prototype/v0.6.1/src/data/content.js` holds author records and `src/ui/author-popover.js` already implements the popover; the portrait slot currently displays initials. Do not assume production implementation exists: PROJECT_STATE still records Stage 3 In Progress and production implementation not started.
+
+Image research status: no assets are approved as primary and no image binaries have been added. Kant, Darwin, Elias and Geertz have promising candidates; Scheler's PD status is jurisdiction-limited; Boas needs provenance completion; Vygotsky candidate is low-resolution; Cassirer is blocked on rights/provenance; Leontiev requires an unacquired paid licence; Rubinstein remains unsourced. The manifest intentionally preserves these distinctions.
+
+Next: continue image provenance and territorial rights verification, obtain original files only where reuse is cleared, record checksums/attribution/derivatives, then prepare a separate UI integration change with regression and accessibility checks. Do not modify the physical data model or create SQL/DDL/migrations as part of this content workstream.
