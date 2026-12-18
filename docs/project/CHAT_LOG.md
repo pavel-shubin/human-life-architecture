@@ -323,3 +323,13 @@ P03-02..05 пока не согласованы. LSM-XW-014 не закрыва�
 Пользователь принял единым пакетом все шесть рекомендуемых решений A: (020) детерминированная обязательность полей по transition code; (021) серверная авторизация на границе модуля-владельца, deny-by-default/deny-overrides-allow, SoD/COI и ограниченный emergency access; (022) field-specific typed-reference allowlists и owner resolvers с fail-closed; (023) события только по явно утверждённым transition/producer/consumer edges; (024) единый принцип owner-controlled aggregate versions, immutable fact revisions и projection watermarks; (025) privacy minimization без самовольного назначения сроков retention/erasure/legal hold.
 
 Синхронизированы спецификации и журналы. CT-XC-01..06 определены как будущие критерии, тесты не запускались. ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 и LDM-OPEN-011 не закрыты. PM-AUD-005 Partially Addressed, физический аудит NOT PASSED, этап 3 In Progress. Новые таблицы/поля/event schemas и SQL/DDL/migrations не утверждены.
+
+## 2026-12-18 — P-06: начало финальной статической сверки
+
+Пользователь подтвердил переход к P-06: 104 candidate tables, 50 aggregate kinds, field-level typed references/provenance, event producer/consumer edges, future contract-test criteria и повторный аудит PM-AUD-001..012.
+
+Первые проверки подтвердили 104/104 table IDs (90 base + 14 corrective), 101/101 catalog mappings, 12/12 owner-local ledgers и 50/50 aggregate kinds. Обнаружены семь устаревших key/reference summaries в ER Registry; они синхронизированы с PDM. В ER Registry обнаружен ошибочный подсчёт 40 typed-reference contracts: фактически 31 field-specific entries, а восемь TR-OPEN items — отдельные owner decisions. Исправлено. Найдено 296 lifecycle transition edges и пять неоднозначных code labels. Событийный каталог содержит 31 candidate event и 141 candidate consumer assignment; EVT-OPEN-001..008 остаются открытыми. В crosswalk найдено 79 уникальных future CT IDs; тесты не запускались.
+
+Синхронизированы PDM 0.18.5, dictionary 0.13.5, ER registry 0.4.1, provenance 0.7.2, lifecycle 0.10.5, crosswalk 0.11.6, typed references 0.4.2, events 1.1.5, enforcement 0.1.1, audit 1.8.5, review 1.2.5 и проектные регистры. Уточнено, что producer-local outbox создаётся только при явно утверждённом event edge.
+
+P-06 пока не завершён: пять transition-code ambiguities, TR-OPEN-001..008, EVT-OPEN-001..008, per-transition field applicability и независимые ADR/legal/DB gates остаются. Физический аудит NOT PASSED, этап 3 In Progress. Никаких SQL/DDL/migrations, runtime tests или физической приёмки нет.
