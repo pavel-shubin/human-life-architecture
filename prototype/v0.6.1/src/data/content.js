@@ -424,6 +424,8 @@ export const authors = [
   },
   {
     "id": "plato",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Day_in_Athens_with_Socrates_-_Plato.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:A_Day_in_Athens_with_Socrates_-_Plato.jpg", "license": "Public Domain Mark 1.0", "description": "Изображение бюста Платона из издания 1884 года" },
     "initials": "ПЛ",
     "name": "Платон",
     "years": "ок. 427–347 до н. э.",
@@ -446,6 +448,8 @@ export const authors = [
   },
   {
     "id": "confucius",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Confucius_by_Michinobu_Kano.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Confucius_by_Michinobu_Kano.jpg", "license": "Public Domain (Japan; work dated 1784)", "description": "Историческая живописная традиция; не фотография" },
     "initials": "КЦ",
     "name": "Конфуций",
     "years": "551–479 до н. э.",
@@ -641,6 +645,8 @@ export const authors = [
   },
   {
     "id": "descartes",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Rene_Descartes.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Rene_Descartes.jpg", "license": "Public Domain Mark 1.0", "description": "Портрет XVII века; Leiden University" },
     "initials": "РД",
     "name": "Рене Декарт",
     "years": "1596–1650",
@@ -661,6 +667,8 @@ export const authors = [
   },
   {
     "id": "locke",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Locke.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:John_Locke.jpg", "license": "Public Domain Mark 1.0", "description": "Портрет Джона Локка работы Годфри Кнеллера, 1697" },
     "initials": "ДЛ",
     "name": "Джон Локк",
     "years": "1632–1704",
@@ -681,6 +689,8 @@ export const authors = [
   },
   {
     "id": "hume",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/David_Hume.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:David_Hume.jpg", "license": "Public Domain", "description": "Портрет кисти Аллана Рамсея" },
     "initials": "ДЮ",
     "name": "Дэвид Юм",
     "years": "1711–1776",
@@ -701,6 +711,8 @@ export const authors = [
   },
   {
     "id": "augustine",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Augustinus_von_Hippo.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Hippo.jpg", "license": "Public Domain", "description": "Историческая живопись XVII века" },
     "initials": "АБ",
     "name": "Августин Блаженный",
     "years": "354–430",
@@ -721,6 +733,8 @@ export const authors = [
   },
   {
     "id": "aquinas",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/St-thomas-aquinas.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg", "license": "Public Domain Mark 1.0", "description": "Алтарный образ Карло Кривелли, XV век" },
     "initials": "ФА",
     "name": "Фома Аквинский",
     "years": "ок. 1225–1274",
@@ -861,6 +875,8 @@ export const authors = [
   },
   {
     "id": "darwin",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_seated.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg", "license": "Public Domain Mark 1.0", "description": "Фотография Чарльза Дарвина; Maull & Fox, около 1854" },
     "initials": "ЧД",
     "name": "Чарльз Дарвин",
     "years": "1809–1882",
@@ -921,6 +937,8 @@ export const authors = [
   },
   {
     "id": "epictetus",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Epictetus.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Epictetus.jpg", "license": "Public Domain Mark 1.0", "description": "Историческое изображение философа; не прижизненная фотография" },
     "initials": "ЭП",
     "name": "Эпиктет",
     "years": "ок. 50–ок. 135",
@@ -941,6 +959,8 @@ export const authors = [
   },
   {
     "id": "marcus-aurelius",
+    "visualLibrary": true,
+    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Marcus_Aurelius_(Chicago%2C_Art_Inst_2.2013)_01.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Bust_of_Marcus_Aurelius_(Chicago,_Art_Inst_2.2013)_01.jpg", "license": "License/rights status requires final verification", "description": "Фотография античного мраморного бюста" },
     "initials": "МА",
     "name": "Марк Аврелий",
     "years": "121–180",
