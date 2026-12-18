@@ -168,50 +168,6 @@
       "license": "Public Domain (historical 1584 engraving)",
       "label": "Исторический портрет",
       "note": "Гравюра Андре Теве из издания 1584 года; файл отмечен Public Domain на странице Commons."
-    },
-    {
-      "id": "HLA-AIMG-LAOZI-001",
-      "author_id": "laozi",
-      "type": "historical",
-      "title": "Lao Tzu",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Lao_Tzu.png",
-      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Lao_Tzu.png",
-      "license": "Public Domain Mark 1.0 (US and source-country public domain stated on file page)",
-      "label": "Историческое изображение",
-      "note": "Портрет из китайской исторической серии; позднее художественное изображение, не прижизненный портрет."
-    },
-    {
-      "id": "HLA-AIMG-XUNZI-001",
-      "author_id": "xunzi",
-      "type": "historical",
-      "title": "Portrait of Xun Zi",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Xun_Zi.jpg",
-      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Portrait_of_Xun_Zi.jpg",
-      "license": "Public Domain (US; faithful reproduction of a public-domain painting)",
-      "label": "Историческое изображение",
-      "note": "Исторический портрет из серии Nanxun Hall; автор неизвестен, изображение не является подтверждённым прижизненным портретом."
-    },
-    {
-      "id": "HLA-AIMG-AUGUSTINE-001",
-      "author_id": "augustine",
-      "type": "historical",
-      "title": "Augustinus von Hippo",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Hippo.jpg",
-      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Augustinus_von_Hippo.jpg",
-      "license": "Public Domain Mark 1.0 (country-of-origin status; Commons page notes US-tag caveat)",
-      "label": "Историческое изображение",
-      "note": "Гравированный портрет Августина работы Egbert van Panderen, XVII век."
-    },
-    {
-      "id": "HLA-AIMG-AQUINAS-001",
-      "author_id": "aquinas",
-      "type": "historical",
-      "title": "St-thomas-aquinas",
-      "source_page": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
-      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/St-thomas-aquinas.jpg",
-      "license": "Public Domain Mark 1.0 (US and source-country public domain stated on file page)",
-      "label": "Историческое изображение",
-      "note": "Алтарный образ Carlo Crivelli, 1476; фотографическая репродукция картины, не современная фотография автора."
     }
   ]
 }
