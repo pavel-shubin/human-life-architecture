@@ -107,9 +107,23 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
     primary_by_author: dict[str, int] = {}
     for index, asset in enumerate(manifest["assets"]):
         prefix = f"assets[{index}]"
-        for field in ("asset_id", "author_id", "depicted_person", "image_type", "source_page_url"):
+        required_fields = ("asset_id", "author_id", "depicted_person", "image_type")
+        if asset.get("image_type") != "ai_reconstruction":
+            required_fields += ("source_page_url",)
+        for field in required_fields:
             if not asset.get(field):
                 errors.append(f"{prefix}: missing required field {field}")
+        if asset.get("image_type") == "ai_reconstruction":
+            generation = asset.get("generation_metadata") or {}
+            for field in ("provider_model", "generated_at", "operator", "prompt_summary"):
+                if not generation.get(field):
+                    errors.append(f"{prefix}: AI reconstruction missing generation_metadata.{field}")
+            if generation.get("disclosure") != "AI-реконструкция":
+                errors.append(f"{prefix}: AI reconstruction must use disclosure='AI-реконструкция'")
+            if asset.get("source_page_url") or asset.get("original_file_url"):
+                errors.append(f"{prefix}: AI reconstruction must not claim a historical source URL")
+            if asset.get("rights_status") != "not_applicable":
+                errors.append(f"{prefix}: AI reconstruction rights_status must be not_applicable")
         asset_id = asset.get("asset_id")
         if asset_id:
             if asset_id in seen_ids:
