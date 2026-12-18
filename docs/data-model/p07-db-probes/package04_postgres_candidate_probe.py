@@ -223,10 +223,11 @@ def run():
         def null_argument_parent():
             with conn.transaction(): conn.execute("INSERT INTO argument_component VALUES ('AC3',NULL)")
         record("PG-48 null argument parent rejected",null_argument_parent,"reject")
+        record("PG-49 isolated argument delete fixture accepted",lambda: conn.execute("INSERT INTO argument_component VALUES ('AC4','ARG3')"))
         def restrict_argument_delete():
             with conn.transaction(): conn.execute("DELETE FROM argument_record WHERE id='ARG3'")
-        record("PG-49 referenced argument delete restricted",restrict_argument_delete,"reject")
-        record("PG-50 valid Evidence component accepted",lambda: conn.execute("INSERT INTO evidence_component VALUES ('EC4','EV3')"))
+        record("PG-50 referenced argument delete restricted",restrict_argument_delete,"reject")
+        record("PG-51 valid Evidence component accepted",lambda: conn.execute("INSERT INTO evidence_component VALUES ('EC4','EV3')"))
         def missing_evidence_parent():
             with conn.transaction(): conn.execute("INSERT INTO evidence_component VALUES ('EC5','MISSING')")
         record("PG-51 missing Evidence parent rejected",missing_evidence_parent,"reject")
