@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.9  
+**Версия:** 1.3.10  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -394,3 +394,5 @@ ADR-005 run 001: docs/data-model/ADR-005_COMPARISON_RUN_001.md. Ограниче
 Среда: Python 3.13.5 / Node 22.16.0; PyYAML, Mistune, Bleach, pytest доступны. docker, psql, Mermaid CLI не обнаружены. Поэтому DB engine constraints, Mermaid render, workload/ACL benchmarks не выполнены. Version/source-reference drift выявлен между текущими PDM/dictionary/lifecycle и зависимыми документами; устранить до повторного аудита.
 
 Следующий шаг: продолжить P-07.1 authoritative version/source inventory и P-07.2 readiness; затем исправить Option A serializer и выполнить corpus-wide A/B/C tests; параллельно подготовить независимые ADR-009/010/011 evidence, EVT edge disposition, resolver/security tests. LDM-OPEN-011 не закрывать без юридического основания и owner-approved policy. Никакого SQL/DDL/migrations до Passed audit и отдельной явной приёмки физической модели.
+
+P-07.1 update: ADR/README.md 1.2.1 is the authoritative ADR registry; ADR-009/010/011 are sections, not missing records. ADR-018 IAM-02-OPEN-06 stale Open status was corrected to Accepted. IAM_ACCESS_CONTROL_MODEL.md 0.3.3 now aligns IAM-03-OPEN-01..05 with accepted IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0. Current source-reference headers for the physical candidate chain were synchronized and read back. This does not close ADR-010 or any runtime evidence gate.
