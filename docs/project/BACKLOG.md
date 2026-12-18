@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.23  
+**Версия:** 1.0.24  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -353,4 +353,19 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Added future CT-CONT-05..08, CT-SCI-01..05, CT-GRAPH-01..04; not executed; no new tables/columns.
 - [ ] P-02 — LSM-XW-011..013: editorial state codes, appeal outcomes, return/resubmission, publication attempts, republish and emergency unpublish.
 - [ ] Field-level mapping for snapshot/lineage, science association/assessment and taxonomy version pins.
+- [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
+
+
+
+## 2026-12-18 — P-02 accepted; P-03 next
+
+- [x] Owner accepted all eleven P-02 decisions, option A throughout.
+- [x] LSM-XW-011: canonical submission codes/display labels; triage/review return via ChangesRequested; resubmission retains submission identity but creates a new review cycle and exact frozen snapshot; assignments are not reopened.
+- [x] LSM-XW-012: immutable appeal outcomes Uphold/ReopenReview/Remand; distinct effects; no direct publication; terminal appeal and one appeal per decision version.
+- [x] LSM-XW-013: one publication_schedule identity per attempt; retry as new attempt; explicit republish event/snapshot; emergency unpublish with durable audit and mandatory post-review.
+- [x] Updated PDM 0.18.1, dictionary 0.13.1, lifecycle 0.10.1, crosswalk 0.11.1, corrective 0.7.1, events 1.1.1, WORKFLOWS 1.0.2 and MODULE_CONTRACTS 1.0.3; audit/review dispositions recorded.
+- [x] Added future CT-EDIT-05..09; tests not executed. No new tables/columns approved.
+- [ ] Field-level reconciliation: appeal outcome representation, review-cycle/snapshot linkage, attempt lineage, emergency-review obligation.
+- [ ] Resolve remaining independent gates: ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002, LDM-OPEN-011.
+- [ ] P-03 — Import lifecycle/reconciliation LSM-XW-014.
 - [ ] Repeat PM-AUD-005/full physical audit; no DDL/migrations until Passed + explicit physical-model acceptance.
