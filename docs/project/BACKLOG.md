@@ -257,7 +257,7 @@
 
 | ID | Задача | Приоритет | Статус |
 |---|---|---|---|
-| AZH-DM-031 | Разработать candidate aggregate lifecycle state machines для всех 12 модулей | High | Draft 0.1.0 создан; требуется owner/contract crosswalk |
+| AZH-DM-031 | Разработать candidate aggregate lifecycle state machines для всех 12 модулей — см. docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.1.0 | High | Draft 0.1.0 создан; требуется owner/contract crosswalk |
 | AZH-DM-032 | Сверить aggregate kinds, состояния и transition codes с полным physical dictionary и workflows | High | Open |
 | AZH-DM-033 | Уточнить IAM capability/COI/scope policy по ADR-010 | High | Open |
 | AZH-DM-034 | Согласовать transition-to-event mapping и typed-reference guards (EVT/TR open items) | High | Open |
