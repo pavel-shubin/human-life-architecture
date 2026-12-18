@@ -1258,35 +1258,63 @@ body.reader-wide-layout .article-main {
 }
 
 
-/* Homepage hero: restore the original 560px minimum while keeping article cards in flow. */
+/* Homepage hero: align the book and article cards above the raised footer. */
 .hero {
-  height: auto;
+  height: clamp(560px, calc(100svh - 160px), 700px);
   min-height: 560px;
-  padding: clamp(34px, 4vw, 48px) 52px 82px;
+  padding: clamp(30px, 3.5vw, 42px) 52px 70px;
   gap: 30px;
-  align-items: center;
+  align-items: end;
 }
-.hero-copy { align-self: center; }
-.home-articles { margin-top: 24px; }
-.home-articles-heading { margin-bottom: 10px; }
+.hero-copy { min-width: 0; align-self: end; }
+.hero-actions { margin-top: 18px; }
+.home-articles { margin-top: 18px; }
+.home-articles-heading { margin-bottom: 9px; }
 .home-articles-grid { gap: 10px; }
-.home-article-card { gap: 7px; padding: 13px 14px 12px; }
-.home-article-description { line-height: 1.45; }
-.hero-art { height: auto; min-height: 270px; }
+.home-article-card { gap: 6px; padding: 11px 13px 10px; }
+.home-article-description { font-size: 11px; line-height: 1.38; }
+.hero-art {
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  height: 270px;
+  min-height: 0;
+  margin: 0;
+  place-items: end center;
+}
+.hero-bottomline { bottom: 32px; }
+@media (max-height: 820px) and (min-width: 1121px) {
+  .hero { height: clamp(540px, calc(100svh - 145px), 660px); min-height: 540px; padding-top: 28px; }
+  .hero h1 { margin-top: 14px; margin-bottom: 12px; font-size: clamp(40px, 4.4vw, 56px); }
+  .hero-copy > p { font-size: 16px; line-height: 1.55; }
+  .hero-actions { margin-top: 14px; }
+  .home-articles { margin-top: 14px; }
+  .home-article-card { gap: 5px; padding: 9px 11px 8px; }
+  .home-article-description { font-size: 10px; line-height: 1.32; }
+  .hero-art { height: 250px; }
+}
 @media (max-width: 1120px) and (min-width: 681px) {
-  .hero { height: auto; min-height: 560px; padding-inline: 30px; }
+  .hero {
+    height: auto;
+    min-height: 560px;
+    padding: 36px 30px 70px;
+    align-items: end;
+  }
   .home-articles-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { height: 250px; }
+  .hero-bottomline { bottom: 32px; }
 }
 @media (max-width: 680px) {
-  .hero { height: auto; min-height: 0; padding: 30px 23px 74px; gap: 10px; }
+  .hero { height: auto; min-height: 0; padding: 30px 23px 74px; gap: 10px; align-items: stretch; }
   .hero h1 { font-size: clamp(34px, 8vw, 44px); line-height: 1.06; }
   .hero-actions { margin-top: 13px; }
   .home-articles { margin-top: 12px; }
-  .home-articles-grid { gap: 7px; }
+  .home-articles-grid { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .home-article-card { gap: 4px; padding: 9px 11px; }
   .home-article-description { font-size: 10px; line-height: 1.3; }
-  .hero-art { height: 142px; min-height: 142px; margin: 0; }
+  .hero-art { align-self: auto; height: 142px; min-height: 142px; margin: 0; place-items: center; }
   .hero-art-card { width: 108px; height: 138px; padding: 10px; }
   .hero-art-orbit-one { width: 160px; height: 110px; }
   .hero-art-orbit-two { width: 132px; height: 170px; }
+  .hero-bottomline { bottom: 17px; }
 }
