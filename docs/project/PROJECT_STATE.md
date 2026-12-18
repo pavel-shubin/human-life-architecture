@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.16  
+**Версия документа:** 1.1.17  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -411,3 +411,13 @@ Owner accepted all eleven P-01 decisions, option A throughout. Contracts synchro
 ## 19. P-01 accepted — 2026-12-18
 
 Owner accepted all eleven P-01 decisions, option A throughout. Contracts synchronized: PDM 0.18.0 §25; dictionary 0.13.0 §4.11; lifecycle 0.10.0 §14; crosswalk 0.11.0 §15; corrective design 0.7.0 §11; event contracts 1.1.0 §15; audit 1.8.0; review report 1.2.0. LSM-XW-008..010 Addressed at design level. CT-CONT-05..08, CT-SCI-01..05, CT-GRAPH-01..04 specified, not executed. Inventory remains 104 candidate tables; no new tables/columns. Snapshot/lineage, scientific association/assessment and taxonomy version field mapping remains open. PM-AUD-005 Partially Addressed; overall audit NOT PASSED. ADR-005/009 Open; TR-OPEN-004, EVT-OPEN-006, ADR-010 and LDM-OPEN-011 remain open/deferred. No DDL/SQL/migrations or runtime tests. Stage 3 In Progress; separate physical-model acceptance required after Passed audit.
+
+
+
+## 20. P-02 accepted — 2026-12-18
+
+Owner accepted all eleven P-02 decisions, option A throughout. LSM-XW-011..013 are Addressed at design level. Editorial contracts synchronized in PDM 0.18.1 §26; physical dictionary 0.13.1 §4.12; lifecycle state machines 0.10.1 §16; crosswalk 0.11.1 §16; corrective design 0.7.1 §12; event contracts 1.1.1 §16; WORKFLOWS 1.0.2 §1.6; MODULE_CONTRACTS 1.0.3. Future CT-EDIT-05..09 specified, not executed.
+
+Accepted semantics: canonical submission codes; ChangesRequested return from triage/review; same submission identity with a new review cycle and exact frozen snapshot on resubmission; immutable Uphold/ReopenReview/Remand appeal outcomes; one publication_schedule aggregate per attempt with retries as new identities; explicit republish with a new publication event/snapshot; emergency unpublish with durable audit and mandatory post-review. No new tables/columns approved; appeal outcome, cycle/snapshot, attempt lineage and post-review physical mapping remain open.
+
+ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002 and LDM-OPEN-011 remain open/deferred. PM-AUD-005 Partially Addressed; physical audit NOT PASSED; Stage 3 In Progress; ADR-009 Open; no DDL/SQL/migrations or runtime tests. Next package: P-03 Import (LSM-XW-014).
