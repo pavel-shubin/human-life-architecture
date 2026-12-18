@@ -230,7 +230,7 @@ def run():
         record("PG-51 valid Evidence component accepted",lambda: conn.execute("INSERT INTO evidence_component VALUES ('EC4','EV3')"))
         def missing_evidence_parent():
             with conn.transaction(): conn.execute("INSERT INTO evidence_component VALUES ('EC5','MISSING')")
-        record("PG-51 missing Evidence parent rejected",missing_evidence_parent,"reject")
+        record("PG-52 missing Evidence parent rejected",missing_evidence_parent,"reject")
         def null_evidence_parent():
             with conn.transaction(): conn.execute("INSERT INTO evidence_component VALUES ('EC6',NULL)")
         record("PG-52 null Evidence parent rejected",null_evidence_parent,"reject")
