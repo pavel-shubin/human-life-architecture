@@ -1,10 +1,10 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.9.4  
+**Версия:** 1.9.5  
 **Дата:** 2026-12-18  
 **Статус:** Draft — P-07 evidence checkpoint; NOT PASSED; owner acceptance not requested  
-**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.3; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical snapshot); PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.9; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-005 0.3.0; ADR-005 fixtures 0.4.0; ADR-005 comparison run 0.1.0; ADR-005 harness; P07_SQLITE_CONSTRAINT_PROBE.md 0.1.0; p07-db-probes/sqlite_constraint_probe.py; P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0; P07_IAM_CAPABILITY_INVENTORY.md 0.1.0; P07_PRIVACY_DATA_INVENTORY.md 0.1.0; ADR-017 and ADR-018.
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.3; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical snapshot); PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.9; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-005 0.3.0; ADR-005 fixtures 0.4.0; ADR-005 comparison run 0.1.0; ADR-005 harness; P07_SQLITE_CONSTRAINT_PROBE.md 0.1.0; p07-db-probes/sqlite_constraint_probe.py; P07_IAM_INVARIANT_PROBE.md 0.1.0; p07-iam-probes/iam_invariant_probe.py; P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0; P07_IAM_CAPABILITY_INVENTORY.md 0.1.0; P07_PRIVACY_DATA_INVENTORY.md 0.1.0; ADR-017 and ADR-018.
 
 ## 1. Итог
 
@@ -451,3 +451,13 @@ Current source-reference headers were synchronized and read back across the phys
 - PM-AUD-001/003/006: prior statuses unchanged; selected SQLite behaviors now have limited engine evidence, but AZH-specific DB validation remains incomplete.
 - Other findings retain their prior dispositions unless separately supported by evidence.
 - Overall physical audit: **NOT PASSED**. Stage 3: **In Progress**. Physical-model acceptance: not prepared.
+
+
+## P-07.3 accepted IAM invariant evidence — 2026-12-18
+
+- A pure-function probe derived from IAM_ACCESS_CONTROL_MODEL.md 0.3.3 executed 23 accepted-invariant checks: 23 Pass, 0 Fail.
+- Covered deny-by-default, grant states, exact target version, validity boundaries, deny-overrides-allow, scope fail-closed, Superseded/Retired behavior, inactive account/session, evaluator error, self-grant/self-approval and revocation overriding cached allow.
+- Evidence: P07_IAM_INVARIANT_PROBE.md 0.1.0; p07-iam-probes/iam_invariant_probe.py; p07-iam-probes/iam-run.json.
+- This is not the complete ADR-010 permissions matrix or runtime authorization boundary. Role composition, real resource resolvers, COI pairs, emergency flow, session/MFA, audit persistence, owner-module enforcement and concurrent revocation/cache tests remain unverified.
+- PM-AUD-002 remains **Partially Addressed**; ADR-010/P07-G03 remain Open. No roles/capability mappings or IdP were selected; no schema/DDL created.
+- Overall physical audit remains **NOT PASSED**.
