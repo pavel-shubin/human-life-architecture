@@ -656,4 +656,6 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - В `prototype/v0.6.1/src/ui/renderers.js` в hero-блок добавлена кнопка «Читать статью» с `data-article="01-02"`; текущая кнопка перехода к книгам сохранена.
 - Цель: статья «Человек в системе научного и философского знания» (в `src/data/content.js` статус явно сообщает, что она доступна для чтения; около 18 минут).
 - Переход использует существующую делегацию кликов `data-article` в `src/app.js`, которая открывает страницу статьи; отдельный обработчик не требуется.
-- Изменение пока только в ветке исправления: проверки, PR, приёмка и merge в `main` ещё не выполнены. Не утверждать, что изменение уже опубликовано.
+- PR #23 открыт: https://github.com/shubinlabs/human-life-architecture/pull/23. Ветка синхронизирована с текущим `main` merge-коммитом `b67c8522b5aee02110fbc75384fefe1ac26f2760`; compare показывает ahead 6 / behind 0, GitHub REST подтверждает `mergeable=true`.
+- Статические read-back проверки: CTA в hero найден; article ID/title/status совпадают с каталогом; существующая делегация `data-article` устанавливает выбранную статью и открывает страницу чтения; continuity log прочитан обратно. Все проверки Pass.
+- GitHub Actions check `Render repository Mermaid diagrams` (run 50406038206) был `queued` при последней проверке; Pages workflow запускается только на push в `main`. Браузерная проверка и публикация ещё не выполнены. Не утверждать, что изменение уже опубликовано.
