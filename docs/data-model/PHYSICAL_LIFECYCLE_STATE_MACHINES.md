@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.4.0  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.12.0; PHYSICAL_DATA_DICTIONARY.md 0.7.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.6.0.
@@ -325,3 +325,17 @@ Detailed aggregate crosswalk and future contract-test design are maintained in [
 The matrix remains a candidate baseline. Do not infer missing states or transitions from broad module commands. Where dictionary/workflow evidence is incomplete or contradictory, retain the finding and prohibit executable contract-test generation for that unresolved edge until an owner/module contract decision is recorded. Current high-impact examples include credential rotation, media scan-vs-rights state, editorial appeal outcomes and return-to-author, import reconciliation retries, AI job edges and public projection requeue. IAM-01 and IAM-02 grant/policy field semantics are addressed at design level, but IAM capability matrix, service-principal identity, policy retirement effect and synchronous event boundary remain open.
 
 Future test-suite IDs and aggregate coverage are in the crosswalk document. They are acceptance criteria for future implementation, not executed tests. ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 remain open/deferred. Overall physical audit remains NOT PASSED.
+
+
+## 11. IAM-03 owner-accepted lifecycle refinement — 2026-12-18
+
+IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 records owner acceptance of IAM-03-OPEN-01..05. The existing credential state vocabulary remains `PendingVerification, Active, Expired, Revoked, Compromised`; the accepted edges and guards are:
+
+| Aggregate | Accepted transition / invariant |
+|---|---|
+| Old `credential_reference` | Only an exact credential already in `Compromised` enters `Revoked` through `revoke_compromised`. Compromised is rejected for authentication immediately; it can never return to Active. |
+| New `credential_reference` | A distinct new aggregate is registered as `PendingVerification`; this state cannot authenticate. Valid proof-of-control permits `PendingVerification → Active`. A transient verification failure leaves the state unchanged. Definitive provider/proof failure or challenge expiry permits `PendingVerification → Revoked` with reason code. Retry requires a new aggregate. |
+| Paired rotation | Old and new transitions remain separate aggregate facts, committed in one local IAM transaction after external secret provisioning and correlated by the same `operation_id` and `correlation_id`. No distributed transaction. |
+| `user_session` | Confirmed compromise causes revocation of every Active session belonging to the affected user. Protected requests enforce revocation synchronously at the IAM boundary. No session-to-credential linkage is inferred. |
+
+Multiple Active credentials of the same kind are allowed; commands target exact credential IDs and do not mutate sibling credentials. Secret material remains prohibited from persistence/history/audit/log/event snapshots. No new lifecycle state, aggregate kind, table, field or event is introduced by this owner decision. These are accepted design rules, not executed DB/runtime tests.
