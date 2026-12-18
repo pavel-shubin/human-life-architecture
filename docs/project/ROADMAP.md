@@ -1,7 +1,7 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.12  
-**Дата:** 2026-12-17
+**Версия:** 1.0.13  
+**Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
 
@@ -118,3 +118,10 @@ PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. Сл�
 ## Контрольная точка этапа 3 — точная сверка 104 таблиц, 2026-12-17
 
 Статическая сверка завершена: PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 содержат одинаковые 104 schema.table IDs (missing=0, extra=0, duplicate=0); field lists PDM↔registry совпадают 104/104 (mismatch=0). Это закрывает документарную сверку inventory, но не PM-AUD-005 целиком. Остаются per-aggregate state machines, provenance applicability, Knowledge Core resolver/merge tests, TR/EVT contracts, privacy/legal gate и полный аудит. Этап 3 In Progress; общий аудит NOT PASSED; DDL запрещён.
+
+
+## Контрольная точка этапа 3 — aggregate lifecycle state machines, 2026-12-18
+
+Создан `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.1.0 Draft с candidate aggregate state machines для 12/12 модулей. Для каждого aggregate kind заданы состояния, разрешённые переходы, logical capability keys, guards, actor/reason/decision requirements, version/idempotency rules, terminality/reversibility и provenance applicability. Определены cross-module consumer invariants и будущие contract-test criteria.
+
+Синхронизированы PDM 0.8.0, physical dictionary 0.4.0, lifecycle reconciliation 0.6.0, event contracts 0.4.0 и physical audit 1.3.0. PM-AUD-005 продвинут до candidate aggregate-level coverage, но остаётся Partially Addressed. Требуются owner/contract crosswalk, ADR-010 permissions, TR/EVT closure, resolver/merge tests and privacy/legal gate. Общий физический аудит NOT PASSED; этап 3 In Progress. 104-table inventory unchanged. SQL/DDL/migrations не создавались.
