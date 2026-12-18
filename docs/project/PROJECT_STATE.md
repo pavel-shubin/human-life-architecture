@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.13  
+**Версия документа:** 1.1.14  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -383,3 +383,13 @@ LSM-XW-006 остаётся отдельным открытым finding: точ�
 ## 2026-12-18 — LSM-XW-005 accepted
 
 Owner accepted the full entity_alias, external_identifier and duplicate_candidate state/uniqueness contract. Updated PDM 0.15.0, physical dictionary 0.10.0, lifecycle state machines 0.7.0, crosswalk 0.7.0 and corrective design 0.4.0. LSM-XW-005 addressed at design level; CT-KNOW-02..04 criteria added, not executed. No new table; speculative physical fields remain gated by field-level reconciliation. Next: LSM-XW-006 operation/receipt/recovery contracts. Physical audit remains NOT PASSED; no DDL/migrations.
+
+
+
+## 2026-12-18 — LSM-XW-006 принят и синхронизирован
+
+Владелец выбрал: (A) retirement использует owner-local durable receipts без отдельной receipt-таблицы; (A) Failed — терминальное состояние, восстановление возможно через NeedsReconciliation до Failed, после Failed — только отдельная compensating operation. Синхронизированы PDM 0.16.0 (§23), physical dictionary 0.11.0 (§4.9), lifecycle state machines 0.8.0 (§12), crosswalk/test matrix 0.9.0 (§13 и LSM-XW-006 row), event contracts 0.9.0 (§13), corrective design 0.5.0 (§9).
+
+Зафиксированы operation edges, mandatory consumer/reference-family receipt gate, пять dispositions, отдельный учёт ReviewRequired, authorized NotApplicableApproved, идемпотентность operation/acknowledgement, NeedsReconciliation retry, ограничения cancellation, terminal Failed и compensation. Для retire не добавлена таблица receipts; consumer остаётся владельцем receipt/effect, Knowledge Core проверяет его через owner contract. Точное физическое размещение receipt metadata оставлено на field-level reconciliation; новые поля/таблицы не утверждены.
+
+Добавлены/расширены будущие CT-KNOW-05..07; тесты не запускались. LSM-XW-006 Addressed at design level. Этап 3 In Progress; physical audit NOT PASSED; ADR-009 Open; SQL/DDL/migrations запрещены. Следующий finding: LSM-XW-007.
