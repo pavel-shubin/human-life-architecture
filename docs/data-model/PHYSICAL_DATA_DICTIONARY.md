@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.11.0  
+**Версия:** 0.12.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.14.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.2.
@@ -459,3 +459,19 @@ Rejected/Retired aliases, Rejected/Revoked external identifiers and Confirmed/Di
 | Owner-local consumer receipt (logical contract) | Existing consumer-owned reconciliation/inbox/aggregate-history mechanisms; no dedicated receipt table | Durable, idempotent receipt linked to operation_id and consumer/reference family, pinned registry version, explicit disposition, acknowledgement identity, resulting local aggregate version where applicable, recorded time and safe failure code. Consumer owns and exposes receipt; Knowledge Core never writes consumer data. |
 
 No new retire-receipt table, shared receipt table, global history table, or physical column is approved by LSM-XW-006. Exact mapping of receipt metadata to existing owner-local records and any required field additions must pass field-level reconciliation before materialization. A receipt missing, stale, blocked, failed or ambiguous is nonterminal. ReviewRequired is terminal for the technical disposition only if its follow-up obligation is independently tracked and auditable. NotApplicableApproved requires explicit authorized policy evidence.
+
+
+
+### 4.10 LSM-XW-007 — media asset dimension dictionary (2026-12-18)
+
+| Logical field / result | Ownership | Allowed values / semantics | Physical mapping status |
+|---|---|---|---|
+| scan_status | Content Management; scanner assessment for exact byte identity | Pending, Scanning, Passed, Failed, Error, Stale. Bound to checksum algorithm/value and scanner/policy version; result immutable. | Replaces ambiguous candidate `scan_state`; exact assessment/version fields require field-level reconciliation. |
+| rights_status | Content Management rights decision | Unknown, PendingReview, Granted, Restricted, Denied, Revoked, Expired. Decision is versioned/evidenced and scope-evaluated; terminal outcomes reconsidered by a new decision version. | Replaces ambiguous candidate `rights_state`; evidence/decision storage shape not approved. |
+| availability_state | Derived policy evaluation, per use_context | Available, Restricted, Pending, Unavailable. Never independently authored; recomputed from scan, rights, lifecycle, storage and blocking holds for the exact context. | Derived result, not a global persisted media_asset column. Evaluation inputs/context fingerprint and policy version must be traceable. |
+| lifecycle_state | Content Management media_asset aggregate | Active, Retired. Describes asset lifecycle only; Retired terminal; re-ingest uses a new identity. | Existing candidate field retained with narrowed allowlist. |
+| content_asset_reference.state | Content Management revision binding | Pending, Active, Invalidated, Removed. Activation checks actual usage_role/context; serving re-evaluates contextual availability. | Existing candidate lifecycle retained; no implicit state cascade on asset rights/scan change. |
+
+Fail-closed precedence: hard deny/hold → Unavailable; otherwise incomplete/indeterminate required input → Pending; otherwise permitted only with enforceable restrictions → Restricted; otherwise → Available. Hard deny wins over Pending. Missing scanner, missing rights evidence, missing/corrupt storage or unknown policy is never treated as approval.
+
+Rights evaluation context is a typed input resolved through an approved finite policy/context registry. Purpose is mandatory; audience, territory, channel, transformation and time window apply where specified by the rights instrument. These are evaluation dimensions, not approved new columns. Exact field additions and storage mapping are deferred to field-level reconciliation; no new table or DDL is approved.
