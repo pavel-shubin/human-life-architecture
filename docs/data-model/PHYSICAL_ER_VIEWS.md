@@ -1,9 +1,9 @@
 # HLA — физические ER views и index-to-query map
 
 **Документ:** HLA-PHYSICAL-ER-VIEWS  
-**Версия:** 0.3.0  
-**Дата:** 2026-12-17  
-**Статус:** Draft — Mermaid source and candidate query/index mapping; renderer/DB not executed  
+**Версия:** 0.3.1  
+**Дата:** 2026-12-19  
+**Статус:** Draft — Mermaid source and candidate query/index mapping; renderer execution pending CI; DB not executed  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.4.2; LOGICAL_DATA_MODEL.md 0.3.0.
 
 ## 1. Scope and evidence
@@ -82,8 +82,8 @@ erDiagram
   IMPORT_JOB ||--o{ RECONCILIATION_RESULT : reconciliation
   IMPORT_JOB ||--o{ IMPORT_REPORT : reports
   LEARNING_PATH ||--|{ LEARNING_STEP : steps
-  LEARNING_PATH ||--o{ LEARNER_PROGRESS : progress
-  AI_JOB ||--o{ TOOL_INVOCATION : tools
+  LEARNING_PATH ||--o{ LEARNING_PROGRESS : progress
+  AI_JOB ||--o{ AI_TOOL_INVOCATION : tools
   AI_JOB ||--o{ AI_SUGGESTION : suggestions
   AI_SUGGESTION ||--o{ AI_REVIEW_OUTCOME : decisions
 ```
@@ -131,7 +131,7 @@ No index is marked optimal or final. Index count, composite order, partial predi
 - [x] K-04/K-08 XOR caveat is visible.
 - [x] Content root/same-revision constraints point to integrity matrix.
 - [x] Candidate index families are connected to named query families.
-- [ ] Mermaid rendering — not run.
+- [ ] Mermaid rendering — CI validator added in this branch; execution pending.
 - [ ] SQL/DDL compilation — not run.
 - [ ] EXPLAIN/query plan and workload benchmark — not run.
 - [ ] Referential integrity/concurrency tests — not run.
@@ -143,13 +143,9 @@ No index is marked optimal or final. Index count, composite order, partial predi
 
 ## 8. Compact-view decision and exhaustive crosswalk
 
-The owner approved the compact thematic ER-view approach. The three diagrams in this document remain overview views and intentionally show 22 of 90 candidate tables as nodes. The complete static inventory is maintained in `PHYSICAL_ER_REGISTRY.md` 0.1.0:
-- 90/90 candidate tables with schema, module owner and reference classification;
-- 60 local-FK candidate relationship rows from the integrity matrix;
-- 40 field-specific typed-reference contracts;
-- 9 typed/no-direct-FK matrix rows as an enforcement crosswalk.
+The owner-approved compact thematic ER-view approach remains in force. Current-version reconciliation against PHYSICAL_DATA_MODEL.md 0.18.9 and PHYSICAL_ER_REGISTRY.md 0.4.2 identifies 63 unique diagram entities across three overview views, 56 relationship edges, and 104 candidate tables in the exhaustive registry. All 63 diagram entities map to registry tables after correcting LEARNING_PROGRESS and AI_TOOL_INVOCATION. The remaining 41 registry tables are intentionally not separate nodes in the compact views.
 
-Do not interpret the 22/90 diagram-node count as missing model coverage. Do not interpret the registry as executable or database-verified. Mermaid rendering remains unrun; FK column-level reconciliation remains open. PM-AUD-012 is Partially Addressed, not Passed.
+The complete static inventory contains 104/104 candidate tables with schema, module owner and reference classification; 60 local-FK candidate constraints; 31 field-specific typed-reference contracts; and 9 typed/no-direct-FK matrix rows as an enforcement crosswalk. The registry is static evidence, not executable or database-verified. Mermaid rendering is pending the new CI check; FK column-level reconciliation is separately documented. PM-AUD-012 remains Partially Addressed, not Passed.
 
 - 0.2.0 — records owner-approved compact views + exhaustive static ER registry crosswalk.
 
@@ -157,3 +153,14 @@ Do not interpret the 22/90 diagram-node count as missing model coverage. Do not 
 ## 9. FK column reconciliation reference
 
 The static FK column crosswalk is maintained in `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1. It reconciles 60 local FK constraints, 63 column memberships and 60 distinct child columns across the physical inventory and integrity matrix with no missing or extra columns. PM-AUD-006 is addressed at documentary/static level. This does not constitute Mermaid rendering or DB/DDL validation.
+
+
+## 10. Current-version diagram-to-registry reconciliation — 2026-12-19
+
+- Sources: PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_ER_REGISTRY.md 0.4.2; this document's three Mermaid ER views.
+- Diagram count: 3; unique diagram entities: 63; relationship lines: 56.
+- Registry inventory: 104/104 schema-qualified candidate tables, reconciled statically with the physical model and lifecycle/provenance inventory.
+- Diagram entity mapping: 63/63 exact table-name matches after correcting `LEARNER_PROGRESS` → `LEARNING_PROGRESS` (`learning.learning_progress`) and `TOOL_INVOCATION` → `AI_TOOL_INVOCATION` (`ai.ai_tool_invocation`).
+- Compact-view omission: 41/104 registry tables are not separate diagram nodes by design; the exhaustive registry remains the completeness source. No decision to expand the diagrams was made.
+- The 56 diagram relationship lines are overview/cardinality assertions, not a one-to-one rendering of all 60 local-FK constraints. Exact FK-column reconciliation remains in PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; typed references and cross-module conceptual links must not be interpreted as cross-schema FKs.
+- Mermaid render execution, PostgreSQL/DDL validation, and runtime referential-integrity tests remain pending. No database validity is claimed.
