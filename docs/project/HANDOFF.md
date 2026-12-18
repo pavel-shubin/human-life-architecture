@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.37  
+**Версия:** 1.3.38  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 
@@ -46,22 +46,22 @@
 - `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.3 Draft; conditional event/outbox atomicity; no executable DDL.
 - `PHYSICAL_INTEGRITY_MATRIX.md` 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns.
 - `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1; 60/60 distinct child columns reconciled statically.
-- `PHYSICAL_MODEL_AUDIT.md` 1.11.2 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.26 **NOT PASSED**; owner acceptance not requested.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.5.9; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
+- `PHYSICAL_MODEL_AUDIT.md` 1.11.3 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.27 **NOT PASSED**; owner acceptance not requested.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.6.2; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
 - `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
 - P07_OWNER_DECISION_BATCH.md 0.1.1 — consolidated owner review OD-01..OD-08; no new decision assumed.\n\n## P-07.5 текущие evidence-артефакты
 
-- `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.3 — единый execution envelope; шесть потоков.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.5.8 — все независимые gates; ни один не закрыт.
+- `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.7 — единый execution envelope; шесть потоков.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.6.2 — все независимые gates; ни один не закрыт.
 - WS-1: `ADR-005_COMPONENT_PROPERTY_PROBE.md`; 420/420 component assertions; ADR-005 0.4.2 remains Open.
 - WS-2: `P07_TYPED_REFERENCE_RESOLVER_TESTDOUBLE_PROBE.md`; 8/31 fields, 100/100 test-double assertions; 23 fields blocked.
 - WS-3: `P07_IAM_BOUNDARY_PROBE.md` (initial 8/12 fail retained) and `P07_IAM_BOUNDARY_PROBE_002.md` (baseline 23/23 + boundary 12/12 Pass); test-double only.
 - WS-4: `P07_EVENT_OWNER_DECISION_BATCH.md` 0.1.2; 31 candidate events / 141 candidate edges; EVT-OPEN-001..008 Open.
 - WS-5: `P07_WORKLOAD_ACL_CORRECTNESS_001.md`; 19/19 correctness assertions; no performance baseline.
 - WS-6: SQLite probes 8/8 + 6/6; PostgreSQL and Mermaid rendering unavailable.
-- Physical audit `PHYSICAL_MODEL_AUDIT.md` 1.11.1 and review report 1.2.25 — **NOT PASSED**.
+- Physical audit `PHYSICAL_MODEL_AUDIT.md` 1.11.3 and review report 1.2.27 — **NOT PASSED**.
 
 ## Архитектурные документы
 
@@ -556,7 +556,7 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Канонический репозиторий: https://github.com/shubinlabs/human-life-architecture; default branch: main; репозиторий Public.
 - Подтверждены ветки main и docs/author-visual-library-1.0; Git-история main продолжает перенесённую историю HLA.
 - GitHub Pages workflow Deploy HLA to GitHub Pages выполнен успешно (run 1, все шаги Pass).
-- P-07.5 evidence workflow .github/workflows/evidence.yml выполнен успешно: run 8, commit f78c2f11b49b426ae146b9bb416aa65147bf4357; все machine artifacts скачаны и проверены. См. актуальный checkpoint ниже.
+- P-07.5 evidence workflow .github/workflows/evidence.yml выполнен успешно: run 13, HEAD 466bbb28ca2d83a1807a46db3871a4bb78f9b115; artifact hla-p07-evidence-13 скачан и проверен. См. P07_5_EXECUTION_CHECKPOINT_003.md.
 - Ветки GitHub на момент проверки не защищены (protected=false); branch protection/ruleset требуется настроить отдельно.
 - GitLab считается историческим источником/архивом, а не основной платформой разработки.
 
@@ -566,9 +566,17 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Canonical repository: https://github.com/shubinlabs/human-life-architecture; default branch main; visibility Public. GitHub API identifies the owner namespace shubinlabs as account type User (not Organization); repository URL and permissions are working.
 - Confirmed branches: main and docs/author-visual-library-1.0. The main history continues the imported HLA history. Main currently contains the GitHub Actions migration and documentation synchronization.
 - Published site: https://shubinlabs.github.io/human-life-architecture/. GitHub Pages deployment workflow completed successfully; deployment environment URL was confirmed from the successful run.
-- Migrated the P-07.5 evidence job to .github/workflows/evidence.yml. Successful run: https://github.com/shubinlabs/human-life-architecture/actions/runs/50388812194 (run 8, head f78c2f11b49b426ae146b9bb416aa65147bf4357). Machine artifact: hla-p07-evidence-8, artifact ID 17266249244; downloaded and read back.
+- Migrated the P-07.5 evidence job to .github/workflows/evidence.yml. Successful run: https://github.com/shubinlabs/human-life-architecture/actions/runs/50388991634 (run 13, head 466bbb28ca2d83a1807a46db3871a4bb78f9b115). Machine artifact: hla-p07-evidence-13, artifact ID 17267243520; downloaded and read back.
 - Evidence results: ADR-005 corpus 51 assertions Pass; component probe 420/420; parser/security probe 29/29; serializer-linked ADR-005 87/87; typed resolver test doubles 100/100 over 8/31 fields; resolver policy boundary 88/88 over the same eight approved policies; IAM supplementary boundary 12/12 plus the previously verified 23/23 baseline (35/35 combined); workload/ACL correctness 19/19.
 - Two harness defects were corrected before the successful run: the serializer-linked probe no longer treats inert escaped source text as active HTML; the typed resolver module is now import-safe so the resolver boundary probe actually executes and persists its JSON output. The successful artifact contains all six configured machine-result files.
 - Scope limits remain: synthetic fixtures and test doubles only; no production resolver/runtime authorization, complete permissions matrix, DB engine/full schema, event approvals, performance baseline, privacy/legal policy or XSS certification. 23 typed-reference fields remain blocked. No evidence gate is closed by this CI run; physical audit remains NOT PASSED; Stage 3 remains In Progress; no SQL/DDL/migrations.
 - Branch metadata reports protected=false for both branches. Configure main branch protection/ruleset and required status checks as a repository administration task.
 - GitLab remains historical/archival; GitHub is the canonical development and CI/CD platform.
+
+
+## 2026-12-19 — P-07.5 evidence delta review
+
+- Added P07_5_EXECUTION_CHECKPOINT_003.md for the successful GitHub Actions run 13 and verified six-file artifact.
+- Updated P07_EVIDENCE_GATE_REGISTER.md to 0.6.2 and P07_UNIFIED_EXECUTION_PACKAGE.md to 0.1.7.
+- Focused delta review updated PHYSICAL_MODEL_AUDIT.md to 1.11.3 and PHYSICAL_MODEL_REVIEW_REPORT.md to 1.2.27. PM-AUD-002, PM-AUD-008 and PM-AUD-011 remain Partially Addressed; no finding or independent gate was promoted to Passed.
+- Overall physical audit remains NOT PASSED; Stage 3 remains In Progress. Next: continue blocked independent workstreams, then perform integrated PM-AUD-001..012 re-audit. No SQL/DDL/migrations or physical-model acceptance.
