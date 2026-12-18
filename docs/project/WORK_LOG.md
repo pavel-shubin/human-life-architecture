@@ -441,7 +441,7 @@ GitLab create-file API вернул успешные ответы для трё�
 ## 2026-12-18 — LSM-XW-006 operation/receipt contract
 
 - Owner accepted owner-local durable receipts for retirement without a dedicated receipt table, and terminal Failed with recovery through NeedsReconciliation before Failed and compensation after.
-- Synchronized PDM 0.16.0, physical dictionary 0.11.0, lifecycle state machines 0.8.0, crosswalk 0.9.0, event contracts 0.9.0 and corrective design 0.5.0.
+- Synchronized PDM 0.16.0, physical dictionary 0.11.0, lifecycle state machines 0.8.0, crosswalk 0.9.1, event contracts 0.9.0 and corrective design 0.5.0.
 - Defined merge/retire operation edges, mandatory per-consumer/reference-family receipt dispositions, completion gates, operation and acknowledgement idempotency, NeedsReconciliation retry, cancellation boundary, terminal failure and compensating operation rules.
 - Expanded CT-KNOW-05..07 future contract-test criteria. No tests, DDL, migrations, runtime code or DB enforcement were executed/created.
 - No new table or physical field was approved. Exact receipt field placement remains subject to field-level reconciliation. LSM-XW-006 Addressed at design level; overall physical audit remains NOT PASSED. Next: LSM-XW-007.
