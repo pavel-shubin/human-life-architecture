@@ -1,0 +1,47 @@
+name: Author Visual Library Historical Intake
+
+on:
+  push:
+    branches:
+      - docs/author-visual-library-1.0
+    paths:
+      - scripts/run_author_visual_library_intake.sh
+      - scripts/author_visual_library.py
+      - .github/workflows/author-visual-library-intake.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: author-visual-library-intake
+  cancel-in-progress: false
+
+jobs:
+  acquire-and-process:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out working branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/author-visual-library-1.0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned image pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r scripts/requirements-author-visual-library.txt
+      - name: Acquire and process rights-cleared historical portraits
+        run: bash scripts/run_author_visual_library_intake.sh
+      - name: Run library tests
+        run: python -m pytest -q tests/test_author_visual_library.py
+      - name: Commit verified historical assets and derivatives
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/author-visual-library prototype/v0.6.1/assets/author-visual-library prototype/v0.6.1/content/authors/author-images.json
+          if ! git diff --cached --quiet; then
+            git commit -m "assets(author-visual-library): acquire and process cleared historical portraits [skip ci]"
+            git push origin docs/author-visual-library-1.0
+          fi
