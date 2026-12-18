@@ -33,3 +33,12 @@
 - The trace explicitly leaves accountable owner, access boundary, lifecycle/deletion path and retention open where the source inventory does not specify them. **0 legal decisions and 0 retention periods were invented.**
 - Limits: technical inventory and gap extraction only; no jurisdictional determination, legal basis, controller/processor classification, retention schedule, erasure exception or legal-hold policy is established.
 - Disposition: IN_PROGRESS. LDM-OPEN-011 remains Deferred/Open pending qualified jurisdiction-specific legal review and explicit owner approval.
+
+
+## Evidence checkpoint 002 — data-domain / processing-location crosswalk (2026-12-19)
+
+- Workflow: [Package 6 privacy domain-location crosswalk](https://github.com/shubinlabs/human-life-architecture/actions/runs/50401171062), SUCCESS on commit `6c7275b566abc4579022c5d2d1aa4f2c8286f02e`.
+- Generated **108 explicit crosswalk rows** (12 candidate data domains × 9 processing locations) in Actions artifact `hla-package-06-crosswalk-1`.
+- The source inventory does not identify which individual domains are present in which processing locations. All 108 pairs are therefore marked `UNASSESSED_NO_DOMAIN_TO_LOCATION_MAPPING_IN_SOURCE`; this exposes the missing owner-level mapping without asserting unsupported data flows.
+- No legal basis, jurisdiction, retention period, erasure exception or controller/processor classification was inferred.
+- Disposition: technical preparation only. LDM-OPEN-011 remains Deferred/Open pending accountable owner mapping, qualified jurisdiction-specific legal review and explicit owner approval.
