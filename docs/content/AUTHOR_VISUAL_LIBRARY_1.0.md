@@ -116,7 +116,11 @@ The package can be marked **Ready for content integration** only when:
 
 The UI integration is a separate implementation task and must be followed by desktop/mobile, keyboard, accessibility, fallback, and regression checks.
 
-## 10. Asset acquisition execution note
+## 10. Source file metadata
+
+The JSON manifest records the dimensions and source file size reported by each source page. Where the source page exposes an integrity checksum, it is recorded as `source_file_metadata.checksum` (Elias: SHA-1; Geertz: MD5). These are source-reported checksums, not locally computed hashes of HLA-acquired files. HLA SHA-256 remains null until the original binary is actually downloaded and verified.
+
+## 11. Asset acquisition execution note
 
 Direct image URLs and source metadata were resolved for Kant, Darwin, Scheler, Boas, Vygotsky (higher-resolution 1923 candidate), Cassirer, and Elias. The ARAN record exposes a Rubinstein portrait URL; the Net-Film/TASS record exposes Leontiev's commercial image and price; the IAS record identifies Geertz's archive JPEG and its MD5. However, this execution environment has no outbound network access from the repository/container workspace, so original binary downloads, derivative generation, SHA-256 checksums, and repository asset commits could not be performed. The manifest explicitly records `downloaded: false` and null SHA-256 values; no image is represented as acquired. Do not treat a source URL or web preview as an archived asset.
 
