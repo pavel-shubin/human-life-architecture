@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.20  
+**Версия:** 1.3.21  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -422,3 +422,8 @@ Additional P-07.3 artifacts:
 ## P-07.4 resolver test-plan checkpoint — 2026-12-18
 
 Новый артефакт `docs/data-model/P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md` 0.1.0 покрывает все 31 поля Typed Reference Registry и задаёт 20 общих conformance vectors. Это только test design; реальные owner adapters/resolvers не запускались. IAM capability inventory 0.1.1 дополнен границами ADR-010. Актуальные статусы: gate register 0.4.9; physical audit 1.10.2 NOT PASSED; review report 1.2.16 NOT PASSED; Stage 3 In Progress. Следующий шаг — реализовать изолированные test doubles только для полностью owner-approved finite policies; не подставлять guessed allowlists для полей, где registry сохраняет candidate sets. Затем запускать per-field vectors и синхронизировать machine results. No DDL/SQL/migrations.
+
+
+## P-07.3 ADR-005 supplementary test checkpoint — 2026-12-18
+
+ADR-005 0.4.1 now records supplementary parser/sanitizer probe 29/29 (16 parser edge samples, 12 hostile HTML/URL cases, 1 SafeLoader rejection). Harness source/result/report are committed. This is not serializer-linked security/fuzz/migration evidence. Continue with property/fuzz tests, metadata/schema validation and serializer round-trip extension; preserve F-01 exclusion pending provenance/permission. Current gate register 0.5.0; physical audit 1.10.3 NOT PASSED; review 1.2.17 NOT PASSED. Resolver test plan covers 31 fields/20 vectors but has not been executed. SQLite extended probe 6/6; PostgreSQL unavailable. No gate closed; Stage 3 In Progress; no DDL/SQL/migrations or physical acceptance.
