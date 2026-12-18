@@ -562,3 +562,8 @@ Read-back всех 12 обновлённых документов успешен
 ## 2026-12-18 — ADR-005 scope decision and policy synchronization
 
 Пользователь утвердил Option D. Правило ARTICLE_CONTENT_POLICY.md ограничено статьями, принятыми в канонический редакционный корпус AZH, независимо от происхождения; необработанные внешние исходники, произвольные сообщения/комментарии/обсуждения, технические записи, метаданные и структурированные данные исключены. Если исходник не-Markdown, оригинал сохраняется и не заменяется конвертацией. Решение синхронизировано в ARTICLE_CONTENT_POLICY.md и ADR-005. Это не выбор A/B/C и не закрытие ADR-005: PM-AUD-011 остаётся Open до сравнительных serializer/round-trip/safety/determinism/migration tests. Следующий шаг — fixture manifest и test protocol; тесты ещё не запускались.
+
+
+## 2026-12-18 — ADR-005 comparative fixture manifest
+
+Создан `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0: F-01..F-06, различение редакционной роли и происхождения, семантический manifest и 10 проверок для A/B/C. F-01 найден в prototype/v0.6.1, но provenance/разрешение на использование требует подтверждения; F-02..F-06 — synthetic, пока не созданы. Корневой ARTICLE_CONTENT_POLICY.md объявлен нормативным, копия в prototype/v0.6.1 сохранена как исторический снимок. Serializer/harness не реализованы, тесты не запускались; PM-AUD-011 Open.
