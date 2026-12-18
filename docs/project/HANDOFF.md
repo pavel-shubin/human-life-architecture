@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.18  
+**Версия:** 1.3.19  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -412,3 +412,8 @@ Additional P-07.3 artifacts:
 - `P07_EVENT_GATE_RECONCILIATION.md` 0.1.0; EVT-OPEN-001..008 remain Open; 31 candidate events / 141 candidate consumer assignments; all 306 lifecycle event applicability values remain NotApplicable.
 - `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` 0.1.0; workload and ACL scenarios specified, no benchmark run or numeric targets selected.
 - `P07_SQLITE_CONSTRAINT_PROBE.md` 0.1.0; SQLite 3.46.1 synthetic probe 8/8 Pass; no full AZH schema or PostgreSQL comparison.
+
+
+## P-07.3 / P-07.4 checkpoint — 2026-12-18
+
+Текущие версии: P07_EVIDENCE_GATE_REGISTER 0.4.8; PHYSICAL_MODEL_AUDIT 1.10.1 NOT PASSED; P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0; P07_SQLITE_EXTENDED_PROBE 0.1.0. SQLite extended synthetic probe 6/6 Pass on Python 3.13.5 / SQLite 3.46.1. PostgreSQL binaries, container runtime and PostgreSQL drivers unavailable; no PostgreSQL comparison. Test source and machine result committed/read-back confirmed. This is not AZH full-schema validation. Next: extend ADR-005 parser/property/security/migration coverage; build field-specific resolver contract harness strictly from 31 approved registry rows and accepted TR/IAM invariants; continue event mapping without schema/edge invention; prepare workload fixture only after owner-approved scale/concurrency assumptions; render Mermaid only if renderer becomes available. Preserve owner decision gates. Stage 3 In Progress; audit NOT PASSED; no DDL/SQL/migrations or physical acceptance.
