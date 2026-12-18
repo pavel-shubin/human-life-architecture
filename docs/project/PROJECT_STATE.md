@@ -545,7 +545,7 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 
 ## 27. HLA Author Visual Library — Asset Acquisition & Verification checkpoint (2026-12-18)
 
-- На ветке `docs/author-visual-library-1.0` обновлены стандарт и манифест до research draft 1.0.0-draft.2.
+- На ветке `docs/author-visual-library-1.0` обновлены стандарт и манифест до research draft 1.0.0-draft.3.
 - Для большинства кандидатов уточнены прямые URL оригиналов и источники; Vygotsky получил более качественный кандидат 1923 года (1,581×2,137), Boas связан с Canadian Museum of History item 79-796, Rubinstein найден в записи АРАН, Leontiev — TASS/Net-Film EUR 23.
 - Rights disposition: Kant/Darwin — Commons PD/PDM кандидаты; Elias — CC0; Geertz — CC BY 4.0; Scheler — EU-only PD, блок для US-facing use; Cassirer — CARP rights basis unresolved; Boas/Vygotsky — provenance/territorial review; Leontiev — purchase approval required; Rubinstein — permission required.
 - В манифесте для всех десяти записей явно установлены `downloaded=false`, `sha256=null`, `is_primary=false`. Ни один оригинал не считается приобретённым.
