@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and test design; no owner approval, implementation or test execution implied.
 
@@ -83,7 +83,7 @@
 
 | Finding | Severity | Scope | Evidence / discrepancy | Required resolution before test baseline |
 |---|---|---|---|---|
-| LSM-XW-001 | High | IAM roles/permissions | Dictionary I-03/I-04 maps `iam.role` and `iam.permission` with state, but neither appears in PDM §21.1 allowlist or lifecycle matrix. | Decide whether they are immutable reference vocabularies, versioned configuration aggregates, or lifecycle-managed aggregates. If stateful, add explicit allowlist/state machine; otherwise document lifecycle as version/config version, not an omitted state machine. |
+| LSM-XW-001 | High | IAM roles/permissions | Owner decision IAM-01: `iam.role` and `iam.permission` are versioned configuration reference catalogs, not lifecycle aggregates. | Addressed at design level: stable code + immutable version rows; controlled configuration-state activation/deprecation; role composition pins exact permission versions. No role/permission state machine or `state_transition` aggregate kind is added. Runtime authorization and DB enforcement remain unverified. |
 | LSM-XW-002 | High | IAM grants/policies | I-05 specifies access_grant subject/target/scope/grantor/validity and Role XOR Permission; I-09 scope pair; I-10 access_policy + policy_assignment. Dictionary does not fully define status/state fields, expiry semantics, policy version activation or assignment binding. | Add field-level state/version/validity semantics and distinguish access_grant from policy_assignment. Define if approval creates a grant or assignment and how effective permissions are recalculated. |
 | LSM-XW-003 | High | Credential rotation | `rotate Compromised→Revoked plus new credential aggregate` conflates two aggregates in one transition. | Define one credential transition `revoke_compromised` on old aggregate plus a separate `register` on new aggregate, correlated by operation_id/correlation_id; never encode a cross-aggregate state change as one ledger row. |
 | LSM-XW-004 | High | Knowledge lifecycle | `knowledge_entity.lifecycle_state` exists, but dictionary only explicitly ties `retired_at` to Retired; Protected/Retiring/Merged semantics and merge redirect/resolution relationship need a single state/field crosswalk. | Define lifecycle_state values and consistency with entity_resolution, merge_operation, retire_operation; state transition and resolution activation must be locally atomic where required. |
