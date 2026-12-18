@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.8  
+**Версия документа:** 1.1.9  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.10.0 Draft (PostgreSQL candidate); dictionary 0.5.0; lifecycle state machines 0.2.0 Draft (50 aggregate kinds/12 modules); crosswalk & future contract-test matrix 0.2.0 (50/50 structurally matched, 25 findings); physical audit 1.4.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.11.0 Draft (PostgreSQL candidate); dictionary 0.6.0; lifecycle state machines 0.3.0 Draft (50 aggregate kinds/12 modules); crosswalk & future contract-test matrix 0.3.0 (50/50 structurally matched; IAM-01/02 addressed at design level; remaining findings open); physical audit 1.5.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -21,7 +21,7 @@
 
 DEC-01..DEC-12 приняты 2026-12-17. DEC-05: целевая модель — публичная научно-образовательная платформа (C) с защищёнными административной и редакционной зонами; разработка и ранняя эксплуатация могут проходить локально, local profile не публикуется в Интернет по умолчанию.
 
-ADR-016 and ADR-017 Accepted. ADR-017: roles and permissions are versioned configuration catalogs, not lifecycle aggregates. IAM-02 access-control semantics are Draft pending owner decisions. Приняты 12 модулей, ownership и contracts; 9 типов узлов и 8 групп отношений; принцип единого канонического версионируемого контента; separation of duties; методика baseline-first для SLO/RPO/RTO; WCAG 2.2 AA; AI allowlist/human approval; контролируемый ZIP import; поиск выбирается после тестов; достоверность пяти исходных пакетов ограничена доступными подтверждёнными формулировками.
+ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versioned configuration catalogs, not lifecycle aggregates. ADR-018: IAM-02-OPEN-01..05 accepted (exact version pinning, global/module/resource scopes, validity semantics, explicit IAM commands, deny-overrides-allow); IAM-02-OPEN-06 remains open. Приняты 12 модулей, ownership и contracts; 9 типов узлов и 8 групп отношений; принцип единого канонического версионируемого контента; separation of duties; методика baseline-first для SLO/RPO/RTO; WCAG 2.2 AA; AI allowlist/human approval; контролируемый ZIP import; поиск выбирается после тестов; достоверность пяти исходных пакетов ограничена доступными подтверждёнными формулировками.
 
 ## 3. Архитектурный комплект этапа 2
 
@@ -344,4 +344,9 @@ CD-OPEN-001..010 Accepted by owner 2026-12-17. TR-OPEN-001..008, EVT-OPEN-001..0
 
 Владелец выбрал вариант B: iam.role и iam.permission — версионируемые configuration reference catalogs, не самостоятельные lifecycle aggregates. Решение зафиксировано в ADR-017; PDM 0.10.0, physical dictionary 0.5.0 и lifecycle crosswalk 0.2.0 обновлены. LSM-XW-001 получил disposition Addressed at design level; runtime/DB enforcement не проверялись.
 
-Начат IAM-02: подготовлен docs/data-model/IAM_ACCESS_CONTROL_MODEL.md 0.1.0 Draft. В нём разделены access_grant, access_policy и policy_assignment; предложены exact version pinning, scope taxonomy, validity semantics, deny precedence and explicit IAM commands. IAM-02-OPEN-01..05 ожидают решения владельца; LSM-XW-002 остаётся Open. SQL/DDL/migrations или runtime tests не выполнялись.
+IAM-02: владелец принял IAM-02-OPEN-01..05. Создан ADR-018; IAM_ACCESS_CONTROL_MODEL.md 0.2.0 и PDM 0.11.0, dictionary 0.6.0, lifecycle state machines 0.3.0, crosswalk 0.3.0, typed refs 0.4.0, event contracts 0.6.0, module contracts 1.0.2 и workflows 1.0.1 синхронизированы. LSM-XW-002 addressed at design level. Остаются IAM-02-OPEN-06, TR-OPEN-004 service-principal identity и EVT-OPEN-006 implementation boundary. Audit remains NOT PASSED; no SQL/DDL/migrations or runtime tests.
+
+
+## 2026-12-18 — IAM-02 owner decisions accepted
+
+Пользователь принял все пять IAM-02 решений: exact version pinning; scopes global/module/resource; valid_from inclusive, valid_until exclusive, NULL means no scheduled end; no implicit IAM side effect from domain workflow approval; deny-overrides-allow and all mandatory constraints. ADR-018 Accepted. PDM 0.11.0, dictionary 0.6.0, lifecycle state machines 0.3.0, crosswalk 0.3.0, typed refs 0.4.0, event contracts 0.6.0, module contracts 1.0.2 and workflows 1.0.1 synchronized. LSM-XW-002 addressed at design level. Residual: IAM-02-OPEN-06, TR-OPEN-004 service-principal identity, EVT-OPEN-006 implementation boundary. Physical audit 1.5.0 remains NOT PASSED; PM-AUD-005 remains Partially Addressed. No DDL or tests.
