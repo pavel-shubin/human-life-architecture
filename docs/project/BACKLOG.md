@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.37  
+**Версия:** 1.0.38  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -490,3 +490,13 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Reconcile current physical source-reference headers and audit/review checked-artifact versions; read-back completed.
 - [x] Prepare preliminary DB/search technology evidence, IAM capability inventory and privacy data inventory.
 - [ ] Execute full evidence gates and rerun physical audit; do not request physical acceptance unless audit Passed.
+- [x] Build reproducible isolated ADR-005 A/B/C harness with pinned dependencies and run F-02..F-06 corpus.
+- [x] Correct Option A prototype to preserve exact Markdown body and add nested paragraph fixture coverage.
+- [x] Record 15/15 corpus round-trips and 51 assertions; keep ADR-005 Open pending broader security/fuzz/migration/editorial evidence.
+- [x] Execute isolated SQLite engine-behavior probe (8/8 synthetic checks); record limitations.
+- [ ] Execute PostgreSQL comparison and full AZH-specific DB constraint/relationship tests.
+- [ ] Complete ADR-010 permission matrix and executable resolver/security tests.
+- [ ] Reconcile EVT-OPEN-001..008 without inventing unapproved schemas/edges.
+- [ ] Establish workload/ACL baseline and execute repeatable benchmarks.
+- [ ] Render Mermaid ER artifacts with a pinned renderer.
+- [ ] Obtain legal review and owner-approved policy for LDM-OPEN-011.
