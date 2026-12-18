@@ -59,7 +59,7 @@ The earlier failed workflow attempts remain historical troubleshooting records. 
 - Workload/ACL result is a correctness smoke, not a benchmark or query-plan measurement.
 - ADR-005 remains Open; no canonical A/B/C format is selected; F-01 provenance/permission remains unresolved.
 - ADR-009, ADR-010, ADR-011, EVT-OPEN-001..008 and LDM-OPEN-011 remain Open/Deferred as applicable.
-- P07-G01..G12 remain independently Open; no gate is closed by this checkpoint.
+- P07-G01..G11 remain independently Open; no gate is closed by this checkpoint.
 - PM-AUD-002, PM-AUD-008 and PM-AUD-011 may be updated to reflect additional partial evidence, but not promoted to Passed.
 - Physical model audit remains NOT PASSED; Stage 3 remains In Progress; physical-model acceptance is not prepared.
 - No production SQL, DDL, ORM schema, migrations or provisioning are authorized.
@@ -71,3 +71,14 @@ The earlier failed workflow attempts remain historical troubleshooting records. 
 3. Perform a focused evidence delta review for PM-AUD-002, PM-AUD-008 and PM-AUD-011; keep the overall audit NOT PASSED.
 4. Continue independent blocked workstreams: PostgreSQL/full-model constraints, actual Mermaid rendering, full IAM matrix/runtime owner enforcement, exact event owner decisions, approved workload baseline and privacy/legal review.
 5. Read back all changed documents and then perform the integrated PM-AUD-001..012 re-audit. Do not issue physical-model acceptance unless the audit passes and the owner separately accepts the exact model version.
+
+
+## Post-checkpoint synchronization — 2026-12-19
+
+Completed the synchronization actions listed above:
+1. P07_EVIDENCE_GATE_REGISTER.md 0.6.2 updated with run 13 and partial dispositions for P07-G01, G03, G04 and G09.
+2. P07_UNIFIED_EXECUTION_PACKAGE.md updated to 0.1.7.
+3. Focused evidence delta review completed: PHYSICAL_MODEL_AUDIT.md 1.11.3 and PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.27. PM-AUD-002/008/011 remain Partially Addressed; overall audit remains NOT PASSED.
+4. HANDOFF.md, PROJECT_STATE.md, ROADMAP.md, WORK_LOG.md and CHAT_LOG.md synchronized and read back from the canonical GitHub repository.
+
+The gate register contains P07-G01..G11; all remain independently Open or Deferred as applicable. Remaining work is the continuation of the blocked evidence workstreams and the integrated PM-AUD-001..012 re-audit. No SQL/DDL/migrations or physical-model acceptance.
