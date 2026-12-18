@@ -1,7 +1,7 @@
 # AZH — реестр типизированных межмодульных ссылок
 
 **Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
-**Версия:** 0.4.4  
+**Версия:** 0.4.5  
 **Дата:** 2026-12-17  
 **Статус:** Draft — eight owner allowlist decisions accepted at design level; resolver evidence and contract review remain open  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; MODULE_CONTRACTS.md 1.0.6; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.5.
@@ -29,27 +29,27 @@
 | science.argument_component.claim_profile_ref | claim_profile | Scientific Apparatus | Exact profile version required for immutable argument version | Candidate — owner-local resolver |
 | science.evidence_claim_association.claim_profile_ref | claim_profile | Scientific Apparatus | Exact claim profile/version snapshot required | Candidate — owner-local resolver |
 | science.citation.source_entity_ref | knowledge_entity restricted to K-07 | Knowledge Core | Stable source identity; source profile version separately addressable | Candidate — constrained |
-| science.citation.target_kind/ref | knowledge_entity, content_revision, relation_version, publication_event | respective owner: Knowledge Core, Content, Graph, Editorial | Snapshot/version required for mutable targets; immutable event/revision IDs are version-bound | Candidate — owner decision on citeability required |
+| science.citation.target_kind/ref | exactly knowledge_entity, content_revision, relation_version, publication_event | respective owner: Knowledge Core, Content, Graph, Editorial | Snapshot/version required for mutable targets; immutable event/revision IDs are version-bound | Owner-approved finite allowlist; resolver evidence pending |
 | graph.relation.source_entity_ref / target_entity_ref | knowledge_entity (K-01..K-09, then relation_type endpoint restrictions) | Knowledge Core | Stable identity; validate node type and lifecycle at relation command; relation_version stores endpoint snapshot refs | Candidate — constrained by relation type |
-| editorial.submission.target_kind/ref | content_item, content_revision, knowledge_entity, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, evidence_assessment, learning_path | respective owning module | Mandatory owner-issued immutable snapshot token/checksum at submission | Candidate — publishability policy must narrow |
-| editorial.publication_event.target_kind/ref | content_revision, knowledge_entity, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owning module | Mandatory exact published snapshot/version and visibility decision | Candidate — explicit publishable-kind approval required |
+| editorial.submission.target_kind/ref | retain the finite candidate set exactly as listed; no expansion; submission allowlist remains distinct from publication allowlist | respective owning module | Mandatory owner-issued immutable snapshot token/checksum at submission | Owner-approved finite allowlist; resolver evidence pending |
+| editorial.publication_event.target_kind/ref | retain the finite candidate set exactly as listed; no expansion; only learning_path is a directly publishable Learning aggregate | respective owning module | Mandatory exact published snapshot/version and visibility decision | Owner-approved finite allowlist; resolver evidence pending |
 | editorial.publication_schedule.target_revision_ref | content_revision | Content Management | Exact frozen revision ID/checksum | Candidate — narrow |
-| learning.learning_step.target_kind/ref | knowledge_entity, content_revision | Knowledge Core / Content | Pin target version when path version is published; current availability rechecked at read | Candidate — excludes undefined Learning Activity target |
+| learning.learning_step.target_kind/ref | knowledge_entity, content_revision; step itself is not a direct editorial publication target | Knowledge Core / Content | Pin target version when path version is published; current availability rechecked at read | Owner policy aligned; resolver evidence pending |
 | learning.learning_progress.path_ref | learning_path | Learning | Path version at progress event; stable path identity in current summary | Candidate — owner-local |
 | learning.learning_progress.step_ref | learning_step | Learning | Step version/path version captured by progress event | Candidate — owner-local |
-| iam.access_grant.subject_kind/ref | user_account only; service_principal excluded pending IAM-owned identity registry | Identity & Access | Principal identity stable; grant validity interval recorded | Candidate — owner policy accepted; resolver evidence pending |
+| iam.access_grant.subject_kind/ref | user_account only; service_principal excluded pending IAM-owned identity registry | Identity & Access | Principal identity stable; grant validity interval recorded | Owner-approved finite allowlist; resolver evidence pending |
 | iam.access_grant.target_kind/ref | role, permission | Identity & Access | Exact target version_no required; role version resolves to exact pinned permission versions | Constrained by approved Role XOR Permission and IAM-02-OPEN-01 |
 | iam.access_grant.scope_kind/ref and iam.policy_assignment.scope_kind/ref | global, module, resource | IAM scope resolver + relevant owner resolver | global => NULL ref; module => registered module code; resource => stable typed ref resolved by owning module | Owner-approved taxonomy 2026-12-18; organization/group/tenant excluded |
 | ai.ai_job.scenario_ref | ai_scenario | AI Assistance | Exact scenario version | Candidate — owner-local |
-| ai.ai_suggestion.target_kind/ref | knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Exact context snapshot and source versions required; acceptance re-resolves and reauthorizes | Candidate — owner decision on suggestion targets required |
-| ai.ai_tool_invocation.result_ref | registered tool-result artifact kinds only | owning tool adapter / AI Assistance | Tool version, invocation ID and result checksum | Open — result artifact model not fully catalogued |
-| search.search_document.source_kind/ref/version | knowledge_entity, content_revision, relation, learning_path, publication_event | source owner | Mandatory source version + visibility watermark | Candidate — align to indexable/publicable set |
-| search.indexing_job.source_kind/ref/version | same finite source kinds as search document | source owner | Mandatory monotonic source version | Candidate — must match search_document |
-| public_view.public_page_projection.source_kind/ref/version | content_revision, knowledge_entity, relation, learning_path, publication_event | source owner | Mandatory source version, publication snapshot and visibility version | Candidate — public projection only |
+| ai.ai_suggestion.target_kind/ref | exactly knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Exact context snapshot and source versions required; acceptance re-resolves and reauthorizes | Owner-approved finite allowlist; owner command required |
+| ai.ai_tool_invocation.result_ref | opaque adapter-owned artifact reference keyed by tool identity, invocation identity and checksum; no arbitrary URL/path/artifact kinds | owning tool adapter / AI Assistance | Tool version, invocation ID and result checksum | Owner policy accepted; adapter resolver contract pending |
+| search.search_document.source_kind/ref/version | exactly knowledge_entity, content_revision, relation, learning_path, publication_event | source owner | Mandatory source version + visibility watermark; current visibility rechecked | Owner-approved finite allowlist; resolver evidence pending |
+| search.indexing_job.source_kind/ref/version | same exact finite source kinds as search_document | source owner | Mandatory monotonic source version | Owner-approved finite allowlist; resolver evidence pending |
+| public_view.public_page_projection.source_kind/ref/version | exactly content_revision, knowledge_entity, relation, learning_path, publication_event; current Published and visible state only | source owner | Mandatory source version, publication snapshot and visibility version | Owner-approved finite allowlist; resolver evidence pending |
 | public_view.public_route_alias.target_kind/ref | content_revision, knowledge_entity, learning_path | respective owner | Current canonical route resolver; redirect history retained | Candidate — distinct from entity_alias |
 | ingest.reconciliation_result.target_kind/ref | knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Import record fingerprint + owner operation result | Candidate — limited to importer-supported types |
-| admin.audit_event.actor_kind/ref | user_account, system_process; service_principal excluded pending IAM identity registry | IAM / registered system-process resolver | Immutable actor identity snapshot | Candidate — actor-kind policy accepted; resolver evidence pending |
-| admin.audit_event.subject_kind/ref | exactly the 50 registered aggregate kinds across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Candidate — finite 50-kind policy accepted; resolver evidence pending |
+| admin.audit_event.actor_kind/ref | user_account, system_process; service_principal excluded pending IAM identity registry | IAM / registered system-process resolver | Immutable actor identity snapshot | Owner-approved actor-kind policy; resolver evidence pending |
+| admin.audit_event.subject_kind/ref | exactly the 50 registered aggregate kinds across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Owner-approved finite allowlist; resolver evidence pending |
 | admin.governance_request.target_kind/ref | relation_type, relation_group, assessment_method, role, permission, ai_scenario | Graph, Science, IAM, AI owners | Target version and requested change snapshot | Candidate — delegated governance only; admin never writes target tables |
 
 ### 2.1 Owner-approved IAM scope semantics — 2026-12-18
@@ -67,7 +67,11 @@ The owner approved exactly three scope kinds: global, module and resource. Globa
 7. Treating Administration & Audit as owner of relation groups, scientific methods, IAM permissions or AI scenarios.
 8. Allowing a target kind in a citation/submission/AI field merely because another field allows it.
 
-## 4. Open decisions before this registry can be marked Approved
+## 4. Historical owner-decision questions (superseded by §11)
+
+The following table is retained as a decision history only. All eight questions were answered by the owner on 2026-12-18 in §11; they are not currently open owner decisions. Resolver implementation and evidence remain open independently.
+
+## 4. Historical questions (resolved by §11); not an active gate
 
 | ID | Question | Required resolution |
 |---|---|---|
@@ -86,7 +90,7 @@ For every registry row: allowed kind resolves; disallowed kind rejected; missing
 
 ## 6. Gate
 
-This registry is a reconciled candidate, not a final approved allowlist. PM-AUD-002 remains open until TR-OPEN-001..008 are resolved, the resulting kind sets are reflected consistently in module contracts, requirements/workflows and physical inventory, and owner contract tests are specified. No SQL/DDL/migrations are authorized.
+This registry remains Draft pending owner resolver implementation, authorization/visibility checks and executable contract evidence. TR-OPEN-001..008 owner decisions are recorded in §11 and are no longer open owner questions. PM-AUD-002 remains Partially Addressed until resolver behavior and tests are verified. No SQL/DDL/migrations are authorized.
 
 ## 7. Merge-aware reference contract (Draft)
 
@@ -94,7 +98,7 @@ This registry is a reconciled candidate, not a final approved allowlist. PM-AUD-
 
 Field-specific dispositions are defined in the corrective design for Content bindings; Science profiles, argument/evidence associations and citations; Graph endpoints; Editorial submissions/publications; Import staging; Search/Public projections; Learning steps/progress; AI context/suggestions; IAM resource grants; and Public route aliases. Derived projections are invalidated/rebuilt. Historical editorial, scientific, progress and AI snapshots remain pinned. Conflicts or unsafe semantics fail closed and require reconciliation.
 
-This crosswalk does not resolve TR-OPEN-001..008 or approve final target allowlists. Owner permissions, publishability and citeability remain open. PM-AUD-002 remains open/partial.
+This historical crosswalk predates the owner decisions in §11. The finite allowlists are now owner-approved at design level; owner resolver/permission enforcement and tests remain open. PM-AUD-002 remains Partially Addressed.
 
 ## 8. Owner-approved merge policy overlay — 2026-12-17
 
@@ -108,15 +112,15 @@ Owner accepted the P-05 common typed-reference rules (LSM-XW-022), option A. For
 
 Resolver execution belongs to the target-owning module. Unknown kind, wrong subtype, absent or ambiguous target, stale snapshot, owner timeout/unavailability, policy uncertainty or insufficient permission fails closed. A resolver may return requested identity and canonical identity separately after merge; it must not mutate consumer references. Historical references and snapshots remain pinned. Current mutable reference changes require the consumer owner command, authorization, a new version and provenance evidence.
 
-This common contract does not approve any candidate allowlist. TR-OPEN-001..008 remain open, including service-principal identity (TR-OPEN-004), until exact field-level owner decisions, cross-document reconciliation and contract tests are complete. PM-AUD-002 is not closed by this addendum; no new field/table or cross-module FK is approved.
+This common contract does not itself define the allowlists; the owner-approved finite policies are in §11. Service-principal remains excluded. Cross-document implementation evidence and contract tests remain open. PM-AUD-002 is not closed by this addendum; no new field/table or cross-module FK is approved.
 
 ## 10. P-06 — typed-reference field reconciliation
 
 The field-specific registry contains **31 candidate reference fields**. Exact field-name comparison with PHYSICAL_ER_REGISTRY.md §4 confirms TR-001..TR-031 match one-to-one. The eight TR-OPEN-001..008 entries are policy decisions, not field rows; they are deliberately not counted as typed-reference contracts.
 
-All 31 entries remain candidate or constrained design rows, not an approved production allowlist. Owner resolution, exact allowed target kinds, target-version/snapshot semantics, visibility and authorization checks, missing/ambiguous/stale behavior and test evidence must be completed per field. Unknown kinds, wrong subtypes, unresolved/stale targets, resolver failure and authorization uncertainty fail closed.
+All 31 entries remain design-level contracts, not production-implemented resolvers. Owner target-kind decisions are recorded in §11. Target-version/snapshot semantics, visibility and authorization enforcement, missing/ambiguous/stale behavior and executable evidence must still be completed per field. Unknown kinds, wrong subtypes, unresolved/stale targets, resolver failure and authorization uncertainty fail closed.
 
-TR-OPEN-004 has been narrowed: the global/module/resource scope taxonomy is already owner-approved; only service-principal identity and resolver ownership remain open. TR-OPEN-001..008 remain open as applicable. This registry is not Approved; no new target kind, table, column or cross-module FK is authorized.
+TR-OPEN-004 owner decision is complete: service_principal is excluded pending IAM-owned identity registry; global/module/resource scopes remain approved. TR-OPEN-001..008 owner decisions are resolved in §11. This registry remains Draft pending resolver implementation/evidence; no new target kind, table, column or cross-module FK is authorized.
 
 ## 11. P-06 — owner-approved resolution of TR-OPEN-001..008 (2026-12-18)
 
@@ -132,3 +136,7 @@ This section supersedes the open-decision disposition in §4 and §10. Owner acc
 8. **TR-OPEN-008 — System/tool identity:** `system_process` is a registered actor kind. Tool results are opaque adapter-owned artifact references keyed by tool identity, invocation identity and checksum; arbitrary URL/path/artifact kinds are forbidden. `service_principal` remains deferred under TR-OPEN-004.
 
 These decisions close owner-decision questions, not resolver implementation or test evidence. All 31 field rows remain subject to owner resolver, authorization, lifecycle/visibility, stale/ambiguous/timeout behavior and future contract tests. Registry remains Draft pending those checks. No new reference fields, tables, columns or cross-module FKs are approved.
+
+## 12. P-06 cross-document normalization — 2026-12-18
+
+Sections 2–10 have been reconciled to the owner decisions in §11. Any earlier wording that labels TR-OPEN-001..008 as unresolved is historical and superseded. The eight decision questions are closed at design level; the registry itself remains Draft because resolver contracts, authorization/visibility behavior and executable contract evidence are not yet implemented or verified. All 31 field-specific reference rows remain in place.
