@@ -422,3 +422,8 @@ ADR-005 обновлён до 0.4.0 и включает run 002 (15/15 synthetic
 ## P-07.3 ADR-005 parser/sanitizer probe — 2026-12-18
 
 Дополнительный компонентный прогон ADR-005: 29/29 Pass — Markdown parser edge cases, hostile HTML/URL sanitizer matrix, PyYAML SafeLoader rejection. Это не полное serializer/fuzz/security/migration доказательство. Формат A/B/C не выбран, ADR-005 Open.
+
+
+## P-07.5 unified package — 2026-12-18
+
+По запросу пользователя шесть оставшихся направлений и последующие зависимые действия объединены в единый пакет P-07.5. Один рабочий цикл и integrated re-audit; шесть независимых evidence gates и owner approvals сохраняются. Подготовка пакета не является выполнением тестов или закрытием gates.
