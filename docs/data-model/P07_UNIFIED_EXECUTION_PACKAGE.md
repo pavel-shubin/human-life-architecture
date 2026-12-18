@@ -1,10 +1,10 @@
 # HLA — P-07.5 Unified Evidence Closure & Physical Model Re-Audit
 
-**Version:** 0.1.7  
+**Version:** 0.1.8  
 **Date:** 2026-12-19  
 **Status:** Prepared as one execution package; execution may proceed under the existing P-07 authorization  
 **Project:** Stage 3 — Physical Data Model  
-**Branch:** main
+**Branch:** stage-03/mermaid-er-audit-v4
 
 ## 1. Purpose
 
@@ -297,3 +297,14 @@ Results: ADR-005 corpus 51 assertions; component property 420/420; parser/securi
 The evidence is bounded synthetic, pure-function and test-double evidence. It does not validate production owner resolvers, the complete permission matrix, production database schema/engine, event transport, workload performance/SLOs, privacy/legal policy or XSS certification. Twenty-three typed-reference fields remain blocked. The evidence register now records the partial updates to P07-G01, G03, G04 and G09. No gate is closed; physical audit remains NOT PASSED; Stage 3 remains In Progress; no SQL/DDL/migrations or physical acceptance are authorized.
 
 The serializer-linked false-positive assertion and the import-time SystemExit in the typed resolver module were corrected before the successful run. See P07_5_EXECUTION_CHECKPOINT_003.md for commands, artifact contents, corrections and exact limitations.
+
+
+## P-07.5 WS-6 Mermaid rendering and ER coverage — 2026-12-19
+
+- GitHub Actions workflow: HLA Mermaid validation, run 16; run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50391986371; conclusion: success.
+- Pinned renderer: Mermaid CLI 11.4.2; GitHub-hosted Ubuntu/Node.js 22/Python 3.13; Puppeteer configured with no-sandbox flags for the hosted runner.
+- Rendered **9/9** fenced Mermaid blocks successfully: six architecture diagrams and three physical ER views. SVG artifact: hla-mermaid-rendered-16 (artifact ID 17268252467; 49,220 bytes), uploaded and available in the workflow run.
+- ER coverage check passed: 3 ER views, 56 relationship lines, 63 unique diagram entities, 104 registry tables, 63/63 exact entity-to-registry matches, 41 tables intentionally omitted from compact overview nodes.
+- Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
+- P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
+- PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.

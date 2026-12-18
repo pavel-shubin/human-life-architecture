@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.41  
+**Версия:** 1.3.42  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 
@@ -597,3 +597,15 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Current references use shubinlabs. Historical pavel-shubin references are retained only where they document the former GitLab/GitHub path or migration history; do not rewrite historical commits or logs.
 - Branch policy: one stage-<number>/<work-package> branch per project stage, based on main; independent corrections from parallel chats use separate chat-fixes/<topic> branches based on the active stage branch and PR back into that stage branch; independent project-wide corrections use chat-fixes/<topic> based on main and PR into main; maintenance uses maintenance/<topic>. Completed stage branches merge to main only by reviewed Pull Request after checks, audit and acceptance as applicable.
 - Created stage-03/mermaid-er-audit for the active Stage 3 work package and maintenance/github-account-rename-v2 for this synchronization. GitHub reports existing branches as unprotected; main ruleset/branch protection and required checks remain a configuration action, not yet enforced.
+
+
+## P-07.5 WS-6 Mermaid rendering and ER coverage — 2026-12-19
+
+- Active Stage 3 branch: stage-03/mermaid-er-audit-v4.
+- GitHub Actions workflow: HLA Mermaid validation, run 16; run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50391986371; conclusion: success.
+- Pinned renderer: Mermaid CLI 11.4.2; GitHub-hosted Ubuntu/Node.js 22/Python 3.13; Puppeteer configured with no-sandbox flags for the hosted runner.
+- Rendered 9/9 fenced Mermaid blocks successfully: six architecture diagrams and three physical ER views. SVG artifact: hla-mermaid-rendered-16 (artifact ID 17268252467; 49,220 bytes), uploaded and available in the workflow run.
+- ER coverage check passed: 3 ER views, 56 relationship lines, 63 unique diagram entities, 104 registry tables, 63/63 exact entity-to-registry matches, 41 tables intentionally omitted from compact overview nodes.
+- Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
+- P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
+- PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
