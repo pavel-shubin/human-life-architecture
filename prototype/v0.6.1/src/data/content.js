@@ -198,7 +198,7 @@ export const authors = [
   {
     id: 'aristotle',
     visualLibrary: true,
-    portrait: { src: './content/authors/portraits/aristotle.svg', type: 'historical', label: 'Историческое изображение', source: 'https://commons.wikimedia.org/wiki/File:Aristotle.jpg', license: 'Public Domain Mark 1.0', description: 'Портрет из Iconographie Grecque, 1808; автор Visconti' },
+    portrait: { src: './content/authors/portraits/aristotle.svg', type: 'original-illustration', label: 'Авторская иллюстрация HLA', source: 'https://commons.wikimedia.org/wiki/File:Aristotle.jpg', license: 'Public Domain Mark 1.0', description: 'Портрет из Iconographie Grecque, 1808; автор Visconti' },
     initials: 'АР',
     name: 'Аристотель',
     years: '384–322 до н. э.',
