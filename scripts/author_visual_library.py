@@ -70,7 +70,7 @@ def save_manifest(path: Path, manifest: dict[str, Any]) -> None:
     """Atomically persist manifest state after successful acquisition/processing."""
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + ".tmp")
-    temp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(path)
 
 
@@ -249,7 +249,7 @@ def acquire_asset(asset: dict[str, Any], output_dir: Path, confirm: bool, max_by
             "local_original_path": str(final_path),
             "acquisition_status": "acquired_verified"
         }
-        receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return receipt
     finally:
         if temp_path is not None:
