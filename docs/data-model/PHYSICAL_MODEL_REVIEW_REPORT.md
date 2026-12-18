@@ -77,7 +77,7 @@ The owner approved compact thematic ER views plus an exhaustive static table/rel
 Verified registry counts:
 - 104 unique candidate schema.table entries (104/104 physical inventory coverage);
 - 60 unique local-FK candidate relationship rows;
-- 40 field-specific typed-reference contracts;
+- 31 field-specific typed-reference contracts (the eight TR-OPEN decisions are separate gates);
 - 9 typed/no-direct-FK rows retained as a separate integrity-matrix crosswalk;
 - no duplicate table IDs or relationship row IDs;
 - table classes total 90: 41 local-FK-bearing, 17 typed-ref-only, 9 both, 23 root/registry/projection/independent.
