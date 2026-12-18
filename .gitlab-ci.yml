@@ -1,6 +1,6 @@
 image: node:lts
 
-pages:
+create-pages:
   stage: deploy
   script:
     - mkdir -p public
