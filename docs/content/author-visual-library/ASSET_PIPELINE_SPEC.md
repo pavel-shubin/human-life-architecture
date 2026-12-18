@@ -69,3 +69,27 @@ Record tool versions, exact processing parameters, input SHA-256, output SHA-256
 - Decode images in a constrained process where practical.
 - Keep archive permissions and secrets out of the repository.
 - Log failures without exposing credentials or private correspondence.
+
+
+## 8. Controlled acquisition command
+
+The CLI supports `acquire` for approved originals. It requires:
+- `rights_status=cleared`;
+- `acquisition_status=approved_to_acquire`;
+- `acquisition_allowed=true`;
+- a rights evidence reference, source page, HTTPS original URL, licence and attribution;
+- explicit operator confirmation via `--confirm-download`.
+
+It rejects insecure redirects, non-image content types, files above the configured size limit, mismatched source dimensions, and mismatched source-provided checksums. It refuses to overwrite an existing original or receipt. It writes the untouched original and a JSON acquisition receipt containing the final URL, timestamp, MIME type, detected format, dimensions, byte length, SHA-256 and source checksum verification result.
+
+Example (only after the individual asset has passed its rights and owner-approval gates):
+
+```bash
+python scripts/author_visual_library.py acquire \
+  --manifest prototype/v0.6.1/content/authors/author-images.json \
+  --asset-id HLA-AIMG-ELIAS-001 \
+  --output-dir restricted/author-visual-library/originals \
+  --confirm-download
+```
+
+The current research manifest intentionally has no acquisition approvals, so this command must fail closed for all current records.

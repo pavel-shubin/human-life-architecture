@@ -231,6 +231,9 @@
                 }
               }
             }
+          },
+          "acquisition_allowed": {
+            "type": "boolean"
           }
         },
         "additionalProperties": true

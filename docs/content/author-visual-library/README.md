@@ -15,7 +15,7 @@ This directory contains the implementation plan and controls for acquiring, clea
 
 ## Tooling
 
-- `scripts/author_visual_library.py` — manifest validation, image processing, and integrity verification.
+- `scripts/author_visual_library.py` — gated HTTPS acquisition, manifest/schema validation, SHA-256/source-checksum verification, image processing and integrity verification.
 - `scripts/requirements-author-visual-library.txt` — pinned Pillow and JSON Schema dependencies.
 - `tests/test_author_visual_library.py` — manifest, rights-gate, integrity, derivative and embedded-metadata tests.
 

@@ -21,10 +21,31 @@ class AuthorVisualLibraryTests(unittest.TestCase):
         self.assertEqual(13, len(manifest["assets"]))
         self.assertEqual(10, len({asset["author_id"] for asset in manifest["assets"]}))
 
+    def test_acquisition_gate_fails_closed_for_research_record(self):
+        asset = {"asset_id": "HLA-AIMG-TEST-001", "asset_status": "candidate_rights_review"}
+        with self.assertRaises(PermissionError):
+            avl.acquisition_gate(asset)
+
     def test_rights_gate_fails_closed_for_research_record(self):
         asset = {"asset_id": "HLA-AIMG-TEST-001", "asset_status": "candidate_rights_review"}
         with self.assertRaises(PermissionError):
             avl.rights_gate(asset)
+
+    def test_acquisition_gate_requires_owner_approved_acquisition(self):
+        asset = {
+            "rights_status": "cleared",
+            "acquisition_status": "approved_to_acquire",
+            "acquisition_allowed": True,
+            "rights_evidence_ref": "permissions/test-grant.pdf",
+            "source_page_url": "https://example.org/source",
+            "original_file_url": "https://example.org/image.jpg",
+            "license": "CC0 1.0",
+            "attribution": "Test attribution"
+        }
+        avl.acquisition_gate(asset)
+        asset["acquisition_allowed"] = False
+        with self.assertRaises(PermissionError):
+            avl.acquisition_gate(asset)
 
     def test_rights_gate_requires_all_explicit_permissions(self):
         asset = {
