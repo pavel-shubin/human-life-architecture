@@ -247,3 +247,8 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 - Решение внесено в ADR-018, IAM_ACCESS_CONTROL_MODEL.md 0.3.0, PDM 0.12.0, dictionary 0.7.0, lifecycle state machines 0.4.0 и crosswalk 0.4.0. LSM-XW-002 закрыт на уровне design reconciliation.
 - Начат IAM-03. Создан IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0 Draft с пятью предложениями владельцу: atomicity, proof-of-control/failure, compromise scope, session revocation, multiple credentials per kind. LSM-XW-003 остаётся открытым.
 - Пользователь ранее попросил предоставлять нажимные кнопки для выбора/подтверждения решений; следующий owner review должен использовать кнопки.
+
+
+## 2026-12-18 — IAM-03: все пять решений владельца приняты
+
+Пользователь ответил «принимаю всё» на пять предложений IAM-03. Это зафиксировано как явная приёмка всех пяти решений, не как приёмка физической модели или разрешение на DDL. Утверждены: атомарная локальная IAM-транзакция двух отдельных old/new credential transitions после внешнего provision; проверка нового credential через proof-of-control и закрытие при окончательном отказе/expiry; воздействие только на exact compromised credential; отзыв всех активных пользовательских сессий с синхронным IAM enforcement; поддержка нескольких Active credentials одного kind и адресная ротация. Изменения внесены в IAM_CREDENTIAL_ROTATION_MODEL 0.2.0 и связанные физические спецификации. LSM-XW-003 addressed at design level; PM-AUD-005 remains Partially Addressed; overall audit NOT PASSED. DDL/migrations/runtime implementation/tests не создавались.
