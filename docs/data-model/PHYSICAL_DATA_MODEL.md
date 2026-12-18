@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.16.0  
+**Версия:** 0.17.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -128,7 +128,7 @@ All listed FKs are within the owning schema. References to other modules are typ
 | content_element | id, revision_id FK, parent_element_id self-FK, ordinal, element_type, payload | UNIQUE(revision_id,parent,ordinal); parent must belong to same revision |
 | content_entity_binding | id, content_id FK, entity_ref (Knowledge Core), binding_role, context | UNIQUE(content_id,entity_ref,binding_role); index(entity_ref) |
 | publication_hierarchy_node | id, content_id FK, parent_node_id self-FK, sibling_order, structural_kind | Unique sibling order; no cycles |
-| media_asset | id, checksum_algorithm, checksum_value, media_kind, rights_state, source_ref, scan_state, storage_ref, lifecycle_state | Unique checksum subject to rights/tenant policy |
+| media_asset | id, checksum_algorithm, checksum_value, media_kind, rights_status (versioned decision), source_ref, scan_status (checksum/policy-bound assessment), storage_ref, lifecycle_state (Active/Retired) | Unique checksum subject to rights/tenant policy; availability derived per use context, not stored globally |
 | content_asset_reference | id, revision_id FK, asset_id FK, usage_role, ordinal | UNIQUE(revision_id,ordinal); index(asset_id) |
 | localization_lineage | id, content_id FK, locale, source_locale, state_code | One active lineage per content+locale via partial unique index |
 | render_projection | id, revision_id FK, renderer_name/version, source_checksum, output_checksum, storage_ref, generated_at | Unique revision+renderer+version+source checksum; rebuildable |
@@ -602,3 +602,48 @@ Retire Completed requires: no active protection or independent blocking hold; ma
 - If a completed operation is later found incorrect, use a separately authorized compensating operation; preserve original receipts, transitions and snapshots.
 
 This section is a documentary contract. It adds no table and approves no unreviewed physical columns. Database-specific enforcement, event schemas/edges, runtime receipt storage, retries and tests remain unexecuted; ADR-009 remains Open and DDL/migrations remain prohibited.
+
+
+
+## 24. LSM-XW-007 — media asset safety, rights and contextual availability (2026-12-18)
+
+The former single media_asset lifecycle is decomposed into four orthogonal concerns. Candidate field names below are logical semantics, not approval to add physical columns without field-level reconciliation:
+
+- `scan_status`: technical scan outcome for a specific immutable byte identity (checksum algorithm + checksum value) and scanner/policy version.
+- `rights_status`: rights decision and its evidence/version, independent of scan outcome.
+- `availability_state`: derived decision for a particular use context; it is not an independently writable lifecycle field and is not a global property of the asset.
+- `lifecycle_state`: asset existence/operational lifecycle only: Active or Retired.
+
+### 24.1 Independent scan dimension
+
+Allowed scan statuses: Pending, Scanning, Passed, Failed, Error, Stale. Initial receipt creates Pending; a scan attempt enters Scanning; a conclusive clean result creates Passed; a conclusive unsafe/policy-violating result creates Failed; an inconclusive/technical failure creates Error; changed bytes or changed applicable scan policy invalidates the previous result as Stale. A new attempt may start from Pending, Error or Stale; Failed may be rescanned only as a new explicitly authorized assessment/version, never by overwriting the failed result. Scan results are immutable facts tied to exact checksum and scanner/policy version. A checksum change creates a new byte identity and requires a fresh scan. No scan result is inferred from missing scanner, timeout or unavailable service. Only current Passed can satisfy the safety gate; every other state fails closed.
+
+### 24.2 Independent rights dimension
+
+Allowed rights statuses: Unknown, PendingReview, Granted, Restricted, Denied, Revoked, Expired. Unknown→PendingReview; PendingReview→Granted/Restricted/Denied; Granted↔Restricted only through a new versioned, evidenced rights decision; Granted/Restricted→Revoked or Expired; Denied/Revoked/Expired are terminal for that decision version. Reconsideration creates a new rights decision/version with new evidence; it does not rewrite historical decisions. A current decision must identify its evidence/provenance, decision authority, applicable scope, validity interval where one exists, and policy/contract version. The decision is evaluated against the requested use context. Restricted is not a global yes/no: it allows only contexts meeting all recorded limitations. Missing, contradictory, expired or unverifiable evidence fails closed. Scanner outcome never grants or revokes rights.
+
+### 24.3 Contextual derived availability
+
+Availability is evaluated for a specific `use_context`, not globally. The context is supplied by the requesting workflow and resolved against an approved finite context/policy registry; it must at minimum distinguish intended use/purpose and any rights dimensions applicable to that asset (for example audience, territory, channel, transformation, and time window). These are evaluation inputs, not silently approved columns. No free-form context string may bypass policy evaluation.
+
+Derived availability states:
+- Available — current scan is Passed; asset lifecycle is Active; storage object is verified retrievable; current rights decision permits the exact context without additional restrictions; no blocking security, policy or takedown hold exists.
+- Restricted — all hard gates pass and rights allow the exact context only subject to explicit enforceable conditions; the caller can satisfy and receives those conditions. It is not equivalent to unrestricted Available.
+- Pending — a required scan, rights review, storage verification or policy decision is incomplete or indeterminate.
+- Unavailable — a hard gate denies the requested context: scan Failed/Stale/Error, rights Denied/Revoked/Expired or scope mismatch, asset Retired, object missing/corrupt, or blocking hold.
+
+Precedence is fail-closed: any hard deny/hold → Unavailable; otherwise any unresolved required input → Pending; otherwise conditional rights → Restricted; otherwise → Available. A hard deny takes precedence over a pending input. Availability is a derived decision result with evaluated-at time, context/policy version and source-version references; it must be recomputed when any dependency changes. It must not be cached or reused across materially different contexts. Cache keys, if later used, include asset byte identity, scan result/policy version, rights decision/version, lifecycle version, storage verification version, use-context fingerprint and policy version. Cache invalidation is required on every dependency change.
+
+### 24.4 Lifecycle and reference interaction
+
+media_asset lifecycle is Active or Retired only. Retire is terminal for that asset identity; re-ingest creates a new asset identity/version rather than reactivating a retired object. Quarantine is an ingestion/storage handling condition, not a rights state or asset lifecycle state; an asset with Pending scan is unavailable for use. Rejected/Revoked are not media_asset lifecycle states.
+
+content_asset_reference remains a revision-scoped binding with Pending, Active, Invalidated, Removed. Activation is evaluated for the reference's actual usage_role and requesting/publication context; asset-level eligibility alone does not prove the particular reference is allowed. An Active reference becoming unavailable does not rewrite frozen content history: serving/rendering/publication must re-evaluate availability and fail closed; affected projections are invalidated/rebuilt by their owners. A reference may be explicitly invalidated through Content Management workflow with provenance. Removed remains terminal/history-preserving.
+
+### 24.5 Revocation, changed bytes and incident handling
+
+Revoking rights immediately makes every context relying on the revoked decision Unavailable; it does not wait for a rescan. A newly identified security threat invalidates availability immediately and marks the applicable scan result Failed/Stale according to whether the exact bytes were conclusively unsafe or the prior assessment no longer applies. Changed bytes always create a new checksum-bound scan assessment; previous scan history remains. Rights and scan histories are not deleted. Asset storage failure/missing object is Unavailable regardless of scan/rights. Reinstatement after a terminal rights decision requires a new decision/version with evidence; a new scan assessment likewise receives a new immutable assessment identity.
+
+### 24.6 Physical-model boundary
+
+The current candidate row `media_asset(id, checksum_algorithm, checksum_value, media_kind, rights_state, source_ref, scan_state, storage_ref, lifecycle_state)` is semantically superseded: `rights_state` and `scan_state` are normalized to the logical dimensions above; `lifecycle_state` is constrained to Active/Retired; contextual `availability_state` is derived and is not persisted as a single global field. This design does not approve new tables, columns, context registry schema or scan/rights evidence table shapes. Existing source_ref/provenance and owner-local version/transition records must be reconciled before physical field materialization. No DDL/migrations are authorized. Future tests CT-CONT-03 and CT-CONT-04 are specified in lifecycle matrix; none executed.
