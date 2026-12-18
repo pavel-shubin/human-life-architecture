@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.9.0  
+**Версия:** 1.0.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -194,3 +194,13 @@ The merge/retire operation contract does not add event types or make every state
 - Failed is terminal only after controlled reconciliation proves terminal unrecoverability. There is no Failed→Applying event/command. Post-Failed or post-Completed correction is a separate compensating operation; no cross-module rollback is emitted.
 
 No new event name, payload schema, transport, receipt table, or exactly-once guarantee is approved. Event edge/schema review and runtime delivery/replay tests remain open.
+
+
+
+## 14. Media asset event and cache invalidation boundary — LSM-XW-007 (2026-12-18)
+
+Scan assessment, rights decision, asset lifecycle and derived availability are separate facts. Any event emitted for a committed scan/rights/lifecycle change carries the asset identity/version, checksum identity where scan-related, decision/assessment version, actor/provenance, occurred/recorded timestamps, correlation/causation and policy version as applicable. Exact event names and payload schemas remain subject to EVT-OPEN reconciliation; this section does not approve new event names.
+
+A consumer must invalidate or version out contextual availability/projections when a dependency changes: scan result becomes Failed/Stale/Error; checksum changes; rights are Restricted/Denied/Revoked/Expired or otherwise revised; lifecycle becomes Retired; storage verification fails; applicable hold/policy/context registry changes. Rights revocation and confirmed security threat require immediate fail-closed serving behavior; asynchronous projection cleanup is not permission to continue serving. Each owner updates its own projection/cache; no cross-module writes.
+
+Availability cache keys, if implemented, must include asset byte identity, scan result/policy version, rights decision version, lifecycle version, storage verification version, typed use-context fingerprint and policy version. Cross-context reuse is forbidden. No exactly-once delivery or synchronous global invalidation is assumed; serving performs a current authoritative eligibility check or uses a bounded, version-validated result. Event names, transport and synchronous cache boundary remain open under EVT-OPEN-006.
