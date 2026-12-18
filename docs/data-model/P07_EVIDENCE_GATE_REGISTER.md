@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.4.0  
+**Версия:** 0.4.1  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -31,7 +31,7 @@ P-07 объединяет независимые проверки в один у
 - ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md version 0.3.0 has synthetic F-02..F-06 fixtures; F-01 provenance/permission remains unconfirmed; serializers and executable tests are absent.
 - PHYSICAL_ER_VIEWS.md version 0.3.0 documents Mermaid source but states renderer/DB were not executed.
 - ADR-009, ADR-010 and ADR-011 are present as normative sections in docs/architecture/ADR/README.md; they do not have separate standalone files. ADR-009 is Open for technology selection; ADR-010 has accepted principles but exact capability/role matrix and provider/session/MFA remain Open; ADR-011 has accepted evaluation policy but engine selection remains Open. Do not create duplicate ADRs unless later governance requires them.
-- Some project registers lag the latest specification versions and contain older P-06 descriptions. P-07 must reconcile them only after authoritative current documents and read-back are established.
+- Project registers were synchronized to P-07 checkpoints; historical P-06 text remains as dated history and must not be mistaken for current state.
 
 This inventory supersedes no normative model or owner decision.
 
@@ -113,3 +113,7 @@ F-02/F-03/F-04 YAML front matter and Markdown bodies parsed; F-05 JSON parsed; F
 - LDM-OPEN-011: created P07_PRIVACY_DATA_INVENTORY.md 0.1.0 mapping potential data classes/locations and legal questions. This is not legal review or retention policy; LDM-OPEN-011 remains Deferred.
 - ADR-005: run report 0.2.0 and fixture manifest 0.3.0 include syntax checks and limited A/B/C prototype results. PM-AUD-011 remains Open.
 - No independent gate is closed by these preparation artifacts.
+
+## P-07.1 source-reference reconciliation disposition — 2026-12-18
+
+Current source-reference headers were synchronized and read back for the physical model, dictionary, corrective design, ER registry, lifecycle/provenance, lifecycle state machines, typed-reference registry, event contracts, enforcement design, integrity matrix, FK reconciliation, traceability and ER views. The physical audit checked-artifact list and review report header now reference current versions. Historical sections intentionally retain the versions reviewed at those dates; they are not silently rewritten. This closes the documentary header-alignment subtask only, not the physical audit.
