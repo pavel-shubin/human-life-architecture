@@ -38,8 +38,8 @@
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
 - `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
-- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.14.0 Draft; 104 candidate tables statically reconciled; IAM-02/03 and LSM-XW-004 incorporated; PostgreSQL candidate only, ADR-009 remains Open.
-- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.9.0 Draft; 101/101 catalog mappings + corrective field contracts, including IAM-03 and Knowledge Entity lifecycle fields/guards.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.18.1 Draft; 104 candidate tables unchanged; P-01 and P-02 owner-approved lifecycle contracts incorporated; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.13.1 Draft; 101/101 catalog mappings plus P-01/P-02 logical field semantics; no new tables/columns approved.
 - `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns; seven duplicate rows removed; 69 unique relationship/reference rows, column-level reconciliation complete: 60 constraints, 63 memberships, 60 distinct columns.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
@@ -47,14 +47,14 @@
 - `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.4.0 Draft; 22/104 intentional overview nodes; static inventory reconciliation 104/104.
 - `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.7.0 Draft; aggregate lifecycle matrix cross-reference added; 90 prior rows + 14 corrective structures; 104/104 IDs and field lists reconciled.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.4.0 Draft; IAM scope taxonomy accepted; TR-OPEN-001..008 remain, including service-principal identity.
-- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.8.0 Draft; IAM synchronous enforcement boundary; EVT-OPEN-001..008 remain.
+- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 1.1.1 Draft; P-02 editorial event semantics aligned; EVT-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.4.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.7.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
-- `docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md` — 0.6.0 Draft; 50 aggregate kinds; IAM-03 and Knowledge Entity four-state lifecycle reconciled.
-- `docs/data-model/PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` — 0.6.0 Draft; 50/50 aggregate crosswalk; LSM-XW-001..004 addressed at design level; future tests remain unexecuted.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.8.1 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md` — 0.10.1 Draft; editorial lifecycle P-02 integrated; future tests not executed.
+- `docs/data-model/PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` — 0.11.1 Draft; 50/50 aggregate crosswalk; LSM-XW-001..013 addressed at design level; future tests remain unexecuted.
 - `docs/data-model/IAM_CREDENTIAL_ROTATION_MODEL.md` — 0.2.0 Accepted design baseline; all five IAM-03 owner decisions accepted; LSM-XW-003 addressed at design level.
-- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 1.1.0, NOT PASSED.
-- `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` — 0.3.0; CD-OPEN-001..010 Accepted by owner; LSM-XW-004 owner decision materialized.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 1.2.1, NOT PASSED.
+- `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` — 0.7.1; CD-OPEN-001..010 and P-01/P-02 contracts incorporated.
 - `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.1; 60/60 distinct child columns reconciled, 0 missing/extra.
 
 ## Архитектурные документы
@@ -77,11 +77,11 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Этап 3 остаётся In Progress: логическая модель принята; физическая модель Draft 0.13.0; аудит 1.7.0 NOT PASSED. Структурные сверки выполнены: 101/101 catalog mappings; 104/104 candidate table IDs/field lists; 12/12 module allowlists; 50/50 aggregate kinds. Подготовлены 50 aggregate и 16 cross-cutting future contract-test suites (не исполнялись). Из LSM-XW-001..025 четыре finding addressed at design level (IAM-01/02/03 и Knowledge lifecycle variant C); остаются LSM-XW-005..025.
+Этап 3 остаётся In Progress: физическая модель Draft 0.18.1; audit 1.8.1 NOT PASSED. Структурные сверки: 101/101 catalog mappings; 104/104 candidate table IDs/field lists; 12/12 module allowlists; 50/50 aggregate kinds. LSM-XW-001..013 Addressed at design level; LSM-XW-014..025 остаются открытыми. Future contract tests определены, но не исполнялись.
 
-**Следующий конкретный шаг — пакет 3A Knowledge Core:** LSM-XW-005 (alias/external identifier/duplicate candidate), затем 006 (merge/retire operation states, consumer receipts and recovery). LSM-XW-004 addressed at design level; its future contract tests remain unexecuted. Для каждого — сверить physical dictionary, module contracts и workflows, предложить владельцу варианты только по неразрешённым доменным решениям, синхронизировать спецификации и будущие tests, выполнить read-back.
+**Следующий конкретный шаг — P-03 Import (LSM-XW-014)** по утверждённому пакетному протоколу. Затем P-04 (LSM-XW-015..019), P-05 (LSM-XW-020..025), P-06 — field/registry/test-vector reconciliation и полный повторный физический аудит.
 
-Далее следовать пакетам 3B Content/Media (007–008), 3C Science/Graph (009–010), 3D Editorial (011–013), 3E Import (014), 3F Search/Learning/AI/Public/Admin (015–019), 3G cross-cutting contracts (020–025), 3H canonical registries/test vectors/full audit. Не повторять 104-table inventory reconciliation без изменения источника. После каждого успешно сверенного пакета автоматически переходить к следующему.
+P-01 и P-02 приняты и синхронизированы. Не повторять закрытые пакеты без обнаружения противоречий. Сохранять порядок: P-03 Import → P-04 Search/Learning/AI/Public/Admin → P-05 сквозные контракты → P-06 финальная сверка и аудит.
 
 Выход из этапа 3: все lifecycle contracts согласованы; PM-AUD-001..012 имеют обоснованный disposition; physical audit Passed; пакет физической модели отдельно принят владельцем. До этого DDL/SQL/migrations запрещены. PM-AUD-005 остаётся Partially Addressed; LDM-OPEN-011 privacy/legal остаётся отдельным deferred gate.
 
