@@ -548,11 +548,17 @@ User confirmed that the project must be called **HLA**. Legacy `прежнее �
 - Other gates remain open/deferred; physical audit remains NOT PASSED; Stage 3 remains In Progress. No SQL/DDL/migrations or physical-model acceptance.
 
 
-## 2026-12-19 — Добавить прямой переход к статье с главной
+## 2026-12-19 — Prototype v0.6.1: author portrait gallery
 
-По запросу пользователя в отдельной ветке `chat-fixes/homepage-article-entry` добавлена кнопка «Читать статью» в первый экран главной страницы. Она открывает статью 01-02 «Человек в системе научного и философского знания» напрямую через существующую навигацию `data-article`; переход к книгам сохранён. Выбрана статья со статусом «доступна для чтения». Изменение документировано; до публикации остаются проверки, PR и приёмка.
+- Replaced the ten author-gallery SVG references with direct image-file URLs for Public Domain / CC0 portraits from Wikimedia Commons: Aristotle, Plato, Confucius, Augustine, Thomas Aquinas, René Descartes, John Locke, David Hume, Charles Darwin and Epictetus.
+- Recorded each source page, direct asset URL, rights status and descriptive note in `prototype/v0.6.1/content/authors/author-images-main.json` (manifest 1.1.0). Ancient authors are represented by later historical/artistic depictions, not verified likenesses.
+- Updated gallery copy and image loading policy; retained the responsive portrait layout: large image area separate from card text, separate profile image column, stacked layout on narrow screens, and distinct popover portrait area. CSS cache key bumped to `20261219-5`.
+- Main commit: `98c50eb615fb57775d3520153e3c1972f1a30deb`.
+- GitHub Pages deployment: [run 50406216027](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216027) — SUCCESS. HLA evidence checks: [run 50406216074](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216074) — SUCCESS.
+- Scope note: image files are currently served from Wikimedia's direct static image host rather than mirrored into the Git repository; this avoids the previous Commons page/redirect URLs but leaves image delivery dependent on Wikimedia availability. Visual rendering on the live page still needs owner confirmation.
+- This prototype update does not change Stage 3 status, physical-model audit status, or any Stage 3 evidence gate.
 
 
-### Результат реализации — 2026-12-19
+## 2026-12-19 — Merge PR #23 и конфликт с обновлённым main
 
-PR #23 открыт: https://github.com/shubinlabs/human-life-architecture/pull/23. Ветка исправления синхронизирована с актуальным main; GitHub подтверждает mergeable=true. Выполнены 5/5 статических read-back проверок: наличие CTA, соответствие ID/названия/статуса статьи, существующий обработчик навигации и сохранение журнала. Mermaid validation check был queued. Merge, Pages deployment и визуальная проверка сайта ещё не выполнены.
+Пользователь разрешил merge PR #23 и поручил проверить Pages deployment и публикацию. Первая попытка merge отклонена GitHub из-за merge conflicts: `main` успел получить более свежие изменения галереи портретов. Принято решение сохранить их и перенести CTA «Читать статью» на актуальный main renderer, а журналы дополнить на базе свежих версий main. После синхронизации — повторные проверки, merge и контроль публикации.
