@@ -747,3 +747,12 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 ## 2026-12-19 — Усиление визуальной правки и сброс кеша
 
 После сообщения пользователя о том, что изменение не отображается, исправление усилено: hero-контейнер получил `isolation: isolate`, иллюстрация — `z-index: 4`, нижняя линия — `z-index: 2`. В `index.html` добавлен параметр версии к URL CSS, чтобы браузер запросил свежий файл. Первоначальный GitHub Pages deployment был успешным, но фактическое отображение у пользователя не подтвердилось; новый deployment ожидает проверки.
+
+
+## 2026-12-19 — Mermaid render and ER coverage validation
+
+- GitHub Actions HLA Mermaid validation run 16 passed: https://github.com/shubinlabs/human-life-architecture/actions/runs/50391986371.
+- Pinned Mermaid CLI 11.4.2 rendered 9/9 fenced Mermaid blocks (6 architecture diagrams and 3 physical ER views). SVG artifact hla-mermaid-rendered-16, ID 17268252467, 49,220 bytes, uploaded successfully.
+- ER node-to-registry check passed: 3 views, 56 relationship lines, 63 unique entities, 104 registry tables, 63/63 exact node matches, 41 tables intentionally omitted from compact views.
+- Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
+- P07-G08 and PM-AUD-012 passed at bounded documentary/render scope only. No database/DDL/runtime FK validation was performed. Overall physical audit remains NOT PASSED; Stage 3 remains In Progress. No SQL/DDL/migrations or physical-model acceptance.
