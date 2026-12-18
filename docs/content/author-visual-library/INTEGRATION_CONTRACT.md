@@ -1,11 +1,11 @@
 # Integration Contract — Author Portrait Assets
 
-**Status:** Preparation only; no UI implementation authorised by this document  
+**Status:** Owner-authorised prototype UI implementation; no canonical model or production database changes  
 **Version:** 1.0.0
 
 ## 1. Boundary
 
-This contract prepares the content package for a later, separately approved UI change. It does not change the author popover, author card, canonical domain model, physical schema, SQL, DDL, or migrations.
+This contract authorises prototype display of approved historical portraits and explicitly labelled AI reconstructions in author cards, profiles and popovers. It does not change the canonical domain model, physical schema, SQL, DDL, or migrations.
 
 ## 2. Input
 
