@@ -551,3 +551,9 @@ TR-OPEN-001..008 закрыты как owner decision questions на уровн�
 Read-back всех 12 обновлённых документов успешен. Статические проверки: 306/306 уникальных per-transition profiles; 31 typed-reference row сохранён; allowlists согласованы между Typed Reference Registry, ER Registry и Enforcement Design; crosswalk и audit отражают owner decisions. PM-AUD-002 остаётся Partially Addressed из-за отсутствия resolver implementation, authorization/visibility verification и executable contract tests. Stage 3 In Progress; audit NOT PASSED.
 
 Следующие gates: ADR-005 content format/round-trip; ADR-009 DB engine/constraint semantics; ADR-010 authorization matrix; ADR-011 workload/ACL baseline; EVT-OPEN-001..008; LDM-OPEN-011; resolver/runtime/DB/Mermaid evidence. Политические/юридические решения не принимаются без владельца/доказательств. DDL/SQL/migrations и executable tests не выполнялись.
+
+## 2026-12-18 — ADR-005 evidence gate preparation
+
+Создан ADR-005-CANONICAL-CONTENT-REPRESENTATION.md 0.1.0. Подготовлено сравнение трёх вариантов: Markdown canonical payload + constrained metadata; structured JSON block tree; hybrid canonical envelope с Markdown text leaves. Зафиксированы плюсы/риски, fixture corpus, semantic round-trip criteria, safe-rendering, deterministic serialization, diff/migration checks и acceptance criteria. PDM 0.18.9 и Audit 1.8.8 ссылаются на proposal. ADR-005 остаётся OPEN; PM-AUD-011 Open. Не выбран формат, не реализованы serializers, round-trip tests не запускались, payload type не изменён.
+
+Нужное owner clarification перед тестовым harness: ARTICLE_CONTENT_POLICY.md (отдельный Markdown source file для каждой статьи) распространяется на весь платформенный контент или только на проектные статьи? ADR-009/010/011, EVT и privacy/legal gates остаются независимыми. No DDL/SQL/migrations.
