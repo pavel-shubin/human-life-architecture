@@ -1059,21 +1059,21 @@ const authorPortraits = {
     "license": "Public Domain (historical artistic depiction)"
   },
   "vygotsky": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lev_Vygotsky.1923.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Lev_Vygotsky.1923.png",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Lev_Vygotsky.1923.png",
     "license": "Public Domain (Commons file status)"
   },
   "kant": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Immanuel_Kant_(portrait).jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Immanuel_Kant_%28portrait%29.jpg",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_(portrait).jpg",
     "license": "Public Domain Mark 1.0"
   },
   "berdyaev": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/NBerdyaev.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/NBerdyaev.jpg",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:NBerdyaev.jpg",
@@ -1087,28 +1087,28 @@ const authorPortraits = {
     "license": "Public Domain Mark 1.0"
   },
   "cassirer": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Ernst_Cassirer.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/33/Ernst_Cassirer.jpg",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Ernst_Cassirer.jpg",
     "license": "Public Domain Mark 1.0"
   },
   "buber": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Martin_Buber_portrait.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Martin_Buber_portrait.jpg",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Martin_Buber_portrait.jpg",
     "license": "Public Domain Mark 1.0 (Israel; PDM/US status stated on file page)"
   },
   "arendt": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Hannah_Arendt_1933.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Hannah_Arendt_1933.jpg",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Hannah_Arendt_1933.jpg",
     "license": "Public Domain (US; published without notice)"
   },
   "ibn-sina": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Portrait_of_Avicenna.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Portrait_of_Avicenna.jpg",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Avicenna_18th_c_lithograph.jpg",
