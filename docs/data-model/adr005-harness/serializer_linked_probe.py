@@ -61,7 +61,8 @@ for idx,src in enumerate(hostile):
   restored=dec(enc(model))
   safe=bleach.clean(RENDER(restored["body"]),**POLICY,strip=True)
   inspector=Inspector(); inspector.feed(safe)
-  check(f"hostile-{idx:02d}:{name}:no-active-content",not inspector.bad and not any(x in safe.lower() for x in ("javascript:","vbscript:","data:text/html")),str(inspector.bad))
+  # Inspect parsed HTML tags and attributes, not escaped source text: inert escaped payload text may legitimately contain these strings.
+  check(f"hostile-{idx:02d}:{name}:no-active-content",not inspector.bad,str(inspector.bad))
   if "safe-link" in src:
    check(f"hostile-{idx:02d}:{name}:safe-https-link-retained",'https://safe.example/path' in safe)
 # Malformed/unknown envelopes: each candidate must reject a foreign/unknown version.
