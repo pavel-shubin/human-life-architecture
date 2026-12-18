@@ -1,7 +1,7 @@
 # AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
-**Версия:** 0.6.0  
+**Версия:** 0.7.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — 104-row static reconciliation complete; per-aggregate semantics and full audit remain  
 **Источники:** PHYSICAL_ER_REGISTRY.md 0.4.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_DATA_DICTIONARY.md 0.4.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.4.0.
@@ -309,3 +309,10 @@ Created [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES
 Coverage is a documentary candidate matrix, not implementation proof. State-transition ledger inventory remains 12 module-local tables; no table or field inventory changed. Permission keys are not an approved IAM policy; transition-to-event mapping remains provisional; typed target allowlists remain open; privacy/legal retention and erasure remain Deferred.
 
 **PM-AUD-005 disposition:** Partially Addressed — aggregate/state/transition candidate coverage drafted for 12/12 modules. Remaining: owner review, aggregate vocabulary crosswalk against all table/field contracts, exact permission/COI policy, typed-reference and event contract closure, resolver/merge consumer tests, privacy/legal gate and DB/runtime enforcement. Overall physical audit remains NOT PASSED.
+
+
+## 13. Aggregate-level lifecycle crosswalk — 2026-12-18
+
+See `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0. All 50 aggregate kinds in the 12 PDM owner-local allowlists are structurally represented in `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.2.0. The strict dictionary/module-contract/workflow review records 25 unresolved findings. Table inventory and field-list reconciliation remain unchanged; aggregate state-field completeness is not proven by the 104-table inventory comparison.
+
+PM-AUD-005 remains Partially Addressed. Do not treat aggregate count equality as semantic or runtime validation.
