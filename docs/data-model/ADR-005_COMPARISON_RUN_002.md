@@ -23,7 +23,7 @@ Environment used:
 Harness source SHA-256: `faa2836d41ab7a4136633c24bae93c41ce65576f3f6d4a66475b18bc10512c34`  
 Generated result JSON SHA-256: `3dbff5082fb2a50ab082b5b82617153f09291b47af45451ef28557eb12d4dba6`
 
-The harness is stored in `adr005-harness/serializer_harness.py`; dependencies are pinned in `requirements.txt`; execution guidance and limits are in `README.md`. Fixtures are read from the canonical `fixtures/adr005/` directory.
+The harness is stored in `adr005-harness/serializer_harness.py`; dependencies are pinned in `requirements.txt`; execution guidance and limits are in `README.md`. The generated machine-readable output is committed as `adr005-harness/run-results.json`. Fixtures are read from the canonical `fixtures/adr005/` directory.
 
 ## 2. Corpus results
 
