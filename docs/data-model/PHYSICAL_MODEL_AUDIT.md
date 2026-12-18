@@ -1,10 +1,10 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.9.1  
+**Версия:** 1.9.2  
 **Дата:** 2026-12-18  
 **Статус:** Draft — P-07 evidence checkpoint; NOT PASSED; owner acceptance not requested  
-**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.3; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical snapshot); PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.8; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-005 0.3.0; ADR-005 fixtures 0.3.0; ADR-005 comparison run 0.2.0; ADR-017 and ADR-018.
+**Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.3; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical snapshot); PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.8; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-005 0.3.0; ADR-005 fixtures 0.3.0; ADR-005 comparison run 0.2.0; P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0; P07_IAM_CAPABILITY_INVENTORY.md 0.1.0; P07_PRIVACY_DATA_INVENTORY.md 0.1.0; ADR-017 and ADR-018.
 
 ## 1. Итог
 
@@ -417,3 +417,7 @@ Readiness checks found no local docker, psql or Mermaid CLI executable in the av
 ## P-07 evidence update — ADR-005 fixture syntax and prototype run — 2026-12-18
 
 Fixture manifest 0.3.0 records limited syntax/boundary checks for F-02..F-06 and one temporary synthetic A/B/C prototype run. B/C passed one synthetic semantic document; A failed semantic preservation of a Markdown link and nested paragraph. This is partial evidence only. F-02..F-06 have not all passed through A/B/C; F-01 remains excluded pending provenance/permission. PM-AUD-011 remains Open. No canonical format or physical payload type is selected.
+
+## P-07.2 preliminary evidence inventories — 2026-12-18
+
+Created three preparation artifacts: P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0 (official documentation comparison only; no DB/search choice or execution); P07_IAM_CAPABILITY_INVENTORY.md 0.1.0 (candidate capability families extracted; exact permission matrix and runtime evidence remain open); P07_PRIVACY_DATA_INVENTORY.md 0.1.0 (technical data-location inventory; no legal basis/retention policy determined). These artifacts do not close ADR-009, ADR-010, ADR-011 or LDM-OPEN-011. PM-AUD-001/002/008/010 remain open/partial/deferred as previously classified; overall verdict remains NOT PASSED.
