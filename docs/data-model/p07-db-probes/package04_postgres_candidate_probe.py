@@ -64,12 +64,13 @@ def reset(conn):
         BEFORE INSERT OR UPDATE OF parent_id ON hierarchy_node
         FOR EACH ROW EXECUTE FUNCTION reject_hierarchy_cycle();
       CREATE TABLE scientific_profile_slot(
-        entity_id text NOT NULL, node_family text NOT NULL, slot_kind text NOT NULL, profile_id text NOT NULL,
-        CHECK ((node_family='K04' AND slot_kind IN ('Claim','Hypothesis'))
-            OR (node_family='K08' AND slot_kind IN ('Argument','Evidence')))
+        knowledge_entity_ref text PRIMARY KEY,
+        node_family text NOT NULL CHECK(node_family IN ('K04','K08')),
+        profile_kind text NOT NULL,
+        profile_id text NOT NULL UNIQUE,
+        CHECK((node_family='K04' AND profile_kind IN ('Claim','Hypothesis'))
+           OR (node_family='K08' AND profile_kind IN ('Argument','Evidence')))
       );
-      CREATE UNIQUE INDEX one_primary_slot_per_entity
-        ON scientific_profile_slot(entity_id) WHERE slot_kind='Primary';
       CREATE TABLE duplicate_candidate(
         id text PRIMARY KEY, entity_a_id text NOT NULL, entity_b_id text NOT NULL,
         CHECK(entity_a_id<>entity_b_id)
@@ -109,10 +110,13 @@ def run():
             with conn.transaction(): conn.execute("INSERT INTO scientific_profile_slot VALUES ('K2','K04','Evidence','P2')")
         record("PG-09 invalid K04 Evidence pairing rejected",invalid_subtype,"reject")
         record("PG-10 valid K08 Argument pairing accepted",lambda: conn.execute("INSERT INTO scientific_profile_slot VALUES ('K3','K08','Argument','P3')"))
+        def second_slot():
+            with conn.transaction(): conn.execute("INSERT INTO scientific_profile_slot VALUES ('K1','K04','Hypothesis','P2')")
+        record("PG-11 second profile slot for same entity rejected",second_slot,"reject")
         def self_pair():
             with conn.transaction(): conn.execute("INSERT INTO duplicate_candidate VALUES ('D1','K1','K1')")
-        record("PG-11 duplicate candidate self-pair rejected",self_pair,"reject")
-        record("PG-12 distinct duplicate candidate pair accepted",lambda: conn.execute("INSERT INTO duplicate_candidate VALUES ('D2','K1','K2')"))
+        record("PG-12 duplicate candidate self-pair rejected",self_pair,"reject")
+        record("PG-13 distinct duplicate candidate pair accepted",lambda: conn.execute("INSERT INTO duplicate_candidate VALUES ('D2','K1','K2')"))
     with psycopg.connect(DSN) as c1, psycopg.connect(DSN) as c2:
         c1.execute("SET search_path TO "+SCHEMA)
         c2.execute("SET search_path TO "+SCHEMA)
@@ -122,7 +126,7 @@ def run():
                 with c2.transaction():
                     c2.execute("SET LOCAL lock_timeout='250ms'")
                     c2.execute("UPDATE lock_probe SET value=value+1 WHERE id=1")
-            record("PG-13 concurrent writer observes bounded row lock",second_writer,"reject")
+            record("PG-14 concurrent writer observes bounded row lock",second_writer,"reject")
     with psycopg.connect(DSN) as conn:
         conn.execute("SET search_path TO "+SCHEMA)
         value=conn.execute("SELECT value FROM lock_probe WHERE id=1").fetchone()[0]
