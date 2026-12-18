@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.13.6  
+**Версия:** 0.13.7  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.6.
@@ -544,7 +544,7 @@ No field additions or physical storage mapping are approved by this addendum. No
 - Typed reference fields require a field-specific target-kind allowlist and owner resolver. Generic G-REF is notation only, not permission to accept arbitrary target kinds. Resolver failure, stale/wrong target or authorization uncertainty fails closed.
 - Event emission is separately declared per transition code and approved producer/consumer edge. No universal event-per-transition rule is implied.
 - Privacy minimization applies to transition context, event payload, audit and snapshots. No retention duration, erasure or legal-hold semantics are assigned; LDM-OPEN-011 remains deferred.
-- These semantics do not add or imply physical columns. Existing field inventory remains unchanged; P-06 reconciles the 31 typed-reference field entries and the 104-table inventory, while per-transition Required/Optional/NotApplicable profiles and unresolved owner allowlists remain open.
+- These semantics do not add or imply physical columns. Existing field inventory remains unchanged; P-06 reconciles the 31 typed-reference field entries and the 104-table inventory, while resolver evidence and runtime/contract tests remain open. Per-transition Required/Optional/NotApplicable profiles are complete in LSM §20; TR-OPEN owner decisions are resolved at design level.
 
 ## 4.15 P-06 — dictionary and inventory reconciliation
 
