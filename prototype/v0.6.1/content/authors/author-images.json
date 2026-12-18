@@ -1,5 +1,5 @@
 {
-  "manifest_version": "1.0.0-draft.2",
+  "manifest_version": "1.0.0-draft.3",
   "purpose": "Prototype content asset manifest; not a canonical database schema.",
   "created_on": "2026-12-18",
   "assets": [
@@ -20,7 +20,13 @@
       "asset_status": "candidate_rights_review",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 1617,
+        "height": 1802,
+        "bytes": 1050000,
+        "checksum": null
+      }
     },
     {
       "asset_id": "HLA-AIMG-DARWIN-001",
@@ -39,7 +45,13 @@
       "asset_status": "candidate_rights_review",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 2448,
+        "height": 3456,
+        "bytes": 1190000,
+        "checksum": null
+      }
     },
     {
       "asset_id": "HLA-AIMG-SCHELER-001",
@@ -58,7 +70,13 @@
       "asset_status": "blocked_us_rights_unverified",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 476,
+        "height": 581,
+        "bytes": 67000,
+        "checksum": null
+      }
     },
     {
       "asset_id": "HLA-AIMG-BOAS-001",
@@ -77,7 +95,13 @@
       "asset_status": "candidate_source_identified_rights_review",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 442,
+        "height": 554,
+        "bytes": 45000,
+        "checksum": null
+      }
     },
     {
       "asset_id": "HLA-AIMG-VYGOTSKY-001",
@@ -92,11 +116,17 @@
       "license": "Public Domain / Public Domain Mark (Commons file page)",
       "rights_scope": "Commons page marks PD in source country and requires a US PD tag; verify underlying 1923 photograph's authorship/publication chain and local term before public release.",
       "attribution": "The Vygotsky Project, portrait of Lev Vygotsky; CC BY-SA 3.0.",
-      "modification_note": "Replacement candidate is 1,581 × 2,137 PNG; supersedes the 225 × 321 Vygotsky Project thumbnail as the preferred research candidate.",
+      "modification_note": "Preferred 1923 candidate, 1,581 × 2,137 PNG; Commons page identifies reproduction in Vygodskaya & Lifanova (1996), photographer unknown; supersedes the 225 × 321 Vygotsky Project thumbnail.",
       "asset_status": "candidate_rights_review",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 1581,
+        "height": 2137,
+        "bytes": 1010000,
+        "checksum": null
+      }
     },
     {
       "asset_id": "HLA-AIMG-CASSIRER-001",
@@ -115,7 +145,13 @@
       "asset_status": "candidate_blocked_pending_rights_confirmation",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 310,
+        "height": 499,
+        "bytes": 134000,
+        "checksum": null
+      }
     },
     {
       "asset_id": "HLA-AIMG-ELIAS-001",
@@ -134,7 +170,16 @@
       "asset_status": "candidate_rights_cleared_pending_asset_intake",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 1364,
+        "height": 1929,
+        "bytes": 450000,
+        "checksum": {
+          "algorithm": "SHA-1",
+          "value": "1f856ea9eeb8eb9bc652e55e9a1504e6014cb61f"
+        }
+      }
     },
     {
       "asset_id": "HLA-AIMG-LEONTIEV-001",
@@ -153,7 +198,13 @@
       "asset_status": "blocked_purchase_and_license_approval",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": 4000,
+        "height": 3129,
+        "bytes": 2200000,
+        "checksum": null
+      }
     },
     {
       "asset_id": "HLA-AIMG-RUBINSTEIN-001",
@@ -172,7 +223,13 @@
       "asset_status": "candidate_permission_required",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "checksum": null
+      }
     },
     {
       "asset_id": "HLA-AIMG-GEERTZ-001",
@@ -183,7 +240,7 @@
       "date_created": "1985",
       "source_institution": "Shelby White and Leon Levy Archives Center, Institute for Advanced Study",
       "source_page_url": "https://albert.ias.edu/entities/archivalmaterial/eefde79c-c0d9-4adb-a014-0abe3212610c",
-      "original_file_url": "https://albert.ias.edu/20.500.12111/5433",
+      "original_file_url": null,
       "license": "CC BY 4.0",
       "rights_scope": "Institute for Advanced Study owns copyright and explicitly licenses the image under CC BY 4.0 with proper attribution. Confirm attribution and any archive-specific conditions at download; repository record lists JPEG 145.87 KB and MD5 3087dddadabdef3aad8f9a7d553dbb61.",
       "attribution": "Linda Troeller, Clifford Geertz portrait, 1985. Institute for Advanced Study Archives. CC BY 4.0.",
@@ -191,7 +248,16 @@
       "asset_status": "candidate_rights_cleared_pending_asset_intake",
       "is_primary": false,
       "sha256": null,
-      "downloaded": false
+      "downloaded": false,
+      "source_file_metadata": {
+        "width": null,
+        "height": null,
+        "bytes": 145870,
+        "checksum": {
+          "algorithm": "MD5",
+          "value": "3087dddadabdef3aad9f8a7d553dbb61"
+        }
+      }
     }
   ],
   "research_checked_on": "2026-12-18",
