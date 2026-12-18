@@ -1,4 +1,4 @@
-# AZH — P-07 privacy/legal data inventory for LDM-OPEN-011
+# HLA — P-07 privacy/legal data inventory for LDM-OPEN-011
 
 **Version:** 0.1.0  
 **Date:** 2026-12-18  
@@ -7,7 +7,7 @@
 
 ## 1. Purpose and constraints
 
-This inventory identifies where personal, confidential or sensitive information may occur in the current AZH candidate model so that the owner and qualified counsel can determine jurisdiction-specific obligations and policy. It does not determine lawful basis, retention periods, consent, erasure exceptions, controller/processor roles or legal holds.
+This inventory identifies where personal, confidential or sensitive information may occur in the current HLA candidate model so that the owner and qualified counsel can determine jurisdiction-specific obligations and policy. It does not determine lawful basis, retention periods, consent, erasure exceptions, controller/processor roles or legal holds.
 
 No retention period, legal basis, jurisdiction, user-rights workflow or erasure exception is invented here. LDM-OPEN-011 remains Deferred until evidence and explicit owner approval exist.
 

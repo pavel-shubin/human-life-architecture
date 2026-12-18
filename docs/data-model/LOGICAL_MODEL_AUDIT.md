@@ -1,6 +1,6 @@
-# AZH — аудит логической модели данных
+# HLA — аудит логической модели данных
 
-**Документ:** AZH-LOGICAL-MODEL-AUDIT  
+**Документ:** HLA-LOGICAL-MODEL-AUDIT  
 **Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Conditional Pass — corrective updates внесены в LOGICAL_DATA_MODEL.md 0.2.0; три предметных решения ожидают подтверждения владельца.  

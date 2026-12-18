@@ -1,4 +1,4 @@
-# AZH — P-07 IAM accepted-invariant probe
+# HLA — P-07 IAM accepted-invariant probe
 
 **Version:** 0.1.0  
 **Date:** 2026-12-18  

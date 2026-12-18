@@ -1,4 +1,4 @@
-# AZH — P-07 event gate evidence reconciliation
+# HLA — P-07 event gate evidence reconciliation
 
 **Version:** 0.1.1  
 **Date:** 2026-12-18  

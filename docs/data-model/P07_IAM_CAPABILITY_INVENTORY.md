@@ -1,4 +1,4 @@
-# AZH — P-07 IAM capability inventory and permission-matrix gap analysis
+# HLA — P-07 IAM capability inventory and permission-matrix gap analysis
 
 **Version:** 0.1.3  
 **Date:** 2026-12-18  

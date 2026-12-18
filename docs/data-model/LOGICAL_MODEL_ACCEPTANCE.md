@@ -1,6 +1,6 @@
-# AZH — пакет проверки и приёмки логической модели данных
+# HLA — пакет проверки и приёмки логической модели данных
 
-**Документ:** AZH-STAGE-03-LOGICAL-MODEL-ACCEPTANCE  
+**Документ:** HLA-STAGE-03-LOGICAL-MODEL-ACCEPTANCE  
 **Версия:** 0.4.0  
 **Дата:** 2026-12-17  
 **Статус:** Accepted — owner confirmed 2026-12-17.
