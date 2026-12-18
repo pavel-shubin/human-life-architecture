@@ -21,6 +21,6 @@ jobs:
           path: |
             docs/data-model/p07-privacy/package06-privacy-inventory-trace.json
             docs/data-model/p07-privacy/PACKAGE-06-PROCESSING-LOCATION-REGISTER.csv
-            docs/data-model/PACKAGE-06-DATA-DOMAIN-REGISTER.csv
+            docs/data-model/p07-privacy/PACKAGE-06-DATA-DOMAIN-REGISTER.csv
             docs/data-model/p07-privacy/PACKAGE-06-DOMAIN-LOCATION-CROSSWALK.csv
           if-no-files-found: error
