@@ -508,3 +508,12 @@ GitLab create-file API вернул успешные ответы для трё�
 - LSM-XW-015..019 addressed at design level only. Future contract-test criteria specified, not executed. Physical field mapping/runtime evidence remain open; PM-AUD-005 Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress.
 - GitLab read-back completed for all 15 affected specifications/project registers; version markers, P-04 decision markers, lifecycle rows, LSM-XW-015..019 dispositions and future test criteria were checked. Cross-document checks passed.
 - No new tables/columns, event schemas, central receipts registry, cross-module writes, SQL/DDL/migrations or executable tests.
+
+## 2026-12-18 — P-05 accepted, designed and synchronized
+
+- Owner accepted all six P-05 recommendations A.
+- Synchronized common transition envelope and deterministic per-transition field applicability; owner-boundary authorization and deny/SoD/COI/emergency guards; field-specific typed-reference resolver/fail-closed contract; explicit opt-in event edges; aggregate/fact/event-schema/snapshot version distinctions; privacy minimization with no invented retention, erasure or legal-hold rules.
+- Updated PDM 0.18.4, dictionary 0.13.4, lifecycle 0.10.4, crosswalk 0.11.5, typed-reference registry 0.4.1, provenance reconciliation 0.7.1, event contracts 1.1.4, IAM model 0.3.1, WORKFLOWS 1.0.5, MODULE_CONTRACTS 1.0.6, audit 1.8.4 and review report 1.2.4.
+- Added future shared contract-test criteria CT-XC-01..06; not executed. LSM-XW-020..025 addressed at design level only.
+- Independent gates ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 remain open. PM-AUD-005 Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress.
+- No new tables/columns/event schemas, cross-module writes, SQL/DDL/migrations, runtime implementation or executable tests.
