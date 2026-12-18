@@ -28,7 +28,6 @@
           "author_id",
           "depicted_person",
           "image_type",
-          "source_page_url",
           "license",
           "asset_status",
           "is_primary",
@@ -53,7 +52,8 @@
               "painting",
               "drawing",
               "engraving",
-              "other"
+              "other",
+              "ai_reconstruction"
             ]
           },
           "creator": {
@@ -234,9 +234,113 @@
           },
           "acquisition_allowed": {
             "type": "boolean"
+          },
+          "generation_metadata": {
+            "type": "object",
+            "required": [
+              "provider_model",
+              "generated_at",
+              "operator",
+              "prompt_summary",
+              "disclosure"
+            ],
+            "properties": {
+              "provider_model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "generated_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "operator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "prompt_summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reference_assets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "disclosure": {
+                "const": "AI-реконструкция"
+              }
+            },
+            "additionalProperties": false
           }
         },
-        "additionalProperties": true
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "image_type": {
+                  "const": "ai_reconstruction"
+                }
+              },
+              "required": [
+                "image_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "generation_metadata"
+              ],
+              "properties": {
+                "source_page_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "original_file_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "license": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rights_status": {
+                  "enum": [
+                    "unknown",
+                    "review",
+                    "cleared",
+                    "blocked"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "image_type": {
+                  "not": {
+                    "const": "ai_reconstruction"
+                  }
+                }
+              },
+              "required": [
+                "image_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "source_page_url"
+              ]
+            }
+          }
+        ]
       }
     }
   },
