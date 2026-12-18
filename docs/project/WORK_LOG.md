@@ -425,3 +425,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - Обновлены PDM 0.14.0, dictionary 0.9.0, lifecycle state machines 0.6.0, crosswalk 0.6.0, corrective design 0.3.0, PROJECT_STATE 1.1.12, HANDOFF 1.2.4, BACKLOG 1.0.19.
 - LSM-XW-004 Addressed at design level; CT-KNOW-01 criteria updated, not executed. LSM-XW-006 remains open for exact operation-state/recovery/consumer-receipt semantics.
 - Read-back verification of all ten updated documents was completed successfully. No SQL/DDL/migrations, runtime code or tests; physical audit remains NOT PASSED.
+
+
+
+## 2026-12-18 — LSM-XW-005 owner acceptance and synchronization
+
+- Owner accepted proposed lifecycle/uniqueness contracts for entity_alias, external_identifier and duplicate_candidate.
+- Updated PDM 0.15.0, physical dictionary 0.10.0, lifecycle state machines 0.7.0, lifecycle crosswalk 0.7.0 and corrective design 0.4.0.
+- Added CT-KNOW-02..04 future contract-test criteria covering alias normalization/collision, provider-scoped external identifier verification/uniqueness and duplicate pair/evidence/terminality. Tests were not executed.
+- No new table approved. Potential physical fields (normalization version, provider uniqueness scope, evidence snapshot, successor link) remain subject to field-level reconciliation; inventory not silently expanded.
+- LSM-XW-005 Addressed at design level. Next inspect and resolve LSM-XW-006 merge/retire operation states, consumer receipts, partial failure and recovery. Physical audit NOT PASSED; no SQL/DDL/migrations/runtime code/tests.
