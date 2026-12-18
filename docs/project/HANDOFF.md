@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.48  
+**Версия:** 1.3.49  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -650,12 +650,21 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Current Stage 3 controls remain unchanged: physical model Draft; physical audit NOT PASSED; no production SQL/DDL/ORM schema/migrations/provisioning; physical-model acceptance not prepared.
 
 
-## Независимое исправление прототипа — переход к читаемой статье (2026-12-19)
+## 2026-12-19 — Prototype v0.6.1: author portrait gallery
 
-- Ветка: `chat-fixes/homepage-article-entry`, создана от актуального `main`.
-- В `prototype/v0.6.1/src/ui/renderers.js` в hero-блок добавлена кнопка «Читать статью» с `data-article="01-02"`; текущая кнопка перехода к книгам сохранена.
-- Цель: статья «Человек в системе научного и философского знания» (в `src/data/content.js` статус явно сообщает, что она доступна для чтения; около 18 минут).
-- Переход использует существующую делегацию кликов `data-article` в `src/app.js`, которая открывает страницу статьи; отдельный обработчик не требуется.
-- PR #23 открыт: https://github.com/shubinlabs/human-life-architecture/pull/23. Ветка синхронизирована с текущим `main` merge-коммитом `b67c8522b5aee02110fbc75384fefe1ac26f2760`; compare показывает ahead 6 / behind 0, GitHub REST подтверждает `mergeable=true`.
-- Статические read-back проверки: CTA в hero найден; article ID/title/status совпадают с каталогом; существующая делегация `data-article` устанавливает выбранную статью и открывает страницу чтения; continuity log прочитан обратно. Все проверки Pass.
-- GitHub Actions check `Render repository Mermaid diagrams` (run 50406038206) был `queued` при последней проверке; Pages workflow запускается только на push в `main`. Браузерная проверка и публикация ещё не выполнены. Не утверждать, что изменение уже опубликовано.
+- Replaced the ten author-gallery SVG references with direct image-file URLs for Public Domain / CC0 portraits from Wikimedia Commons: Aristotle, Plato, Confucius, Augustine, Thomas Aquinas, René Descartes, John Locke, David Hume, Charles Darwin and Epictetus.
+- Recorded each source page, direct asset URL, rights status and descriptive note in `prototype/v0.6.1/content/authors/author-images-main.json` (manifest 1.1.0). Ancient authors are represented by later historical/artistic depictions, not verified likenesses.
+- Updated gallery copy and image loading policy; retained the responsive portrait layout: large image area separate from card text, separate profile image column, stacked layout on narrow screens, and distinct popover portrait area. CSS cache key bumped to `20261219-5`.
+- Main commit: `98c50eb615fb57775d3520153e3c1972f1a30deb`.
+- GitHub Pages deployment: [run 50406216027](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216027) — SUCCESS. HLA evidence checks: [run 50406216074](https://github.com/shubinlabs/human-life-architecture/actions/runs/50406216074) — SUCCESS.
+- Scope note: image files are currently served from Wikimedia's direct static image host rather than mirrored into the Git repository; this avoids the previous Commons page/redirect URLs but leaves image delivery dependent on Wikimedia availability. Visual rendering on the live page still needs owner confirmation.
+- This prototype update does not change Stage 3 status, physical-model audit status, or any Stage 3 evidence gate.
+
+
+## 2026-12-19 — PR #23: разрешение конфликта с актуальным main
+
+- Пользователь разрешил merge PR #23 после проверок deployment и публикации.
+- Первая попытка merge была отклонена GitHub из-за конфликтов: `main` продвинулся после создания PR и получил обновление галереи портретов.
+- Ветка `chat-fixes/homepage-article-entry` обновляется переносом кнопки `data-article="01-02"` поверх актуального `main`; актуальная версия `renderers.js` взята из `main`, чтобы сохранить недавние изменения портретной галереи.
+- `PROJECT_STATE.md`, `HANDOFF.md`, `WORK_LOG.md`, `CHAT_LOG.md` дополнены на основе актуальных версий `main`, чтобы не перезаписывать свежую документацию.
+- Следующие действия: read-back и проверки; проверить mergeability PR #23, затем выполнить merge по уже полученному разрешению пользователя; дождаться GitHub Pages workflow и проверить фактическую публикацию.
