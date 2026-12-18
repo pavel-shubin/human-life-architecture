@@ -1,7 +1,7 @@
 # AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — 104-row static reconciliation complete; per-aggregate semantics and full audit remain  
 **Источники:** PHYSICAL_ER_REGISTRY.md 0.4.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_DATA_DICTIONARY.md 0.3.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.3.0.
@@ -300,3 +300,12 @@ Static comparison completed after the 14 corrective structures were added:
 - PDM ↔ ER registry field-list equality: 90/90 prior entries + 14/14 corrective entries = 104/104 exact; mismatch=0.
 
 This closes the table-level and field-list reconciliation subtask for PM-AUD-005. It does not close the full finding. Still required: state-machine transition tables/allowed transitions per aggregate, operation/provenance required/optional matrix by record family, lifecycle/merge eligibility and resolver contract tests, final typed-reference allowlists, exact event producer/consumer payload schemas and audit/recovery semantics, privacy/legal policy gates, and a repeat physical audit. No DB catalog, DDL, migration or runtime validation was performed.
+
+
+## 12. Aggregate-specific lifecycle state-machine coverage — 2026-12-18
+
+Created [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.1.0. It specifies candidate aggregate-specific states and transitions for every aggregate_kind allowlist in PDM §21.1 across all 12 modules, plus logical capability keys, guard classes, operation/version/idempotency rules, cross-module consumer invariants, provenance applicability and future contract-test criteria.
+
+Coverage is a documentary candidate matrix, not implementation proof. State-transition ledger inventory remains 12 module-local tables; no table or field inventory changed. Permission keys are not an approved IAM policy; transition-to-event mapping remains provisional; typed target allowlists remain open; privacy/legal retention and erasure remain Deferred.
+
+**PM-AUD-005 disposition:** Partially Addressed — aggregate/state/transition candidate coverage drafted for 12/12 modules. Remaining: owner review, aggregate vocabulary crosswalk against all table/field contracts, exact permission/COI policy, typed-reference and event contract closure, resolver/merge consumer tests, privacy/legal gate and DB/runtime enforcement. Overall physical audit remains NOT PASSED.
