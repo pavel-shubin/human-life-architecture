@@ -7,7 +7,7 @@
 
 ## 1. Цель и проверяемые baseline
 
-Проведена строгая документарная сверка `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.6.0 с:
+Проведена строгая документарная сверка `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.10.1 с:
 - `PHYSICAL_DATA_MODEL.md` 0.14.0, §21.1 (конечные allowlists 12 owner-local ledgers);
 - `PHYSICAL_DATA_DICTIONARY.md` 0.9.0, §§3–8, 12 (catalog mapping, critical field contracts, owner-local ledger/merge fields);
 - `MODULE_CONTRACTS.md` 1.0.2, §§2–6 (ownership, commands, invariants, dependency boundaries and contract-test expectations);
@@ -191,7 +191,7 @@ Each row below is a future owner-module contract-test suite. For each aggregate 
 
 1. Resolve LSM-XW-001..003 (IAM and credential aggregate semantics).
 2. Resolve LSM-XW-004..010 (Knowledge, content, science and graph state/field contracts).
-3. Resolve LSM-XW-011..014 (Editorial and import exact workflow edges/outcomes).
+3. Resolve LSM-XW-014 (Import); LSM-XW-011..013 Editorial are addressed at design level in §16.
 4. Resolve LSM-XW-015..019 (Search, Learning, AI, Public and Admin retry/recovery semantics).
 5. Close LSM-XW-020..025 only after the relevant field, IAM, typed-reference, event and privacy/legal contracts are ready.
 6. Freeze state/transition registries and derive executable test vectors (positive, negative, permission, concurrency, idempotency, recovery) per aggregate.
