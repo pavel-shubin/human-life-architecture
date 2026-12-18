@@ -1258,28 +1258,27 @@ body.reader-wide-layout .article-main {
 }
 
 
-/* Homepage viewport fit: keep the complete hero visible without clipping content. */
+/* Homepage hero: restore the original 560px minimum while keeping article cards in flow. */
 .hero {
-  height: min(520px, calc(100svh - 175px));
-  min-height: 420px;
-  padding: 24px 34px 58px;
-  gap: 16px;
+  height: auto;
+  min-height: 560px;
+  padding: clamp(34px, 4vw, 48px) 52px 82px;
+  gap: 30px;
+  align-items: center;
 }
 .hero-copy { align-self: center; }
-.home-articles { margin-top: 14px; }
-.home-articles-heading { margin-bottom: 7px; }
-.home-articles-grid { gap: 8px; }
-.home-article-card { gap: 5px; padding: 10px 11px; }
-.home-article-description { line-height: 1.35; }
-.hero-art { height: 220px; min-height: 220px; }
-.hero-art-card { width: 148px; height: 188px; }
+.home-articles { margin-top: 24px; }
+.home-articles-heading { margin-bottom: 10px; }
+.home-articles-grid { gap: 10px; }
+.home-article-card { gap: 7px; padding: 13px 14px 12px; }
+.home-article-description { line-height: 1.45; }
+.hero-art { height: auto; min-height: 270px; }
 @media (max-width: 1120px) and (min-width: 681px) {
-  .hero { height: min(520px, calc(100svh - 160px)); min-height: min(400px, calc(100svh - 160px)); padding-inline: 26px; }
-  .home-articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-article-card { padding: 9px 10px; }
+  .hero { height: auto; min-height: 560px; padding-inline: 30px; }
+  .home-articles-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-  .hero { height: auto; min-height: 0; padding: 20px 20px 54px; gap: 10px; }
+  .hero { height: auto; min-height: 0; padding: 30px 23px 74px; gap: 10px; }
   .hero h1 { font-size: clamp(34px, 8vw, 44px); line-height: 1.06; }
   .hero-actions { margin-top: 13px; }
   .home-articles { margin-top: 12px; }
