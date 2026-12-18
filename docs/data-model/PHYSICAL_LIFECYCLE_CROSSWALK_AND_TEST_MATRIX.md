@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.11.2  
+**Версия:** 0.11.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
@@ -314,3 +314,24 @@ No tests were executed. Overall physical audit remains NOT PASSED.
 ## 17. P-03 decision checkpoint — P03-01 accepted
 
 Owner accepted option A for P03-01: retry resumes the existing import_job, preserving import_job_id and operation_id, and resumes from the last confirmed checkpoint. Previously completed owner operations are not replayed. Only unconfirmed idempotent owner commands may be retried, using their stable idempotency keys; a partially applied import remains in NeedsReconciliation until outcomes are reconciled. This is an accepted decision, not yet a complete P-03 contract or LSM-XW-014 closure. Exact checkpoint evidence, receipt mapping, legal transitions, cancellation boundary and final reporting gates remain pending the other P-03 decisions and field-level reconciliation. CT-ING future tests are not executed.
+
+## 18. P-03 owner decision reconciliation — LSM-XW-014 addressed at design level
+
+Owner accepted all five P-03 decisions, option A throughout. The import lifecycle contract is now defined across retry/resume, cancellation boundary, owner receipts, staging recovery and final reporting:
+
+1. Retry resumes the same import_job_id and operation_id from the last durable checkpoint; confirmed owner operations are not replayed; only unconfirmed commands may be retried with their original stable idempotency keys and unchanged payload/target/snapshot.
+2. Cancelled and Rejected are allowed only before Applying. After the apply boundary, a stop request halts further dispatch and routes to NeedsReconciliation; already dispatched commands must be reconciled. No global rollback is implied.
+3. Owner modules persist durable receipts locally with dispositions Applied, Skipped, Rejected, Conflict, NeedsReview, NotApplicableApproved. Import records only its own reconciliation summary; no central receipt registry or cross-module writes.
+4. staging_record.ReconciliationRequired resolves only against matching owner evidence. Unknown outcomes remain unresolved; confirmed no-effect permits same-key retry; manual assertion of Applied without owner evidence is forbidden.
+5. Reported requires all staging records and dispatched commands to be finally accounted for, no open conflict/reconciliation, exact manifest/preview binding, and an immutable complete report. Final Skipped/Failed dispositions are reportable when explicit.
+
+### 18.1 Future Import contract tests — criteria only
+
+- CT-ING-01 — import_job lifecycle and cancellation boundary: verify exact legal pre-apply cancel/reject states; reject cancellation/rejection at and after Applying; stop request halts new dispatch and enters reconciliation without assuming in-flight commands were cancelled; terminality and append-only history.
+- CT-ING-02 — retry/resume identity and checkpoint: retry preserves import_job_id/operation_id; resumes from last durable checkpoint; confirmed owner receipts are not replayed; unconfirmed command uses same idempotency key and unchanged payload/target/snapshot; same key with changed payload conflicts.
+- CT-ING-03 — staging recovery and receipt matching: only matching owner-local durable receipt resolves ReconciliationRequired; Applied/Skipped outcomes map correctly; unknown/missing/mismatched/stale receipt remains unresolved; confirmed no-effect permits same-key retry; no manual Applied override.
+- CT-ING-04 — owner-local receipts and architecture boundary: each owner persists its own receipt; Import stores only its summary; verify dispositions allowlist, stable correlation/idempotency, evidence/version binding, duplicate delivery, no central registry and no cross-module writes.
+- CT-ING-05 — final Reported gate: reject Reported if any staging record/command is unaccounted, reconciliation/conflict remains, fingerprint/preview mismatch exists, or report lacks required totals/mappings/provenance; accept explicit final Skipped/Failed outcomes when accurately reported.
+- CT-ING-06 — preview/approval/apply integrity: changed package/staging invalidates approval; apply requires exact approved preview/fingerprint; concurrent/stale version, replay, partial dispatch, interruption and recovery preserve one operation identity and auditable results.
+
+These are future acceptance criteria, not executed tests. LSM-XW-014 is addressed at design level only; physical field mapping, runtime enforcement, owner receipt implementation and executable evidence remain open. Overall physical audit remains NOT PASSED.
