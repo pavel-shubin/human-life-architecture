@@ -3,7 +3,7 @@
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
 **Версия:** 0.5.0  
 **Дата:** 2026-12-18  
-**Статус:** Draft — documentary crosswalk and test design; no owner approval, implementation or test execution implied.
+**Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
 ## 1. Цель и проверяемые baseline
 
