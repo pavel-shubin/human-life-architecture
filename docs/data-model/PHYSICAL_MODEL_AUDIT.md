@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.8.2  
+**Версия:** 1.8.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — corrective-design checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.3; PHYSICAL_DATA_MODEL.md 0.18.1; PHYSICAL_DATA_DICTIONARY.md 0.13.1; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.1 — CD-OPEN-001..010 Accepted; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.1; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.1; IAM_ACCESS_CONTROL_MODEL.md 0.3.0; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017 and ADR-018.
@@ -315,3 +315,9 @@ LSM-XW-011..013 are not verified in executable behavior. Appeal outcome represen
 Owner accepted all five P-03 decisions, option A throughout. Retry/resume identity and checkpoint, strict cancellation/rejection boundary, owner-local durable receipts, receipt-based staging recovery and the final Reported gate are now specified consistently in PDM 0.18.2, dictionary 0.13.2, lifecycle 0.10.2, crosswalk 0.11.3, corrective design 0.7.2, event contracts 1.1.2, WORKFLOWS 1.0.3 and MODULE_CONTRACTS 1.0.4. Future CT-ING-01..06 criteria are defined but not executed.
 
 LSM-XW-014 is addressed at design level only. Receipt field mapping to existing owner-local storage, physical field completeness, owner implementation, event transport, authorization enforcement, concurrency and runtime behavior remain unverified. PM-AUD-005 remains Partially Addressed; overall physical audit remains NOT PASSED. ADR-005/009 and privacy/legal gates remain open. No DDL/SQL/migrations or executable tests were performed or authorized; Stage 3 remains In Progress and physical-model acceptance is not granted.
+
+## P-04 audit disposition — 2026-12-18
+
+Owner accepted P-04-01..05, option A throughout. LSM-XW-015..019 are addressed at design level by the synchronized PDM, dictionary, lifecycle matrix, crosswalk/test criteria, event contracts, corrective design, workflows and module contracts. This does not close PM-AUD-005: field-level invocation/build-attempt/receipt mapping, final typed-reference and event contracts, ADR-010 authorization policy, EVT-OPEN-006, privacy/legal gate LDM-OPEN-011, database enforcement and runtime evidence remain outstanding.
+
+Future CT-SRCH/CT-LRN/CT-AI/CT-PUB/CT-ADM criteria are specified but not executed. Overall physical audit remains NOT PASSED; Stage 3 remains In Progress; no owner acceptance package is issued. No SQL/DDL/migrations or runtime implementation/tests are authorized or claimed.
