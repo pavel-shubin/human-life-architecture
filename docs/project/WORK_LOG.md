@@ -679,3 +679,12 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 - GitLab CI remains blocked at pipeline creation by account identity verification (HTTP 400). No tests have executed; no pass is claimed.
 - No original image binaries have been acquired. All 13 candidate records remain `downloaded=false`, `sha256=null`, `is_primary=false`. No permissions requests have been sent and no paid licence has been purchased.
 - Next: complete GitLab identity verification and run CI; confirm sender mailbox/identity; send the prepared rights requests; close individual rights gates; then acquire and verify originals in a network-enabled environment.
+
+
+## 2026-12-19 — Free-reuse-only policy adopted
+
+- Owner decision: use only authentic historical images that any third party may reuse without individual permission, approval, correspondence, or payment.
+- Accepted rights bases: CC0 1.0; standard CC licenses permitting commercial use and derivatives (for example CC BY 4.0 / CC BY-SA 4.0); or clearly established worldwide Public Domain/PDM status. Excluded: NC/ND, research-only or educational-only restrictions, permission-required archives, paid licenses, unclear rights, and territory-limited PD claims.
+- Removed rights-request correspondence and paid license purchase from scope. If no qualifying image is found for an author, preserve the no-image/initials fallback; do not relax the rule.
+- Added `docs/content/AUTHOR_VISUAL_LIBRARY_1.0_FREE_REUSE_POLICY.md` with candidate dispositions and intake gates.
+- No binaries downloaded, no SHA-256 computed, no asset approved, and no UI/data-model/SQL/DDL/migration changes. Draft MR remains open; acquisition still requires network-enabled execution.

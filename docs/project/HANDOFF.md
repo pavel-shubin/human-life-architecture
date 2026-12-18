@@ -480,3 +480,10 @@ The 1881 Boas dissertation scan was visually inspected and rejected as a title p
 The CLI now includes `acquire` with a fail-closed rights/owner-approval gate, explicit `--confirm-download`, HTTPS-only redirects, size/type/dimension/source-checksum checks, local SHA-256, and a JSON receipt. Schema validation now runs against the versioned JSON Schema. The original Pages deployment job has been preserved alongside the new validation job.
 
 CI is configured but GitLab pipeline creation is blocked by account identity verification; no tests have executed. All 13 assets remain unacquired. No permission emails have been sent; no paid licence purchased. Main HLA Stage 3 remains In Progress; no UI/model/SQL/DDL/migration changes.
+
+
+## 2026-12-19 — Free-reuse-only handoff
+
+Owner narrowed the library to assets freely reusable by anyone without individual permission, correspondence, or payment. Apply only CC0, standard CC licenses permitting commercial reuse and derivatives (e.g. CC BY / CC BY-SA), or clearly established worldwide Public Domain/PDM. Exclude territorial-only PD claims, NC/ND, research-only/educational-only restrictions, paid licenses, permission-required archives, and ambiguous rights. Do not contact archives or purchase licenses. If no qualifying portrait exists, retain initials/no-image fallback.
+
+Decision and candidate triage: `docs/content/AUTHOR_VISUAL_LIBRARY_1.0_FREE_REUSE_POLICY.md`. Existing acquisition tooling remains gated; do not mark any asset acquired/approved until the binary is actually downloaded, hashed, visually verified, and its rights record passes the policy. No UI/design, author model, SQL/DDL/migration, or main-branch changes. Network-enabled acquisition remains the next execution dependency.

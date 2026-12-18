@@ -579,3 +579,12 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - Manifest validation now includes JSON Schema validation; test coverage includes fail-closed acquisition, rights metadata and preservation of originals.
 - Existing default-branch Pages deployment preserved; new asset validation job added as a separate CI stage. GitLab blocked pipeline creation because account identity verification is required; no tests executed.
 - All 13 candidate assets remain unacquired, no permission requests sent, no paid licences purchased, no primary portraits approved. No UI, canonical/physical model, SQL/DDL/migrations, or main-branch changes. Stage 3 remains In Progress.
+
+
+## 30. HLA Author Visual Library — free-reuse-only policy (2026-12-19)
+
+- Owner approved a strict policy: only authentic images reusable by any third party without individual permission, approval, correspondence, or payment.
+- Accepted: CC0 1.0; standard CC licenses that permit commercial use and derivatives (e.g. CC BY 4.0 / CC BY-SA 4.0); clearly established worldwide Public Domain/PDM. Excluded: NC/ND, research-only/educational-only restrictions, paid licenses, permission-required archives, ambiguous rights, and territory-limited PD claims.
+- Permission-request campaign and paid licensing removed from scope. Authors without a qualifying image retain the initials/no-image fallback; no weakening the policy to reach ten portraits.
+- Added `docs/content/AUTHOR_VISUAL_LIBRARY_1.0_FREE_REUSE_POLICY.md` and recorded preliminary candidate dispositions.
+- No original binaries acquired, no local SHA-256 hashes, no primary portraits approved. No UI/design, canonical/physical model, SQL/DDL/migrations, or main-branch changes. Draft MR remains open; network-enabled asset acquisition and validation remain pending.
