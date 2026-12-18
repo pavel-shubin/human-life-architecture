@@ -4,6 +4,7 @@
 **Версия:** 0.1.3  
 **Дата:** 2026-12-17  
 **Статус:** Draft — constraint and transaction design; no executable DDL
+**Основание:** PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; MODULE_CONTRACTS.md 1.0.6.
 
 ## 1. K-04 / K-08 subtype XOR — authoritative slot design
 
