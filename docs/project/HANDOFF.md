@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.6  
+**Версия:** 1.3.7  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -362,3 +362,7 @@ Read first: this HANDOFF.md and PROJECT_STATE.md; then use only the specificatio
 ## Continuation after typed-reference cross-document cleanup — 2026-12-18
 
 Cross-document contradictions left by P-06 are being reconciled. Owner decisions TR-OPEN-001..008 are synchronized across Typed Reference Registry 0.4.5, ER Registry 0.4.2, Enforcement Design 0.1.3, Lifecycle State Machines 0.10.8, Crosswalk 0.11.10, IAM model 0.3.2, PDM 0.18.8 and Audit 1.8.7. Owner decisions are closed at design level; 31 resolver implementations, authorization/visibility verification and executable tests remain open. ADR-005/009/010/011, EVT-OPEN-001..008 and LDM-OPEN-011 remain separate gates. Next: finish static cross-document/read-back validation, then prepare evidence plan and proceed with gates that can be completed without new owner policy decisions. No DDL/SQL/migrations until audit Passed and separate physical-model acceptance.
+
+## ADR-005 continuation — 2026-12-18
+
+ADR-005 decision package created at `docs/architecture/ADR/ADR-005-CANONICAL-CONTENT-REPRESENTATION.md` 0.1.0. It compares Markdown, structured JSON block tree and hybrid canonical envelope; defines fixture corpus, round-trip, safety, diff/migration tests and acceptance criteria. No format is selected and no test evidence is claimed. Before building isolated serializers, obtain owner clarification whether ARTICLE_CONTENT_POLICY.md applies to all platform-managed content or only project-authored articles. ADR-005 and PM-AUD-011 remain Open. Keep `content_body.payload` format-neutral; no DDL/SQL/migrations.
