@@ -1,6 +1,6 @@
 # AZH — P-07 IAM capability inventory and permission-matrix gap analysis
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-18  
 **Status:** Inventory only — no final role/capability mapping, IdP or runtime authorization implementation  
 **Related gate:** ADR-010 / P07-G03 / PM-AUD-002
@@ -83,3 +83,8 @@ The current documents do not provide a complete, owner-approved mapping for:
 - Runtime authorization/resolver tests: Not executed.
 - PM-AUD-002: Partially Addressed; ADR-010 remains Open.
 - No schema additions, SQL, DDL or migrations.
+
+
+## 6. P-07.4 resolver evidence preparation — 2026-12-18
+
+`P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md` 0.1.0 maps the 31/31 field-specific typed-reference registry rows into a common owner-adapter contract and 20 positive/negative conformance vectors. This is test design only: no owner resolver or complete authorization boundary was executed. Exact action-to-capability-to-role/scope mapping, COI/SoD policy matrix, emergency-access implementation, IdP/session/MFA and runtime enforcement remain open under ADR-010. Existing accepted IAM-02 invariants remain binding; no new permission codes or identity-provider decisions are inferred.
