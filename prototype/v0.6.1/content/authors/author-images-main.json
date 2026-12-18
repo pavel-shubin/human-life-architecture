@@ -131,7 +131,7 @@
       "type": "historical",
       "title": "Vladimir-Solovyov.jpg",
       "source_page": "https://commons.wikimedia.org/wiki/File:Vladimir-Solovyov.jpg",
-      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Vladimir-Solovyov.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Vladimir-Solovyov.jpg",
       "license": "Public Domain Mark 1.0",
       "label": "Исторический портрет",
       "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
@@ -173,12 +173,12 @@
       "id": "HLA-AIMG-IBN-SINA-001",
       "author_id": "ibn-sina",
       "type": "historical",
-      "title": "Avicenna 18th c lithograph.jpg",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Avicenna_18th_c_lithograph.jpg",
-      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Avicenna_18th_c_lithograph.jpg",
-      "license": "Public Domain (historical lithograph)",
+      "title": "Portrait of Avicenna.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Avicenna.jpg",
+      "asset_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Portrait_of_Avicenna.jpg",
+      "license": "Public Domain (historical 1584 engraving)",
       "label": "Исторический портрет",
-      "note": "Источник и статус прав указаны на странице файла Wikimedia Commons; древние авторы представлены поздними художественными изображениями."
+      "note": "Гравюра Андре Теве из издания 1584 года; файл отмечен Public Domain на странице Commons."
     }
   ]
 }

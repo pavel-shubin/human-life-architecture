@@ -1559,7 +1559,7 @@ const authorPortraits = {
     "license": "Public Domain Mark 1.0"
   },
   "solovyov": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Vladimir-Solovyov.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Vladimir-Solovyov.jpg",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Vladimir-Solovyov.jpg",
@@ -1587,7 +1587,7 @@ const authorPortraits = {
     "license": "Public Domain (US; published without notice)"
   },
   "ibn-sina": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Avicenna_18th_c_lithograph.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Portrait_of_Avicenna.jpg",
     "type": "historical",
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Avicenna_18th_c_lithograph.jpg",
