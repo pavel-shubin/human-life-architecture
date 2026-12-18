@@ -105,11 +105,11 @@ ADR-001..008 сохраняют утверждённые принципы и sco
 
 **Решение:** access_grant pins exact role/permission version; policy_assignment pins exact policy version; no implicit latest. Scope taxonomy is exactly global (NULL ref), module (registered module code), resource (owner-resolved typed reference); organization/group/tenant scope excluded. valid_from inclusive, valid_until exclusive, NULL upper bound means no scheduled end; expiry checked synchronously at every authorization request. Domain workflow approval never creates IAM grant/assignment implicitly; only explicit IAM commands mutate IAM aggregates. Deny overrides allow; all applicable mandatory constraints must pass; priority cannot override deny. Policy assignment applies constraints, never grants a permission. Revocation/account/session disablement/expiry are enforced synchronously at the authorization boundary; async events only invalidate downstream projections/caches.
 
-**Дополнительно принято владельцем (IAM-02-OPEN-06):** Superseded запрещает новые назначения, сохраняя действующие назначения, закреплённые за точной версией; Retired немедленно отключает политику для всех запросов, включая действующие назначения, и требует fail-closed до явной замены или отзыва. Автоматическая переназначение/миграция версий запрещена.
+**Дополнительно принято владельцем (IAM-02-OPEN-06):** Superseded запрещает новые назначения, сохраняя действующие назначения, закреплённые за точной версией; Retired немедленно отключает политику для всех запросов, включая действующие назначения, и требует fail-closed до явной замены или отзыва. Автоматическое переназначение/миграция версий запрещено.
 
 **Ограничения:** service-principal identity remains excluded pending an IAM-owned stable identity registry (TR-OPEN-004). Exact capability/role matrix, delegation, COI, emergency/MFA and EVT-OPEN-006 implementation boundary remain open. No runtime enforcement is claimed.
 
-**Связанные документы:** IAM_ACCESS_CONTROL_MODEL.md 0.3.2; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5.
+**Связанные документы:** IAM_ACCESS_CONTROL_MODEL.md 0.3.3; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5.
 
 ## ADR-011 — Поисковый движок
 
