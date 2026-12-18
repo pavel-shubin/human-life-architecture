@@ -30,6 +30,10 @@ def reset(conn):
         UNIQUE(id,content_id),
         FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT
       );
+      CREATE TABLE content_entity_binding(
+        id text PRIMARY KEY, content_id text NOT NULL,
+        FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT
+      );
       CREATE TABLE content_element(
         id text PRIMARY KEY, revision_id text NOT NULL, parent_element_id text,
         UNIQUE(id,revision_id),
@@ -93,10 +97,11 @@ def reset(conn):
       );
       CREATE TABLE lock_probe(id integer PRIMARY KEY, value integer NOT NULL);
     """)
-    conn.execute("INSERT INTO content_item VALUES ('C1'),('C2')")
+    conn.execute("INSERT INTO content_item VALUES ('C1'),('C2'),('C3'),('C4')")
     conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2')")
     conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1')")
-    conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2')")
+    conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2'),('N4','C3',NULL)")
+    conn.execute("INSERT INTO content_entity_binding VALUES ('B1','C4')")
     conn.execute("INSERT INTO evidence_record VALUES ('EV1'),('EV2')")
     conn.execute("INSERT INTO evidence_component VALUES ('EC1','EV1'),('EC2','EV2')")
     conn.execute("INSERT INTO lock_probe VALUES (1,0)")
@@ -123,6 +128,19 @@ def run():
             with conn.transaction(): conn.execute("UPDATE hierarchy_node SET parent_id='N3' WHERE id='N1'")
         record("PG-06 multi-level hierarchy cycle rejected",cycle,"reject")
         record("PG-07 valid reparent accepted",lambda: conn.execute("UPDATE hierarchy_node SET parent_id=NULL WHERE id='N3'"))
+        record("PG-20 valid content binding accepted",lambda: conn.execute("INSERT INTO content_entity_binding VALUES ('B2','C4')"))
+        def missing_binding_content():
+            with conn.transaction(): conn.execute("INSERT INTO content_entity_binding VALUES ('B3','MISSING')")
+        record("PG-21 missing content binding rejected",missing_binding_content,"reject")
+        def restrict_binding_content_delete():
+            with conn.transaction(): conn.execute("DELETE FROM content_item WHERE id='C4'")
+        record("PG-22 referenced binding content delete restricted",restrict_binding_content_delete,"reject")
+        def missing_hierarchy_content():
+            with conn.transaction(): conn.execute("INSERT INTO hierarchy_node VALUES ('N5','MISSING',NULL)")
+        record("PG-23 missing hierarchy content rejected",missing_hierarchy_content,"reject")
+        def restrict_hierarchy_content_delete():
+            with conn.transaction(): conn.execute("DELETE FROM content_item WHERE id='C3'")
+        record("PG-24 referenced hierarchy content delete restricted",restrict_hierarchy_content_delete,"reject")
         record("PG-08 valid K04 claim slot accepted",lambda: conn.execute("INSERT INTO scientific_profile_slot VALUES ('K1','K04','Claim','P1')"))
         def invalid_subtype():
             with conn.transaction(): conn.execute("INSERT INTO scientific_profile_slot VALUES ('K2','K04','Evidence','P2')")
@@ -161,7 +179,7 @@ def run():
         value=conn.execute("SELECT value FROM lock_probe WHERE id=1").fetchone()[0]
         if value!=1: raise AssertionError("unexpected concurrent writer final value "+str(value))
         version=conn.execute("SHOW server_version").fetchone()[0]
-    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-002-FK030","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
+    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-003-FK019-FK020","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
     out=json.dumps(result,ensure_ascii=False,indent=2)
     Path(__file__).with_name("package04-postgres-candidate-run.json").write_text(out+"\n",encoding="utf-8")
     print(out)
