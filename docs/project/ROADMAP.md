@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.15  
+**Версия:** 1.0.16  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -137,9 +137,9 @@ Lifecycle matrix 0.2.0; PDM 0.9.0; lifecycle/provenance reconciliation 0.7.0; ev
 
 ### Где мы находимся
 
-Этап 3 остаётся **In Progress**. Логическая модель принята владельцем; физическая модель остаётся Draft, а полный физический аудит — **NOT PASSED**. Структурная сверка уже выполнена: 101/101 каталожных сущностей сопоставлены; 104/104 candidate schema.table IDs и field lists согласованы между физическим инвентарём, ER registry и lifecycle/provenance matrix; 12/12 модульных allowlists и 50/50 aggregate kinds представлены в crosswalk. Подготовлены 50 aggregate-level и 16 cross-cutting будущих contract-test suites, но они не исполнялись.
+Этап 3 остаётся **In Progress**. Логическая модель принята владельцем; физическая модель Draft, полный аудит **NOT PASSED**. P-01..P-05 owner decisions приняты и синхронизированы на уровне design. P-06 статически подтвердил 101/101 catalog mappings; 104/104 candidate table IDs (90 base + 14 corrective); 12/12 owner-local ledgers; 50/50 aggregate kinds. Lifecycle matrix содержит 296 transition edges; 31 typed-reference fields и 31 candidate event names (141 candidate consumer assignments) сверены. В crosswalk 79 unique future test IDs; ни один не исполнялся.
 
-Из 25 semantic/field/workflow findings LSM-XW-001..025 три адресованы на уровне принятых IAM решений: LSM-XW-001 (IAM-01), LSM-XW-002 (IAM-02), LSM-XW-003 (IAM-03). Остаток — LSM-XW-004..025, то есть 22 finding. Главный текущий блокер — PM-AUD-005 (Partially Addressed), а также связанные typed-reference/event/authorization и отдельные privacy/legal и database-specific gates.
+Все LSM-XW-001..025 адресованы на уровне принятых owner design decisions, но не являются runtime-verified. Текущие P-06 blockers: пять неоднозначных transition-code labels; TR-OPEN-001..008; EVT-OPEN-001..008; per-code field applicability; ADR-009/005/010 и LDM-OPEN-011. PM-AUD-005 остаётся Partially Addressed.
 
 ### Рабочие пакеты и порядок
 
@@ -164,14 +164,17 @@ Lifecycle matrix 0.2.0; PDM 0.9.0; lifecycle/provenance reconciliation 0.7.0; ev
 5. Обновить будущие contract-test criteria и выполнить документарную сверку/read-back.
 6. Зафиксировать disposition finding: Addressed at design level, Deferred with explicit gate или Open. Не объявлять runtime test Passed.
 
-### Ближайшая работа: пакет 3A — Knowledge Core
+### Ближайшая работа: P-06 / пакет 3H — финальная нормализация
 
-Начать с LSM-XW-004, затем LSM-XW-005 и LSM-XW-006:
-- **004:** единая семантика `knowledge_entity.lifecycle_state` для Protected/Retiring/Retired/Merged; связь с `entity_resolution`, `merge_operation` и `retire_operation`; атомарность локальных изменений и правила resolver.
-- **005:** состояния и uniqueness/verification contracts для `entity_alias`, `external_identifier`, `duplicate_candidate`; терминальность Rejected/Dismissed/Superseded и безопасная повторная проверка.
-- **006:** явные state transitions для merge/retire operations; Completed только после terminal receipts всех обязательных consumer families либо отдельного owner-approved exception; определённая судьба Failed и recovery.
+P-01..P-05 уже приняты и синхронизированы на уровне design. Продолжить P-06:
+- нормализовать пять неоднозначных transition-code случаев, не подменяя owner decision предположением;
+- получить owner decisions по TR-OPEN-001..008 и завершить field-specific target allowlists;
+- сверить 31 typed-reference field с resolver/version/snapshot/visibility/authorization requirements;
+- оставить 31 event name и 141 candidate consumer assignments в статусе candidate до решения EVT-OPEN-001..008; event emission только по явно approved edge;
+- завершить per-transition Required/Optional/NotApplicable profiles и повторно сверить provenance/version applicability;
+- повторить аудит PM-AUD-001..012 и оформить отдельный acceptance package только при Passed.
 
-Порядок внутри Knowledge Core обязателен: сначала identity/lifecycle (004), затем вспомогательные идентификаторы и кандидаты (005), затем orchestration и consumer completion (006). Не переходить к 006 с неразрешённой семантикой 004.
+Пока PM-AUD-001/002/003/005 не закрыты или не получили согласованный bounded disposition, физический аудит не может быть объявлен Passed.
 
 ### Критерии выхода из этапа 3
 
@@ -187,4 +190,10 @@ Lifecycle matrix 0.2.0; PDM 0.9.0; lifecycle/provenance reconciliation 0.7.0; ev
 
 ### Контроль длительности и защита от бесконечного проектирования
 
-Не возвращаться к повторной полной инвентаризации 104 таблиц, если не изменился источник. Работать пакетами 3A–3G, фиксировать только новые расхождения и проверять связанные артефакты точечно. После закрытия каждого пакета сразу переходить к следующему без дополнительного запроса «Дальше». Если вопрос не блокирует целостность модели, безопасности или критерии аудита, записывать его как ограниченный deferred item с владельцем и этапом закрытия, а не расширять бесконечно текущий пакет.
+Не возвращаться к повторной полной инвентаризации 104 таблиц, если не изменился источник. Пакеты 3A–3G (P-01..P-05) считать принятыми на уровне design; работать только с остатками P-06/3H, фиксировать новые расхождения и проверять связанные артефакты точечно. После закрытия каждого пакета сразу переходить к следующему без дополнительного запроса «Дальше». Если вопрос не блокирует целостность модели, безопасности или критерии аудита, записывать его как ограниченный deferred item с владельцем и этапом закрытия, а не расширять бесконечно текущий пакет.
+
+## P-06 checkpoint — 2026-12-18
+
+Статическая сверка обнаружила и устранила документарные несогласованности: семь устаревших key/reference summaries синхронизированы в ER Registry; неверный подсчёт 40 typed-reference contracts исправлен на 31 field-specific entries плюс восемь отдельных TR-OPEN decisions; producer-local outbox insertion явно сделан conditional on approved event edge. Проверены 104/104 table IDs, 101/101 catalog mappings, 50/50 aggregate kinds, 296 transition edges, 31 typed references, 31 candidate events/141 candidate consumer assignments и 79 future test IDs.
+
+Пять transition-code ambiguities и owner policy gates остаются открытыми. Audit 1.8.5 NOT PASSED; review 1.2.5 NOT PASSED. P-06 In Progress; этап 3 In Progress. No DDL/SQL/migrations/runtime or executable tests.
