@@ -224,3 +224,10 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 ## 2026-12-18 — Строгая сверка lifecycle и матрица contract tests
 
 По следующему рабочему шагу выполнена документарная сверка lifecycle matrix 0.1.0 с physical dictionary, module contracts, workflows and PDM §21.1. Структурно подтверждены 50/50 aggregate kinds и 12/12 owner-local ledgers; найдено 25 semantic/field/workflow findings LSM-XW-001..025. Создан `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0 с 50 aggregate suites и 16 cross-cutting future contract-test suites. Обновлены lifecycle matrix 0.2.0, PDM 0.9.0, lifecycle reconciliation 0.7.0, event contracts 0.5.0 и audit 1.4.0. PM-AUD-005 remains Partially Addressed; audit NOT PASSED; tests not executed; no DDL/migrations.
+
+
+## 2026-12-18 — Решение IAM-01 и начало IAM-02
+
+- Пользователь выбрал вариант B: версионируемые каталоги конфигурации ролей и разрешений, а не immutable unversioned vocabularies и не самостоятельные lifecycle aggregates.
+- Решение закреплено ADR-017. Синхронизированы PDM, physical dictionary и lifecycle crosswalk; изменения проверены read-back из GitLab.
+- Для IAM-02 подготовлен Draft, который различает прямые access_grant, версионируемые access_policy и policy_assignment. Пять owner decisions ожидают ответа: version pinning, finite scopes, validity semantics, explicit IAM commands vs implicit business approval, policy combination/priority.
