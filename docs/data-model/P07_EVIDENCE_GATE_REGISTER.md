@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.5.7  
+**Версия:** 0.5.8  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -290,3 +290,11 @@ The remaining P-07.3/P-07.4 work and dependent follow-up are consolidated into `
 - **100/100 synthetic assertions Pass** across allow/deny, missing reference/target, wrong owner resolution/type, lifecycle eligibility, visibility, authorization, ambiguity, adapter timeout and exact version pinning where required.
 - Remaining **23/31 fields are blocked from this executable subset**; their policy/resolver detail was not inferred. The exact registered module-code catalogue was not present in the reviewed contract, so no positive module scope was invented.
 - This is test-double evidence only, not production owner resolvers or full authorization. PM-AUD-002 remains Partially Addressed; ADR-010 remains Open.
+
+
+## P-07.5 WS-4 consolidated event owner decision batch — 2026-12-18
+
+- Created `P07_EVENT_OWNER_DECISION_BATCH.md` 0.1.2 from the authoritative candidate inventory in PHYSICAL_EVENT_CONTRACTS.md 1.1.6.
+- Correctly reconciled **31 candidate event families / 141 candidate producer-consumer assignments**; header row excluded. No event schema, event edge or subscription is approved.
+- The batch groups all eight open gates EVT-OPEN-001..008 and presents the decision boundaries for command/transition mapping, payload/versioning, exact edges, durable audit, merge reconciliation, synchronous IAM revocation, retry/poison/retention and transport/replay.
+- Recommended disposition: review event families and edges individually; do not blanket-approve all 141 candidate assignments. All eight gates remain Open; 306 lifecycle event applicability values remain NotApplicable.
