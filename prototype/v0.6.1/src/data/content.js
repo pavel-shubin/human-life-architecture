@@ -214,6 +214,7 @@ export const authors = [
   },
   {
     id: 'vygotsky',
+    visualLibrary: true,
     portrait: { src: 'assets/author-visual-library/ai-reconstructions/vygotsky.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     initials: 'ЛВ',
     name: 'Лев Семёнович Выготский',
@@ -232,6 +233,7 @@ export const authors = [
   },
   {
     id: 'rubinstein',
+    visualLibrary: true,
     portrait: { src: 'assets/author-visual-library/ai-reconstructions/rubinstein.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     initials: 'СР',
     name: 'Сергей Леонидович Рубинштейн',
@@ -250,6 +252,7 @@ export const authors = [
   },
   {
     id: 'leontiev',
+    visualLibrary: true,
     portrait: { src: 'assets/author-visual-library/ai-reconstructions/leontiev.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     initials: 'АЛ',
     name: 'Алексей Николаевич Леонтьев',
@@ -268,6 +271,7 @@ export const authors = [
   },
   {
     id: 'kant',
+    visualLibrary: true,
     initials: 'ИК',
     name: 'Иммануил Кант',
     years: '1724–1804',
@@ -319,6 +323,7 @@ export const authors = [
   },
   {
     id: 'cassirer',
+    visualLibrary: true,
     portrait: { src: 'assets/author-visual-library/ai-reconstructions/cassirer.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     initials: 'ЭК',
     name: 'Эрнст Кассирер',
@@ -337,6 +342,7 @@ export const authors = [
   },
   {
     id: 'scheler',
+    visualLibrary: true,
     initials: 'МШ',
     name: 'Макс Шелер',
     years: '1874–1928',
@@ -984,7 +990,8 @@ export const authors = [
   },
 
   {
-    id: 'boas', initials: 'ФБ',
+    id: 'boas',
+    visualLibrary: true, initials: 'ФБ',
     portrait: { src: 'assets/author-visual-library/ai-reconstructions/boas.svg', type: 'ai_reconstruction', label: 'AI-реконструкция' },
     name: 'Франц Боас', years: '1858–1942', field: 'Антропология', tradition: 'Историческая школа американской антропологии',
     description: 'Антрополог, исследовавший культуру, язык и историческую специфику обществ.',
@@ -993,21 +1000,24 @@ export const authors = [
     works: ['The Mind of Primitive Man', 'Race, Language and Culture'], relatedBooks: 'Книги 01 и 07',
   },
   {
-    id: 'darwin', initials: 'ЧД', name: 'Чарльз Дарвин', years: '1809–1882', field: 'Естествознание', tradition: 'Эволюционная биология',
+    id: 'darwin',
+    visualLibrary: true, initials: 'ЧД', name: 'Чарльз Дарвин', years: '1809–1882', field: 'Естествознание', tradition: 'Эволюционная биология',
     description: 'Натуралист, сформулировавший теорию эволюции посредством естественного отбора.',
     biography: 'Чарльз Дарвин — английский натуралист, чьи исследования изменили представления о разнообразии и происхождении живых организмов.',
     ideas: ['Общее происхождение видов.', 'Естественный отбор.', 'Изменчивость и адаптация.'],
     works: ['«Происхождение видов»', '«Происхождение человека»'], relatedBooks: 'Книги 01 и 12',
   },
   {
-    id: 'elias', initials: 'НЭ', name: 'Норберт Элиас', years: '1897–1990', field: 'Социология', tradition: 'Историческая социология',
+    id: 'elias',
+    visualLibrary: true, initials: 'НЭ', name: 'Норберт Элиас', years: '1897–1990', field: 'Социология', tradition: 'Историческая социология',
     description: 'Социолог, исследовавший долгосрочные процессы общественных изменений.',
     biography: 'Норберт Элиас разработал процессуальный подход к обществу и исследовал взаимозависимости людей, формирование социальных норм и историческую динамику цивилизационных процессов.',
     ideas: ['Фигурации и взаимозависимость людей.', 'Процесс цивилизации.', 'Историческая динамика социальных норм.'],
     works: ['«О процессе цивилизации»', '«Общество индивидов»'], relatedBooks: 'Книги 01 и 07',
   },
   {
-    id: 'geertz', initials: 'КГ', name: 'Клиффорд Гирц', years: '1926–2006', field: 'Антропология', tradition: 'Интерпретативная антропология',
+    id: 'geertz',
+    visualLibrary: true, initials: 'КГ', name: 'Клиффорд Гирц', years: '1926–2006', field: 'Антропология', tradition: 'Интерпретативная антропология',
     description: 'Антрополог, развивавший интерпретативный подход к культуре.',
     biography: 'Клиффорд Гирц рассматривал культуру как систему значений и подчёркивал роль интерпретации символических практик в понимании человеческих обществ.',
     ideas: ['Культура как система значений.', 'Насыщенное описание.', 'Интерпретация символических форм.'],
