@@ -1,6 +1,6 @@
 # AZH — границы и контракты доменных модулей
 
-**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.4 · **Дата:** 2026-12-17  
+**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.5 · **Дата:** 2026-12-17  
 **Статус:** 12 логических модулей и принцип ownership приняты DEC-01/02, ADR-016. Версия 1.0.1 уточняет Source identity/profile, relation taxonomy ownership и delegated governance; физические API и таблицы определяются на следующих этапах.
 
 ## 1. Обязательные правила
@@ -170,3 +170,13 @@ Import & Data Quality owns import_job, manifest, quarantine metadata, staging, p
 - staging_record.ReconciliationRequired is resolved only by matching owner evidence; a confirmed no-effect may be retried with the same key. No manual Applied override.
 - Reported requires final accounted dispositions for every staging record and dispatched command, no unresolved reconciliation/conflict, exact approved preview/fingerprint, and complete immutable report.
 - Contract tests CT-ING-01..06 are future criteria only; they are not executed. No new physical structures or event schemas are approved.
+
+## P-04 owner contract refinement — 2026-12-18
+
+- Search & Discovery owns index jobs/configuration and resumes only unconfirmed indexing work; config rollback activates a new immutable version.
+- Learning owns exact path-version availability; step state is not cascaded by path suspension/retirement; learner progress remains user-scoped and append-only.
+- AI Assistance owns finite ai_job transitions and independently reconciles provider/tool invocation outcomes. Safe retry reuses idempotency keys; unknown effects block retry; AI cannot write canonical domain data.
+- Public Experience owns rebuildable projection attempts and routes; stale/invalidated/failed projections never serve; route terminality and guarded reactivation follow the P-04 lifecycle contract.
+- Administration & Audit orchestrates governance requests but domain owners execute and confirm through durable receipts. Admin never writes domain-owned records; audit_event is append-only.
+
+No module boundary, table ownership, new physical structure or event schema is changed by this refinement.
