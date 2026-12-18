@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.4  
+**Версия:** 1.3.5  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -352,3 +352,9 @@ Synchronized PDM 0.18.4, dictionary 0.13.4, lifecycle 0.10.4, crosswalk 0.11.5, 
 P-06 verified the 104-table ID set (90 base + 14 corrective), 101/101 catalog mapping, 12 owner-local ledgers, 50/50 aggregate kinds and 296 lifecycle edges. Seven stale base key/reference summaries were synchronized in ER Registry 0.4.1. The former ER Registry count of 40 typed references was corrected to 31 field-specific entries; eight TR-OPEN decisions remain separate. Event inventory has 31 candidate event names and 141 candidate consumer assignments; EVT-OPEN-001..008 remain open. The crosswalk has 79 unique future CT IDs; none executed.
 
 Five transition-code ambiguities remain: media_asset create/ingest; import_job partial/uncertain apply; ai_suggestion accept/reject; governance_request approve/reject; staging_record confirmed owner receipt vs confirmed no-effect. Per-transition field profiles remain incomplete pending normalization. Audit 1.8.5 and review 1.2.5 are NOT PASSED; PM-AUD-005 Partially Addressed; Stage 3 In Progress. No SQL/DDL/migrations/runtime tests or physical-model acceptance.
+
+## Continuation after P-06 owner acceptance — 2026-12-18
+
+Owner accepted all 13 P-06 recommendations A. Synchronization completed for lifecycle codes, 306 per-transition field profiles, eight typed-reference allowlist decisions and project registers. Repeat audit is NOT PASSED. Continue by closing independent evidence gates: ADR-009 DB/constraint validation, ADR-005 content format/round-trip, ADR-010 authorization policy, ADR-011 workload/ACL benchmarks, EVT-OPEN-001..008 event contracts, LDM-OPEN-011 privacy/legal, resolver/runtime tests and Mermaid/DB relationship validation. Do not create SQL/DDL/migrations until audit Passed and separate explicit physical-model acceptance. Stage 3 remains In Progress.
+
+Read first: this HANDOFF.md and PROJECT_STATE.md; then use only the specification needed for the next evidence gate. P-06 decision set itself does not need to be re-approved.
