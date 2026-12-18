@@ -4,7 +4,7 @@
 **Версия:** 0.4.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
-**Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.9.0; PHYSICAL_DATA_DICTIONARY.md 0.4.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.5.0.
+**Основание:** MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.12.0; PHYSICAL_DATA_DICTIONARY.md 0.7.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.6.0.
 
 ## 1. Назначение и границы
 
@@ -320,7 +320,7 @@ SQL, DDL, migrations и production code не создавались и не ра
 
 ## 10. Cross-document reconciliation checkpoint — 2026-12-18
 
-Detailed aggregate crosswalk and future contract-test design are maintained in [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.1.0. The crosswalk verifies 50/50 aggregate kinds against PDM §21.1 and records 25 explicit semantic/field/workflow findings (LSM-XW-001..025).
+Detailed aggregate crosswalk and future contract-test design are maintained in [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.4.0. The crosswalk verifies 50/50 aggregate kinds against PDM §21.1 and records 25 explicit semantic/field/workflow findings (LSM-XW-001..025).
 
 The matrix remains a candidate baseline. Do not infer missing states or transitions from broad module commands. Where dictionary/workflow evidence is incomplete or contradictory, retain the finding and prohibit executable contract-test generation for that unresolved edge until an owner/module contract decision is recorded. Current high-impact examples include credential rotation, media scan-vs-rights state, editorial appeal outcomes and return-to-author, import reconciliation retries, AI job edges and public projection requeue. IAM-01 and IAM-02 grant/policy field semantics are addressed at design level, but IAM capability matrix, service-principal identity, policy retirement effect and synchronous event boundary remain open.
 
