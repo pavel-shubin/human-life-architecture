@@ -44,6 +44,14 @@ def reset(conn):
         FOREIGN KEY(revision_id) REFERENCES content_revision(id) ON DELETE RESTRICT,
         FOREIGN KEY(asset_id) REFERENCES media_asset(id) ON DELETE RESTRICT
       );
+      CREATE TABLE localization_lineage(
+        id text PRIMARY KEY, content_id text NOT NULL,
+        FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT
+      );
+      CREATE TABLE render_projection(
+        id text PRIMARY KEY, revision_id text NOT NULL,
+        FOREIGN KEY(revision_id) REFERENCES content_revision(id) ON DELETE RESTRICT
+      );
       CREATE TABLE content_element(
         id text PRIMARY KEY, revision_id text NOT NULL, parent_element_id text,
         UNIQUE(id,revision_id),
@@ -107,8 +115,8 @@ def reset(conn):
       );
       CREATE TABLE lock_probe(id integer PRIMARY KEY, value integer NOT NULL);
     """)
-    conn.execute("INSERT INTO content_item VALUES ('C1'),('C2'),('C3'),('C4'),('C5')")
-    conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2'),('R3','C5'),('R6','C5'),('R7','C4')")
+    conn.execute("INSERT INTO content_item VALUES ('C1'),('C2'),('C3'),('C4'),('C5'),('C6'),('C7')")
+    conn.execute("INSERT INTO content_revision VALUES ('R1','C1'),('R2','C2'),('R3','C5'),('R6','C5'),('R7','C4'),('R8','C7')")
     conn.execute("INSERT INTO media_asset VALUES ('A1')")
     conn.execute("INSERT INTO content_element VALUES ('E1','R1',NULL),('E2','R1','E1'),('E6','R3',NULL)")
     conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2'),('N4','C3',NULL)")
@@ -187,6 +195,20 @@ def run():
         def restrict_media_asset_delete():
             with conn.transaction(): conn.execute("DELETE FROM media_asset WHERE id='A1'")
         record("PG-39 referenced media asset delete restricted",restrict_media_asset_delete,"reject")
+        record("PG-40 valid localization lineage content accepted",lambda: conn.execute("INSERT INTO localization_lineage VALUES ('LL1','C6')"))
+        def missing_localization_content():
+            with conn.transaction(): conn.execute("INSERT INTO localization_lineage VALUES ('LL2','MISSING')")
+        record("PG-41 missing localization content rejected",missing_localization_content,"reject")
+        def restrict_localization_content_delete():
+            with conn.transaction(): conn.execute("DELETE FROM content_item WHERE id='C6'")
+        record("PG-42 referenced localization content delete restricted",restrict_localization_content_delete,"reject")
+        record("PG-43 valid render projection revision accepted",lambda: conn.execute("INSERT INTO render_projection VALUES ('RP1','R8')"))
+        def missing_projection_revision():
+            with conn.transaction(): conn.execute("INSERT INTO render_projection VALUES ('RP2','MISSING')")
+        record("PG-44 missing render projection revision rejected",missing_projection_revision,"reject")
+        def restrict_projection_revision_delete():
+            with conn.transaction(): conn.execute("DELETE FROM content_revision WHERE id='R8'")
+        record("PG-45 referenced projection revision delete restricted",restrict_projection_revision_delete,"reject")
         record("PG-08 valid K04 claim slot accepted",lambda: conn.execute("INSERT INTO scientific_profile_slot VALUES ('K1','K04','Claim','P1')"))
         def invalid_subtype():
             with conn.transaction(): conn.execute("INSERT INTO scientific_profile_slot VALUES ('K2','K04','Evidence','P2')")
@@ -225,7 +247,7 @@ def run():
         value=conn.execute("SELECT value FROM lock_probe WHERE id=1").fetchone()[0]
         if value!=1: raise AssertionError("unexpected concurrent writer final value "+str(value))
         version=conn.execute("SHOW server_version").fetchone()[0]
-    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-006-FK022-FK023","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
+    result={"run":"HLA-PKG04-POSTGRES-CANDIDATE-CONSTRAINT-007-FK024-FK025","scope":"disposable isolated PostgreSQL schema; selected synthetic constraints including Evidence component ownership","python":sys.version.split()[0],"psycopg":psycopg.__version__,"postgres_server_version":version,"assertions":len(checks),"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),"checks":checks,"concurrency_final_value":value,"limitations":["Not the complete HLA schema or production DDL.","No engine selected; this is PostgreSQL evidence, not a cross-engine recommendation.","No production migrations, ORM schema or provisioning."]}
     out=json.dumps(result,ensure_ascii=False,indent=2)
     Path(__file__).with_name("package04-postgres-candidate-run.json").write_text(out+"\n",encoding="utf-8")
     print(out)
