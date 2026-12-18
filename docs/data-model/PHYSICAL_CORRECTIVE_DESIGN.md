@@ -1,7 +1,7 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-18  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
@@ -388,3 +388,10 @@ No other entity transition is allowed. Protected cannot be retired or merged dir
 - retired_at is non-NULL iff lifecycle_state = Retired; it remains NULL for Active, Protected and Merged. Transition history records actor, reason, decision and immutable context where required.
 
 These guards are a documentary design baseline. Exact permission-to-role mapping remains ADR-010; typed-reference allowlists remain TR-OPEN-001..008; event/cache behavior remains EVT-OPEN-001..008; privacy/legal hold/retention remains subject to LDM-OPEN-011. No DDL or runtime enforcement is implied.
+
+
+## 8. LSM-XW-005 accepted identity-adjunct design (2026-12-18)
+
+Owner accepted the proposed state/uniqueness model for entity_alias, external_identifier and duplicate_candidate. The contracts and future tests are normative at design level as recorded in PDM §21.5, dictionary §4.8, lifecycle state machines §11 and crosswalk §12. They preserve canonical entity identity, separate public routing, prohibit implicit merge, preserve terminal history and require fail-closed handling of collisions/ambiguous resolution.
+
+No additional table is approved. Do not silently add physical columns for alias normalization version, provider uniqueness scope, evidence snapshot or supersedes_candidate_id. Reconcile each field against the 104-table inventory and owner module contracts before physical materialization. No DDL, migration or test execution is authorized or claimed.
