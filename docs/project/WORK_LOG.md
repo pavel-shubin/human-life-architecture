@@ -782,3 +782,8 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 - Next executable workstream: P07-G01 expanded property/fuzz testing plus migration/backward-compatibility and editorial diff/merge evidence using only synthetic fixtures F-02..F-06. F-01 remains excluded until provenance/permission is confirmed. Do not select a canonical content format; ADR-005 remains Open.
 - After executable P07-G01 work, continue other unblocked evidence workstreams, preserve unresolved owner decisions as blockers, then run the integrated PM-AUD-001..012 re-audit.
 - Other gates remain open/deferred; physical audit remains NOT PASSED; Stage 3 remains In Progress. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## 2026-12-19 — Прямой переход к читаемой статье с главной
+
+Создана независимая ветка `chat-fixes/homepage-article-entry` от актуального `main`. В hero-блоке главной страницы `prototype/v0.6.1` добавлена кнопка «Читать статью» с `data-article="01-02"`, ведущая непосредственно к статье «Человек в системе научного и философского знания». Существующий CTA «Перейти к книгам» сохранён. Проверено по коду, что приложение уже делегирует `[data-article]` и открывает `currentPage='article'`; каталог помечает 01-02 как доступную для чтения и указывает время около 18 минут. Обновлены PROJECT_STATE и HANDOFF. Проверки сборки/CI, read-back, PR и публикация ещё впереди.

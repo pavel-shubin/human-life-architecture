@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.67  
+**Версия документа:** 1.1.68  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -744,3 +744,8 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - Disposition: additional bounded evidence only. ADR-005 / P07-G01 remain **Open** pending broader corpus/security/migration evidence and explicit owner decision.
 
 - Stage 3 remains In Progress; physical model remains Draft; physical audit remains NOT PASSED. No P-07 gate is closed by this checkpoint. No production SQL/DDL/ORM schema/migrations/provisioning, content-format selection or physical-model acceptance.
+
+
+## 2026-12-19 — Прямой переход к читаемой статье с главной
+
+В ветке `chat-fixes/homepage-article-entry` добавлена отдельная кнопка «Читать статью» в hero-блок главной страницы прототипа `prototype/v0.6.1`. Кнопка направляет прямо к статье `01-02` — «Человек в системе научного и философского знания», которая в каталоге помечена как доступная для чтения; существующий переход к книгам сохранён. Использован уже действующий обработчик `data-article`, отдельный маршрут или новый механизм навигации не вводились. Изменение ожидает проверок, PR и приёмки; в `main` и опубликованный сайт пока не включено.
