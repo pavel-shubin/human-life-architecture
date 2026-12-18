@@ -375,3 +375,7 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 ## 2026-12-18 — P-07.1 сверка реестра ADR и IAM решений
 
 Проверено, что ADR-009/010/011 присутствуют как нормативные разделы docs/architecture/ADR/README.md. Реестр обновлён до 1.2.1; исправлен устаревший статус ADR-018 по IAM-02-OPEN-06, который владелец уже принял. IAM_ACCESS_CONTROL_MODEL синхронизирован до 0.3.3 с принятыми IAM-03-OPEN-01..05 из IAM_CREDENTIAL_ROTATION_MODEL 0.2.0. Сверены актуальные source-reference headers физических артефактов и проверяемый список audit; read-back выполнен. Новые архитектурные решения не принимались.
+
+## 2026-12-18 — P-07 сводка подготовки и сверки
+
+Синхронизированы текущие source-reference headers физических спецификаций, audit checked-artifact list и review report. Подготовлены evidence inventories по БД/поиску, IAM capability families и privacy data locations. Все результаты документарные/подготовительные; DB/renderer/runtime/workload/security tests и legal review ещё не выполнены. ADR-009/010/011 и LDM-OPEN-011 не закрыты, physical audit 1.9.3 NOT PASSED, Stage 3 In Progress.
