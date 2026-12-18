@@ -622,3 +622,14 @@ Synchronized P07_EVIDENCE_GATE_REGISTER 0.4.5, PHYSICAL_MODEL_AUDIT 1.9.9 NOT PA
 ## 2026-12-18 — P-07 final read-back checkpoint
 
 Read-back confirmed the ADR-005 harness, pinned requirements, README, machine result JSON (15 rows, all Pass), SQLite probe source/result (8/8 Pass), IAM probe source/result (23/23 Pass), event reconciliation, workload/ACL protocol, privacy inventory, physical audit 1.9.9 NOT PASSED, review report 1.2.14 NOT PASSED, and project registers. Final register versions: P07_EVIDENCE_GATE_REGISTER 0.4.6; PROJECT_STATE 1.1.36; HANDOFF 1.3.17; ROADMAP 1.0.28; BACKLOG 1.0.42. No gate closed; Stage 3 In Progress; no physical-model acceptance; no SQL/DDL/migrations.
+
+
+## 2026-12-18 — HLA Author Visual Library 1.0 research baseline
+
+- Inspected the HLA GitLab repository and prototype v0.6.1. Confirmed that author records are in `src/data/content.js`, and `src/ui/author-popover.js` already renders the author popover; its portrait slot currently displays initials.
+- Created branch `docs/author-visual-library-1.0` from `main`.
+- Added `docs/content/AUTHOR_VISUAL_LIBRARY_1.0.md` with authenticity/provenance/licensing rules, candidate register for ten article-1.2 authors, metadata contract, display rules and acceptance gates.
+- Added `prototype/v0.6.1/content/authors/author-images.json` with ten structured records. JSON parse/read-back passed; all ten author IDs are present.
+- Research outcome is deliberately not 10/10 cleared: Kant, Darwin, Elias and Geertz have promising candidates; Scheler has jurisdiction-specific PD evidence; Boas needs provenance completion; Vygotsky candidate is low-resolution; Cassirer rights/provenance are blocked; Leontiev requires a paid licence not acquired; Rubinstein has no verified reusable candidate yet.
+- No image binaries were downloaded, no production/UI code was changed, and no database schema or migration was created. No image is marked primary/approved. This is a draft research/content package, not a completed public-ready library.
+- Next: complete source/territory checks, locate or license missing portraits, acquire originals and record checksums, then review the ten dispositions before UI integration.
