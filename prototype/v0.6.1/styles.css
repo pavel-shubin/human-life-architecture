@@ -1143,3 +1143,8 @@ body.reader-wide-layout .article-main {
 .portrait-disclosure { margin: 4px; justify-content: center; }
 .author-popover .author-portrait { position: relative; overflow: hidden; }
 .author-popover .author-portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+.author-image-historical, .portrait-historical-disclosure { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 6px; background: #e4edf4; color: #284c64; font-size: 10px; font-weight: 700; line-height: 1.3; }
+.author-popover .author-portrait { width: 90px; height: auto; min-height: 76px; display: flex; flex-direction: column; align-items: stretch; gap: 3px; overflow: visible; }
+.author-popover .author-portrait img { width: 68px; height: 76px; border-radius: 9px; }
+.author-popover .portrait-disclosure, .author-popover .portrait-historical-disclosure { width: 90px; justify-content: center; margin: 0; padding: 2px 3px; font-size: 7px; }
