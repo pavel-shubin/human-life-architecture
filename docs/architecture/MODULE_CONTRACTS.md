@@ -1,6 +1,6 @@
 # AZH — границы и контракты доменных модулей
 
-**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.5 · **Дата:** 2026-12-17  
+**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.6 · **Дата:** 2026-12-17  
 **Статус:** 12 логических модулей и принцип ownership приняты DEC-01/02, ADR-016. Версия 1.0.1 уточняет Source identity/profile, relation taxonomy ownership и delegated governance; физические API и таблицы определяются на следующих этапах.
 
 ## 1. Обязательные правила
@@ -180,3 +180,9 @@ Import & Data Quality owns import_job, manifest, quarantine metadata, staging, p
 - Administration & Audit orchestrates governance requests but domain owners execute and confirm through durable receipts. Admin never writes domain-owned records; audit_event is append-only.
 
 No module boundary, table ownership, new physical structure or event schema is changed by this refinement.
+
+## P-05 cross-module contract — 2026-12-18
+
+All modules conform to the common P-05 rules: per-transition required/optional/not-applicable field profiles; server-side deny-by-default authorization at the owner boundary with deny-overrides-allow and SoD/COI guards; field-specific target-kind allowlists and owner resolvers that fail closed; explicit transition-to-event-to-consumer edges only; owner-controlled aggregate versions, immutable fact revisions and source-pinned snapshots; and privacy-minimized event/audit/transition contexts.
+
+No module may infer permissions from technical administration, infer event emission from state change, silently retarget historical references, substitute latest for pinned snapshots, or invent retention/legal-hold rules. Exact permission mapping remains ADR-010; target allowlists remain TR-OPEN-001..008; event schemas/edges remain EVT-OPEN-001..008; privacy/legal policy remains LDM-OPEN-011. No new tables/columns/event schemas or cross-module writes are approved.
