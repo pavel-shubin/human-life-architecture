@@ -239,3 +239,11 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 - Создан ADR-018 и обновлён ADR index. Синхронизированы physical model/dictionary, lifecycle state machines/crosswalk, typed-reference registry, event contracts, module contracts, workflows, audit/review reports and project state/handoff/backlog.
 - Открытым оставлен отдельный вопрос IAM-02-OPEN-06: что происходит с уже активными policy assignments при Superseded/Retired версии политики. Service principal identity and exact event/cache implementation boundary also remain open.
 - Пользователь попросил в последующих согласованиях предоставлять нажимные кнопки для выбора/подтверждения, а не требовать копирования текста.
+
+
+## 2026-12-18 — IAM-02-OPEN-06 и начало IAM-03
+
+- Пользователь принял IAM-02-OPEN-06, вариант A: Superseded блокирует новые назначения, сохраняя уже действующие назначения точной версии; Retired немедленно отключает политику, включая действующие назначения, с fail-closed до явной замены/отзыва.
+- Решение внесено в ADR-018, IAM_ACCESS_CONTROL_MODEL.md 0.3.0, PDM 0.12.0, dictionary 0.7.0, lifecycle state machines 0.4.0 и crosswalk 0.4.0. LSM-XW-002 закрыт на уровне design reconciliation.
+- Начат IAM-03. Создан IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0 Draft с пятью предложениями владельцу: atomicity, proof-of-control/failure, compromise scope, session revocation, multiple credentials per kind. LSM-XW-003 остаётся открытым.
+- Пользователь ранее попросил предоставлять нажимные кнопки для выбора/подтверждения решений; следующий owner review должен использовать кнопки.
