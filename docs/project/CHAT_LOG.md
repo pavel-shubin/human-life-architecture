@@ -427,3 +427,11 @@ ADR-005 обновлён до 0.4.0 и включает run 002 (15/15 synthetic
 ## P-07.5 unified package — 2026-12-18
 
 По запросу пользователя шесть оставшихся направлений и последующие зависимые действия объединены в единый пакет P-07.5. Один рабочий цикл и integrated re-audit; шесть независимых evidence gates и owner approvals сохраняются. Подготовка пакета не является выполнением тестов или закрытием gates.
+
+
+## P-07.5 execution checkpoint 001 — 2026-12-18
+
+- WS-1 component probe: 420/420 assertions Pass (200 deterministic generated Markdown parser cases + 20 hostile sanitizer cases); seed 20261218; Python 3.13.5 / Mistune 3.2.1 / Bleach 4.1.0. Not serializer-linked, renderer-integrated or XSS certification; A/B/C remain unselected and F-01 excluded.
+- WS-6 capability check: PostgreSQL binaries/server/client, Docker/Podman, Mermaid CLI, Hypothesis and PostgreSQL drivers unavailable. PostgreSQL full-model validation, cross-engine comparison and Mermaid render blocked.
+- WS-2/WS-3/WS-4/WS-5 remain active; resolver test doubles, additional IAM boundary tests, event decision reconciliation and synthetic corpus/ACL correctness oracles remain to execute.
+- No owner decision or policy inferred; no gate closed. Physical audit 1.10.5 and review report 1.2.19 NOT PASSED; Stage 3 In Progress; no physical acceptance or SQL/DDL/migrations.
