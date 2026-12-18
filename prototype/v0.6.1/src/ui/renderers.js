@@ -59,7 +59,7 @@ function renderHomePage() {
             <span class="home-articles-caption">Книга 01 · Глава 01</span>
           </div>
           <div class="home-articles-grid">
-            ${chapterArticles.filter((article) => ['01-01', '01-02'].includes(article.id)).map((article, index) => `
+            ${chapterArticles.filter((article) => ['01-01', '01-02'].includes(article.id)).map((article) => `
               <button class="home-article-card" data-article="${article.id}" type="button">
                 <span class="home-article-index">СТАТЬЯ ${article.id}</span>
                 <strong>${escapeHtml(article.title)}</strong>
