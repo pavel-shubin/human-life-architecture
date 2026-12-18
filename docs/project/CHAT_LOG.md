@@ -515,3 +515,10 @@ User confirmed that the project must be called **HLA**. Legacy `прежнее �
 ## 2026-12-19 — Усиление визуальной правки и сброс кеша
 
 После сообщения пользователя о том, что изменение не отображается, исправление усилено: hero-контейнер получил `isolation: isolate`, иллюстрация — `z-index: 4`, нижняя линия — `z-index: 2`. В `index.html` добавлен параметр версии к URL CSS, чтобы браузер запросил свежий файл. Первоначальный GitHub Pages deployment был успешным, но фактическое отображение у пользователя не подтвердилось; новый deployment ожидает проверки.
+
+
+## 2026-12-19 — Проверка Mermaid и полноты ER-представления
+
+Пользователь обозначил проверку Mermaid-диаграмм и полноты ER-представления как следующий независимый технический шаг. Создана отдельная ветка этапа 3. Исправлены два имени сущностей в ER views; три компактные диаграммы сверены с актуальным реестром: 63 уникальных узла, 56 линий связей, 104 таблицы в реестре, 41 таблица намеренно не показана отдельным узлом. Статически сопоставлены FK-строки и conceptual typed-reference edges; девять уникальных FK table-pairs, не отображённых в компактных views, перечислены в документации.
+
+Добавлены CI-проверки: mapping ER nodes → registry и рендеринг всех fenced Mermaid blocks с Mermaid CLI 11.4.2. Первый render run выявил ограничение sandbox у Chromium на GitHub-hosted runner; Puppeteer-конфигурация дополнена флагами no-sandbox. Итоговый GitHub Actions run 16 успешен: 9/9 Mermaid blocks отрендерены, ER mapping 63/63 прошёл, SVG artifact hla-mermaid-rendered-16 загружен. P07-G08 и PM-AUD-012 закрыты в bounded documentary/render scope; DB/DDL/runtime FK validation не выполнялась, общий physical audit остаётся NOT PASSED, Stage 3 In Progress. SQL/DDL/migrations не создавались.
