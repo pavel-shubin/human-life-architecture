@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.4.9  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -37,13 +37,17 @@ This inventory supersedes no normative model or owner decision.
 
 ## 3. Gate register
 
+### P-07.3 supplementary ADR-005 parser/sanitizer probe
+
+Executed 29/29 component checks: 16 Markdown grammar/edge inputs parsed to AST, 12 hostile HTML/URL samples passed the configured Bleach allowlist checks, and PyYAML SafeLoader rejected a Python object-construction tag. Artifacts: ADR-005_PARSER_SECURITY_PROBE.md 0.1.0, adr005-harness/parser_security_probe.py, parser-security-run.json. This does not test A/B/C serializer round-trips, fuzz state space, establish XSS certification or validate migrations. ADR-005 remains Open; no gate closed.
+
 ### P-07.3 execution addendum — SQLite extended probe
 
 An additional isolated synthetic probe was executed on Python 3.13.5 / SQLite 3.46.1: 6/6 checks passed (hierarchy cycle guard, deferred NO ACTION commit timing, immediate RESTRICT timing, two-writer serialization, FTS5 Cyrillic exact-token smoke, savepoint rollback). Source: p07-db-probes/sqlite_extended_probe.py; machine output: p07-db-probes/sqlite-extended-run.json; report: P07_SQLITE_EXTENDED_PROBE.md. This is not validation of the AZH schema. PostgreSQL server/client, container runtime and PostgreSQL drivers were unavailable; no cross-engine comparison was executed. No gate closed.
 
 | Gate | Current disposition | Evidence required to close / disposition | Dependencies / owner boundary |
 |---|---|---|---|
-| P07-G01 ADR-005 content representation | Open; Option D accepted; corpus run 002 passed 15/15 synthetic round-trips and 51 assertions; A/B/C remain unselected | Extend beyond F-02..F-06: confirm/exclude F-01, broaden grammar and fuzz/security tests, full migration/backward compatibility and editorial diff/merge study; prepare evidence-based owner decision | No production payload type or DDL. Canonical format selection requires owner decision after sufficient evidence. |
+| P07-G01 ADR-005 content representation | Open; Option D accepted; corpus run 002 passed 15/15 synthetic round-trips and 51 assertions; supplementary parser/sanitizer probe passed 29/29 component checks; A/B/C remain unselected | Extend beyond F-02..F-06: confirm/exclude F-01, add property/fuzz tests and broader serializer-linked grammar/security matrix, full migration/backward compatibility and editorial diff/merge study; prepare evidence-based owner decision | No production payload type or DDL. Canonical format selection requires owner decision after sufficient evidence. |
 | P07-G02 ADR-009 database engine and constraints | Open; PostgreSQL candidate only; SQLite 3.46.1 extended synthetic probe 6/6 Pass (in addition to earlier 8/8); PostgreSQL unavailable in current environment | Compare viable engines against local-first portability, data integrity/deferrability/concurrency, security/RLS/privileges, operations/backup, migration tooling, performance and licensing; map every engine-specific constraint to executable isolated validation; document versions, trade-offs and recommendation | Final engine choice is an owner architectural decision. No production DDL/migrations. |
 | P07-G03 ADR-010 identity and authorization | Open; 23 pure-function checks of accepted IAM-02 invariants passed; full permission matrix/runtime boundary absent | Complete action × resource × scope × subject × state × context matrix; add SoD/COI, emergency access, real resolver, visibility, session/revocation/cache race, audit persistence and owner-module enforcement tests | IdP/MFA/session choices and substantive policy decisions require owner approval. Existing IAM-02 decisions remain authoritative. |
 | P07-G04 ADR-011 workload and ACL | Open; candidate query map plus benchmark protocol created; no workload/ACL measurements | Approve representative data volumes and concurrency; establish deterministic synthetic corpus; execute DB/search explain and p50/p95/p99 benchmarks plus live ACL/revocation correctness scenarios | Depends on owner-approved workload assumptions, ADR-010 matrix and isolated DB/search test environment. Search engine remains unselected. |
