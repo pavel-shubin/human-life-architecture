@@ -1162,3 +1162,5 @@ body.reader-wide-layout .article-main {
 .hero { isolation: isolate; }
 .hero-art { position: relative; z-index: 4; }
 .hero-bottomline { z-index: 2; }
+
+/* Published visual fix revision: 2026-12-19-2. */
