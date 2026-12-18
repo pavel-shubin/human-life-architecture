@@ -1,7 +1,7 @@
 # ADR-005 — Canonical Content Representation
 
 **Document:** AZH-ADR-005  
-**Version:** 0.4.0  
+**Version:** 0.4.1  
 **Date:** 2026-12-18  
 **Status:** Proposed — article-policy scope accepted; synthetic corpus run 002 passed; canonical format decision pending  
 **Decision owner:** Project owner
