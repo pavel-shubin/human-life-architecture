@@ -1,8 +1,8 @@
 # AZH — ADR-005 content-format comparison fixture manifest
 
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Дата:** 2026-12-18  
-**Статус:** Draft — test design only; no serializers or executable tests  
+**Статус:** Draft — fixture/test design plus limited isolated prototype run 001; canonical format remains unselected  
 **Связанные решения:** ADR-005; ARTICLE_CONTENT_POLICY.md (Option D accepted)
 
 ## 1. Назначение
@@ -69,8 +69,11 @@ The final ADR-005 recommendation weighs semantic fidelity, authoring ergonomics,
 - Fixture categories and assertions: **specified**.
 - F-01 source path: **located**; provenance/permission to use as fixture not yet confirmed.
 - F-02..F-06: **synthetic fixtures created in `docs/data-model/fixtures/adr005/` and read back successfully**.
-- Candidate serializers and isolated harness: **not implemented**.
-- Round-trip, safety, determinism and migration tests: **not executed**.
+- Isolated A/B/C prototype harness: **executed once on one synthetic logical document; not production-ready**.
+- Option A round-trip: **failed** on Markdown link syntax and nested paragraph reconstruction; defect recorded.
+- Options B/C round-trip: **passed** on the single synthetic logical document.
+- Determinism, limited safe-rendering, malformed JSON, synthetic migration and boundary assertions: **executed with stated limitations**.
+- Actual F-02..F-06 corpus-wide serializer comparison: **not executed**; F-01 provenance/permission remains unconfirmed.
 - ADR-005: **Open**; PM-AUD-011: **Open**.
 - No payload type, physical schema, SQL, DDL or migration is selected or authorized.
 
@@ -86,3 +89,8 @@ The final ADR-005 recommendation weighs semantic fidelity, authoring ergonomics,
 F-02..F-06 are synthetic test artifacts, not real user or external-author content. F-01 remains a real prototype sample pending provenance/permission confirmation. These files are fixtures only; candidate serializers and executable tests remain unimplemented.
 
 F-04 is explicitly a dual-artifact accepted-article case: the Markdown editorial source is required by the article policy, while the native HTML original is retained as an additional immutable source artifact.
+
+
+## 9. Isolated prototype run 001 — 2026-12-18
+
+See [ADR-005_COMPARISON_RUN_001.md](ADR-005_COMPARISON_RUN_001.md). One synthetic semantic document was passed through A/B/C prototype serializers. B and C preserved the tested object; A lost Markdown link syntax and nested paragraph structure. This is a concrete defect in the current A prototype, not a final rejection of the Markdown option. Limited tests do not establish production readiness or close PM-AUD-011. The actual F-02..F-06 files were syntax/boundary inspected separately but not all processed through A/B/C.
