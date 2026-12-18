@@ -1,7 +1,7 @@
 # AZH — аудит физической модели данных
 
 **Документ:** AZH-PHYSICAL-MODEL-AUDIT  
-**Версия:** 1.9.3  
+**Версия:** 1.9.4  
 **Дата:** 2026-12-18  
 **Статус:** Draft — P-07 evidence checkpoint; NOT PASSED; owner acceptance not requested  
 **Проверяемые артефакты:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.7.3; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical snapshot); PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.9; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-005 0.3.0; ADR-005 fixtures 0.3.0; ADR-005 comparison run 0.2.0; P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0; P07_IAM_CAPABILITY_INVENTORY.md 0.1.0; P07_PRIVACY_DATA_INVENTORY.md 0.1.0; ADR-017 and ADR-018.
@@ -45,7 +45,7 @@
 | PM-AUD-008 | Medium | Index candidates lack query workload evidence | Partially addressed — PHYSICAL_ER_VIEWS.md 0.1.0 maps candidate indexes to query families; workload/explain evidence remains open |
 | PM-AUD-009 | Medium | Outbox/inbox placement and event atomicity unresolved | Partially addressed — conditional producer-local outbox/consumer-local inbox atomicity is specified; 31 candidate event names and 141 candidate consumer assignments are inventoried. EVT-OPEN-001..008 still block approval of exact schemas, edges, durable audit and transport semantics. |
 | PM-AUD-010 | Medium | Partitioning, retention and privacy erasure not numerically specified | Deferred privacy/legal + workload gate |
-| PM-AUD-011 | Medium | Content body representation unresolved | Preserve ADR-005 options and round-trip comparison |
+| PM-AUD-011 | Medium | Content body representation unresolved | Partially addressed — isolated A/B/C run 002 passed 15/15 synthetic fixture/candidate round-trips; F-01, broad grammar/security/fuzz/migration/backward-compatibility and editorial ergonomics evidence remain; ADR-005 Open. |
 | PM-AUD-012 | Medium | Physical ER rendering and relationship coverage not verified | Partially addressed — compact views remain 22/104 by approved design; exhaustive ER Registry contains 104/104 candidate tables, 60 local-FK constraints and 31 typed-reference field contracts plus 9 integrity-matrix crosswalk rows. Mermaid rendering remains unrun. |
 
 ## 4. Required constraints
@@ -425,3 +425,29 @@ Created three preparation artifacts: P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0 
 ## P-07.1 source-reference header reconciliation — 2026-12-18
 
 Current source-reference headers were synchronized and read back across the physical candidate chain, the review report and this audit's checked-artifact list. Historical dated review sections retain the versions actually examined at those earlier checkpoints. This closes only the header-alignment/documentation subtask; it does not establish semantic consistency of every model field or a Passed audit.
+
+## P-07.3 executed evidence checkpoint — 2026-12-18
+
+### ADR-005 / PM-AUD-011
+
+- Run 002 executed using the committed isolated serializer harness and synthetic F-02..F-06 fixtures.
+- Environment: Python 3.13.5, PyYAML 6.0.3, Mistune 3.2.1, Bleach 4.1.0.
+- 15/15 A/B/C fixture round-trips passed; 51 assertions; zero failures.
+- Option A now preserves the exact Markdown body plus constrained YAML metadata; nested paragraph edge case added to F-03. B/C typed ASTs are checked against the preserved source leaf.
+- F-04 native HTML source and F-06 quarantined HTML were retained byte-identically.
+- Machine result: adr005-harness/run-results.json; narrative: ADR-005_COMPARISON_RUN_002.md.
+- PM-AUD-011 is **Partially Addressed**, not Passed. F-01 is excluded pending provenance/permission; full grammar, fuzz/property, broad safe-rendering, long migration/backward compatibility and human editorial diff/merge evidence remain absent. ADR-005 remains Open; no canonical format selected.
+
+### ADR-009 / PM-AUD-001/003/006 / P07-G07
+
+- An isolated in-memory SQLite 3.46.1 probe executed 8 synthetic checks: composite deferred FK, deferred failure at commit, subtype XOR CHECK, partial unique root index, primary-key failure, transaction rollback and FK pragma. Result 8/8 Pass, 0 Fail.
+- Probe source and machine result are stored under p07-db-probes/.
+- This is selected SQLite engine-behavior evidence only. It does not validate AZH's 60 local FK constraints, all composite relationships, hierarchy cycles, same-revision parent invariants, concurrent merge/idempotency, PostgreSQL behavior, workload or operations. ADR-009 remains Open; P07-G07 remains Open/Partially evidenced.
+- No production SQL, DDL, migrations, ORM schema or production database objects were created.
+
+### Overall disposition
+
+- PM-AUD-011: Partially Addressed at isolated synthetic corpus level.
+- PM-AUD-001/003/006: prior statuses unchanged; selected SQLite behaviors now have limited engine evidence, but AZH-specific DB validation remains incomplete.
+- Other findings retain their prior dispositions unless separately supported by evidence.
+- Overall physical audit: **NOT PASSED**. Stage 3: **In Progress**. Physical-model acceptance: not prepared.
