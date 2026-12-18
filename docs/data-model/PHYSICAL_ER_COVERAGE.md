@@ -283,3 +283,13 @@ This coverage report preserves the historical compact-view snapshot against PHYS
 - `search.state_transition`
 
 **Ограничения:** Mermaid render job добавлен, но до фактического успешного CI run рендеринг не считается проверенным. Нет DB/DDL validation, runtime FK enforcement или production schema. PM-AUD-012 остаётся Partially Addressed; общий физический аудит остаётся NOT PASSED.
+
+
+### 9.1 Relationship-edge crosswalk
+
+Static reconciliation with PHYSICAL_INTEGRITY_MATRIX.md 0.5.0:
+- 60 local-FK constraint rows / 58 unique parent-child table pairs.
+- 56 Mermaid relationship lines / 55 unique table pairs.
+- Six lines are conceptual typed-reference associations, not FKs: knowledge.knowledge_entity → science.claim_profile, science.hypothesis_profile, science.argument_record and science.evidence_record; content.content_item → editorial.publication_event; learning.learning_path → learning.learning_progress.
+- Nine unique local-FK pairs are not separately shown in the compact diagrams: science.evidence_component → science.evidence_assessment; science.citation → science.source_locator; graph.relation_type → graph.relation_version; editorial.publication_event → editorial.publication_notice; editorial.submission → editorial.publication_schedule; ingest.import_job → ingest.quarantine_object; ingest.staging_record → ingest.validation_result; ingest.import_job → ingest.data_quality_issue; ingest.staging_record → ingest.data_quality_issue.
+- Do not equate Mermaid relationship lines with the FK constraint count. PHYSICAL_INTEGRITY_MATRIX.md and PHYSICAL_FK_COLUMN_RECONCILIATION.md remain authoritative for FK details; conceptual typed refs are not cross-schema FKs.
