@@ -1,6 +1,6 @@
 # HLA — P-07 evidence gate register
 
-**Версия:** 0.6.7  
+**Версия:** 0.6.8  
 **Дата:** 2026-12-19  
 **Статус:** Active — inventory and closure criteria; P07-G08 Passed, remaining gates open/deferred  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -47,7 +47,7 @@ An additional isolated synthetic probe was executed on Python 3.13.5 / SQLite 3.
 
 | Gate | Current disposition | Evidence required to close / disposition | Dependencies / owner boundary |
 |---|---|---|---|
-| P07-G01 ADR-005 content representation | Open; Option D accepted; prior corpus/component/parser/security/serializer evidence retained; PR #15 added synthetic F-02 editorial diff/merge comparison across A/B/C and 9/9 logical-path merge assertions. A/B/C remain unselected; F-01 excluded | Extend property/fuzz corpus, migration/backward compatibility and representative editorial scenarios; prepare evidence-based owner decision | No production payload type or DDL. Canonical format selection requires explicit owner decision. |
+| P07-G01 ADR-005 content representation | Open; Option D accepted; prior corpus/component/parser/security/serializer evidence retained; PR #15 added synthetic F-02 editorial diff/merge comparison across A/B/C and 9/9 logical-path merge assertions; Package 1 property/migration run 002 added 962/962 assertions over 128 generated F-02-derived models and 64 illustrative migration/import/export/rollback cases. A/B/C remain unselected; F-01 excluded | Extend property/fuzz corpus, migration/backward compatibility and representative editorial scenarios; prepare evidence-based owner decision | No production payload type or DDL. Canonical format selection requires explicit owner decision. |
 | P07-G02 ADR-009 database engine and constraints | Open; PostgreSQL candidate only; PR #17 added isolated PostgreSQL 16.6 validation: 14/14 assertions; 13 selected invariants matched SQLite 3.46.1 probe plus bounded concurrent-writer lock check | Complete candidate-model constraint coverage; compare viable engines across integrity, concurrency, security, operations/backup, migrations, performance and licensing; document recommendation | Final engine choice is owner decision. Synthetic candidate checks do not validate full HLA schema. No production DDL/migrations. |
 | P07-G03 ADR-010 identity and authorization | Open; accepted IAM-02 baseline and prior 35/35 pure-function checks retained; PR #16 added 107/107 in-memory test-double assertions including expiry, revocation, stale policy, invalid scope, self-grant and self-approval | Complete permission matrix; real owner adapters, SoD/COI, emergency access, visibility, revocation/cache races, audit persistence and runtime enforcement | No production owner adapters or complete permission matrix. IdP/MFA/session choices remain owner decisions. |
 | P07-G04 ADR-011 workload and ACL | Open; bounded synthetic ACL correctness smoke 19/19 passed; no representative workload baseline, DB/search EXPLAIN, p50/p95/p99 benchmark or SLO | Approve representative data volumes and concurrency; establish deterministic synthetic corpus; execute DB/search explain and p50/p95/p99 benchmarks plus live ACL/revocation correctness scenarios | Depends on owner-approved workload assumptions, ADR-010 matrix and isolated DB/search test environment. Search engine remains unselected. |
@@ -377,3 +377,18 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - All four PRs merged after exact-head SHA, target, mergeability and CI rechecks. Merge commits: #15 `a87b3f3fad2df0cc89279e543a451bddff3863d9`; #16 `e289690ecad66ca21d6dc6b461af8884f23c229f`; #17 `72a3eea6d8ec4aaff0c894707c7adb25739526de`; #18 `d9fee028e9942fc8c6748728664b3273e5960d81`.
 - Canonical HLA main read-back: `d9fee028e9942fc8c6748728664b3273e5960d81`. Main-head P-07.5 evidence probes SUCCESS; deploy SUCCESS; Mermaid rendering still IN_PROGRESS at last check. Do not claim all main CI complete until Mermaid finishes successfully.
 - These are bounded additional evidence only. **No P-07 gate is closed by this checkpoint.** P07-G01/02/03/06/07 remain Open/Deferred as above; P07-G10 physical audit remains NOT PASSED; P07-G11 not prepared; Stage 3 remains In Progress. No production SQL/DDL/ORM schema/migrations/provisioning, engine/content-format selection or privacy policy.
+
+
+## P-07.5 Package 1 property/migration evidence — 2026-12-19
+
+ 
+## Evidence checkpoint 003 — deterministic property and migration probe (2026-12-19)
+
+- Workflow: [HLA Package 1 property and migration evidence](https://github.com/shubinlabs/human-life-architecture/actions/runs/50403036163), **SUCCESS** on exact head `f8b249aff612764c518dcd64dd0eed34a59a1929`.
+- Environment: GitHub-hosted Ubuntu; Python 3.13.18; pinned dependencies from `adr005-harness/requirements.txt`.
+- Executed **962/962 assertions**: 128 deterministic synthetic F-02-derived documents × A/B/C (384 semantic round-trip assertions + 384 deterministic-encoding assertions); 64 illustrative v1→v3 migration chains with reverse migration, JSON import/export and staged-import rollback (192 assertions); two rejection checks for unknown schema version and lossy downgrade.
+- Machine-readable artifact: `hla-package-01-property-migration-2` (artifact ID `17273172002`); corpus SHA-256 `38e57dbcf26cd4dbd91c225f3254a3001bf5b4cfecab95d279dc32c50b28c603`.
+- Scope limits: F-02 synthetic seed only; F-01 excluded. Migration chain is an illustrative in-memory envelope, not a production migration engine or compatibility guarantee; rollback checks source snapshot isolation, not database transaction behavior. No format selected.
+- Disposition: additional bounded evidence only. ADR-005 / P07-G01 remain **Open** pending broader corpus/security/migration evidence and explicit owner decision.
+
+- Gate disposition unchanged: P07-G01 remains Open; the new synthetic probe does not establish production migration compatibility, XSS certification, human editorial ergonomics or a canonical format decision.
