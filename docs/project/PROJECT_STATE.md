@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.18  
+**Версия документа:** 1.1.19  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -424,3 +424,11 @@ ADR-010, EVT-OPEN-006, review-model policy, TR-OPEN-002 and LDM-OPEN-011 remain 
 ## 21. P-03 decision checkpoint — 2026-12-18
 
 P03-01 accepted: retry resumes the same import_job_id and operation_id from the last confirmed checkpoint. Completed owner operations are not replayed; only unconfirmed idempotent commands may be retried. Partial application remains NeedsReconciliation pending receipt reconciliation. This is one accepted decision only; P03-02..05 remain pending. LSM-XW-014 is still Open; no final P-03 contract synchronization or finding closure yet. No DDL/SQL/migrations/tests. Stage 3 In Progress; physical audit NOT PASSED.
+
+## 22. P-03 Import package accepted and synchronized — 2026-12-18
+
+Owner accepted P03-01..05, option A throughout. The agreed contract preserves the same import_job_id/operation_id on retry, resumes from the last confirmed checkpoint, never replays completed owner operations, and retries only unconfirmed commands with the same idempotency key. Cancel/reject is permitted only before Applying; after that boundary a stop request halts new dispatch and requires reconciliation of in-flight outcomes. Each owner persists durable receipts locally; Import stores only reconciliation summaries and performs no cross-module writes. ReconciliationRequired is resolved only with matching owner evidence; confirmed no-effect permits same-key retry; unknown outcomes remain unresolved. Reported requires all records/commands finally accounted for, no open reconciliation/conflicts, exact fingerprint/preview binding and a complete immutable report.
+
+Design documents updated: PDM 0.18.2; dictionary 0.13.2; lifecycle state machines 0.10.2; crosswalk/test matrix 0.11.3; corrective design 0.7.2; event contracts 1.1.2; WORKFLOWS 1.0.3; MODULE_CONTRACTS 1.0.4; audit 1.8.2; review report 1.2.2. Future CT-ING-01..06 specified, not executed. LSM-XW-014 addressed at design level only.
+
+No new tables/columns, receipt registry, cross-module FK or event schema approved. Receipt field mapping and owner runtime implementation remain open. PM-AUD-005 Partially Addressed; physical audit NOT PASSED; Stage 3 In Progress; ADR-005/009 and privacy/legal gates remain open. No SQL/DDL/migrations/runtime tests. Physical model has not been accepted.
