@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Owner-adapter test-double conformance for explicitly approved finite reference policies only."""
 import json, sys
+from pathlib import Path
 
 POLICIES={
  'science.citation.target_kind/ref':({'knowledge_entity','content_revision','relation_version','publication_event'},True),
