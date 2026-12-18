@@ -170,6 +170,6 @@ No new tables/columns or DDL are approved. Field-level reconciliation remains fo
 
 ## 20. P-03 owner decision review — design-level only
 
-All five P-03 decisions were accepted by the owner, option A throughout. The import contract now consistently specifies stable retry/resume identity and checkpoint, pre-Applying cancellation/rejection only, owner-local durable receipts, receipt-based ReconciliationRequired recovery and a gated immutable Reported outcome. Cross-document read-back is required before considering this checkpoint synchronized.
+All five P-03 decisions were accepted by the owner, option A throughout. The import contract now consistently specifies stable retry/resume identity and checkpoint, pre-Applying cancellation/rejection only, owner-local durable receipts, receipt-based ReconciliationRequired recovery and a gated immutable Reported outcome. Cross-document read-back and version/marker checks completed successfully for all affected specifications and project registers.
 
 Future CT-ING-01..06 are specified, not executed. LSM-XW-014 is addressed at design level only, not runtime or database enforcement. Owner receipt field mapping and physical audit evidence remain outstanding. PM-AUD-005 remains Partially Addressed; overall review/audit remains NOT PASSED. No DDL, SQL, migrations, runtime implementation or tests are authorized or claimed.
