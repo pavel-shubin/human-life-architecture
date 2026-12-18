@@ -333,3 +333,9 @@ P03-02..05 пока не согласованы. LSM-XW-014 не закрыва�
 Синхронизированы PDM 0.18.5, dictionary 0.13.5, ER registry 0.4.1, provenance 0.7.2, lifecycle 0.10.5, crosswalk 0.11.6, typed references 0.4.2, events 1.1.5, enforcement 0.1.1, audit 1.8.5, review 1.2.5 и проектные регистры. Уточнено, что producer-local outbox создаётся только при явно утверждённом event edge.
 
 P-06 пока не завершён: пять transition-code ambiguities, TR-OPEN-001..008, EVT-OPEN-001..008, per-transition field applicability и независимые ADR/legal/DB gates остаются. Физический аудит NOT PASSED, этап 3 In Progress. Никаких SQL/DDL/migrations, runtime tests или физической приёмки нет.
+
+## 2026-12-18 — P-06: 13 решений приняты, синхронизация и повторный аудит
+
+Пользователь принял все 13 решений A. Пять неоднозначных групп transition codes нормализованы; retire_operation.reject/cancel разделены. В LSM добавлена полная матрица 306/306 per-transition field profiles по восьми полям envelope/event. TR-OPEN-001..008 зафиксированы как owner-approved finite policies; 31 field-specific reference rows без изменений. Обновлены физические спецификации и project registers.
+
+Повторный аудит после синхронизации: NOT PASSED; все независимые gates сохранены. PM-AUD-001/002/003/005/008/009/012 Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-004/006/007 documentary Addressed. Нет DDL/SQL/migrations, executable tests или физической приёмки.
