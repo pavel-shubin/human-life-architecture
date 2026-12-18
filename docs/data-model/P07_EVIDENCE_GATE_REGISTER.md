@@ -1,6 +1,6 @@
 # HLA — P-07 evidence gate register
 
-**Версия:** 0.6.5  
+**Версия:** 0.6.6  
 **Дата:** 2026-12-19  
 **Статус:** Active — inventory and closure criteria; P07-G08 Passed, remaining gates open/deferred  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -348,3 +348,21 @@ Machine output files are configured for the next permitted CI run; their existen
 - Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
 - P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
 - PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## P-07.5 parallel package execution checkpoint 001 — 2026-12-19
+
+All six package workstreams have started with isolated, reproducible GitHub Actions evidence. These are bounded results; **no P-07 gate is closed by this checkpoint**.
+
+| Package / gate | Executed evidence | Current boundary |
+|---|---|---|
+| 1 — ADR-005 / P07-G01 | Workflow [50399627091](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399627091): 278/278 assertions passed — 5 synthetic F-02..F-06 boundary checks, 256 deterministic Markdown parser cases, 17 sanitizer cases. A protocol-relative URL gap in the probe policy was corrected before the successful run. | Component/parser/sanitizer only. Full A/B/C serializer, renderer, migration and editorial ergonomics work remains. F-01 excluded. ADR-005 Open. |
+| 2 — ADR-010 / P07-G03 / P07-G09 | Workflow [50399357207](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399357207): 31/31 typed-reference registry rows reconciled; existing test-double evidence remains 100/100 across 8/31 fields; 23/31 blocked. | Static coverage reconciliation, not resolver execution. Zero production owner adapters verified. ADR-010 Open. |
+| 3 — EVT-OPEN-001..008 / P07-G05 | Workflow [50399394299](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399394299): 31 candidate event families and 141 candidate consumer rows materialized into a per-edge decision matrix. | All 141 rows DEFER_OWNER_REVIEW; zero approved event families/edges. EVT-OPEN-001..008 Open. |
+| 4 — ADR-009 / P07-G02 / P07-G07 | Workflow [50399467260](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399467260): 13/13 selected synthetic candidate-constraint assertions passed on SQLite 3.46.1. | Disposable in-memory test schema only; not full HLA schema validation. PostgreSQL and cross-engine validation remain unrun. ADR-009 Open. |
+| 5 — ADR-011 / P07-G04 | Workflow [50399631658](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399631658): 821/821 assertions passed — 800 public-eligibility combinations, 16 protected owner-boundary cases and 5 revocation/staleness sequence cases. | Synthetic correctness only; no role matrix, production resolver, DB/search engine, EXPLAIN, p50/p95/p99 or SLO. ADR-011 Open. |
+| 6 — LDM-OPEN-011 / P07-G06 | Workflow [50399551989](https://github.com/shubinlabs/human-life-architecture/actions/runs/50399551989): 12 data domains and 9 processing locations reconciled. | Technical inventory only. Zero legal decisions and zero retention periods invented. LDM-OPEN-011 Deferred/Open. |
+
+Evidence artifacts are retained in the corresponding GitHub Actions runs. Package execution records on each branch contain the same run links, environment, results and limitations.
+
+**Integrated disposition:** Stage 3 remains In Progress; physical model remains Draft; physical audit remains NOT PASSED; P07-G10 and P07-G11 remain open/not prepared. No production SQL/DDL/ORM schema/migrations/provisioning, engine selection, content-format selection, event approval, IAM policy expansion, workload baseline or privacy/retention policy was created.
