@@ -15,7 +15,7 @@
 | Users | 8 |
 | Public-eligible documents returned | 9 |
 
-Corpus SHA-256: `107c6692a587af80efb84b10265f321ef43069377912f16dd1a8d4422b385d17`.
+Corpus SHA-256: `fdf059bc610fdbbd4bab483f9fd9f0b222be2099da5d77e4b492c90e6e8cee5b`.
 
 The generator requires explicit counts and seed. These values are a bounded correctness fixture only, not a representative workload baseline, SLO or benchmark assumption.
 
