@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 1.1.3  
+**Версия:** 1.1.4  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.5; WORKFLOWS.md 1.0.4; PHYSICAL_DATA_MODEL.md 0.18.3; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -244,3 +244,11 @@ No new event schema or delivery guarantee is approved. EVT-OPEN-001..008 remain 
 - Administration governance completion is driven by the owner module's durable receipt, not by Admin's dispatch acknowledgement. Unknown outcomes remain reconcilable; same-key retry is idempotent. audit_event remains append-only.
 
 No new event schema or delivery guarantee is approved. Existing outbox/inbox ownership and at-least-once semantics remain unchanged; EVT-OPEN-001..008 stay open.
+
+## P-05 — cross-cutting event contract rules
+
+Owner accepted P-05-01..06, option A. Event production remains opt-in per transition code and explicitly approved producer/consumer edge. Each eventual edge must identify the producer, consumer, triggering transition, sync/async mode, event name, schema version, minimal payload, identity/version/snapshot references, authorization/visibility revalidation and failure/recovery semantics. A transition with no approved edge emits no event; event delivery does not grant permission or replace an authoritative owner command.
+
+Existing producer-local outbox and consumer-local inbox/effect atomicity, at-least-once delivery and idempotent replay remain applicable where an approved asynchronous edge exists. No exactly-once, distributed transaction, universal event-per-transition or automatic fan-out is implied. Event schema version, aggregate version and source snapshot revision are distinct.
+
+Payloads must be minimized and exclude secrets. Do not include unnecessary personal data, full context snapshots or credentials. No retention duration, payload retention policy or erasure exception is introduced; LDM-OPEN-011 and operational policy remain gates. EVT-OPEN-001..008 remain open for exact event names/schemas/edges, durable audit failure, IAM synchronous boundary, transport ordering/replay and operational retry values. No event schema or new table is approved.
