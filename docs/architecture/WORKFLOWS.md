@@ -1,6 +1,6 @@
 # AZH — доменные процессы и последовательности
 
-**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.1 · **Дата:** 2026-12-17  
+**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.2 · **Дата:** 2026-12-17  
 **Статус:** Архитектурная спецификация этапа 2.
 
 ## 1. Редакционный процесс
@@ -217,3 +217,21 @@ sequenceDiagram
 - Review model (single-blind/double-blind/open) remains a policy parameter to be chosen before Editorial Workflow implementation; this document does not silently select one.
 - Publication snapshot records exact content revision, linked scientific records/relations versions, editorial decision, publication timestamp and visibility policy. A later correction creates a new snapshot; it does not rewrite the historical publication.
 - Retraction preserves a public notice and historical traceability subject to legal/privacy constraints. Emergency unpublish may immediately suppress public projection, but requires reason, actor, timestamp and subsequent editorial review.
+
+
+
+## 1.6 P-02 owner-approved Editorial Workflow refinements — 2026-12-18
+
+This section records the owner-approved resolution of LSM-XW-011..013 and is normative alongside §1 and §1.5 where more specific.
+
+**Submission and resubmission.** Canonical machine codes are Draft, Submitted, InTriage, InReview, ChangesRequested, Resubmitted, Approved, Scheduled, Published, Corrected, Retracted, Rejected, Withdrawn and Unpublished. Display labels such as “In Triage” and “In Review” are presentation-only. Return from triage or review uses ChangesRequested with a reason and author-facing instructions. Resubmission retains the same submission identity but creates a new review cycle and pins a new exact Frozen content revision/snapshot. Prior reviews and decisions remain immutable and do not authorize the new cycle. A stale revision/snapshot is rejected. Editorial never thaws a Frozen revision.
+
+**Assignments and COI.** Assignment states are Proposed, Active, Completed, Revoked and ConflictBlocked. Reassignment creates a new assignment identity; terminal assignments are never reopened. Eligibility and COI are checked before restricted access and again before decision. A conflict blocks access unless a separately authorized, reasoned and audited exception applies. Review confidentiality follows a review model policy that remains undecided; no single-blind/double-blind/open model is selected here.
+
+**Appeals.** A single appeal may be submitted against a specific immutable editorial decision version. A Decided appeal records exactly one immutable outcome: Uphold, ReopenReview or Remand. Uphold preserves the original decision; ReopenReview starts a new review cycle with fresh assignments/COI checks; Remand returns the case to an authorized editor for a fresh reasoned decision. No appeal outcome directly publishes or changes public visibility. RejectedAsInadmissible, Decided and Withdrawn appeals are terminal; a later distinct decision may be appealed separately.
+
+**Publication attempts and republish.** Each publication_schedule identity represents one attempt. Failed and Cancelled attempts are terminal; retry creates a new attempt identity and preserves prior failure history. A failed attempt never creates a publication event. Republish after Unpublished is an explicit authorized command creating a new publication_event and exact snapshot. Republish is forbidden after Retracted. Corrections, retractions and unpublishes preserve prior publication events and notices.
+
+**Emergency unpublish.** A dedicated privileged Editorial capability immediately suppresses public visibility, with reason, actor, timestamp, operation identity and durable audit evidence. A mandatory post-incident editorial review follows and must reach a separately recorded outcome. Emergency unpublish does not automatically republish. System administrators may isolate a service technically but do not receive editorial permission by implication. Public serving fails closed if canonical suppression cannot be confirmed; exact synchronous cache/event behavior remains an open technical contract (EVT-OPEN-006).
+
+All reviews, decisions and publications pin exact immutable submission/content snapshots. Public, Search, Graph and Learning consume committed Editorial events and own their projections. Physical field mapping and exact capability keys remain open gates; no new tables/columns are approved by this workflow addendum.
