@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
@@ -349,3 +349,10 @@ The operation envelope is a logical contract and is not materialized as a global
 ### 12.5 Coverage and limitations
 
 The 14 structures are additional cross-cutting physical structures beyond the 101 catalog mappings. PDM 0.7.0 adds them to the candidate inventory. ER registry and lifecycle/provenance matrix must be reconciled to 104 candidate tables. This is documentary design only: no DB catalog, DDL, migration, concurrency, permission, renderer or runtime validation has been performed.
+
+
+### 12.6 Lifecycle state-machine field semantics — 2026-12-18
+
+Aggregate-specific state values and transition codes are defined in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.1.0, not as one global state enum. Each module-local state_transition row must resolve aggregate_kind/ref through the owner resolver and validate from_state, to_state and transition_code against that aggregate's registered contract.
+
+The dictionary's common ledger fields remain unchanged. Candidate state vocabularies, permission keys and transition codes are Draft; no finite executable CHECK values or DDL are asserted until owner review, ADR-010 and contract reconciliation are complete. Immutable facts remain append-only and do not receive artificial lifecycle states.
