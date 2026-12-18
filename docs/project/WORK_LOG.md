@@ -645,3 +645,5 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 - Stronger rights candidates: Kant (Commons PD/PDM for a 2D PD painting reproduction), Darwin (Maull & Fox, UCL collection, Commons PD/PDM), Elias (Nationaal Archief/Rob Bogaerts, CC0), Geertz (IAS archive, CC BY 4.0). These are not yet downloaded or approved primary assets.
 - Attempted to retrieve source binaries from the execution workspace; outbound network/DNS is unavailable. Therefore no originals/derivatives/checksums were created and no image binaries committed. Manifest updated to v1.0.0-draft.2 with direct URLs, rights scopes, and explicit downloaded=false/null SHA-256 for all ten records.
 - No UI, physical model, schema, SQL/DDL or migrations changed. Next: acquire assets in an environment with permitted outbound access; obtain permissions for blocked items; record hashes and derivative metadata; then complete acceptance review.
+
+- Manifest advanced to 1.0.0-draft.3: added source-reported dimensions/file sizes and source checksums where available (Elias SHA-1; Geertz MD5). These are not local HLA file hashes; all local SHA-256 values remain null and downloaded=false.
