@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.3.1  
+**Версия:** 0.3.2  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -28,7 +28,7 @@ P-07 объединяет независимые проверки в один у
 - PHYSICAL_DATA_MODEL.md version 0.18.9 remains a PostgreSQL candidate; ADR-009 is not selected.
 - PHYSICAL_EVENT_CONTRACTS.md version 1.1.6 remains Draft; EVT-OPEN-001..008 remain open.
 - IAM_ACCESS_CONTROL_MODEL.md version 0.3.2 is a design baseline; it explicitly does not approve the full permissions matrix, identity provider or DDL.
-- ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md version 0.1.0 has synthetic F-02..F-06 fixtures; F-01 provenance/permission remains unconfirmed; serializers and executable tests are absent.
+- ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md version 0.3.0 has synthetic F-02..F-06 fixtures; F-01 provenance/permission remains unconfirmed; serializers and executable tests are absent.
 - PHYSICAL_ER_VIEWS.md version 0.3.0 documents Mermaid source but states renderer/DB were not executed.
 - ADR-009, ADR-010 and ADR-011 are present as normative sections in docs/architecture/ADR/README.md; they do not have separate standalone files. ADR-009 is Open for technology selection; ADR-010 has accepted principles but exact capability/role matrix and provider/session/MFA remain Open; ADR-011 has accepted evaluation policy but engine selection remains Open. Do not create duplicate ADRs unless later governance requires them.
 - Some project registers lag the latest specification versions and contain older P-06 descriptions. P-07 must reconcile them only after authoritative current documents and read-back are established.
@@ -101,3 +101,7 @@ Read-back of docs/architecture/ADR/README.md established that ADR-009/010/011 ar
 ## P-07.1 cross-document reconciliation — IAM decision alignment — 2026-12-18
 
 ADR/README.md was confirmed as the authoritative registry for ADR-009/010/011; these decisions are not missing, and separate files are not required. ADR registry updated to 1.2.1: ADR-018 now correctly records IAM-02-OPEN-01..06 as accepted, including Superseded/Retired semantics. A second stale reference was found in IAM_ACCESS_CONTROL_MODEL.md §9/header, which still described IAM-03 as proposed although IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 records IAM-03-OPEN-01..05 accepted. IAM_ACCESS_CONTROL_MODEL was synchronized to 0.3.3 and read-back remains required. These are reconciliations of existing owner decisions, not new architecture choices.
+
+## P-07.3 ADR-005 fixture syntax extension — 2026-12-18
+
+F-02/F-03/F-04 YAML front matter and Markdown bodies parsed; F-05 JSON parsed; F-06 quarantine marker checked; F-04 native HTML local-copy checksum stability checked. These are syntax/boundary checks, not serializer round-trips. Run record updated to ADR-005_COMPARISON_RUN_001.md 0.2.0; fixture manifest 0.3.0. PM-AUD-011 remains Open.
