@@ -1,7 +1,7 @@
 # AZH — уточнение subtype XOR, typed target registry и event atomicity
 
 **Документ:** AZH-PHYSICAL-ENFORCEMENT-DESIGN  
-**Версия:** 0.1.0  
+**Версия:** 0.1.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — constraint and transaction design; no executable DDL
 
@@ -46,7 +46,7 @@ outbox_event belongs to the producing module, in the same schema/ownership bound
 
 ### 3.2 Producer transaction
 
-One local DB transaction: authorize/validate; mutate aggregate and append version/history; insert immutable outbox event (event ID, aggregate ID/version, type/schema version, operation/correlation ID, occurred_at, payload/reference); commit. Outbox insert failure rolls back aggregate. Publisher retries after commit. Delivery is at-least-once, not exactly-once.
+One local DB transaction: authorize/validate; mutate aggregate and append version/history; if and only if an explicitly approved event edge applies, insert its immutable outbox event (event ID, aggregate ID/version, type/schema version, operation/correlation ID, occurred_at, payload/reference); commit. A transition without an approved event edge creates no outbox row. Failure of a required outbox insert rolls back the aggregate. Publisher retries after commit. Delivery is at-least-once, not exactly-once.
 
 ### 3.3 Consumer transaction
 
@@ -59,3 +59,7 @@ Events carry aggregate version and stable event ID. Consumers detect duplicates,
 ## 4. Implementation gates
 
 ADR-009 database engine remains Open; trigger/locking semantics must be revalidated after selection. Resolver contracts and permissions matrix must be reconciled before implementation. No SQL/DDL/migrations are included. Later tests: concurrent slot creation; subtype mismatch rollback; resolver fail-closed; stale snapshot rejection; producer rollback on outbox failure; duplicate delivery; consumer crash/retry; ordering/gap recovery.
+
+## 5. P-06 event opt-in reconciliation
+
+The producer-local outbox rule is conditional on an explicitly approved transition/event/producer/consumer edge. The presence of a candidate event name or candidate consumer in PHYSICAL_EVENT_CONTRACTS.md does not authorize an outbox insert or subscription. A transition with no approved edge records its owner-local state/provenance history without emitting a domain event. No outbox/inbox table is added mechanically. EVT-OPEN-001..008 remain open; no transport, event schema or runtime behavior is approved here.
