@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.11.8  
+**Версия:** 0.11.9  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
@@ -104,7 +104,7 @@
 | LSM-XW-019 | Medium | Administration & Audit | Governance execution, owner confirmation and unknown-result recovery were underspecified; audit_event is append-only. | Addressed at design level — owner receipt required for Executed, unknown outcomes reconcile, confirmed no-effect retries retain the key, explicit terminal failure/rejection and append-only audit. |
 | LSM-XW-020 | High | Common ledger schema | Common ledger field applicability and event rules needed deterministic semantics. | Addressed at design level — mandatory base envelope and per-transition Required/Optional/NotApplicable profiles for operation/correlation/causation/reason/decision/snapshot/version/event applicability. Exact per-code field mapping remains P-06. |
 | LSM-XW-021 | High | Authorization | Permission labels needed consistent owner-boundary authorization, scope, SoD/COI and emergency guards. | Addressed at design level — server-side deny-by-default, deny-overrides-allow, mandatory-constraint checks, no self-grant/escalation/approval, SoD/COI and time-bounded step-up emergency access. Exact action/capability/role/scope matrix remains ADR-010. |
-| LSM-XW-022 | High | Typed references | Matrix uses G-REF broadly; final field-specific endpoint-kind allowlists require owner resolution. | Addressed at design level — every field must declare allowed kinds, target owner/resolver, exact version/snapshot, lifecycle/visibility/authorization guards and fail-closed errors. TR-OPEN-001..008 remain open pending exact owner allowlists and tests. |
+| LSM-XW-022 | High | Typed references | Matrix uses G-REF broadly; final field-specific endpoint-kind allowlists require owner resolution. | Addressed at design level — every field must declare allowed kinds, target owner/resolver, exact version/snapshot, lifecycle/visibility/authorization guards and fail-closed errors. TR-OPEN-001..008 owner decisions accepted; resolver implementation/tests remain open. |
 | LSM-XW-023 | High | Events | Candidate events require explicit transition-to-event and producer-consumer mapping. | Addressed at design level — event emission is opt-in per approved transition/event/producer/consumer edge; no event is inferred from state change. EVT-OPEN-001..008 remain open for exact schemas, edges and transport guarantees. |
 | LSM-XW-024 | Medium | Provenance/versioning | Version ownership and distinction among aggregate, fact, event-schema and source-snapshot versions required clarification. | Addressed at design level — mutable aggregate version is owner-controlled and monotonic; immutable facts use fact ID/revision; projections use build generation/source watermark; dimensions remain distinct. Per-aggregate field mapping/increment rules remain P-06. |
 | LSM-XW-025 | High | Privacy/retention | Operational expiry, personal data, progress, audit and context snapshots must not imply unapproved retention policy. | Addressed at design level — no durations, erasure/anonymization or legal-hold rules invented; operational expiry is distinct from personal-data retention; minimize personal data and exclude secrets. LDM-OPEN-011 remains deferred and blocking. |
@@ -375,7 +375,7 @@ These are future acceptance criteria, not executed tests. Per-aggregate field ma
 - 12/12 owner-local transition ledgers and module allowlists.
 - 50/50 aggregate kinds match across PDM allowlists, lifecycle state-machine rows, aggregate crosswalk and future aggregate test suites.
 - 296 transition edges are present across the 50 aggregate kinds. Five code-normalization ambiguities remain; see PHYSICAL_LIFECYCLE_STATE_MACHINES.md §19.
-- 31 field-specific typed-reference candidates match TR-001..TR-031; eight TR-OPEN-001..008 decisions remain open.
+- 31 field-specific typed-reference rows match TR-001..TR-031; eight TR-OPEN-001..008 owner decisions are accepted at design level; resolver evidence remains open.
 - 31 candidate event names and 141 candidate producer/consumer assignments are inventoried; eight EVT-OPEN-001..008 decisions remain open. Candidate assignments are not approved event edges.
 - 79 unique future contract-test identifiers are present in this matrix: 50 aggregate suites plus 29 cross-cutting/extension suites. CT-XC-01..06 extend P-05; all are criteria only, not executed.
 
@@ -392,3 +392,7 @@ This section supersedes the preliminary P-06 status in §20. Owner accepted all 
 Per-transition applicability is fully enumerated in lifecycle matrix §20.1 for operation_id, correlation_id, causation_id, reason, decision_ref, snapshot_ref, aggregate_version_after and event. Event is NotApplicable until an explicit edge is approved; EVT-OPEN-001..008 remain independent gates.
 
 TR-OPEN-001..008 decisions are recorded in typed-reference registry §11. This closes owner-decision ambiguity at design level only. Resolver/authorization/visibility behavior and future tests remain; future CT-LIFE-01..05 and existing suites are not executed. No physical structure is added; no SQL/DDL/migrations.
+
+## 22. P-06 cross-document status correction — 2026-12-18
+
+The earlier LSM-XW-022 and summary wording that TR-OPEN-001..008 remain open as owner decisions is superseded. All eight decisions are accepted at design level in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11 and synchronized to PHYSICAL_ER_REGISTRY.md §4 and PHYSICAL_ENFORCEMENT_DESIGN.md §2. The 31 resolver contracts remain design-only pending owner resolver implementation, authorization/visibility verification and executable tests. This correction does not close PM-AUD-002.
