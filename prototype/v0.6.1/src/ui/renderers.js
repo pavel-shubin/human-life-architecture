@@ -187,23 +187,29 @@ function renderChapterPage() {
           <p>Глава рассматривает человека как биологическое, психическое, социальное и культурное существо. Разные области знания раскрывают отдельные стороны человеческой жизни, но ни одна из них не исчерпывает её полностью.</p>
         </div>
         <div class="chapter-article-list">
-          ${chapterArticles.map((article, index) => `
-            <button class="chapter-article-row" data-article="${article.id}" type="button">
-              <span class="chapter-article-number">${String(index + 1).padStart(2, '0')}</span>
-              <span class="chapter-article-copy">
-                <strong>${escapeHtml(article.title)}</strong>
-                <span>${escapeHtml(article.description)}</span>
-                <small>${escapeHtml(article.status)}</small>
-              </span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </button>
-          `).join('')}
+          ${chapterArticles.map((article, index) => {
+            const isReadable = ['01-01', '01-02'].includes(article.id);
+            return `
+              <button class="chapter-article-row${isReadable ? '' : ' is-unavailable'}" data-article="${article.id}" type="button" ${isReadable ? '' : 'disabled aria-disabled="true"'}>
+                <span class="chapter-article-number">${String(index + 1).padStart(2, '0')}</span>
+                <span class="chapter-article-copy">
+                  <strong>${escapeHtml(article.title)}</strong>
+                  <span>${escapeHtml(article.description)}</span>
+                  <small>${escapeHtml(article.status)}</small>
+                </span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </button>
+            `;
+          }).join('')}
         </div>
       </div>
       <aside class="reading-aside">
         <div class="aside-card">
           <span class="aside-title">В ЭТОЙ ГЛАВЕ</span>
-          ${chapterArticles.map((article, index) => `<button class="aside-link" data-article="${article.id}" type="button">${String(index + 1).padStart(2, '0')} · ${escapeHtml(article.title)}</button>`).join('')}
+          ${chapterArticles.map((article, index) => {
+            const isReadable = ['01-01', '01-02'].includes(article.id);
+            return `<button class="aside-link" data-article="${article.id}" type="button" ${isReadable ? '' : 'disabled aria-disabled="true"'}>${String(index + 1).padStart(2, '0')} · ${escapeHtml(article.title)}</button>`;
+          }).join('')}
         </div>
       </aside>
     </div>
@@ -229,7 +235,7 @@ function renderArticle02Page() {
         </section></div>
         <div class="draft-status"><strong>Экспериментальная редакция · В разработке</strong><p>Статья открыта для чтения. Она проходит научную и редакционную проверку; формулировки и библиография могут уточняться.</p></div>
         <div class="article-body">${article02Html}</div>
-        <div class="article-callout"><span class="callout-label">СВЯЗАННЫЕ МАТЕРИАЛЫ</span><p><button class="text-button" data-article="01-01" type="button">01.1 · Понятие человека</button> <span class="toolbar-separator">·</span> <button class="text-button" data-article="01-03" type="button">01.3 · Основные подходы к пониманию человека</button></p></div>
+        <div class="article-callout"><span class="callout-label">СВЯЗАННЫЕ МАТЕРИАЛЫ</span><p><button class="text-button" data-article="01-01" type="button">01.1 · Понятие человека</button> <span class="toolbar-separator">·</span> <span>01.3 · Основные подходы к пониманию человека — готовится</span></p></div>
       </article>
       <aside class="reading-aside article-aside"><div class="aside-card sticky-card">
         <span class="aside-title">СОДЕРЖАНИЕ</span>
