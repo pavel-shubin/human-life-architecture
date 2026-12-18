@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.8.0  
+**Версия:** 0.9.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.14.0; PHYSICAL_DATA_DICTIONARY.md 0.9.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.8.0.
@@ -126,7 +126,7 @@
 |---|---|---|---|
 | content_item | Draft, Active, Frozen, Retired | create ∅→Draft; activate Draft→Active; freeze Active→Frozen; reopen Frozen→Active only as a new working revision/branch; retire Draft/Active/Frozen→Retired | content.item.create/edit/freeze; G-AUTH/G-VERSION/G-POLICY; one canonical source; freeze pins revision/checksum; history and publication refs preserved. |
 | content_revision | Draft, Validated, Frozen, Superseded, Withdrawn | create ∅→Draft; validate Draft→Validated; freeze Validated→Frozen; supersede Draft/Validated/Frozen→Superseded only if successor exists; withdraw Draft/Validated→Withdrawn | content.item.edit/freeze; G-AUTH/G-SNAPSHOT/G-VERSION; monotonic revision number; Frozen immutable; ADR-005 payload format remains Open. Publication state belongs to Editorial Workflow. |
-| media_asset | Quarantined, Scanning, Available, Rejected, Revoked | receive ∅→Quarantined; inspect→Scanning; approve→Available; reject→Rejected; revoke Available→Revoked | content.rights.review / designated asset capability; G-AUTH/G-QUARANTINE/G-POLICY/G-VERSION; MIME/type/size/safety/rights checks; missing scanner never implies safe. |
+| media_asset | lifecycle: Active, Retired; scan_status and rights_status are independent dimensions; availability is derived per use context | create/ingest→Active; retire Active→Retired. Scan and rights transitions are independently specified in §13.1–13.2; availability is evaluated under §13.4, not transitioned or directly written. | content asset/rights capabilities; G-AUTH/G-QUARANTINE/G-POLICY/G-VERSION; quarantine is handling condition; only current checksum-bound Passed + context-eligible rights + retrievable storage + no hold can permit use. |
 | content_asset_reference | Pending, Active, Invalidated, Removed | attach ∅→Pending; validate→Active; invalidate Active→Invalidated; remove Pending/Active/Invalidated→Removed | content.item.edit; G-AUTH/G-REF/G-VERSION; target asset Available; removal preserves historical revision binding. |
 | localization_lineage | Draft, InProgress, ReviewRequired, Aligned, Superseded, Discontinued | create ∅→Draft; start→InProgress; submit_review→ReviewRequired; align→Aligned; supersede any nonterminal→Superseded; discontinue Draft/InProgress/ReviewRequired/Aligned→Discontinued | content.item.edit; G-AUTH/G-SNAPSHOT/G-VERSION; source revision pinned; source change invalidates alignment and requires review. |
 
@@ -403,3 +403,41 @@ CT-KNOW-06 (retire_operation) verifies the same operation/idempotency/recovery r
 CT-KNOW-07 (merge_consumer_status) verifies it is Knowledge Core orchestration metadata only; uniqueness by merge operation/module/reference family; exact registry pin; status/disposition separation; only valid terminal dispositions satisfy merge gate; Blocked/Failed remain nonterminal; acknowledgement replay idempotency; no consumer-owned writes; stale version and duplicate receipt handling.
 
 All suites are future contract tests only. No runtime tests have been executed.
+
+
+
+## 13. LSM-XW-007 — orthogonal media asset state machines (2026-12-18)
+
+### 13.1 Scan assessment state machine
+
+| States | Legal transitions | Guards |
+|---|---|---|
+| Pending, Scanning, Passed, Failed, Error, Stale | receipt ∅→Pending; start Pending/Error/Stale→Scanning; conclude Scanning→Passed/Failed/Error; invalidate Passed/Failed/Error→Stale when bytes or applicable scan policy no longer match | Result is bound to exact checksum + scanner/policy version and immutable. New attempt/version, not overwrite, for reassessment. Only current Passed clears the safety gate. Missing scanner/timeout is Error or Pending, never Passed. |
+
+Failed is conclusive unsafe result for assessed bytes; Stale means assessment no longer applies; Error means no conclusive result. Historical result remains immutable; new attempt creates a new assessment version/identity.
+
+### 13.2 Rights decision state machine
+
+| States | Legal transitions | Guards |
+|---|---|---|
+| Unknown, PendingReview, Granted, Restricted, Denied, Revoked, Expired | initialize→Unknown; Unknown→PendingReview; PendingReview→Granted/Restricted/Denied; Granted↔Restricted only via new evidenced decision version; Granted/Restricted→Revoked/Expired; Denied/Revoked/Expired terminal for that decision version | Decision includes evidence/provenance, authority, applicable scope, validity interval when defined, policy/contract version. Reconsideration creates a new decision version; no historical rewrite. Rights are independent of scan. |
+
+### 13.3 Asset lifecycle
+
+| States | Legal transitions | Guards |
+|---|---|---|
+| Active, Retired | create/ingest→Active; retire Active→Retired | Retired terminal for asset identity; re-ingest creates a new identity. Quarantine is handling condition, not lifecycle state. |
+
+### 13.4 Derived contextual availability (not a lifecycle state machine)
+
+For each typed use_context, derive Available, Restricted, Pending or Unavailable. It is not directly writable and does not transition independently; recompute on dependency change. Precedence: hard deny/hold→Unavailable; else unresolved required input→Pending; else conditional permission→Restricted; else Available. Hard deny overrides Pending. Inputs: current checksum-bound scan result, current rights decision and its scope, asset lifecycle, storage retrievability/integrity, applicable holds, requesting usage role/context and policy version. Purpose is mandatory; other dimensions apply only when required by the rights instrument. Restricted requires enforceable conditions and caller eligibility; otherwise Unavailable. No context-free/global availability assertion is valid.
+
+### 13.5 Reference lifecycle and serving rules
+
+content_asset_reference: Pending→Active after exact usage-role/context validation; Active→Invalidated on explicit owner workflow or a relevant dependency/policy change that invalidates the binding; Pending/Active/Invalidated→Removed under authorized history-preserving removal. A rights/scan change does not silently rewrite reference history or cascade all references to a single state. Serving/rendering/publication re-evaluates contextual availability and fails closed. Invalidation of derived projections is handled by their owning modules.
+
+### 13.6 Future contract tests
+
+CT-CONT-03 verifies independent scan/rights/lifecycle dimensions, exact transitions, checksum/policy binding, immutable scan and rights evidence, fail-closed behavior, contextual policy evaluation, precedence, restriction enforcement, cache isolation/invalidation, rights revocation, threat/scan invalidation, storage loss, and no global persisted availability.
+
+CT-CONT-04 verifies reference activation against actual usage role/context; active-reference serving re-evaluation; no implicit rights/scan cascade; explicit invalidation provenance; frozen revision history preservation; projection invalidation/rebuild ownership; and fail-closed publication/render behavior.
