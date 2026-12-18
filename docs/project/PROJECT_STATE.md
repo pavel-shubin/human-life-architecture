@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.36  
+**Версия документа:** 1.1.37  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -531,3 +531,13 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - ADR-011/P07-G04: workload/ACL benchmark protocol created; no benchmark, dataset baseline or numeric target executed/selected.
 - LDM-OPEN-011 remains Deferred; no legal review or policy closure.
 - P07_EVIDENCE_GATE_REGISTER 0.4.6; PHYSICAL_MODEL_AUDIT 1.9.9 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.14 NOT PASSED. No gate closed; Stage 3 In Progress; physical acceptance not prepared; no SQL/DDL/migrations.
+
+
+## 26. Параллельный редакционный поток — HLA Author Visual Library 1.0 (2026-12-18)
+
+- Создана ветка `docs/author-visual-library-1.0`.
+- Подготовлены `docs/content/AUTHOR_VISUAL_LIBRARY_1.0.md` и `prototype/v0.6.1/content/authors/author-images.json` (10 записей; JSON read-back/parse Pass).
+- В прототипе подтверждены авторские данные в `src/data/content.js` и существующий author popover в `src/ui/author-popover.js`; portrait slot пока показывает инициалы.
+- Библиотека находится в Draft/research baseline: ни один портрет не утверждён как primary; бинарные изображения не добавлены. Четыре перспективных кандидата (Kant, Darwin, Elias, Geertz), остальные имеют явные ограничения по правам, происхождению, разрешению или отсутствию источника.
+- Этот поток не меняет статус основного этапа: Stage 3 In Progress; production implementation не началась. UI integration, физическая схема, SQL/DDL и миграции не выполнялись.
+- Следующий шаг: закрыть provenance/licensing gates и собрать оригиналы изображений; только затем готовить отдельное изменение UI и проверки.
