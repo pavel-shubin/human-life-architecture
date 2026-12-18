@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.6.0  
+**Версия:** 0.7.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.14.0; PHYSICAL_DATA_DICTIONARY.md 0.9.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.8.0.
@@ -346,3 +346,14 @@ IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 records owner acceptance of IAM-03-OPEN-0
 | `user_session` | Confirmed compromise causes revocation of every Active session belonging to the affected user. Protected requests enforce revocation synchronously at the IAM boundary. No session-to-credential linkage is inferred. |
 
 Multiple Active credentials of the same kind are allowed; commands target exact credential IDs and do not mutate sibling credentials. Secret material remains prohibited from persistence/history/audit/log/event snapshots. No new lifecycle state, aggregate kind, table, field or event is introduced by this owner decision. These are accepted design rules, not executed DB/runtime tests.
+
+
+## 11. LSM-XW-005 — owner-accepted Knowledge identity adjunct contracts (2026-12-18)
+
+| Aggregate | States | Allowed transitions | Guards / terminality |
+|---|---|---|---|
+| entity_alias | PendingReview, Active, Rejected, Retired | propose ∅→PendingReview; approve PendingReview→Active; reject PendingReview→Rejected; retire Active→Retired | Knowledge Core authorization, expected version, idempotency; namespace-specific deterministic versioned normalization; Active unique by namespace+normalized_value+locale; collision fails closed; Rejected/Retired terminal; new proposal gets new ID. Alias is not public route alias. |
+| external_identifier | PendingVerification, Active, Rejected, Revoked | register ∅→PendingVerification; verify PendingVerification→Active; reject PendingVerification→Rejected; revoke Active→Revoked | Evidence/provider authority required to activate; uniqueness across PendingVerification and Active only within documented provider uniqueness scope; ambiguous non-unique resolution fails closed; no implicit merge; Rejected/Revoked terminal; retry creates new ID. |
+| duplicate_candidate | Open, UnderReview, Confirmed, Dismissed, Superseded | detect ∅→Open; begin_review Open→UnderReview; confirm UnderReview→Confirmed; dismiss Open/UnderReview→Dismissed; supersede Open/UnderReview→Superseded | Distinct endpoints; canonical unordered pair; one non-terminal candidate per pair; compared entity versions and evidence snapshot pinned; Confirmed is not merge authorization; Confirmed/Dismissed/Superseded terminal; reassessment creates new candidate, optionally linked as successor. |
+
+Future suite updates: CT-KNOW-02 (alias lifecycle, normalization, collision and target eligibility); CT-KNOW-03 (external identifier proof, provider-scoped uniqueness races and ambiguous resolution); CT-KNOW-04 (duplicate pair canonicalization, active-pair uniqueness, pinned evidence/version, terminality and no implicit merge). Cross-cutting suites must include stale-version, authorization, idempotency/replay, provenance, concurrency and fail-closed resolver behavior. These are test criteria only; no tests executed.
