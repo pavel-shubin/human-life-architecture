@@ -1,6 +1,6 @@
 # Acceptance Criteria — HLA Author Visual Library 1.0
 
-A package can be accepted as **Ready for Integration** only when all mandatory criteria below pass or have an explicit owner-approved exception.
+A package can be accepted as **Ready for Integration** only when all mandatory criteria below pass or an explicit no-image disposition is recorded for the relevant author.
 
 ## A. Identity and provenance
 
@@ -8,25 +8,24 @@ A package can be accepted as **Ready for Integration** only when all mandatory c
 - [ ] Every selected image depicts the intended person; identity evidence is recorded.
 - [ ] Creator/photographer is recorded or explicitly unknown.
 - [ ] Original source institution, object ID, canonical page, and acquisition route are recorded.
-- [ ] No AI-generated, reconstructed, or lookalike portrait is included.
+- [ ] No AI-generated, reconstructed, lookalike, or wrong-person image is included.
 
-## B. Rights and permission
+## B. Free-reuse rights
 
-- [ ] Rights holder or valid public-domain/licence basis is identified.
-- [ ] Rights evidence applies to the exact image/object.
-- [ ] Intended territories and duration are documented.
-- [ ] Public display, hosting/CDN, secure backup, and derivatives are explicitly covered as applicable.
-- [ ] Commercial-use status is documented.
-- [ ] Attribution and modification notices are complete.
-- [ ] No blocked, pending, expired, or unknown-rights asset is publishable.
-- [ ] Paid licences have exact owner-approved scope and cost; no unapproved purchase is made.
+- [ ] Every selected image is CC0 1.0, CC BY / CC BY-SA allowing commercial use and derivatives, or sufficiently clear worldwide Public Domain.
+- [ ] Licence/rights statement applies to the exact image/object and its binary.
+- [ ] Commercial reuse, public display, hosting, redistribution and derivatives are permitted under the applicable licence.
+- [ ] Required attribution, licence link, and modification notice are recorded.
+- [ ] No individual permission, paid licence, research-only restriction, NC/ND condition, or territorial-only PD claim is relied upon.
+- [ ] Any ambiguous rights record is excluded, not waived.
+- [ ] Authors without qualifying images retain the initials fallback.
 
 ## C. Original acquisition and integrity
 
-- [ ] Original bytes are stored in restricted immutable storage.
-- [ ] Original filename, format, MIME type, dimensions, byte length, and acquisition timestamp are recorded.
+- [ ] Original bytes are stored in HLA-controlled, backed-up storage.
+- [ ] Original filename, format, MIME type, dimensions, byte length, and UTC acquisition timestamp are recorded.
 - [ ] Local SHA-256 is computed from acquired bytes.
-- [ ] Source checksum, if provided, is independently verified with its stated algorithm.
+- [ ] Source checksum, if provided, is independently verified using its stated algorithm.
 - [ ] Original file decodes successfully and is not corrupted.
 - [ ] Duplicate detection has been run.
 
@@ -42,8 +41,8 @@ A package can be accepted as **Ready for Integration** only when all mandatory c
 ## E. Metadata and automation
 
 - [ ] Manifest validates against the versioned schema.
-- [ ] Every file path resolves inside the package or approved storage.
-- [ ] Manifest rights states agree with archived evidence.
+- [ ] Every file path resolves inside the package or approved HLA storage.
+- [ ] Manifest rights states agree with source records and licence evidence.
 - [ ] Every derivative references its original asset ID and input SHA-256.
 - [ ] Pipeline scripts and dependencies are versioned.
 - [ ] Validation and processing reports are retained.
@@ -51,7 +50,7 @@ A package can be accepted as **Ready for Integration** only when all mandatory c
 
 ## F. Integration readiness
 
-- [ ] Each author has one approved primary portrait or an owner-accepted no-image disposition.
+- [ ] Each author has one approved primary portrait or a documented no-image disposition.
 - [ ] The UI integration contract is complete.
 - [ ] Public asset paths are HLA-controlled; no runtime dependency on external archive URLs remains.
 - [ ] Attribution data is available to the UI.
@@ -62,5 +61,5 @@ A package can be accepted as **Ready for Integration** only when all mandatory c
 
 - [ ] All blocking defects are closed.
 - [ ] Open non-blocking issues are listed with owner and due condition.
-- [ ] Final report identifies exact manifest version, asset count, cleared count, blocked count, and checksums.
+- [ ] Final report identifies exact manifest version, asset count, acquired count, rights-cleared count, no-image count, and checksums.
 - [ ] Owner explicitly accepts the package for the stated release scope.
