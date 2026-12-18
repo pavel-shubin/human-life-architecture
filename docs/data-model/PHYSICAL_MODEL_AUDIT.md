@@ -1,6 +1,6 @@
-# AZH — аудит физической модели данных
+# HLA — аудит физической модели данных
 
-**Документ:** AZH-PHYSICAL-MODEL-AUDIT  
+**Документ:** HLA-PHYSICAL-MODEL-AUDIT  
 **Версия:** 1.11.2  
 **Дата:** 2026-12-18  
 **Статус:** Draft — P-07 evidence checkpoint; NOT PASSED; owner acceptance not requested  
@@ -35,7 +35,7 @@
 
 | ID | Severity | Finding | Required action |
 |---|---|---|---|
-| PM-AUD-001 | High | K-04/K-08 XOR requires cross-table subtype integrity; slot pattern needs exact relational constraint | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md specifies authoritative slot, family/kind CHECK, deferred cross-table validation and concurrency lock; SQLite synthetic probes cover XOR but do not validate AZH schema or concurrency races; PostgreSQL engine validation unavailable. |
+| PM-AUD-001 | High | K-04/K-08 XOR requires cross-table subtype integrity; slot pattern needs exact relational constraint | Partially addressed — PHYSICAL_ENFORCEMENT_DESIGN.md specifies authoritative slot, family/kind CHECK, deferred cross-table validation and concurrency lock; SQLite synthetic probes cover XOR but do not validate HLA schema or concurrency races; PostgreSQL engine validation unavailable. |
 | PM-AUD-002 | High | Polymorphic refs (Citation, Submission, Learning, Grant, Audit) need per-kind validation | Partially addressed — all eight TR-OPEN-001..008 owner allowlist decisions are accepted at design level and synchronized across the 31-row Typed Reference Registry, ER Registry and Enforcement Design; 31/31 field inventory is reconciled and P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md 0.1.0 defines 20 common vectors; no resolver implementation or vector execution is claimed, and authorization/visibility checks remain unverified. |
 | PM-AUD-003 | High | content_element parent/revision composite ownership and root sibling uniqueness need precise keys | Partially addressed — PHYSICAL_INTEGRITY_MATRIX.md 0.5.0 specifies same-revision/scope composite self-FKs and root uniqueness alternatives; SQLite synthetic cycle and deferrability probes pass, but actual candidate schema, root uniqueness and PostgreSQL behavior remain unverified. |
 | PM-AUD-004 | High | Coverage of all 101 catalog entries not demonstrated | Addressed at documentary mapping level — PHYSICAL_DATA_DICTIONARY.md 0.13.5 maps all 101/101 Entity Catalog IDs; re-open only if catalog or mapping changes. |
@@ -50,7 +50,7 @@
 
 ## 4. Required constraints
 
-- P-07 SQLite extended synthetic probe: 6/6 checks passed on SQLite 3.46.1; this is engine-behavior evidence only, not AZH schema validation.
+- P-07 SQLite extended synthetic probe: 6/6 checks passed on SQLite 3.46.1; this is engine-behavior evidence only, not HLA schema validation.
 - PostgreSQL server/client and container runtime were unavailable in the current execution environment; no PostgreSQL or cross-engine test is claimed.
 
 - PostgreSQL remains candidate, ADR-009 Open.
@@ -445,13 +445,13 @@ Current source-reference headers were synchronized and read back across the phys
 
 - An isolated in-memory SQLite 3.46.1 probe executed 8 synthetic checks: composite deferred FK, deferred failure at commit, subtype XOR CHECK, partial unique root index, primary-key failure, transaction rollback and FK pragma. Result 8/8 Pass, 0 Fail.
 - Probe source and machine result are stored under p07-db-probes/.
-- This is selected SQLite engine-behavior evidence only. It does not validate AZH's 60 local FK constraints, all composite relationships, hierarchy cycles, same-revision parent invariants, concurrent merge/idempotency, PostgreSQL behavior, workload or operations. ADR-009 remains Open; P07-G07 remains Open/Partially evidenced.
+- This is selected SQLite engine-behavior evidence only. It does not validate HLA's 60 local FK constraints, all composite relationships, hierarchy cycles, same-revision parent invariants, concurrent merge/idempotency, PostgreSQL behavior, workload or operations. ADR-009 remains Open; P07-G07 remains Open/Partially evidenced.
 - No production SQL, DDL, migrations, ORM schema or production database objects were created.
 
 ### Overall disposition
 
 - PM-AUD-011: Partially Addressed at isolated synthetic corpus level.
-- PM-AUD-001/003/006: prior statuses unchanged; selected SQLite behaviors now have limited engine evidence, but AZH-specific DB validation remains incomplete.
+- PM-AUD-001/003/006: prior statuses unchanged; selected SQLite behaviors now have limited engine evidence, but HLA-specific DB validation remains incomplete.
 - Other findings retain their prior dispositions unless separately supported by evidence.
 - Overall physical audit: **NOT PASSED**. Stage 3: **In Progress**. Physical-model acceptance: not prepared.
 

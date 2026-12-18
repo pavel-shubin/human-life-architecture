@@ -1,6 +1,6 @@
-# AZH — реестр типизированных межмодульных ссылок
+# HLA — реестр типизированных межмодульных ссылок
 
-**Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
+**Документ:** HLA-PHYSICAL-TYPED-REFERENCE-REGISTRY  
 **Версия:** 0.4.5  
 **Дата:** 2026-12-17  
 **Статус:** Draft — eight owner allowlist decisions accepted at design level; resolver evidence and contract review remain open  

@@ -1,6 +1,6 @@
-# AZH — матрица ссылочной целостности и FK behavior
+# HLA — матрица ссылочной целостности и FK behavior
 
-**Документ:** AZH-PHYSICAL-INTEGRITY-MATRIX  
+**Документ:** HLA-PHYSICAL-INTEGRITY-MATRIX  
 **Версия:** 0.5.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate relational policy; not executable DDL  
