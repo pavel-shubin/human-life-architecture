@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.11.0  
+**Версия:** 0.11.1  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and future test design; selected IAM-01/02/03 and Knowledge lifecycle owner decisions accepted at design level; no overall physical-model acceptance, implementation or test execution implied.
 
@@ -283,3 +283,28 @@ Owner selected option A: availability is evaluated for a specific use context, n
 | LSM-XW-010 | A: fixed eight groups; Graph ownership; immutable type versions; non-cascading deprecation | Addressed at design level; taxonomy version pin mapping open | CT-GRAPH-01..04 |
 
 Freeze token must commit before consumers rely on Frozen; consumers pin exact versions; retirement is not editorial unpublish; scientific associations pin both endpoints; no truth inference; Graph owns taxonomy; relation semantics never mutate in place. Future suites are not executed and do not close PM-AUD-005 or the overall audit.
+
+
+
+## 16. P-02 accepted Editorial Workflow crosswalk — 2026-12-18
+
+Owner accepted LSM-XW-011..013, option A throughout. The PDM §26, dictionary §4.12 and lifecycle state machines §16 are normative for editorial lifecycle semantics and supersede conflicting earlier candidate rows/findings below.
+
+| Finding | Accepted disposition | Future tests |
+|---|---|---|
+| LSM-XW-011 | Addressed at design level: canonical machine state codes are retained; display labels are presentation-only; triage/review return uses ChangesRequested; resubmission retains submission identity but creates a new review cycle and pins a new exact frozen revision/snapshot; assignments are never reopened. | CT-EDIT-05 |
+| LSM-XW-012 | Addressed at design level: immutable outcome Uphold/ReopenReview/Remand required on Decided appeal; each has distinct effect; no appeal outcome directly publishes; terminal appeals are not reopened; one appeal per immutable decision version. | CT-EDIT-06 |
+| LSM-XW-013 | Addressed at design level: one publication_schedule aggregate per attempt; retry is a new attempt identity; Failed remains terminal; explicit republish creates a new event/snapshot; emergency unpublish is a privileged fail-closed operation with durable audit and mandatory post-review. | CT-EDIT-07..09 |
+
+**Field-level and event caveats:** appeal outcome representation, review-cycle/snapshot linkage, attempt lineage and emergency-review obligation still require reconciliation against existing physical fields and owner-local audit/inbox mechanisms. No new table/column/global registry is approved. Exact permission keys remain ADR-010; synchronous visibility/cache boundary remains EVT-OPEN-006; review anonymity policy remains undecided. Tests are criteria only and have not been executed.
+
+### 16.1 Future editorial contract tests — criteria only
+
+- CT-EDIT-05: canonical code/display-label separation; all legal/illegal submission edges; triage and review return; same submission/new cycle/new frozen snapshot on resubmit; stale-version rejection; COI and assignment guards; immutable review-cycle history.
+- CT-EDIT-06: exact appeal outcome allowlist and immutability; Uphold preserves original decision; ReopenReview starts a new cycle; Remand routes to authorized editor; no direct publication; one appeal per decision version; terminality and replay.
+- CT-EDIT-07: each schedule is one attempt; Failed/Cancelled terminal; retry uses new attempt identity; failed attempt emits no publication; execution rechecks current authorization, rights, decision and exact snapshot.
+- CT-EDIT-08: Unpublished→Published only via explicit republish; new publication event/snapshot; Retracted cannot republish; prior events/notices immutable; no “latest” substitution.
+- CT-EDIT-09: emergency capability/SoD, reason/actor/time/operation audit, immediate fail-closed visibility, mandatory post-review, no automatic republish and no admin privilege escalation.
+- Shared CT-X: idempotency/replay, expected-version, provenance, exact snapshot, event/outbox/inbox atomicity, projection invalidation and consumer reconciliation.
+
+No tests were executed. Overall physical audit remains NOT PASSED.
