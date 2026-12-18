@@ -1,11 +1,11 @@
 # HLA — отчёт повторного аудита физической модели
 
 **Документ:** HLA-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.31  
+**Версия:** 1.2.32  
 **Дата:** 2026-12-19  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.11.7; P07_EVIDENCE_GATE_REGISTER.md 0.6.5; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.8; P07_5_EXECUTION_CHECKPOINT_003.md; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.11.8; P07_EVIDENCE_GATE_REGISTER.md 0.6.10; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.8; P07_5_EXECUTION_CHECKPOINT_003.md; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
 
 ## 1. Итог аудита
 
@@ -18,12 +18,12 @@
 | Candidate table inventory | 90 таблиц в 12 доменных схемах + ops | 90 — текущие candidate rows, не реализованная схема |
 | Catalog mapping | 101/101 | Документарное сопоставление; не runtime |
 | FR/NFR traceability | 25/25 FR, 20/20 NFR | Physical candidate mapping, не тестовое evidence |
-| FK-marked columns | 59 уникальных полей/ссылок отмечены в physical inventory | 57 обычных FK колонок + 2 составные self-FK; матрица содержит соответствующие простые/составные правила и дополнительные typed refs; DB enforcement не проверен |
+| FK-marked columns | 60 distinct FK child columns are marked in the physical inventory | 60 constraints (57 simple + 3 composite), 63 column memberships; exact static inventory-to-matrix match; DB enforcement not verified |
 | FK behavior matrix | Обновлена до 0.3.0 | Candidate ON DELETE/UPDATE/deferrability; database-specific semantics не проверены |
 | K-04/K-08 XOR | Slot + deferred validation + transaction lock design documented | Нет DDL, trigger implementation или concurrency test |
 | Typed references | Field-specific allowlist/resolver/fail-closed pattern documented | Конечные target-kind values требуют reconciliation с контрактами и permissions matrix |
 | Event atomicity | Producer-local outbox / consumer-local inbox design documented | Конкретные event contracts и producer/consumer module inventory не завершены |
-| ER view coverage | 22/104 table nodes represented; 82 omitted | Views обзорные, не полная ER-схема; Mermaid renderer не запускался |
+| ER view coverage | 63/104 table nodes represented; 41 intentionally omitted | Three compact ER views; 63/63 diagram entities map to the 104-table registry; Mermaid CLI 11.4.2 rendered 9/9 repository Mermaid blocks. This is not database relationship validation |
 | Index-to-query mapping | Candidate query families mapped | Нет workload, EXPLAIN или benchmark evidence |
 
 ## 3. Disposition PM-AUD-001..012
