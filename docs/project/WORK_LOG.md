@@ -734,3 +734,11 @@ Replaced legacy `прежнее название`/`прежнее названи
 ## 2026-12-19 — Final GitHub read-back
 
 Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.md, P07_EVIDENCE_GATE_REGISTER.md 0.6.2, P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.7, PHYSICAL_MODEL_AUDIT.md 1.11.3, PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.27, HANDOFF.md, PROJECT_STATE.md, ROADMAP.md and CHAT_LOG.md. Version references and the current evidence dispositions were reconciled. P07-G01..G11 remain independently open/deferred as applicable; overall audit NOT PASSED; Stage 3 In Progress. Latest main HEAD at this read-back: 812610000ad61ea456714cd12fbc53ca593ad8f5. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## 2026-12-19 — Исправление наложения иллюстрации на главной странице
+
+- Запрос: на первом экране главной страницы нижняя декоративная линия перекрывала рисунок первой книги.
+- Причина по CSS: `.hero-art` имел `z-index: 1`, а `.hero-bottomline` — `z-index: 2`.
+- Исправление: в конце `prototype/v0.6.1/styles.css` добавлено `.hero-art { z-index: 3; }`; полоса остаётся на `z-index: 2`.
+- Проверка: CSS read-back и проверка целевого правила; браузерный визуальный прогон не выполнялся.
