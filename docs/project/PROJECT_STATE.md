@@ -58,10 +58,10 @@ ADR-016 Accepted. Приняты 12 модулей, ownership и contracts; 9 т
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
-1. Сверить все 12 модульных state machines и 50 candidate aggregate kinds с полным physical dictionary, module contracts и workflows; устранить неоднозначности состояний/переходов.
-2. Уточнить capability/COI/scope policy по ADR-010; согласовать typed-reference and transition-to-event mappings (TR-OPEN-001..008; EVT-OPEN-001..008).
-3. Подготовить owner-local contract-test matrix, resolver/merge consumer test design и privacy/legal disposition; затем повторить PM-AUD-005 и полный physical audit.
-4. Не создавать SQL/DDL/миграции до Passed physical audit и отдельной явной приёмки.
+1. Разрешить LSM-XW-001..025: в первую очередь IAM role/permission and grant semantics, Knowledge lifecycle/merge, media scan-vs-rights, editorial appeal/republish, import retry/reconciliation, AI job edges and public projection requeue.
+2. Утвердить canonical state/transition codes, per-aggregate version/provenance requirements and test vectors; не выводить отсутствующие переходы по предположению.
+3. Закрыть ADR-010 permissions, TR-OPEN-001..008 and EVT-OPEN-001..008; сохранить LDM-OPEN-011 privacy/legal gate.
+4. Повторить PM-AUD-005 и полный physical audit после разрешения контрактных вопросов; DDL запрещён до Passed audit и отдельной явной приёмки.
 
 ## 7. Результат первого шага этапа 3 — каталог сущностей
 
