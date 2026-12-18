@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.12  
+**Версия документа:** 1.1.13  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -378,3 +378,8 @@ IAM-02: владелец принял IAM-02-OPEN-01..05. Создан ADR-018; 
 Владелец выбрал вариант C. Синхронизированы PDM 0.14.0, physical dictionary 0.9.0, lifecycle state machines 0.6.0, crosswalk 0.6.0 и corrective design 0.3.0. LSM-XW-004 Addressed at design level. Согласованы четыре entity states, Protected guards, Retired terminal semantics, atomic Active→Merged + entity_resolution, resolver output, retired_at iff Retired и operation-derived lock на время retire_operation Applying/NeedsReconciliation.
 
 LSM-XW-006 остаётся отдельным открытым finding: точные retire/merge operation edges, mandatory consumer receipts и recovery semantics. Этап 3 In Progress; физическая модель Draft, audit NOT PASSED. DDL/SQL/migrations запрещены.
+
+
+## 2026-12-18 — LSM-XW-005 accepted
+
+Owner accepted the full entity_alias, external_identifier and duplicate_candidate state/uniqueness contract. Updated PDM 0.15.0, physical dictionary 0.10.0, lifecycle state machines 0.7.0, crosswalk 0.7.0 and corrective design 0.4.0. LSM-XW-005 addressed at design level; CT-KNOW-02..04 criteria added, not executed. No new table; speculative physical fields remain gated by field-level reconciliation. Next: LSM-XW-006 operation/receipt/recovery contracts. Physical audit remains NOT PASSED; no DDL/migrations.
