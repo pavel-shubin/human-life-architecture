@@ -71,6 +71,11 @@ CREATE TABLE duplicate_candidate(
   id TEXT PRIMARY KEY, entity_a_id TEXT NOT NULL, entity_b_id TEXT NOT NULL,
   CHECK(entity_a_id <> entity_b_id)
 );
+CREATE TABLE argument_record(id TEXT PRIMARY KEY);
+CREATE TABLE argument_component(
+  id TEXT PRIMARY KEY, argument_id TEXT NOT NULL,
+  FOREIGN KEY(argument_id) REFERENCES argument_record(id) ON DELETE RESTRICT
+);
 CREATE TABLE evidence_record(id TEXT PRIMARY KEY);
 CREATE TABLE evidence_component(
   id TEXT PRIMARY KEY, evidence_id TEXT NOT NULL,
@@ -118,6 +123,11 @@ insert("INSERT INTO content_revision VALUES (?,?)",("R6","C5"))
 insert("INSERT INTO content_revision VALUES (?,?)",("R7","C4"))
 insert("INSERT INTO content_revision VALUES (?,?)",("R8","C7"))
 insert("INSERT INTO media_asset VALUES (?)",("A1",))
+insert("INSERT INTO argument_record VALUES (?)",("ARG1",))
+insert("INSERT INTO argument_record VALUES (?)",("ARG2",))
+insert("INSERT INTO argument_record VALUES (?)",("ARG3",))
+insert("INSERT INTO evidence_record VALUES (?)",("EV3",))
+insert("INSERT INTO evidence_component VALUES (?,?)",("EC3","EV3"))
 insert("INSERT INTO content_element VALUES (?,?,?)",("E1","R1",None))
 insert("INSERT INTO content_element VALUES (?,?,?)",("E6","R3",None))
 insert("INSERT INTO content_element VALUES (?,?,?)",("E2","R1","E1"))
@@ -157,6 +167,14 @@ expect("FK024-03 referenced localization content delete restricted",lambda: db.e
 expect("FK025-01 valid render projection revision accepted",lambda: insert("INSERT INTO render_projection VALUES (?,?)",("RP1","R8")))
 expect("FK025-02 missing render projection revision rejected",lambda: insert("INSERT INTO render_projection VALUES (?,?)",("RP2","MISSING")),False)
 expect("FK025-03 referenced projection revision delete restricted",lambda: db.execute("DELETE FROM content_revision WHERE id='R8'"),False)
+expect("FK026-01 valid argument component accepted",lambda: insert("INSERT INTO argument_component VALUES (?,?)",("AC1","ARG1")))
+expect("FK026-02 missing argument parent rejected",lambda: insert("INSERT INTO argument_component VALUES (?,?)",("AC2","MISSING")),False)
+expect("FK026-03 null argument parent rejected",lambda: insert("INSERT INTO argument_component VALUES (?,?)",("AC3",None)),False)
+expect("FK026-04 referenced argument delete restricted",lambda: db.execute("DELETE FROM argument_record WHERE id='ARG3'"),False)
+expect("FK027-01 valid Evidence component accepted",lambda: insert("INSERT INTO evidence_component VALUES (?,?)",("EC4","EV3")))
+expect("FK027-02 missing Evidence parent rejected",lambda: insert("INSERT INTO evidence_component VALUES (?,?)",("EC5","MISSING")),False)
+expect("FK027-03 null Evidence parent rejected",lambda: insert("INSERT INTO evidence_component VALUES (?,?)",("EC6",None)),False)
+expect("FK027-04 referenced Evidence delete restricted",lambda: db.execute("DELETE FROM evidence_record WHERE id='EV3'"),False)
 expect("HIER-01 cross-content parent rejected",lambda: insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N4","C2","N1")),False)
 expect("HIER-02 multi-level cycle rejected",lambda: db.execute("UPDATE publication_hierarchy_node SET parent_node_id='N3' WHERE id='N1'"),False)
 expect("HIER-03 valid reparent accepted",lambda: db.execute("UPDATE publication_hierarchy_node SET parent_node_id=NULL WHERE id='N3'"))
@@ -180,7 +198,7 @@ expect("EVAS-05 referenced component delete restricted",lambda: db.execute("DELE
 fk_errors=list(db.execute("PRAGMA foreign_key_check"))
 assert not fk_errors, fk_errors
 result={
- "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-007-FK024-FK025",
+ "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-008-FK026-FK027",
  "scope":"disposable in-memory synthetic schema for selected documented constraints only",
  "python":sys.version.split()[0],"sqlite":sqlite3.sqlite_version,
  "foreign_keys_enabled":bool(db.execute("PRAGMA foreign_keys").fetchone()[0]),
