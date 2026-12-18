@@ -22,11 +22,12 @@ def evaluate(req, grants, policies, account_active=True, session_active=True, ev
         if not scope_matches(p.get('scope',{}),req.get('scope',{})): continue
         if not active_interval(p.get('from'),p.get('until'),req['now']): continue
         if p.get('state')=='Retired': return False
-        if p.get('state') not in {'Active','Superseded'}: continue
+        if p.get('state') not in {'Active','Superseded'}: return False
         applicable.append(p)
     if any(p.get('effect')=='deny' for p in applicable): return False
     if any(p.get('effect') not in {'allow','deny'} for p in applicable): return False
-    return True
+    if not applicable: return False
+    return any(p.get('effect')=='allow' for p in applicable)
 
 now=datetime(2026,12,18,12,0,tzinfo=timezone.utc)
 req={'subject':'user-1','target_version':'role:editor@3','action':'content.edit','scope':{'kind':'module','ref':'content-management'},'now':now}
