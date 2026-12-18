@@ -625,7 +625,7 @@ function renderAuthorPage(state) {
     ${pageHeader('СПРАВОЧНИК АВТОРОВ', author.name, `${author.years} · ${author.field} · ${author.tradition}`)}
     <button class="back-link" data-page="authors" type="button">← К справочнику авторов</button>
     <div class="author-profile">
-      <div class="author-profile-mark has-portrait"><img src="${escapeHtml(author.portrait?.src || '')}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait?.label || 'портрет')}"></div>
+      <div class="author-profile-mark${author.portrait?.src ? ' has-portrait' : ''}">${author.portrait?.src ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label || 'портрет') + '">' : '<span>' + escapeHtml(author.initials) + '</span>'}</div>
       <div class="author-profile-main">
         <span class="page-kicker">ИНТЕЛЛЕКТУАЛЬНАЯ БИОГРАФИЯ</span>
         <p class="author-profile-bio">${escapeHtml(author.biography)}</p>
