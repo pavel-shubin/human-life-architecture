@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.41  
+**Версия документа:** 1.1.42  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -572,3 +572,14 @@ P-07.3 дополнен SQLite extended probe: Python 3.13.5 / SQLite 3.46.1, 6/
 - WS-2 resolver test doubles, WS-3 additional IAM boundary tests, WS-4 owner event decision reconciliation and WS-5 corpus/ACL oracle implementation remain to execute.
 - No owner decision, event schema/edge, role/capability mapping, workload baseline, legal policy, engine or content format was inferred.
 - No gate closed. Physical audit remains **NOT PASSED**; Stage 3 remains **In Progress**. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## P-07.5 execution checkpoint 001 — 2026-12-18
+
+WS-1: bounded deterministic ADR-005 component probe passed 420/420 assertions (200 generated Markdown parser cases + 20 hostile sanitizer cases; seed 20261218; Python 3.13.5, Mistune 3.2.1, Bleach 4.1.0). Component-level only: no A/B/C serializer linkage, renderer integration, XSS certification, migration-chain or editorial ergonomics evidence. F-01 excluded; format not selected; ADR-005 Open.
+
+WS-6: environment recheck found no PostgreSQL server/client/binaries, Docker/Podman, Mermaid CLI, Hypothesis or PostgreSQL drivers. PostgreSQL full-model validation, cross-engine comparison and Mermaid render remain blocked.
+
+WS-2 resolver test doubles, WS-3 additional IAM boundary tests, WS-4 event owner-decision reconciliation and WS-5 corpus/ACL correctness oracles remain to execute. EVT-OPEN-001..008 and LDM-OPEN-011 remain open/deferred. No owner policy, schema, event edge, permission mapping, workload baseline or engine choice inferred.
+
+Audit 1.10.5 and review report 1.2.19 remain NOT PASSED. Stage 3 In Progress; no gate closed; no physical-model acceptance; no SQL/DDL/migrations.
