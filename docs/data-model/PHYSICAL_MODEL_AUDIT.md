@@ -394,3 +394,8 @@ A decision framework has been added at docs/architecture/ADR/ADR-005-CANONICAL-C
 ## ADR-005 scope decision update — 2026-12-18
 
 The owner accepted Option D for `ARTICLE_CONTENT_POLICY.md`: its separate Markdown source-file rule applies to every article admitted to the canonical editorial corpus, irrespective of origin, and excludes raw external source files, arbitrary user messages/comments/discussions, technical records, metadata and structured data. Non-Markdown originals must be retained and must not be replaced by Markdown conversion. The scope ambiguity is resolved; **PM-AUD-011 remains Open** because no candidate serializer, fixture round-trip, safe-rendering, deterministic serialization or migration evidence has been executed, and no canonical format has been selected. The ADR-005 comparison corpus and protocol must now test the policy boundary explicitly. This owner decision does not close ADR-005 or authorize payload-type changes/DDL.
+
+
+## ADR-005 fixture manifest prepared — 2026-12-18
+
+Created `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0 with F-01..F-06 categories, semantic fixture requirements and ten comparative assertions for candidates A/B/C. F-01 points to an existing prototype article but provenance/permission must be confirmed; F-02..F-06 are synthetic and have not yet been created. This is test design evidence only. No serializer/harness or executable test has run; PM-AUD-011 remains Open and audit remains NOT PASSED.
