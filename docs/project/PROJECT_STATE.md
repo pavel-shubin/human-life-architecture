@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.25  
+**Версия документа:** 1.1.26  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -475,3 +475,9 @@ Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and 
 - LSM-XW-022 и crosswalk summary скорректированы; service_principal исключён из активных grant subjects до IAM-owned registry.
 - Сохраняются независимые gates: ADR-005, ADR-009, ADR-010, ADR-011/workload, EVT-OPEN-001..008, LDM-OPEN-011, resolver/runtime, Mermaid и DB relationship evidence.
 - Stage 3 In Progress; audit NOT PASSED. No SQL/DDL/migrations or physical-model acceptance.
+
+## ADR-005 evidence preparation — 2026-12-18
+
+- Создан `docs/architecture/ADR/ADR-005-CANONICAL-CONTENT-REPRESENTATION.md` 0.1.0: сравнение Markdown, JSON block tree и hybrid envelope; acceptance criteria и round-trip evidence plan.
+- ADR-005 остаётся OPEN: owner decision не принят, serializers и round-trip tests не реализованы/не запускались. Требуется подтвердить область действия ARTICLE_CONTENT_POLICY.md (весь платформенный контент или только проектные статьи).
+- PDM 0.18.9 ссылается на proposal; payload physical type remains unresolved. PM-AUD-011 Open. Этап 3 In Progress; audit NOT PASSED; no DDL/SQL/migrations.
