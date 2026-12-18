@@ -297,3 +297,11 @@ Quarantine трактуется как handling condition, не lifecycle; Rejec
 Пользователь принял все 11 решений P-02, вариант A. Согласованы канонические machine codes submission; возврат из triage/review через ChangesRequested; resubmission с сохранением submission identity, но новым review cycle и exact Frozen snapshot; immutable appeal outcomes Uphold/ReopenReview/Remand; отдельная publication_schedule identity на каждую попытку и новая identity для retry; явная republish с новым publication_event/snapshot; emergency unpublish с durable audit и обязательным post-incident review.
 
 Обновлены PDM 0.18.1 §26, dictionary 0.13.1 §4.12, lifecycle 0.10.1 §16, crosswalk 0.11.1 §16, corrective design 0.7.1 §12, events 1.1.1 §16, WORKFLOWS 1.0.2 §1.6, MODULE_CONTRACTS 1.0.3, audit 1.8.1, review 1.2.1, PROJECT_STATE 1.1.17, HANDOFF 1.2.9, BACKLOG 1.0.24. CT-EDIT-05..09 определены как будущие критерии, не запускались. LSM-XW-011..013 Addressed at design level only. Field-level mapping остаётся открытым; новых таблиц/колонок нет; PM-AUD-005 Partially Addressed; physical audit NOT PASSED; DDL/SQL/migrations запрещены.
+
+
+
+## 2026-12-18 — P-03 partial decision: P03-01
+
+Пользователь принял вариант A для P03-01: повторный запуск возобновляет существующую import_job с сохранением import_job_id и operation_id, начиная с последней подтверждённой контрольной точки. Уже выполненные операции владельцев не повторяются; повторяются только неподтверждённые идемпотентные команды с устойчивыми idempotency keys. Частичное применение остаётся NeedsReconciliation до сверки результатов.
+
+P03-02..05 пока не согласованы. LSM-XW-014 не закрывается; полный контракт и синхронизация спецификаций выполняются после согласования оставшихся решений. DDL/SQL/migrations и исполняемые тесты не создавались/не запускались.
