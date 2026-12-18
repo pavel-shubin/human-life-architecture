@@ -557,3 +557,8 @@ Read-back всех 12 обновлённых документов успешен
 Создан ADR-005-CANONICAL-CONTENT-REPRESENTATION.md 0.1.0. Подготовлено сравнение трёх вариантов: Markdown canonical payload + constrained metadata; structured JSON block tree; hybrid canonical envelope с Markdown text leaves. Зафиксированы плюсы/риски, fixture corpus, semantic round-trip criteria, safe-rendering, deterministic serialization, diff/migration checks и acceptance criteria. PDM 0.18.9 и Audit 1.8.8 ссылаются на proposal. ADR-005 остаётся OPEN; PM-AUD-011 Open. Не выбран формат, не реализованы serializers, round-trip tests не запускались, payload type не изменён.
 
 Нужное owner clarification перед тестовым harness: ARTICLE_CONTENT_POLICY.md (отдельный Markdown source file для каждой статьи) распространяется на весь платформенный контент или только на проектные статьи? ADR-009/010/011, EVT и privacy/legal gates остаются независимыми. No DDL/SQL/migrations.
+
+
+## 2026-12-18 — ADR-005 scope decision and policy synchronization
+
+Пользователь утвердил Option D. Правило ARTICLE_CONTENT_POLICY.md ограничено статьями, принятыми в канонический редакционный корпус AZH, независимо от происхождения; необработанные внешние исходники, произвольные сообщения/комментарии/обсуждения, технические записи, метаданные и структурированные данные исключены. Если исходник не-Markdown, оригинал сохраняется и не заменяется конвертацией. Решение синхронизировано в ARTICLE_CONTENT_POLICY.md и ADR-005. Это не выбор A/B/C и не закрытие ADR-005: PM-AUD-011 остаётся Open до сравнительных serializer/round-trip/safety/determinism/migration tests. Следующий шаг — fixture manifest и test protocol; тесты ещё не запускались.
