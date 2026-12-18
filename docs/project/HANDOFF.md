@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.39  
+**Версия:** 1.3.40  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 
@@ -583,3 +583,8 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Updated P07_EVIDENCE_GATE_REGISTER.md to 0.6.2 and P07_UNIFIED_EXECUTION_PACKAGE.md to 0.1.7.
 - Focused delta review updated PHYSICAL_MODEL_AUDIT.md to 1.11.3 and PHYSICAL_MODEL_REVIEW_REPORT.md to 1.2.27. PM-AUD-002, PM-AUD-008 and PM-AUD-011 remain Partially Addressed; no finding or independent gate was promoted to Passed.
 - Overall physical audit remains NOT PASSED; Stage 3 remains In Progress. Next: continue blocked independent workstreams, then perform integrated PM-AUD-001..012 re-audit. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## 2026-12-19 — Визуальная правка главной страницы
+
+В `prototype/v0.6.1/styles.css` установлен `.hero-art { z-index: 3; }`, чтобы обложка первой книги перекрывала `.hero-bottomline` (z-index 2), а не скрывалась за декоративной полосой. Изменение ограничено порядком наложения элементов. CSS и документация записаны в GitHub; read-back выполнен. Браузерная визуальная проверка не запускалась.
