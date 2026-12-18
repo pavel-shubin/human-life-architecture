@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.18  
+**Версия:** 1.0.19  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -296,3 +296,13 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Continue LSM-XW-004..025 and reconcile exact field/workflow/permission contracts.
 - [ ] Close remaining typed-reference/event contracts and separate ADR-010, TR-OPEN-004, EVT-OPEN-006, LDM-OPEN-011 gates.
 - [ ] Repeat PM-AUD-005/full physical audit; DDL remains blocked until Passed + separate explicit physical-model acceptance.
+
+
+## 2026-12-18 — LSM-XW-004 Knowledge Entity lifecycle
+
+- [x] Получено явное owner decision: вариант C — Active, Protected, Retired, Merged; Retiring только в retire_operation.
+- [x] Синхронизированы PDM 0.14.0, dictionary 0.9.0, lifecycle state machines 0.6.0, crosswalk 0.6.0 и corrective design 0.3.0.
+- [x] LSM-XW-004 Addressed at design level; CT-KNOW-01 расширен позитивными/негативными критериями, но тесты не исполнялись.
+- [ ] LSM-XW-005 — alias/external_identifier/duplicate_candidate state, uniqueness and verification contracts.
+- [ ] LSM-XW-006 — merge/retire operation states, mandatory consumer receipts, Failed recovery and completion guards.
+- [ ] После 3A повторить field-level reconciliation и disposition соответствующих audit findings; общий physical audit остаётся NOT PASSED. No DDL/migrations.
