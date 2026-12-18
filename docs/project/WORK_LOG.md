@@ -742,3 +742,14 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 - Причина по CSS: `.hero-art` имел `z-index: 1`, а `.hero-bottomline` — `z-index: 2`.
 - Исправление: в конце `prototype/v0.6.1/styles.css` добавлено `.hero-art { z-index: 3; }`; полоса остаётся на `z-index: 2`.
 - Проверка: CSS read-back и проверка целевого правила; браузерный визуальный прогон не выполнялся.
+
+
+## 2026-12-19 — GitHub account rename and branch workflow
+
+- Verified authenticated GitHub profile login `shubinlabs` and account ID 52544144; previous login was `pavel-shubin`. Same account identity; no owner transfer or organization migration.
+- Confirmed canonical public repository https://github.com/shubinlabs/human-life-architecture, Public visibility, default branch `main`, admin/push permissions, and published site https://shubinlabs.github.io/human-life-architecture/.
+- Verified both imported branch names (`main`, `docs/author-visual-library-1.0`) and existence of the known GitLab checkpoint commit SHAs on GitHub.
+- Created `maintenance/github-account-rename` for account/reference and governance documentation synchronization. Created `stage-03/mermaid-er-audit` from `main` for the next Stage 3 task.
+- Adopted branch policy: one `stage-<number>/<work-package>` branch per stage/work package; separate `chat-fixes/<topic>` branches for independent parallel-chat changes; `maintenance/<topic>` for maintenance; PR-only integration into `main` after checks/review/read-back.
+- GitHub currently reports branch protection disabled; enabling main ruleset and required checks remains pending. The policy is not yet technically enforced.
+- Historical `pavel-shubin` references remain only as dated provenance; current canonical references use `shubinlabs`.
