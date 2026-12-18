@@ -445,3 +445,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - Defined merge/retire operation edges, mandatory per-consumer/reference-family receipt dispositions, completion gates, operation and acknowledgement idempotency, NeedsReconciliation retry, cancellation boundary, terminal failure and compensating operation rules.
 - Expanded CT-KNOW-05..07 future contract-test criteria. No tests, DDL, migrations, runtime code or DB enforcement were executed/created.
 - No new table or physical field was approved. Exact receipt field placement remains subject to field-level reconciliation. LSM-XW-006 Addressed at design level; overall physical audit remains NOT PASSED. Next: LSM-XW-007.
+
+
+
+## 2026-12-18 — LSM-XW-007 media asset contract
+
+- Owner selected contextual availability (option A), evaluated per typed use_context rather than as a global asset flag.
+- Synchronized PDM 0.17.0, physical dictionary 0.12.0, lifecycle state machines 0.9.0, crosswalk 0.10.0, corrective design 0.6.0 and event contracts 1.0.0.
+- Separated checksum/scanner-policy-bound scan assessment, versioned/evidenced scoped rights decision, Active/Retired asset lifecycle and derived Available/Restricted/Pending/Unavailable contextual availability.
+- Defined fail-closed precedence, rights revocation, changed bytes/threat, storage loss, reference-specific activation/serving, and cache/projection invalidation.
+- Expanded future CT-CONT-03/04. No runtime tests, DDL, migrations or database enforcement executed. No new table/column/context schema approved; exact physical mapping remains for field-level reconciliation. LSM-XW-007 Addressed at design level; physical audit remains NOT PASSED. Next: LSM-XW-008.
