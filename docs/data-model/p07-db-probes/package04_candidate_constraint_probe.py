@@ -14,6 +14,9 @@ CREATE TABLE content_item(id TEXT PRIMARY KEY);
 CREATE TABLE content_revision(id TEXT PRIMARY KEY, content_id TEXT NOT NULL,
   UNIQUE(id, content_id),
   FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT);
+CREATE TABLE content_entity_binding(
+  id TEXT PRIMARY KEY, content_id TEXT NOT NULL,
+  FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT);
 CREATE TABLE content_element(id TEXT PRIMARY KEY, revision_id TEXT NOT NULL,
   parent_element_id TEXT,
   UNIQUE(id, revision_id),
@@ -89,6 +92,8 @@ def insert(sql, values): db.execute(sql,values)
 # Parent and revision fixtures.
 insert("INSERT INTO content_item VALUES (?)",("C1",))
 insert("INSERT INTO content_item VALUES (?)",("C2",))
+insert("INSERT INTO content_item VALUES (?)",("C3",))
+insert("INSERT INTO content_item VALUES (?)",("C4",))
 insert("INSERT INTO content_revision VALUES (?,?)",("R1","C1"))
 insert("INSERT INTO content_revision VALUES (?,?)",("R2","C2"))
 insert("INSERT INTO content_element VALUES (?,?,?)",("E1","R1",None))
@@ -101,6 +106,13 @@ expect("CE-04 referenced parent delete restricted",lambda: db.execute("DELETE FR
 insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N1","C1",None))
 insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N2","C1","N1"))
 insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N3","C1","N2"))
+insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N4","C3",None))
+insert("INSERT INTO content_entity_binding VALUES (?,?)",("B1","C4"))
+expect("FK019-01 valid content binding accepted",lambda: insert("INSERT INTO content_entity_binding VALUES (?,?)",("B2","C4")))
+expect("FK019-02 missing content binding rejected",lambda: insert("INSERT INTO content_entity_binding VALUES (?,?)",("B3","MISSING")),False)
+expect("FK019-03 referenced content delete restricted",lambda: db.execute("DELETE FROM content_item WHERE id='C4'"),False)
+expect("FK020-01 missing hierarchy content rejected",lambda: insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N5","MISSING",None)),False)
+expect("FK020-02 referenced hierarchy content delete restricted",lambda: db.execute("DELETE FROM content_item WHERE id='C3'"),False)
 expect("HIER-01 cross-content parent rejected",lambda: insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N4","C2","N1")),False)
 expect("HIER-02 multi-level cycle rejected",lambda: db.execute("UPDATE publication_hierarchy_node SET parent_node_id='N3' WHERE id='N1'"),False)
 expect("HIER-03 valid reparent accepted",lambda: db.execute("UPDATE publication_hierarchy_node SET parent_node_id=NULL WHERE id='N3'"))
@@ -124,7 +136,7 @@ expect("EVAS-05 referenced component delete restricted",lambda: db.execute("DELE
 fk_errors=list(db.execute("PRAGMA foreign_key_check"))
 assert not fk_errors, fk_errors
 result={
- "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-002-FK030",
+ "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-003-FK019-FK020",
  "scope":"disposable in-memory synthetic schema for selected documented constraints only",
  "python":sys.version.split()[0],"sqlite":sqlite3.sqlite_version,
  "foreign_keys_enabled":bool(db.execute("PRAGMA foreign_keys").fetchone()[0]),
