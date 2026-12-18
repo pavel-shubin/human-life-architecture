@@ -1,9 +1,9 @@
 # ADR-005 — Canonical Content Representation
 
 **Document:** AZH-ADR-005  
-**Version:** 0.3.0  
+**Version:** 0.4.0  
 **Date:** 2026-12-18  
-**Status:** Proposed — article-policy scope accepted; limited prototype evidence available; canonical format decision pending  
+**Status:** Proposed — article-policy scope accepted; synthetic corpus run 002 passed; canonical format decision pending  
 **Decision owner:** Project owner
 
 ## 1. Context
@@ -90,7 +90,7 @@ No option is selected by this ADR. The recommendation is not approval and does n
 
 ## 7. Current disposition
 
-**ADR-005 remains OPEN.** A limited isolated prototype run now exists (ADR-005_COMPARISON_RUN_001.md): B/C passed one synthetic round-trip; the current A prototype lost link and nested-block semantics. Corpus-wide fixture execution, robust parser/serializer implementation, security/migration compatibility and human review evidence remain incomplete. No physical payload type is selected. ADR-009, privacy/legal LDM-OPEN-011, authorization and event gates remain independent.
+**ADR-005 remains OPEN.** Run 001 is retained as historical defect evidence. Run 002 (ADR-005_COMPARISON_RUN_002.md) passed all 15 A/B/C round-trips across synthetic F-02..F-06 with 51 assertions and zero failures; Option A now preserves exact Markdown body plus constrained YAML metadata, including the F-03 nested paragraph case. The harness and machine results are committed under docs/data-model/adr005-harness/. F-01 remains excluded pending provenance/permission. Broader grammar/fuzz/security coverage, full migration/backward compatibility and human editorial diff/merge evidence remain incomplete. No physical payload type is selected. ADR-009, privacy/legal LDM-OPEN-011, authorization and event gates remain independent.
 
 No SQL, DDL, migrations, production code or physical-model acceptance are authorized by this proposal.
 
@@ -114,3 +114,9 @@ The Option D rule requires a separate Markdown editorial-source file for every a
 ## 10. Isolated prototype comparison — 2026-12-18
 
 Run 001 provides limited executable evidence on one synthetic logical document. Candidate B (JSON block tree) and C (hybrid envelope) round-tripped the tested model; candidate A (Markdown + constrained metadata) did not preserve a Markdown link and a nested paragraph in the prototype. This result identifies a repair requirement for A and is not sufficient to select B or C. F-02..F-06 were inspected and parsed/boundary-checked separately, but not executed as a full corpus through all three candidates. F-01 remains excluded pending provenance/permission. The canonical format remains unselected; PM-AUD-011 remains Open; no production payload type, SQL, DDL or migration is authorized.
+
+## 11. Full synthetic corpus run 002 — 2026-12-18
+
+The reproducible isolated harness in `docs/data-model/adr005-harness/` was executed against F-02..F-06. Result: 15/15 fixture/candidate round-trips passed (A/B/C × five fixtures), 51 assertions, zero failures. Python 3.13.5, PyYAML 6.0.3, Mistune 3.2.1 and Bleach 4.1.0 were used. Candidate A stores the exact Markdown body with constrained YAML front matter; B and C preserve typed AST plus the source Markdown leaf. F-04's native HTML original and F-06's quarantined HTML were preserved byte-identically.
+
+This evidence is bounded to synthetic fixtures and the assertions in `ADR-005_COMPARISON_RUN_002.md`. The migration check is a minimal smoke test, safe rendering uses one hostile sample, and no fuzz/property tests, comprehensive security matrix, long compatibility chain or human diff/merge study has been performed. The run does not select a candidate or establish production readiness. F-01 remains excluded. ADR-005 and PM-AUD-011 remain Open/Partially Addressed respectively; no payload type, SQL, DDL or production migration is authorized.
