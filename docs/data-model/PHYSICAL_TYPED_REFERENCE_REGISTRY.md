@@ -1,7 +1,7 @@
 # AZH — реестр типизированных межмодульных ссылок
 
 **Документ:** AZH-PHYSICAL-TYPED-REFERENCE-REGISTRY  
-**Версия:** 0.4.3  
+**Версия:** 0.4.4  
 **Дата:** 2026-12-17  
 **Статус:** Draft — eight owner allowlist decisions accepted at design level; resolver evidence and contract review remain open  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.1; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; MODULE_CONTRACTS.md 1.0.6; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.5.
@@ -37,7 +37,7 @@
 | learning.learning_step.target_kind/ref | knowledge_entity, content_revision | Knowledge Core / Content | Pin target version when path version is published; current availability rechecked at read | Candidate — excludes undefined Learning Activity target |
 | learning.learning_progress.path_ref | learning_path | Learning | Path version at progress event; stable path identity in current summary | Candidate — owner-local |
 | learning.learning_progress.step_ref | learning_step | Learning | Step version/path version captured by progress event | Candidate — owner-local |
-| iam.access_grant.subject_kind/ref | user_account; service_principal remains candidate | Identity & Access / service identity registry | Principal identity stable; grant validity interval recorded | Partial — user account resolver; service_principal remains TR-OPEN-004 |
+| iam.access_grant.subject_kind/ref | user_account only; service_principal excluded pending IAM-owned identity registry | Identity & Access | Principal identity stable; grant validity interval recorded | Candidate — owner policy accepted; resolver evidence pending |
 | iam.access_grant.target_kind/ref | role, permission | Identity & Access | Exact target version_no required; role version resolves to exact pinned permission versions | Constrained by approved Role XOR Permission and IAM-02-OPEN-01 |
 | iam.access_grant.scope_kind/ref and iam.policy_assignment.scope_kind/ref | global, module, resource | IAM scope resolver + relevant owner resolver | global => NULL ref; module => registered module code; resource => stable typed ref resolved by owning module | Owner-approved taxonomy 2026-12-18; organization/group/tenant excluded |
 | ai.ai_job.scenario_ref | ai_scenario | AI Assistance | Exact scenario version | Candidate — owner-local |
@@ -48,8 +48,8 @@
 | public_view.public_page_projection.source_kind/ref/version | content_revision, knowledge_entity, relation, learning_path, publication_event | source owner | Mandatory source version, publication snapshot and visibility version | Candidate — public projection only |
 | public_view.public_route_alias.target_kind/ref | content_revision, knowledge_entity, learning_path | respective owner | Current canonical route resolver; redirect history retained | Candidate — distinct from entity_alias |
 | ingest.reconciliation_result.target_kind/ref | knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Import record fingerprint + owner operation result | Candidate — limited to importer-supported types |
-| admin.audit_event.actor_kind/ref | user_account, service_principal, system_process | IAM / service registry | Immutable actor identity snapshot | Candidate — system principal registry required |
-| admin.audit_event.subject_kind/ref | registered aggregate roots across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Candidate — registry and exact aggregate-root list required |
+| admin.audit_event.actor_kind/ref | user_account, system_process; service_principal excluded pending IAM identity registry | IAM / registered system-process resolver | Immutable actor identity snapshot | Candidate — actor-kind policy accepted; resolver evidence pending |
+| admin.audit_event.subject_kind/ref | exactly the 50 registered aggregate kinds across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Candidate — finite 50-kind policy accepted; resolver evidence pending |
 | admin.governance_request.target_kind/ref | relation_type, relation_group, assessment_method, role, permission, ai_scenario | Graph, Science, IAM, AI owners | Target version and requested change snapshot | Candidate — delegated governance only; admin never writes target tables |
 
 ### 2.1 Owner-approved IAM scope semantics — 2026-12-18
@@ -120,7 +120,7 @@ TR-OPEN-004 has been narrowed: the global/module/resource scope taxonomy is alre
 
 ## 11. P-06 — owner-approved resolution of TR-OPEN-001..008 (2026-12-18)
 
-Owner accepted all eight recommended decisions A. The finite target policies are normative for this design baseline:
+This section supersedes the open-decision disposition in §4 and §10. Owner accepted all eight recommended decisions A. The finite target policies are normative for this design baseline:
 
 1. **TR-OPEN-001 — Citation:** `science.citation.target_kind` permits exactly `knowledge_entity`, `content_revision`, `relation_version`, `publication_event`. Each target is resolved by its owner; mutable targets require exact version/snapshot; immutable revision/event identities remain version-bound. No standalone scientific record/assessment target is added.
 2. **TR-OPEN-002 — Submission vs Publication:** keep separate finite allowlists; no union or inheritance. Retain the current candidate sets in §2 rows for `editorial.submission.target_kind/ref` and `editorial.publication_event.target_kind/ref`, without expansion. Each path applies its own snapshot, publication and visibility checks.
