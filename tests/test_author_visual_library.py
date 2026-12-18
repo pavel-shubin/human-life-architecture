@@ -21,6 +21,14 @@ class AuthorVisualLibraryTests(unittest.TestCase):
         self.assertEqual(15, len(manifest["assets"]))
         self.assertEqual(10, len({asset["author_id"] for asset in manifest["assets"]}))
 
+    def test_manifest_save_round_trips_atomically(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "manifest.json"
+            manifest = {"manifest_version": "test", "assets": []}
+            avl.save_manifest(path, manifest)
+            self.assertEqual(manifest, avl.load_manifest(path))
+            self.assertFalse(path.with_name(path.name + ".tmp").exists())
+
     def test_acquisition_gate_fails_closed_for_research_record(self):
         asset = {"asset_id": "HLA-AIMG-TEST-001", "asset_status": "candidate_rights_review"}
         with self.assertRaises(PermissionError):

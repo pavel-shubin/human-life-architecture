@@ -7,6 +7,9 @@ Commands:
   process --manifest PATH --asset-id ID --input PATH --output-dir DIR
   verify --manifest PATH --asset-id ID --input PATH
 
+Successful acquire/process commands update the manifest atomically with local paths,
+checksums and derivative records; visual approval remains a separate human gate.
+
 Processing requires explicit manifest fields:
   rights_status == "cleared"
   acquisition_status == "acquired_verified"
@@ -35,6 +38,12 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from jsonschema import Draft202012Validator, FormatChecker
+except ImportError:  # validation reports a clear dependency error
+    Draft202012Validator = None
+    FormatChecker = None
+
+try:
     from PIL import Image, ImageOps, UnidentifiedImageError
 except ImportError:  # validate can still run without Pillow
     Image = None
@@ -55,6 +64,14 @@ def load_manifest(path: Path) -> dict[str, Any]:
     if not isinstance(data, dict) or not isinstance(data.get("assets"), list):
         raise ValueError("Manifest must be an object containing an assets array.")
     return data
+
+
+def save_manifest(path: Path, manifest: dict[str, Any]) -> None:
+    """Atomically persist manifest state after successful acquisition/processing."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + ".tmp")
+    temp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temp.replace(path)
 
 
 def find_asset(manifest: dict[str, Any], asset_id: str) -> dict[str, Any]:
@@ -78,6 +95,9 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
     if not schema_path.is_file():
         errors.append(f"JSON Schema not found: {schema_path}")
     else:
+        if Draft202012Validator is None or FormatChecker is None:
+            errors.append("jsonschema dependency missing; install scripts/requirements-author-visual-library.txt")
+            return errors
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
         for issue in sorted(validator.iter_errors(manifest), key=lambda e: list(e.absolute_path)):
@@ -353,13 +373,24 @@ def main() -> int:
 
         asset = find_asset(manifest, args.asset_id)
         if args.command == "acquire":
-            print(json.dumps(acquire_asset(asset, args.output_dir, args.confirm_download), ensure_ascii=False, indent=2))
+            receipt = acquire_asset(asset, args.output_dir, args.confirm_download)
+            asset["downloaded"] = True
+            asset["sha256"] = receipt["sha256"]
+            asset["original_sha256"] = receipt["sha256"]
+            asset["local_original_path"] = receipt["local_original_path"]
+            asset["acquisition_status"] = "acquired_verified"
+            asset["asset_status"] = "acquired_verified"
+            save_manifest(args.manifest, manifest)
+            print(json.dumps(receipt, ensure_ascii=False, indent=2))
             return 0
         if args.command == "verify":
             print(json.dumps(verify_asset(asset, args.input), ensure_ascii=False, indent=2))
             return 0
 
         outputs = process_asset(asset, args.input, args.output_dir)
+        asset["derivative_files"] = outputs
+        asset["asset_status"] = "processed_pending_visual_review"
+        save_manifest(args.manifest, manifest)
         print(json.dumps(outputs, ensure_ascii=False, indent=2))
         return 0
     except (OSError, ValueError, PermissionError, RuntimeError, UnidentifiedImageError) as exc:
