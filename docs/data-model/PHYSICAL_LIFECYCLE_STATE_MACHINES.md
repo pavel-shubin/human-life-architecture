@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.10.7  
+**Версия:** 0.10.8  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5.
@@ -308,7 +308,7 @@ For each aggregate kind and transition, future implementation tests must verify:
 | LSM-OPEN-001 | Exact IAM capability keys, role/scope/delegation and emergency/MFA policy (ADR-010) | Permission labels remain logical candidates. |
 | LSM-OPEN-002 | Confirm every aggregate state vocabulary against full physical dictionary and domain workflows | Candidate states may require narrowing/splitting. |
 | LSM-OPEN-003 | Exact event names/schemas and producer-consumer edges; EVT-OPEN-001..008 | Transition-to-event mapping provisional. |
-| LSM-OPEN-004 | Final typed-reference allowlists and target eligibility; TR-OPEN-001..008 | G-REF is a pattern, not final registry. |
+| LSM-OPEN-004 | Typed-reference allowlists and target eligibility; TR-OPEN-001..008 | Owner decisions accepted at design level in Typed Reference Registry §11; resolver implementation and contract evidence remain open. |
 | LSM-OPEN-005 | Privacy/legal retention, erasure and legal hold; LDM-OPEN-011 | No retention/erasure semantics may be inferred. |
 | LSM-OPEN-006 | Aggregate-specific terminality, retry limits and operational thresholds | Requires owner review and workload evidence. |
 | LSM-OPEN-007 | Canonical lifecycle vs editorial visibility vs projection state | Field-level separation review required. |
@@ -329,9 +329,9 @@ SQL, DDL, migrations и production code не создавались и не ра
 
 Detailed aggregate crosswalk and future contract-test design are maintained in [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.4.0. The crosswalk verifies 50/50 aggregate kinds against PDM §21.1 and records 25 explicit semantic/field/workflow findings (LSM-XW-001..025).
 
-The matrix remains a candidate baseline. Do not infer missing states or transitions from broad module commands. Where dictionary/workflow evidence is incomplete or contradictory, retain the finding and prohibit executable contract-test generation for that unresolved edge until an owner/module contract decision is recorded. Current high-impact examples include credential rotation, media scan-vs-rights state, editorial appeal outcomes and return-to-author, import reconciliation retries, AI job edges and public projection requeue. IAM-01 and IAM-02 grant/policy field semantics are addressed at design level, but IAM capability matrix, service-principal identity, policy retirement effect and synchronous event boundary remain open.
+The matrix remains a candidate baseline. Do not infer missing states or transitions from broad module commands. Where dictionary/workflow evidence is incomplete or contradictory, retain the finding and prohibit executable contract-test generation for that unresolved edge until an owner/module contract decision is recorded. Current high-impact examples include credential rotation, media scan-vs-rights state, editorial appeal outcomes and return-to-author, import reconciliation retries, AI job edges and public projection requeue. IAM-01 and IAM-02 grant/policy field semantics are addressed at design level, but IAM capability matrix, policy retirement effect and synchronous event boundary remain open; service_principal is explicitly excluded pending IAM-owned registry.
 
-Future test-suite IDs and aggregate coverage are in the crosswalk document. They are acceptance criteria for future implementation, not executed tests. ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 remain open/deferred. Overall physical audit remains NOT PASSED.
+Future test-suite IDs and aggregate coverage are in the crosswalk document. They are acceptance criteria for future implementation, not executed tests. ADR-010, EVT-OPEN-001..008 and LDM-OPEN-011 remain open/deferred. TR-OPEN-001..008 owner decisions are accepted at design level; resolver implementation/evidence remain open. Overall physical audit remains NOT PASSED.
 
 
 ## 11. IAM-03 owner-accepted lifecycle refinement — 2026-12-18
@@ -569,7 +569,7 @@ Owner accepted all six P-05 recommendations A. The following rules apply to the 
 All protected transitions require server-side authorization at the owner boundary, default deny, deny-overrides-allow and all mandatory constraints. Evaluate principal, action/capability, exact resource, lifecycle/visibility, scope and grant validity. Self-grant/self-escalation/self-approval are denied; SoD/COI guards apply to sensitive decisions. Emergency access requires a distinct time-bounded grant, step-up, reason, durable audit and post-use review. Exact capability/role/scope assignments remain ADR-010 work.
 
 ### 18.3 Typed-reference guards (LSM-XW-022)
-Every referenced object is resolved by its owner using a field-specific target-kind allowlist and exact version/snapshot rules. Wrong kind/subtype, missing/ambiguous/stale target, resolver failure or insufficient permission fails closed. Historical refs are immutable; canonical resolution is separate from stored requested identity. TR-OPEN-001..008 remain open until field-level decisions are approved and tested.
+Every referenced object is resolved by its owner using a field-specific target-kind allowlist and exact version/snapshot rules. Wrong kind/subtype, missing/ambiguous/stale target, resolver failure or insufficient permission fails closed. Historical refs are immutable; canonical resolution is separate from stored requested identity. TR-OPEN-001..008 owner decisions are accepted in Typed Reference Registry §11; resolver behavior, authorization/visibility and contract tests remain unverified.
 
 ### 18.4 Event applicability (LSM-XW-023)
 A transition emits only events explicitly registered for its transition code and approved producer/consumer edge. No event is inferred by convention. Consumers validate schema/producer/version and recheck authorization/visibility at the enforcement boundary. Existing local outbox/inbox and at-least-once idempotent processing remain constraints where an approved async edge exists; no exactly-once guarantee is made. EVT-OPEN-001..008 remain open.
@@ -1008,3 +1008,7 @@ Field classification policy:
 - CT-LIFE-05: same operation_id and identical payload is idempotent; same key with changed payload conflicts.
 
 These are future criteria only. No tests were executed and no DDL/SQL/migration is created or authorized by this section.
+
+## 21. P-06 active-gate reconciliation — 2026-12-18
+
+This section supersedes stale open-gate wording in §§8, 10, 18 and 19 where it labels TR-OPEN-001..008 owner decisions as unresolved. All eight decisions are accepted at design level in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11; 31 field-specific resolver implementations and executable tests remain open. The following independent gates are still active: ADR-010 authorization matrix; EVT-OPEN-001..008; LDM-OPEN-011; ADR-005 content format; ADR-009 DB/constraint semantics; ADR-011 workload baseline; and resolver/runtime/renderer/DB relationship evidence. No executable tests or database validation are claimed.
