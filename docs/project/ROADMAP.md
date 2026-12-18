@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.20  
+**Версия:** 1.0.21  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -214,3 +214,5 @@ A decision-ready ADR-005 comparison package has been prepared. Next sequence: cl
 ## P-07 approved — 2026-12-18
 
 Владелец утвердил единый пакет P-07 для закрытия независимых evidence gates. Создан P07_EVIDENCE_GATE_REGISTER.md 0.2.0; первичная инвентаризация и readiness выполняются. ADR-005 prototype run 001 выявил дефект A и подтвердил ограниченный round-trip B/C на одной синтетической модели; ADR-005/PM-AUD-011 остаются Open. Database, Mermaid, workload/ACL, authorization, event transport и privacy/legal gates не закрыты. Physical audit 1.9.0 NOT PASSED; Stage 3 In Progress; физическая модель не принята. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки.
+
+P-07.1 documentary reconciliation: ADR registry 1.2.1 and IAM access model 0.3.3 were aligned to existing owner decisions; current physical artifact source-reference headers were reconciled/read back. No architecture or technology choice was made; audit remains NOT PASSED.
