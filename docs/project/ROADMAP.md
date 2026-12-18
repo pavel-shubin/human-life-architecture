@@ -1,6 +1,6 @@
 # HLA — дорожная карта и контроль этапов
 
-**Версия:** 1.0.44  
+**Версия:** 1.0.46  
 **Дата:** 2026-12-19
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -302,4 +302,15 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 
 ## P-07.5 evidence delta — 2026-12-19
 
-GitHub Actions run 13 успешно завершён; machine artifact скачан и проверен. P07_5_EXECUTION_CHECKPOINT_003.md фиксирует точные результаты и ограничения. P07_EVIDENCE_GATE_REGISTER 0.6.2 и execution package 0.1.7 синхронизированы. Фокусный delta review обновил PM-AUD-002/008/011, сохранив Partially Addressed и общий verdict NOT PASSED. Следующая работа: PostgreSQL/full-model constraint evidence, Mermaid rendering, production owner resolver/full IAM matrix, exact event decisions, approved workload baseline и privacy/legal review; затем интегрированный аудит всех PM-AUD-001..012. Никаких gate closures, SQL/DDL/migrations или physical acceptance.
+GitHub Actions run 13 успешно завершён; machine artifact скачан и проверен. P07_5_EXECUTION_CHECKPOINT_003.md фиксирует точные результаты и ограничения. P07_EVIDENCE_GATE_REGISTER 0.6.2 и execution package 0.1.7 синхронизированы. Фокусный delta review обновил PM-AUD-002/008/011, сохранив Partially Addressed и общий verdict NOT PASSED. Следующая работа: PostgreSQL/full-model constraint evidence, Mermaid rendering passed 9/9 and ER node/edge coverage reconciled; remaining work includes production owner resolver/full IAM matrix, exact event decisions, approved workload baseline и privacy/legal review; затем интегрированный аудит всех PM-AUD-001..012. Никаких gate closures, SQL/DDL/migrations или physical acceptance.
+
+
+## P-07.5 WS-6 Mermaid rendering and ER coverage — 2026-12-19
+
+- GitHub Actions workflow: HLA Mermaid validation, run 16; run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50391986371; conclusion: success.
+- Pinned renderer: Mermaid CLI 11.4.2; GitHub-hosted Ubuntu/Node.js 22/Python 3.13; Puppeteer configured with no-sandbox flags for the hosted runner.
+- Rendered **9/9** fenced Mermaid blocks successfully: six architecture diagrams and three physical ER views. SVG artifact: hla-mermaid-rendered-16 (artifact ID 17268252467; 49,220 bytes), uploaded and available in the workflow run.
+- ER coverage check passed: 3 ER views, 56 relationship lines, 63 unique diagram entities, 104 registry tables, 63/63 exact entity-to-registry matches, 41 tables intentionally omitted from compact overview nodes.
+- Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
+- P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
+- PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
