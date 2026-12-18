@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.5.3  
+**Версия:** 0.5.4  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -262,3 +262,13 @@ The remaining P-07.3/P-07.4 work and dependent follow-up are consolidated into `
 - Fail-open defects found in the test double: unknown policy state ignored; empty applicable-policy set allows; expired policy filtered out but still allows; malformed global policy scope ignored but still allows.
 - These are defects in the isolated evaluator/test double, not evidence of a production authorization bypass. They expose insufficient coverage in the earlier 23/23 probe and must be corrected against accepted IAM-02 fail-closed rules before rerun.
 - ADR-010 and PM-AUD-002 remain Open/Partially Addressed. No role/capability mapping, IdP/session/MFA, COI/SoD or emergency-access policy inferred. No production implementation or schema change.
+
+
+## P-07.5 WS-3 corrected IAM boundary run 002 — 2026-12-18
+
+- Corrected the isolated IAM-02 evaluator/test double to fail closed on unknown policy state, absence of an applicable policy, expired policy context and malformed global policy scope. The change implements already accepted fail-closed principles; it does not add a permission matrix or new policy.
+- Re-ran the original accepted-invariant suite: **23/23 Pass**.
+- Re-ran supplementary boundary suite: **12/12 Pass**.
+- Combined pure-function harness result: **35/35 Pass**. Artifacts: `p07-iam-probes/iam_boundary_probe_run002.py`, `iam-boundary-run-002.json`, `P07_IAM_BOUNDARY_PROBE_002.md`.
+- The initial 8/12 failing run remains preserved as historical evidence. The correction applies only to the isolated test double, not production authorization.
+- ADR-010 remains Open: complete action × capability × role × scope matrix, IdP/session/MFA, COI/SoD, emergency access, owner resolver integration, persistence, cache invalidation and runtime/concurrency evidence remain outstanding. PM-AUD-002 remains Partially Addressed.
