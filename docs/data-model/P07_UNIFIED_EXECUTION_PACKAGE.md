@@ -1,4 +1,4 @@
-# AZH — P-07.5 Unified Evidence Closure & Physical Model Re-Audit
+# HLA — P-07.5 Unified Evidence Closure & Physical Model Re-Audit
 
 **Version:** 0.1.6  
 **Date:** 2026-12-19  

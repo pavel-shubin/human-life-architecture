@@ -1,6 +1,6 @@
-# AZH — уточнение subtype XOR, typed target registry и event atomicity
+# HLA — уточнение subtype XOR, typed target registry и event atomicity
 
-**Документ:** AZH-PHYSICAL-ENFORCEMENT-DESIGN  
+**Документ:** HLA-PHYSICAL-ENFORCEMENT-DESIGN  
 **Версия:** 0.1.3  
 **Дата:** 2026-12-17  
 **Статус:** Draft — constraint and transaction design; no executable DDL

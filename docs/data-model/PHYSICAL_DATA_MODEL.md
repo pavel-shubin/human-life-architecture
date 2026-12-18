@@ -1,6 +1,6 @@
-# AZH — физическая модель данных (PostgreSQL candidate)
+# HLA — физическая модель данных (PostgreSQL candidate)
 
-**Документ:** AZH-PHYSICAL-DATA-MODEL  
+**Документ:** HLA-PHYSICAL-DATA-MODEL  
 **Версия:** 0.18.9  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  

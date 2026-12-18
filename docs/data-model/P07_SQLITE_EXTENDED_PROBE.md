@@ -1,4 +1,4 @@
-# AZH — SQLite extended isolated probe 001
+# HLA — SQLite extended isolated probe 001
 
 **Version:** 0.1.0  
 **Date:** 2026-12-18  
@@ -27,6 +27,6 @@
 
 ## Limits
 
-All checks use small synthetic in-memory or temporary-file schemas. The hierarchy trigger is a probe pattern, not an approved AZH enforcement design. The FTS5 check is only a token lookup smoke test; it does not establish Russian morphology, relevance, ranking, ACL filtering or performance. The concurrency probe demonstrates SQLite writer serialization, not production throughput or multi-user suitability.
+All checks use small synthetic in-memory or temporary-file schemas. The hierarchy trigger is a probe pattern, not an approved HLA enforcement design. The FTS5 check is only a token lookup smoke test; it does not establish Russian morphology, relevance, ranking, ACL filtering or performance. The concurrency probe demonstrates SQLite writer serialization, not production throughput or multi-user suitability.
 
-No PostgreSQL engine was available, so no cross-engine comparison was executed. This result does not validate all AZH candidate constraints, select SQLite, close ADR-009/P07-G07, or authorize SQL/DDL/migrations. Physical audit remains NOT PASSED.
+No PostgreSQL engine was available, so no cross-engine comparison was executed. This result does not validate all HLA candidate constraints, select SQLite, close ADR-009/P07-G07, or authorize SQL/DDL/migrations. Physical audit remains NOT PASSED.

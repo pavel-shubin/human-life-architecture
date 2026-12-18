@@ -1,4 +1,4 @@
-# AZH — typed-reference resolver contract test plan
+# HLA — typed-reference resolver contract test plan
 
 **Version:** 0.1.1  
 **Date:** 2026-12-18  
