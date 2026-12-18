@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.28  
+**Версия:** 1.0.29  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -391,15 +391,32 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [x] Synchronized PDM/dictionary/lifecycle/crosswalk/corrective/events/workflows/module contracts and audit/review disposition; read-back and cross-document checks completed.
 - [x] P-04 — LSM-XW-015..019 owner decisions accepted (all A); design contracts synchronized and read-back verified.
 - [x] P-05 — LSM-XW-020..025: all six recommended option A decisions accepted; cross-cutting contracts synchronized and read-back verified.
-- [ ] P-06 — final registry/field/test reconciliation, repeat physical audit and separate owner acceptance.
+- [ ] P-06 — final registry/field/test reconciliation, resolve owner gates, repeat physical audit; owner acceptance only if audit Passed.
 
 - [x] P-04 — LSM-XW-015..019 owner decisions accepted (all A); design contracts synchronized and read-back verified.
-- [ ] P-05 — LSM-XW-020..025 cross-cutting contracts.
+- [x] P-05 — LSM-XW-020..025: all six recommended option A decisions accepted, synchronized and read-back verified.
 - [ ] P-06 — final registry/field/test reconciliation, repeat physical audit and separate owner acceptance.
 
 ## 2026-12-18 — P-05 accepted; P-06 next
 
-- [x] P-05 — LSM-XW-020..025: all six recommended option A decisions accepted; cross-cutting contracts synchronized and read-back pending.
+- [x] P-05 — LSM-XW-020..025: all six recommended option A decisions accepted; cross-cutting contracts synchronized and read-back verified.
 - [ ] P-06 — final reconciliation of aggregate registries, fields, typed references, event edges, test criteria and independent gates; repeat physical audit and issue separate owner-acceptance package only if Passed.
 - [ ] Execute future CT-XC-01..06 and all relevant aggregate suites only after implementation/test harness is authorized and available; currently design criteria only.
 - [ ] Resolve independent ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 gates with required owner decisions/evidence.
+
+## 2026-12-18 — P-06 static reconciliation checkpoint
+
+- [x] Confirm 90/90 base candidate table IDs across PDM and ER Registry.
+- [x] Confirm 14/14 corrective structure IDs across PDM, ER Registry and lifecycle/provenance reconciliation; total 104/104.
+- [x] Reconcile 101/101 Entity Catalog IDs in physical dictionary.
+- [x] Confirm 12/12 owner-local ledgers and 50/50 aggregate kinds across PDM, lifecycle, crosswalk and aggregate test suites.
+- [x] Identify seven stale base key/reference summaries and synchronize ER Registry 0.4.1 to current PDM inventory.
+- [x] Normalize typed-reference count: 31 field-specific entries; eight TR-OPEN decisions are separate gates, not field rows.
+- [x] Inventory 31 candidate event names and 141 candidate producer/consumer assignments; preserve EVT-OPEN-001..008.
+- [x] Count 79 unique future CT identifiers (50 aggregate + 29 cross-cutting/extension); no tests executed.
+- [x] Identify 296 transition edges and five transition-code ambiguities across 50 aggregates.
+- [ ] Obtain owner decisions for five transition-code ambiguities and TR-OPEN-001..008.
+- [ ] Complete per-transition Required/Optional/NotApplicable field profiles after transition-code normalization.
+- [ ] Resolve or explicitly defer EVT-OPEN-001..008 with owner/stage/acceptance boundary.
+- [ ] Repeat audit PM-AUD-001..012 after owner decisions; current audit 1.8.5 remains NOT PASSED.
+- [ ] Issue physical-model acceptance package only after Passed audit; no DDL/SQL/migrations before separate owner acceptance.
