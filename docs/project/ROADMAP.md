@@ -1,6 +1,6 @@
 # HLA — дорожная карта и контроль этапов
 
-**Версия:** 1.0.43  
+**Версия:** 1.0.44  
 **Дата:** 2026-12-19
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -297,4 +297,9 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 
 ## 2026-12-19 — Переход на GitHub
 
-Каноническое место разработки: https://github.com/shubinlabs/human-life-architecture, ветка main. GitHub Pages deployment подтверждён. P-07.5 evidence CI перенесён в .github/workflows/evidence.yml; run 8 завершился success, machine artifacts скачаны и проверены. Результаты: ADR-005 corpus 51; component 420/420; parser/security 29/29; serializer-linked 87/87; resolver test doubles 100/100 (8/31 fields); resolver boundary 88/88; IAM supplementary 12/12 + baseline 23/23; workload/ACL 19/19. Это synthetic/test-double evidence, не production validation; независимые gates остаются Open, physical audit NOT PASSED, Stage 3 In Progress. Следующий шаг — сверить эти результаты с P07_EVIDENCE_GATE_REGISTER и определить дальнейшие independent evidence tasks. Защита main не настроена (protected=false).
+Каноническое место разработки: https://github.com/shubinlabs/human-life-architecture, ветка main. GitHub Pages deployment подтверждён. P-07.5 evidence CI run 13 завершился success; artifact hla-p07-evidence-13 скачан и проверен. Результаты: ADR-005 corpus 51; component 420/420; parser/security 29/29; serializer-linked 87/87; resolver test doubles 100/100 (8/31 fields); resolver boundary 88/88; IAM 23/23 + supplementary 12/12; workload/ACL 19/19. P07_EVIDENCE_GATE_REGISTER 0.6.2 и P07_UNIFIED_EXECUTION_PACKAGE 0.1.7 обновлены; checkpoint 003 создан. Фокусный delta review обновил PHYSICAL_MODEL_AUDIT 1.11.3 и PHYSICAL_MODEL_REVIEW_REPORT 1.2.27. Это synthetic/test-double evidence, не production validation; независимые gates остаются Open, physical audit NOT PASSED, Stage 3 In Progress. Следующий шаг — продолжить независимые блокированные workstreams и затем выполнить integrated PM-AUD-001..012 re-audit. Защита main не настроена (protected=false).
+
+
+## P-07.5 evidence delta — 2026-12-19
+
+GitHub Actions run 13 успешно завершён; machine artifact скачан и проверен. P07_5_EXECUTION_CHECKPOINT_003.md фиксирует точные результаты и ограничения. P07_EVIDENCE_GATE_REGISTER 0.6.2 и execution package 0.1.7 синхронизированы. Фокусный delta review обновил PM-AUD-002/008/011, сохранив Partially Addressed и общий verdict NOT PASSED. Следующая работа: PostgreSQL/full-model constraint evidence, Mermaid rendering, production owner resolver/full IAM matrix, exact event decisions, approved workload baseline и privacy/legal review; затем интегрированный аудит всех PM-AUD-001..012. Никаких gate closures, SQL/DDL/migrations или physical acceptance.
