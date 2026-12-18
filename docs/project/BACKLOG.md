@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.45  
+**Версия:** 1.0.46  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -527,3 +527,10 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Implement isolated test doubles for approved finite allowlists; keep candidate-only field policies blocked rather than guessed.
 - [ ] Execute per-field resolver, visibility, version/snapshot, lifecycle and authorization vectors; retain machine-readable results.
 - [ ] Complete owner-approved action × capability × role × scope matrix and real authorization-boundary tests under ADR-010.
+
+
+## P-07.3 ADR-005 supplementary test checkpoint — 2026-12-18
+
+- [x] Execute supplementary Markdown parser edge corpus (16/16), hostile HTML/URL sanitizer matrix (12/12), and PyYAML SafeLoader constructor rejection (1/1); total 29/29 component checks Pass.
+- [ ] Extend these tests into the A/B/C serializer harness, add property/fuzz tests and malformed metadata/schema/version matrix.
+- [ ] Add long migration/backward-compatibility chain and editorial diff/merge ergonomics study; keep F-01 excluded pending provenance/permission.
