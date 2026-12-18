@@ -110,7 +110,7 @@ All listed FKs are within the owning schema. References to other modules are typ
 
 | Table candidate | Key columns / references | Constraints and indexes |
 |---|---|---|
-| knowledge_entity | id, public_id, node_type_code, lifecycle_state, created_at, retired_at | UNIQUE(public_id); CHECK exactly K-01..K-09; index(node_type_code,lifecycle_state) |
+| knowledge_entity | id, public_id, node_type_code, lifecycle_state, created_at, retired_at | UNIQUE(public_id); CHECK node_type_code K-01..K-09; CHECK lifecycle_state Active/Protected/Retired/Merged; retired_at iff Retired; index(node_type_code,lifecycle_state) |
 | entity_version | id, entity_id FK, version_no, snapshot_payload, checksum, actor, recorded_at | UNIQUE(entity_id,version_no); immutable; history index |
 | external_identifier | id, entity_id FK, namespace, provider, identifier_value, verification_state | Unique namespace/provider/value where provider guarantees uniqueness |
 | entity_alias | id, entity_id FK, namespace, normalized_value, locale, alias_state | Active route uniqueness; index(entity_id); redirect loop checked by resolver |
