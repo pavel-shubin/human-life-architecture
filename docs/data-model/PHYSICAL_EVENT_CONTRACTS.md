@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -143,3 +143,18 @@ CD-OPEN-001, CD-OPEN-003, CD-OPEN-005, CD-OPEN-006, CD-OPEN-007 and CD-OPEN-010 
 Merge operation completion requires terminal dispositions for all mandatory consumer families or an explicit owner-approved exception. The producer emits merge_committed only after its local atomic commit; each consumer acknowledgement is idempotent and tied to a local aggregate version. No blind rewrite command is carried by the event. At-least-once delivery remains the guarantee.
 
 The exact producer/consumer edge inventory, event names/payload schemas, audit sink failure semantics, retry/replay and transport policies remain EVT-OPEN-001..008. CD approval does not close EVT gates; PM-AUD-009 remains Partially Addressed. No event transport/runtime tests were run.
+
+
+## 11. Lifecycle transition-to-event alignment — 2026-12-18
+
+[PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.1.0 now supplies candidate owner-module transition codes and aggregate states for the 12 module-local ledgers. Event names in this document remain candidate domain facts and must be reconciled against the transition allowlists before EVT-OPEN-001 can close.
+
+Rules:
+- Emit an event only after the owning aggregate command commits its local state, version and transition history.
+- A transition does not automatically imply an event: emit only where a registered consumer has a defined need and the event schema/edge is approved.
+- A single transition may produce more than one event only where separate consumer contracts and idempotency semantics are explicit.
+- Event schema_version, aggregate_version and transition context schema version remain separate version axes.
+- Consumer effects are owner-local; merge acknowledgements are receipts, not permission to mutate consumer-owned records.
+- IAM revocation remains synchronously enforced at the authorization boundary; asynchronous events only invalidate downstream projections/caches.
+
+EVT-OPEN-001..008 remain open. The lifecycle matrix does not approve event schemas, transport, retries, replay, retention or durable audit failure behavior. PM-AUD-009 remains Partially Addressed.
