@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.12  
+**Версия:** 1.3.13  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -12,7 +12,7 @@
 
 - Этап 1 «Аудит проекта» — **Accepted 2026-12-17** с сохранёнными ограничениями и findings.
 - Этап 2 «Архитектурная спецификация» — **Accepted 2026-12-17**; явная приёмка владельца получена.
-- Этап 3 «Модель данных» — **In Progress**; логическая модель Accepted; P-01..P-05 owner decisions приняты и синхронизированы на design level; P-06 In Progress; physical model Draft, audit NOT PASSED.
+- Этап 3 «Модель данных» — **In Progress**; logical model Accepted; P-01..P-06 owner decisions приняты и синхронизированы на design level; P-07 active. Physical model Draft; physical audit 1.9.4 NOT PASSED.
 - Все решения владельца DEC-01..DEC-12 — **Accepted**.
 - ADR-016, ADR-017 и ADR-018 — **Accepted**; ADR-017 фиксирует versioned role/permission catalogs, ADR-018 — IAM-02-OPEN-01..06, включая Superseded/Retired semantics.
 - Программирование production-системы не начиналось. Этап 2 принят; этап 3 активен.
@@ -35,20 +35,20 @@
 
 - `ENTITY_CATALOG.md` 1.0.0 Baseline; `DATA_MODEL_AUDIT.md` 0.2.0 Passed.
 - `LOGICAL_DATA_MODEL.md` 0.3.0 Accepted; `LOGICAL_MODEL_ACCEPTANCE.md` 0.4.0 Accepted; logical audit 0.3.0 Passed (documentary/static).
-- `PHYSICAL_DATA_MODEL.md` 0.18.5 Draft; 104 candidate tables; PostgreSQL candidate only, ADR-009 Open.
-- `PHYSICAL_DATA_DICTIONARY.md` 0.13.5 Draft; 101/101 catalog mappings.
-- `PHYSICAL_ER_REGISTRY.md` 0.4.1 Draft; 104/104 table IDs; 31 field-specific typed-reference entries (not 40).
+- `PHYSICAL_DATA_MODEL.md` 0.18.9 Draft; 104 candidate tables; PostgreSQL candidate only, ADR-009 Open.
+- `PHYSICAL_DATA_DICTIONARY.md` 0.13.7 Draft; 101/101 catalog mappings.
+- `PHYSICAL_ER_REGISTRY.md` 0.4.2 Draft; 104/104 table IDs; 31 field-specific typed-reference entries.
 - `PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` 0.7.2 Draft; 90 base + 14 corrective IDs; 104/104 total.
-- `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.10.5 Draft; 50 aggregate kinds, 296 transition edges; five code ambiguities pending owner decision.
-- `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.11.6 Draft; 50/50 aggregate suites; 79 unique future CT identifiers, not executed.
-- `PHYSICAL_TYPED_REFERENCE_REGISTRY.md` 0.4.2 Draft; 31 field entries; TR-OPEN-001..008 remain.
-- `PHYSICAL_EVENT_CONTRACTS.md` 1.1.5 Draft; 31 candidate event names, 141 candidate producer/consumer assignments; EVT-OPEN-001..008 remain.
+- `PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.10.8 Draft; 50 aggregate kinds, 306 normalized transition codes.
+- `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.11.10 Draft; 50/50 aggregate suites; future CTs are not assumed executed.
+- `PHYSICAL_TYPED_REFERENCE_REGISTRY.md` 0.4.5 Draft; 31 field entries; owner decisions accepted at design level; resolver tests remain open.
+- `PHYSICAL_EVENT_CONTRACTS.md` 1.1.6 Draft; 31 candidate event names, 141 candidate producer/consumer assignments; EVT-OPEN-001..008 remain.
 - `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.1 Draft; conditional event/outbox atomicity; no executable DDL.
 - `PHYSICAL_INTEGRITY_MATRIX.md` 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns.
 - `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1; 60/60 distinct child columns reconciled statically.
-- `PHYSICAL_MODEL_AUDIT.md` 1.8.5 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.5 **NOT PASSED**; owner acceptance not requested.
+- `PHYSICAL_MODEL_AUDIT.md` 1.9.4 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.9 **NOT PASSED**; owner acceptance not requested.
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
-- `IAM_ACCESS_CONTROL_MODEL.md` 0.3.1; common P-05 authorization boundary; ADR-010 exact matrix remains open.
+- `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
 ## Архитектурные документы
 
@@ -398,3 +398,11 @@ ADR-005 run 001: docs/data-model/ADR-005_COMPARISON_RUN_001.md. Ограниче
 P-07.1 update: ADR/README.md 1.2.1 is the authoritative ADR registry; ADR-009/010/011 are sections, not missing records. ADR-018 IAM-02-OPEN-06 stale Open status was corrected to Accepted. IAM_ACCESS_CONTROL_MODEL.md 0.3.3 now aligns IAM-03-OPEN-01..05 with accepted IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0. Current source-reference headers for the physical candidate chain were synchronized and read back. This does not close ADR-010 or any runtime evidence gate.
 
 P-07 latest artifacts: P07_EVIDENCE_GATE_REGISTER.md 0.4.1; P07_DATABASE_SEARCH_TECH_EVIDENCE.md 0.1.0; P07_IAM_CAPABILITY_INVENTORY.md 0.1.0; P07_PRIVACY_DATA_INVENTORY.md 0.1.0; ADR-005_COMPARISON_RUN_001.md 0.2.0; fixture manifest 0.3.0; ADR README 1.2.1; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; PHYSICAL_MODEL_AUDIT.md 1.9.3 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.9 NOT PASSED. Current physical source-reference headers and audit source list have been read-back aligned. Remaining: repair Option A and full corpus A/B/C tests; DB engine and constraint evidence; Mermaid renderer; full ADR-010 matrix and executable resolver/security tests; event contracts; workload/ACL baseline; legal review/policy for LDM-OPEN-011. No SQL/DDL/migrations; Stage 3 In Progress.
+
+## 2026-12-18 — P-07.3 current handoff
+
+P-07.3 ADR-005 corpus run 002 completed: all five synthetic fixtures F-02..F-06 passed through A/B/C (15/15 round-trips, 51 assertions, zero failures). A now preserves the exact Markdown body with constrained YAML metadata; F-03 includes a nested paragraph edge case. Reproducible harness, pinned requirements, README and machine results are committed under docs/data-model/adr005-harness; run report is ADR-005_COMPARISON_RUN_002.md. F-01 remains excluded pending provenance/permission. ADR-005 remains Open; PM-AUD-011 Partially Addressed.
+
+SQLite 3.46.1 isolated in-memory probe passed 8/8 synthetic checks (deferred composite FK, deferred failure, XOR CHECK, partial unique root, duplicate-key rejection, rollback, FK pragma). Evidence: P07_SQLITE_CONSTRAINT_PROBE.md and p07-db-probes/. This does not validate the complete AZH model or select SQLite; ADR-009/P07-G07 remain Open.
+
+Current state: P07_EVIDENCE_GATE_REGISTER 0.4.2; ADR-005 fixture manifest 0.4.0; audit 1.9.4 NOT PASSED; review report 1.2.9 NOT PASSED; PROJECT_STATE 1.1.32. No independent gate closed. Outstanding: broader ADR-005 fuzz/security/migration/editorial ergonomics evidence; PostgreSQL and full AZH constraint validation; full ADR-010 permission matrix/resolver; EVT-OPEN-001..008; workload/ACL baseline; Mermaid render; legal review and owner-approved privacy policy. Stage 3 In Progress; no SQL/DDL/migrations; no physical-model acceptance.
