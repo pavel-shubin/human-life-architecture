@@ -78,12 +78,12 @@
 | PM-AUD-001 | Partially addressed | Зафиксирован slot pattern, XOR, subtype kind/profile ID; точная межтабличная constraint/trigger реализация и race-safe доказательство остаются открытыми |
 | PM-AUD-002 | Partially addressed | Добавлены target families, allowlist/resolver principles; точные конечные target-kind enums и contract test matrix требуют детализации |
 | PM-AUD-003 | Partially addressed | Composite self-FK same-revision и root/non-root sibling uniqueness варианты описаны; конкретный DDL-safe strategy и cycle enforcement требуют DB review |
-| PM-AUD-004 | Addressed at mapping level | 101/101 catalog IDs сопоставлены; M-10 выявлен как отсутствующая строка в исходном physical inventory и требует внесения в PHYSICAL_DATA_MODEL |
+| PM-AUD-004 | Addressed at mapping level | 101/101 Entity Catalog IDs сопоставлены в PHYSICAL_DATA_DICTIONARY.md 0.13.5; отсутствующих catalog IDs нет. |
 | PM-AUD-005 | Partially addressed | 104/104 ER registry rows now have a table-level disposition; underlying provenance, lifecycle transition, version snapshot and merge-consumer gaps remain. Retention/erasure stays under privacy/legal gate. |
-| PM-AUD-006 | Open | Общая delete/update policy есть, но полной relationship-by-relationship FK action/deferrability matrix ещё нет |
-| PM-AUD-007 | Open | Row-level physical mapping FR/NFR ещё не подготовлена |
+| PM-AUD-006 | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1: 60/60 distinct child columns, 63 memberships across 60 constraints (57 simple + 3 composite); DB-engine execution remains deferred. |
+| PM-AUD-007 | Addressed at documentary mapping level | PHYSICAL_TRACEABILITY.md 0.1.0 maps 25/25 FR and 20/20 NFR; runtime evidence remains future work. |
 | PM-AUD-008 | Open | Индексы не связаны с конкретными query families/workload evidence |
-| PM-AUD-009 | Open | Outbox/inbox placement and atomicity unresolved |
+| PM-AUD-009 | Partially addressed | Conditional producer-local outbox/consumer-local inbox atomicity specified; 31 candidate events/141 candidate consumer assignments inventoried; EVT-OPEN-001..008 remain. |
 | PM-AUD-010 | Deferred gate | Partitioning/retention/erasure не определяются до privacy/legal policy и workload baseline |
 | PM-AUD-011 | Deferred / Open | ADR-005 остаётся Open; content payload format intentionally not selected |
 | PM-AUD-012 | Open | ER views and relationship coverage still require validation/rendering |
