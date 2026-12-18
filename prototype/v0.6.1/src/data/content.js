@@ -959,9 +959,7 @@ export const authors = [
   },
   {
     "id": "marcus-aurelius",
-    "visualLibrary": true,
-    "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Marcus_Aurelius_(Chicago%2C_Art_Inst_2.2013)_01.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Bust_of_Marcus_Aurelius_(Chicago,_Art_Inst_2.2013)_01.jpg", "license": "License/rights status requires final verification", "description": "Фотография античного мраморного бюста" },
-    "initials": "МА",
+            "initials": "МА",
     "name": "Марк Аврелий",
     "years": "121–180",
     "field": "Философия и государственное управление",
