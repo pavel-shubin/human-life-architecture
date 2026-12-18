@@ -379,3 +379,9 @@ P-06 пока не завершён: пять transition-code ambiguities, TR-OP
 ## 2026-12-18 — P-07 сводка подготовки и сверки
 
 Синхронизированы текущие source-reference headers физических спецификаций, audit checked-artifact list и review report. Подготовлены evidence inventories по БД/поиску, IAM capability families и privacy data locations. Все результаты документарные/подготовительные; DB/renderer/runtime/workload/security tests и legal review ещё не выполнены. ADR-009/010/011 и LDM-OPEN-011 не закрыты, physical audit 1.9.3 NOT PASSED, Stage 3 In Progress.
+
+## 2026-12-18 — P-07.3 corpus and SQLite evidence
+
+Выполнен полный ограниченный прогон A/B/C по синтетическим F-02..F-06: 15/15 round-trips Pass, 51 assertions, 0 failures. Option A исправлен через сохранение точного Markdown source body; F-03 содержит nested paragraph edge case. Созданы reproducible harness, pinned requirements, README, machine result и comparison report. F-01 исключена до подтверждения provenance/permission. ADR-005 не закрыт и формат не выбран.
+
+Дополнительно SQLite 3.46.1 in-memory synthetic probe: 8/8 выбранных engine-behavior checks Pass. Это не полная проверка AZH-модели и не выбор движка. ADR-009/P07-G07 остаются Open. Physical audit 1.9.4 NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations; physical-model acceptance не готовилась.
