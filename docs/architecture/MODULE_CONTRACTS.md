@@ -1,6 +1,6 @@
 # AZH — границы и контракты доменных модулей
 
-**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.1 · **Дата:** 2026-12-17  
+**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.2 · **Дата:** 2026-12-17  
 **Статус:** 12 логических модулей и принцип ownership приняты DEC-01/02, ADR-016. Версия 1.0.1 уточняет Source identity/profile, relation taxonomy ownership и delegated governance; физические API и таблицы определяются на следующих этапах.
 
 ## 1. Обязательные правила
@@ -18,7 +18,7 @@
 
 | Модуль | Owned data / invariants | Commands / queries (logical) | Dependencies | Запрещено |
 |---|---|---|---|---|
-| Identity & Access | Users, credential references, roles, permissions, memberships, sessions, grants; deny-by-default | authenticate, revokeSession, authorize, grantPermission, revokePermission, resolveEffectivePermissions | External identity adapter (Open) | Научные решения; публикация; выдача прав самому себе |
+| Identity & Access | Users, credential references, versioned role/permission catalogs, sessions, direct grants, policy versions and assignments; deny-by-default | authenticate, revokeSession, authorize, grantPermission, revokePermission, createPolicyVersion, activatePolicyVersion, assignPolicy, revokePolicyAssignment, resolveEffectivePermissions | External identity adapter (Open) | Научные решения; публикация; выдача прав самому себе |
 | Knowledge Core | Canonical entity identity, stable IDs, type registry, aliases, lifecycle, duplicate candidates, merge/retire records | registerEntity, resolveEntity, findDuplicateCandidates, mergeEntities, retireEntity, getEntityHistory | Identity & Access | Владеть content body, relation semantics, editorial decisions |
 | Content Management | Content item, canonical body/revisions, metadata, chapter/article hierarchy, rendering source | createContent, reviseContent, getRevision, freezeRevision, publishRevision (only authorized editorial command), renderProjection | Knowledge Core; Identity & Access | Создавать конкурирующую identity; самостоятельная публикация вне gate |
 | Epistemic & Scientific Apparatus | Scientific profiles for canonical K-04 Claim/Hypothesis and optional K-08 Argument/Evidence nodes; scientific argument/evidence records, source profiles referencing K-07, citations, assessment rationale, epistemic metadata | registerClaimProfile, attachArgument, attachEvidence, registerSource (orchestrated: resolve/register K-07 through Knowledge Core, then persist S-06 locally), addCitation, assessEvidence, getProvenance | Knowledge Core; Identity & Access | Создавать вторую canonical identity для K-04/K-07/K-08; новые top-level node types; смешение epistemic/evidence/consensus/editorial scales |
@@ -34,8 +34,12 @@
 ## 3. Инварианты и правила по модулям
 
 ### Identity & Access
-- Effective permission учитывает role grants, resource/assignment scope и policy constraints; конфликт правил разрешается в пользу deny.
-- Authorization проверяется на каждой защищённой команде и чувствительном запросе.
+- Effective permission учитывает direct role/permission grants, exact pinned configuration versions, resource/module/global scope и policy constraints; конфликт правил разрешается в пользу deny.
+- Grant target is Role XOR Permission; role composition is pinned to exact permission versions.
+- Policy assignment is a separate IAM command and constrains authorization; it does not grant permissions.
+- Grant/policy assignment versions never float silently to latest; validity expiry and revocation are enforced synchronously at the authorization boundary.
+- Authorization проверяется на каждой защищённой команде и чувствительном запросе; unresolved scope/ref/policy/evaluator result means deny.
+- Domain workflow approval does not implicitly create IAM grants or policy assignments.
 - Отзыв сессии действует для последующих запросов.
 - System admin не получает editorial/scientific role автоматически.
 
