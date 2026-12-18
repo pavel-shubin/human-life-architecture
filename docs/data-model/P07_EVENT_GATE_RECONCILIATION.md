@@ -1,6 +1,6 @@
 # AZH — P-07 event gate evidence reconciliation
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-18  
 **Status:** Documentary reconciliation only — EVT-OPEN-001..008 remain Open  
 **Sources:** PHYSICAL_EVENT_CONTRACTS.md 1.1.6; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.8 §20.1; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; P07_EVIDENCE_GATE_REGISTER.md 0.4.3
@@ -33,3 +33,11 @@
 - EVT-OPEN-001..008 remain Open; PM-AUD-009 remains Partially Addressed.
 - ADR-009, ADR-010, LDM-OPEN-011 and workload/operations gates remain independent dependencies.
 - No event types, tables, columns, SQL, DDL, migrations or runtime transport implementation were added.
+
+
+## P-07.5 WS-4 consolidated event owner decision batch — 2026-12-18
+
+- Created `P07_EVENT_OWNER_DECISION_BATCH.md` 0.1.2 from the authoritative candidate inventory in PHYSICAL_EVENT_CONTRACTS.md 1.1.6.
+- Correctly reconciled **31 candidate event families / 141 candidate producer-consumer assignments**; header row excluded. No event schema, event edge or subscription is approved.
+- The batch groups all eight open gates EVT-OPEN-001..008 and presents the decision boundaries for command/transition mapping, payload/versioning, exact edges, durable audit, merge reconciliation, synchronous IAM revocation, retry/poison/retention and transport/replay.
+- Recommended disposition: review event families and edges individually; do not blanket-approve all 141 candidate assignments. All eight gates remain Open; 306 lifecycle event applicability values remain NotApplicable.
