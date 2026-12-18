@@ -787,3 +787,11 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 ## 2026-12-19 — Прямой переход к читаемой статье с главной
 
 Создана независимая ветка `chat-fixes/homepage-article-entry` от актуального `main`. В hero-блоке главной страницы `prototype/v0.6.1` добавлена кнопка «Читать статью» с `data-article="01-02"`, ведущая непосредственно к статье «Человек в системе научного и философского знания». Существующий CTA «Перейти к книгам» сохранён. Проверено по коду, что приложение уже делегирует `[data-article]` и открывает `currentPage='article'`; каталог помечает 01-02 как доступную для чтения и указывает время около 18 минут. Обновлены PROJECT_STATE и HANDOFF. Проверки сборки/CI, read-back, PR и публикация ещё впереди.
+
+
+### Проверки и PR — 2026-12-19
+
+- Read-back статические проверки: кнопка CTA присутствует в hero; article `01-02` существует, имеет ожидаемое название и статус «доступна для чтения»; обработчик `data-article` в `src/app.js` записывает ID и вызывает навигацию на страницу статьи; CHAT_LOG прочитан обратно. Результат: **5/5 Pass**.
+- Создан PR #23: https://github.com/shubinlabs/human-life-architecture/pull/23.
+- После появления двух новых коммитов в `main` ветка синхронизирована merge-коммитом `b67c8522b5aee02110fbc75384fefe1ac26f2760`; compare `main...chat-fixes/homepage-article-entry`: ahead 6, behind 0; GitHub REST сообщает `mergeable=true`.
+- GitHub Actions check `Render repository Mermaid diagrams`, run `50406038206`, был `queued` на момент последней проверки. Workflow Pages запускается только при push в `main`; публикация ожидает merge. Визуальная браузерная проверка не проводилась.
