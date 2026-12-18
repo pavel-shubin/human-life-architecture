@@ -34,3 +34,12 @@
 - The first run exposed that Bleach's default policy retained a protocol-relative URL. The probe was tightened with an explicit attribute policy rejecting `//host` URLs; the corrected run passed.
 - Limits: component/parser/sanitizer evidence only; not a complete A/B/C serializer round-trip, production renderer integration, XSS certification, full grammar fuzzing, long migration/backward-compatibility suite or editorial diff/merge study. F-01 remains excluded.
 - Disposition: IN_PROGRESS. ADR-005 and P07-G01 remain Open; no canonical content format selected.
+
+
+## Evidence checkpoint 002 — A/B/C editorial diff/merge comparison (2026-12-19)
+
+- Workflow: [Package 1 editorial diff and merge evidence](https://github.com/shubinlabs/human-life-architecture/actions/runs/50401207777), SUCCESS; commit `6adb663fee7b2a04a7f95ce3d8158587b767f70d`.
+- Executed deterministic serialized-view diffs for title-only and body-only edits across candidates A/B/C using synthetic F-02. Candidate A title/body edits changed 2/3 serialized lines; B changed 2/2; C changed 2/2. Full diff line counts and SHA-256 values are in Actions artifact `hla-package-01-editorial-1`.
+- Three merge-conformance assertions per candidate passed (9/9): non-overlapping logical edits to metadata.title and body preserve both changes after round-trip; same-field concurrent title edits are classified as conflict, not silently resolved.
+- Scope is a deterministic file-format diff and logical-path merge test double, not human usability research or a production collaborative merge engine. One fixture and two edit types are not representative of the full corpus.
+- Disposition: additional partial evidence only. A/B/C remain unselected; F-01 excluded; ADR-005/P07-G01 Open. Migration-chain/backward-compatibility and broader diff/merge evidence remain open.
