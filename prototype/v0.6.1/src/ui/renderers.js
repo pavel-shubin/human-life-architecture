@@ -566,11 +566,12 @@ function renderAuthorsPage() {
     <div class="author-grid">
       ${authors.map((author, index) => `
         <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
-          <span class="author-portrait"><span>${escapeHtml(author.initials)}</span></span>
+          <span class="author-portrait${author.portrait ? ' has-portrait' : ''}">${author.portrait ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label) + '" loading="lazy">' : '<span>' + escapeHtml(author.initials) + '</span>'}</span>
           <span class="author-card-copy">
             <strong>${escapeHtml(author.name)}</strong>
             <span class="author-years">${escapeHtml(author.years)} · ${escapeHtml(author.field)}</span>
             <span class="author-description">${escapeHtml(author.description)}</span>
+${author.portrait?.type === 'ai_reconstruction' ? '<span class="author-image-disclosure">AI-реконструкция</span>' : ''}
             <span class="author-card-link">Открыть карточку <span aria-hidden="true">↗</span></span>
           </span>
         </button>
@@ -585,7 +586,7 @@ function renderAuthorPage(state) {
     ${pageHeader('СПРАВОЧНИК АВТОРОВ', author.name, `${author.years} · ${author.field} · ${author.tradition}`)}
     <button class="back-link" data-page="authors" type="button">← К справочнику авторов</button>
     <div class="author-profile">
-      <div class="author-profile-mark"><span>${escapeHtml(author.initials)}</span></div>
+      <div class="author-profile-mark${author.portrait ? ' has-portrait' : ''}">${author.portrait ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label) + '">' : '<span>' + escapeHtml(author.initials) + '</span>'}${author.portrait?.type === 'ai_reconstruction' ? '<span class="author-image-disclosure">AI-реконструкция</span>' : ''}</div>
       <div class="author-profile-main">
         <span class="page-kicker">ИНТЕЛЛЕКТУАЛЬНАЯ БИОГРАФИЯ</span>
         <p class="author-profile-bio">${escapeHtml(author.biography)}</p>
