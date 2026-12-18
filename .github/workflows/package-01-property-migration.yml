@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: hla-package-01-property-migration-\${{ github.ref }}
+  group: hla-package-01-property-migration-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   package-01-property-migration:
@@ -24,6 +24,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hla-package-01-property-migration-\${{ github.run_number }}
+          name: hla-package-01-property-migration-${{ github.run_number }}
           path: docs/data-model/adr005-harness/package01-property-migration-run.json
           if-no-files-found: error
