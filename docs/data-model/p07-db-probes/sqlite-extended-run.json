@@ -1,0 +1,40 @@
+{
+  "run": "P07-SQLITE-EXTENDED-001",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "scope": "synthetic isolated probes only; not AZH schema validation",
+  "checks": [
+    {
+      "id": "SQLX-01 hierarchy cycle guard",
+      "status": "PASS",
+      "detail": "cycle rejected (IntegrityError); valid reparent accepted"
+    },
+    {
+      "id": "SQLX-02 deferred NO ACTION timing",
+      "status": "PASS",
+      "detail": "deferred NO ACTION rejected at commit (IntegrityError)"
+    },
+    {
+      "id": "SQLX-03 RESTRICT immediate timing",
+      "status": "PASS",
+      "detail": "RESTRICT rejected immediately (IntegrityError)"
+    },
+    {
+      "id": "SQLX-04 concurrent writer serialization",
+      "status": "PASS",
+      "detail": "concurrent writer contention surfaced as OperationalError; SQLite serializes writers"
+    },
+    {
+      "id": "SQLX-05 FTS5 Cyrillic token smoke",
+      "status": "PASS",
+      "detail": "FTS5 available; Cyrillic token lookup returned one hit (not morphology/relevance validation)"
+    },
+    {
+      "id": "SQLX-06 savepoint rollback isolation",
+      "status": "PASS",
+      "detail": "savepoint rollback removed nested write while preserving outer transaction"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}
