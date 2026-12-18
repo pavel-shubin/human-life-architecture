@@ -304,6 +304,6 @@ LSM-XW-005 is owner-accepted and addressed at design level. Current data-model v
 
 ## Обновление 2026-12-18 — LSM-XW-006 принят владельцем
 
-LSM-XW-006 Addressed at design level. Решения: owner-local durable receipts для retire без отдельной таблицы; Failed terminal, восстановление только через NeedsReconciliation до Failed, после Failed — compensating operation. Спецификации: PDM 0.16.0 §23; dictionary 0.11.0 §4.9; lifecycle state machines 0.8.0 §12; crosswalk 0.9.0 §13; event contracts 0.9.0 §13; corrective design 0.5.0 §9. Будущие CT-KNOW-05..07 детализированы, не запускались.
+LSM-XW-006 Addressed at design level. Решения: owner-local durable receipts для retire без отдельной таблицы; Failed terminal, восстановление только через NeedsReconciliation до Failed, после Failed — compensating operation. Спецификации: PDM 0.16.0 §23; dictionary 0.11.0 §4.9; lifecycle state machines 0.8.0 §12; crosswalk 0.9.1 §13; event contracts 0.9.0 §13; corrective design 0.5.0 §9. Будущие CT-KNOW-05..07 детализированы, не запускались.
 
 Receipt storage остаётся owner-local через существующие reconciliation/inbox/aggregate-history механизмы; нет новой retire receipt table/global receipt table. Точное field mapping не утверждено и требует отдельной сверки. No new physical fields approved. Не заявлять runtime/DB enforcement или тестовый evidence. Physical audit NOT PASSED; DDL/migrations запрещены. Следующий шаг — LSM-XW-007 (media asset: scan, rights and availability dimensions).
