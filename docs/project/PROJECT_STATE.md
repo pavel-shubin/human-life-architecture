@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.54  
+**Версия документа:** 1.1.55  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -654,6 +654,19 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - Канонический репозиторий разработки: https://github.com/shubinlabs/human-life-architecture (Public), default branch main.
 - Подтверждены ветки main и docs/author-visual-library-1.0; main содержит перенесённую Git-историю и последующие GitHub-коммиты.
 - GitHub Pages deployment workflow: run 1 завершён успешно, все основные шаги Pass.
-- P-07.5 evidence workflow добавлен: .github/workflows/evidence.yml, commit 38e3ba2017c99a6f5cb69e4b49366a4e5e70484d. Первый запуск ещё выполняется; runtime evidence не обновлять до read-back результатов и artifacts.
+- P-07.5 evidence workflow .github/workflows/evidence.yml успешно выполнен: run 8, head f78c2f11b49b426ae146b9bb416aa65147bf4357; artifact hla-p07-evidence-8 скачан и проверен.
 - Обе ветки на момент проверки имели protected=false. Настройка защиты main и требуемых status checks остаётся эксплуатационной задачей.
 - GitLab CI остаётся историческим; GitHub Actions становится единственным активным CI/CD контуром после подтверждения нового evidence run.
+
+
+## 15. GitHub migration and P-07.5 evidence run
+
+- Canonical repository: https://github.com/shubinlabs/human-life-architecture; default branch main; visibility Public. GitHub API identifies the owner namespace shubinlabs as account type User (not Organization); repository URL and permissions are working.
+- Confirmed branches: main and docs/author-visual-library-1.0. The main history continues the imported HLA history. Main currently contains the GitHub Actions migration and documentation synchronization.
+- Published site: https://shubinlabs.github.io/human-life-architecture/. GitHub Pages deployment workflow completed successfully; deployment environment URL was confirmed from the successful run.
+- Migrated the P-07.5 evidence job to .github/workflows/evidence.yml. Successful run: https://github.com/shubinlabs/human-life-architecture/actions/runs/50388812194 (run 8, head f78c2f11b49b426ae146b9bb416aa65147bf4357). Machine artifact: hla-p07-evidence-8, artifact ID 17266249244; downloaded and read back.
+- Evidence results: ADR-005 corpus 51 assertions Pass; component probe 420/420; parser/security probe 29/29; serializer-linked ADR-005 87/87; typed resolver test doubles 100/100 over 8/31 fields; resolver policy boundary 88/88 over the same eight approved policies; IAM supplementary boundary 12/12 plus the previously verified 23/23 baseline (35/35 combined); workload/ACL correctness 19/19.
+- Two harness defects were corrected before the successful run: the serializer-linked probe no longer treats inert escaped source text as active HTML; the typed resolver module is now import-safe so the resolver boundary probe actually executes and persists its JSON output. The successful artifact contains all six configured machine-result files.
+- Scope limits remain: synthetic fixtures and test doubles only; no production resolver/runtime authorization, complete permissions matrix, DB engine/full schema, event approvals, performance baseline, privacy/legal policy or XSS certification. 23 typed-reference fields remain blocked. No evidence gate is closed by this CI run; physical audit remains NOT PASSED; Stage 3 remains In Progress; no SQL/DDL/migrations.
+- Branch metadata reports protected=false for both branches. Configure main branch protection/ruleset and required status checks as a repository administration task.
+- GitLab remains historical/archival; GitHub is the canonical development and CI/CD platform.
