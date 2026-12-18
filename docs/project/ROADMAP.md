@@ -1,6 +1,6 @@
 # AZH — дорожная карта и контроль этапов
 
-**Версия:** 1.0.14  
+**Версия:** 1.0.15  
 **Дата:** 2026-12-18
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -131,3 +131,60 @@ PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. Сл�
 Создан `PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` 0.1.0. Проверены 12/12 owner-local allowlists и 50/50 aggregate kinds между PDM §21.1 и lifecycle matrix. Структурное покрытие полное, но field/semantic/workflow alignment частичен: выявлено 25 findings LSM-XW-001..025. Подготовлены 50 aggregate-level future test suites и 16 cross-cutting suites; тесты не запускались.
 
 Lifecycle matrix 0.2.0; PDM 0.9.0; lifecycle/provenance reconciliation 0.7.0; event contracts 0.5.0; physical audit 1.4.0. PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress. Следующий шаг — разрешить findings по зависимостям, получить owner decisions, закрыть ADR-010/TR/EVT contracts and privacy/legal gate, затем повторить аудит. DDL запрещён до Passed + explicit owner acceptance.
+
+
+## План выполнения этапа 3 — рабочая декомпозиция (2026-12-18)
+
+### Где мы находимся
+
+Этап 3 остаётся **In Progress**. Логическая модель принята владельцем; физическая модель остаётся Draft, а полный физический аудит — **NOT PASSED**. Структурная сверка уже выполнена: 101/101 каталожных сущностей сопоставлены; 104/104 candidate schema.table IDs и field lists согласованы между физическим инвентарём, ER registry и lifecycle/provenance matrix; 12/12 модульных allowlists и 50/50 aggregate kinds представлены в crosswalk. Подготовлены 50 aggregate-level и 16 cross-cutting будущих contract-test suites, но они не исполнялись.
+
+Из 25 semantic/field/workflow findings LSM-XW-001..025 три адресованы на уровне принятых IAM решений: LSM-XW-001 (IAM-01), LSM-XW-002 (IAM-02), LSM-XW-003 (IAM-03). Остаток — LSM-XW-004..025, то есть 22 finding. Главный текущий блокер — PM-AUD-005 (Partially Addressed), а также связанные typed-reference/event/authorization и отдельные privacy/legal и database-specific gates.
+
+### Рабочие пакеты и порядок
+
+| Пакет | Область | Findings | Требуемый результат |
+|---|---|---|---|
+| 3A | Knowledge Core identity, lifecycle, aliases, merge/retire | LSM-XW-004..006 | Канонические состояния Knowledge Entity; согласованные alias/external identifier/duplicate candidate contracts; строгие merge/retire state machines и критерии завершения consumer reconciliation |
+| 3B | Content и media | LSM-XW-007..008 | Разделение scan outcome, rights decision и availability; правила связи content item, revision, freeze и publication snapshots |
+| 3C | Scientific Apparatus и Graph | LSM-XW-009..010 | Состояния научных записей и association eligibility без смешения с editorial/publication; governance и versioning восьми групп отношений |
+| 3D | Editorial workflow | LSM-XW-011..013 | Канонические state codes, appeal outcomes, return/resubmission, publication attempts, republish и emergency unpublish |
+| 3E | Import & Data Quality | LSM-XW-014 | Точные retry/cancel/reject/reconciliation edges и отчётность по всем owner command receipts |
+| 3F | Search, Learning, AI, Public Experience, Administration | LSM-XW-015..019 | Явные retry/rebuild/recovery paths, version guards, provider/tool separation и governance failure semantics |
+| 3G | Сквозные контракты | LSM-XW-020..025 | Правила полей provenance/version, capability authorization, typed references, event mapping и privacy/retention boundaries |
+| 3H | Нормализация и проверка | Связанные findings и PM-AUD-001..012 | Единые реестры state/transition codes, field requirements, typed-reference allowlists, event producer/consumer contracts; производные test vectors; повторная статическая сверка и полный audit |
+
+### Правило выполнения каждого пакета
+
+Для каждого пакета выполнять один и тот же короткий цикл:
+1. Сверить физические поля и словарь с module contracts и workflows.
+2. Выписать конкретные противоречия/неопределённости; не заполнять пробелы предположениями.
+3. Предложить владельцу только те решения, которые действительно меняют доменные инварианты или необратимое поведение; показывать варианты с кнопками.
+4. После решения синхронизировать source model, dictionary, lifecycle matrix, crosswalk и связанные contracts.
+5. Обновить будущие contract-test criteria и выполнить документарную сверку/read-back.
+6. Зафиксировать disposition finding: Addressed at design level, Deferred with explicit gate или Open. Не объявлять runtime test Passed.
+
+### Ближайшая работа: пакет 3A — Knowledge Core
+
+Начать с LSM-XW-004, затем LSM-XW-005 и LSM-XW-006:
+- **004:** единая семантика `knowledge_entity.lifecycle_state` для Protected/Retiring/Retired/Merged; связь с `entity_resolution`, `merge_operation` и `retire_operation`; атомарность локальных изменений и правила resolver.
+- **005:** состояния и uniqueness/verification contracts для `entity_alias`, `external_identifier`, `duplicate_candidate`; терминальность Rejected/Dismissed/Superseded и безопасная повторная проверка.
+- **006:** явные state transitions для merge/retire operations; Completed только после terminal receipts всех обязательных consumer families либо отдельного owner-approved exception; определённая судьба Failed и recovery.
+
+Порядок внутри Knowledge Core обязателен: сначала identity/lifecycle (004), затем вспомогательные идентификаторы и кандидаты (005), затем orchestration и consumer completion (006). Не переходить к 006 с неразрешённой семантикой 004.
+
+### Критерии выхода из этапа 3
+
+Этап 3 можно предъявлять к приёмке только когда:
+- все 50 aggregate state machines имеют согласованные state codes, transitions, guards, owner commands, fields и workflow references;
+- 25 LSM-XW findings закрыты, либо имеют явно согласованный и ограниченный deferred disposition без скрытого блокирования;
+- 104 candidate table/field inventories и все реестры имеют точную документарную согласованность;
+- PM-AUD-001..012 имеют обоснованный disposition и физический аудит получает **Passed**; privacy/legal gate LDM-OPEN-011 и другие deferred items не замалчиваются и имеют явный согласованный порядок/границу;
+- будущие test vectors определены; все проверки, которые можно выполнить без DDL, выполнены и задокументированы; ограничения статической проверки перечислены;
+- выпущен пакет приёмки физической модели и получена отдельная явная приёмка владельца.
+
+До выполнения этих критериев SQL/DDL/migrations и production implementation физической схемы не начинать.
+
+### Контроль длительности и защита от бесконечного проектирования
+
+Не возвращаться к повторной полной инвентаризации 104 таблиц, если не изменился источник. Работать пакетами 3A–3G, фиксировать только новые расхождения и проверять связанные артефакты точечно. После закрытия каждого пакета сразу переходить к следующему без дополнительного запроса «Дальше». Если вопрос не блокирует целостность модели, безопасности или критерии аудита, записывать его как ограниченный deferred item с владельцем и этапом закрытия, а не расширять бесконечно текущий пакет.
