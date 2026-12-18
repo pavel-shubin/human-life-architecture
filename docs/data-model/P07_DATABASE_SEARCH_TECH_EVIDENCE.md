@@ -1,6 +1,6 @@
 # AZH — P-07 preliminary database and search technology evidence
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-18  
 **Status:** Preliminary external-document review; no engine or search product selected  
 **Related gates:** ADR-009, ADR-011, PM-AUD-001/003/006/008/012
@@ -51,3 +51,14 @@ The evidence is based on official vendor documentation, not executed database te
 - PostgreSQL FTS and SQLite FTS5 both merit corpus testing; neither is selected.
 - ADR-009 remains Open; ADR-011 engine remains Open. No database test engine was available in the current environment (no docker or psql executable), so no schema/constraint/benchmark tests were executed.
 - No SQL, DDL, migrations, ORM schema or production technology decision is authorized by this note.
+
+
+## 6. P-07.3 local runtime capability check — 2026-12-18
+
+The isolated execution environment was rechecked:
+
+- Python 3.13.5; SQLite runtime 3.46.1; FTS5 compile capability present.
+- PostgreSQL server/client binaries, Docker/Podman and PostgreSQL Python drivers are unavailable; no PostgreSQL test or cross-engine comparison could be run.
+- SQLite extended synthetic probe P07-SQLITE-EXTENDED-001 passed 6/6: hierarchy cycle guard, deferred NO ACTION commit timing, immediate RESTRICT timing, concurrent writer serialization, FTS5 Cyrillic exact-token smoke and savepoint rollback. See P07_SQLITE_EXTENDED_PROBE.md and its source/result artifacts.
+
+This does not validate the AZH candidate schema, Russian-language search quality, workload performance or production concurrency. ADR-009 and ADR-011 remain Open; no engine is selected.
