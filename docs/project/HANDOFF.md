@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.2  
+**Версия:** 1.3.3  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -347,3 +347,9 @@ P-03 принят владельцем полностью: P03-01..05, все в
 Owner accepted P04-01..05, all recommended option A. Search: resume same job and retry only unconfirmed work; rollback by new immutable config version. Learning: exact path version gates step availability; no automatic step-state cascade; explicit reinstatement; progress history preserved. AI: finite ai_job edge list; provider/tool invocation outcomes separate; same-key retry only with safe evidence; unknown outcome reconciles. Public: new logical build attempt/version; stale projections never serve; Redirected/Rejected terminal; Disabled reactivation requires fresh route/visibility checks. Administration: durable owner receipt required; unknown outcome reconciles; safe retry preserves idempotency key; audit_event append-only.
 
 Synchronized PDM 0.18.3, dictionary 0.13.3, lifecycle 0.10.3, crosswalk 0.11.4, events 1.1.3, corrective design 0.7.3, WORKFLOWS 1.0.4, MODULE_CONTRACTS 1.0.5, audit 1.8.3 and review 1.2.3. GitLab read-back and cross-document checks completed successfully after synchronization. CT criteria are future-only, not executed. LSM-XW-015..019 addressed at design level only; PM-AUD-005 Partially Addressed; physical audit NOT PASSED; Stage 3 In Progress. ADR-005/009 and privacy/legal gates remain open. No DDL/SQL/migrations or physical-model acceptance. Next package P-05 (LSM-XW-020..025), then P-06.
+
+## 2026-12-18 — P-05 accepted and synchronized
+
+Owner accepted all six P-05 decisions A. LSM-XW-020..025 addressed at design level: deterministic per-transition field applicability; server-side owner-boundary authorization with deny-overrides-allow, SoD/COI and bounded emergency access; field-specific typed-reference resolver/fail-closed rules; opt-in event edges; owner-controlled aggregate version/fact revision/projection watermark distinctions; privacy minimization with no invented retention/erasure/legal-hold policy.
+
+Synchronized PDM 0.18.4, dictionary 0.13.4, lifecycle 0.10.4, crosswalk 0.11.5, typed-reference registry 0.4.1, provenance reconciliation 0.7.1, event contracts 1.1.4, IAM model 0.3.1, WORKFLOWS 1.0.5, MODULE_CONTRACTS 1.0.6, audit 1.8.4 and review 1.2.4. CT-XC-01..06 are future criteria only, not executed. ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 remain independent gates. PM-AUD-005 Partially Addressed; audit NOT PASSED; Stage 3 In Progress. No DDL/SQL/migrations or physical-model acceptance. Next: P-06 final reconciliation and repeat audit.
