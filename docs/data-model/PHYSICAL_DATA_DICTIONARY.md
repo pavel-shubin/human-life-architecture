@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.8.0  
+**Версия:** 0.9.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.12.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.2.
@@ -163,7 +163,11 @@
 | created_at | timestamptz | NO | immutable creation time |
 | created_by_kind | varchar(24) | NO | actor allowlist |
 | created_by_id | text | NO | actor reference |
-| retired_at | timestamptz | YES | required only in retired state |
+| retired_at | timestamptz | YES | non-NULL iff lifecycle_state = Retired; NULL for Active, Protected and Merged |
+
+**Lifecycle field contract (LSM-XW-004):** lifecycle_state has the exact allowlist Active/Protected/Retired/Merged. Protected is a canonical-entity protection state, not a public-visibility grant; commands fail closed while an effective protection/hold applies. Retiring is deliberately absent: an in-flight retirement is represented by retire_operation and its owner-local operation state. While that operation is Applying or NeedsReconciliation, Knowledge Core rejects conflicting mutations/bindings based on the operation record; the entity state remains Active until the atomic completion transaction changes it to Retired. The transition ledger carries actor, reason, decision and context snapshot where required; no speculative protection columns are added.
+
+retired_at is set in the same local transaction as Active→Retired and retire_operation completion. It is NULL in every other lifecycle state. Merged is represented by an active entity_resolution record and is not an alias or retirement timestamp. No direct restore/unmerge is allowed; repair is a new compensating operation. Retired/Merged IDs remain historically addressable subject to authorization and privacy policy, but cannot be used as fresh canonical targets.
 
 ### 4.2 Scientific subtype registry
 
@@ -369,7 +373,7 @@ Candidate keys: PK(transition_id); UNIQUE(aggregate_kind,aggregate_ref,aggregate
 | recorded_at | timestamptz | NO | Immutable persistence time |
 | actor_kind / actor_ref | typed actor | NO | Initiating actor or registered system actor |
 
-Constraints: UNIQUE(source_entity_id,resolution_version); at most one active resolution per source; append-only history. Resolver enforces no cycles and returns requested ID, resolved canonical ID, resolution status and version. This table is distinct from entity_alias, external_identifier and public_route_alias.
+Constraints: UNIQUE(source_entity_id,resolution_version); at most one active resolution per source; append-only history. LSM-XW-004: a resolution may be activated only in the same Knowledge Core transaction as source Active→Merged; source and target are distinct, same node type by default, and target must be canonical Active (not Protected, Retired or itself redirected). Resolver rejects cycles and non-canonical targets; it returns requested ID, resolved canonical ID, source lifecycle state, resolution status and version. This table is distinct from entity_alias, external_identifier and public_route_alias.
 
 **knowledge.merge_consumer_status**
 
