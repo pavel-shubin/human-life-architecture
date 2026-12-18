@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.8.0  
+**Версия:** 0.9.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -179,3 +179,18 @@ EVT-OPEN-001..008 remain open. Events remain opt-in per approved producer/consum
 ## 9. IAM-03 accepted design boundary — 2026-12-18
 
 The owner accepted IAM-03-OPEN-01..05. Credential rotation is performed by separate old/new aggregate transitions in one local IAM transaction after external secret provisioning, sharing operation/correlation identity. Confirmed compromise synchronously revokes all active sessions for the affected user at the IAM authorization/session boundary. This decision does **not** define a new domain event, producer/consumer edge, event payload or transport guarantee. Existing event contracts remain subject to EVT-OPEN-001..008; in particular EVT-OPEN-006 cache consistency and downstream invalidation details remain open. No asynchronous event may substitute for immediate IAM enforcement. Secret material remains excluded from all event payloads.
+
+
+
+## 13. LSM-XW-006 operation event and receipt boundary — 2026-12-18
+
+The merge/retire operation contract does not add event types or make every state transition an event. Existing producer/consumer event candidates remain opt-in pending EVT-OPEN-001..008 and owner-edge reconciliation.
+
+- Knowledge Core emits an applicable merge-committed or entity-retired fact only after the corresponding local transaction commits. The producer-local aggregate mutation, transition/version and outbox record are atomic.
+- The immutable impact manifest pins mandatory consumer/reference families and registry version. A consumer receives at-least-once delivery, validates producer/schema/operation/version/authorization, then commits its inbox deduplication marker, local owner effect and durable owner-local receipt in one local transaction.
+- The receipt is returned/exposed through the consumer contract and is authoritative for that consumer's effect. Knowledge Core may summarize merge receipts in merge_consumer_status; retirement uses the same owner-local receipt principle without a dedicated retire status/receipt table. Knowledge Core never writes consumer-owned state.
+- Acknowledgement/replay uses a stable idempotency identity. Duplicate event or acknowledgement returns the existing result without repeating the local effect. A timeout/unknown result is NeedsReconciliation, not evidence of failure.
+- The operation remains NeedsReconciliation until all mandatory manifest families have valid terminal dispositions or explicit owner-approved exceptions. ReviewRequired requires a separately tracked review obligation; NotApplicableApproved requires explicit decision evidence.
+- Failed is terminal only after controlled reconciliation proves terminal unrecoverability. There is no Failed→Applying event/command. Post-Failed or post-Completed correction is a separate compensating operation; no cross-module rollback is emitted.
+
+No new event name, payload schema, transport, receipt table, or exactly-once guarantee is approved. Event edge/schema review and runtime delivery/replay tests remain open.
