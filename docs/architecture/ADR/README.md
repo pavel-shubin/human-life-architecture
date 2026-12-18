@@ -1,6 +1,6 @@
 # AZH — реестр архитектурных решений (ADR)
 
-**Версия:** 1.1.0  
+**Версия:** 1.2.0  
 **Дата:** 2026-12-17
 
 ADR отделяют решения владельца от технических предложений. Accepted означает подтверждённое решение в указанной области; детали, прямо отложенные до последующих этапов, сохраняют Proposed/Open статус.
@@ -96,6 +96,16 @@ ADR-001..008 сохраняют утверждённые принципы и sco
 **Последствия:** role/permission исключены из `iam.state_transition` aggregate_kind allowlist. Требуются immutable version records, controlled activation, audit trail, explicit grant version pinning and contract tests. Это решение не выбирает identity provider и не завершает permissions matrix, scopes, delegation, MFA или policy semantics.
 
 **Связанные документы:** PHYSICAL_DATA_MODEL.md §4.1/§21.1; PHYSICAL_DATA_DICTIONARY.md I-03/I-04; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md LSM-XW-001; ADR-010.
+
+## ADR-018 — IAM-02: прямые назначения, политики и области доступа
+
+**Статус:** Accepted by owner — 2026-12-18 (IAM-02-OPEN-01..05). **IAM-02-OPEN-06 remains Open.**
+
+**Решение:** access_grant pins exact role/permission version; policy_assignment pins exact policy version; no implicit latest. Scope taxonomy is exactly global (NULL ref), module (registered module code), resource (owner-resolved typed reference); organization/group/tenant scope excluded. valid_from inclusive, valid_until exclusive, NULL upper bound means no scheduled end; expiry checked synchronously at every authorization request. Domain workflow approval never creates IAM grant/assignment implicitly; only explicit IAM commands mutate IAM aggregates. Deny overrides allow; all applicable mandatory constraints must pass; priority cannot override deny. Policy assignment applies constraints, never grants a permission. Revocation/account/session disablement/expiry are enforced synchronously at the authorization boundary; async events only invalidate downstream projections/caches.
+
+**Ограничения:** IAM-02-OPEN-06 remains open for the effect of Superseded/Retired policy versions on existing assignments. Service-principal identity remains open under TR-OPEN-004. Exact capability/role matrix, delegation, COI, emergency/MFA and EVT-OPEN-006 implementation boundary remain open. No runtime enforcement is claimed.
+
+**Связанные документы:** IAM_ACCESS_CONTROL_MODEL.md 0.2.0; PHYSICAL_DATA_MODEL.md 0.11.0; PHYSICAL_DATA_DICTIONARY.md 0.6.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.6.0; MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1.
 
 ## ADR-011 — Поисковый движок
 
