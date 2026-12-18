@@ -43,3 +43,13 @@
 - Three merge-conformance assertions per candidate passed (9/9): non-overlapping logical edits to metadata.title and body preserve both changes after round-trip; same-field concurrent title edits are classified as conflict, not silently resolved.
 - Scope is a deterministic file-format diff and logical-path merge test double, not human usability research or a production collaborative merge engine. One fixture and two edit types are not representative of the full corpus.
 - Disposition: additional partial evidence only. A/B/C remain unselected; F-01 excluded; ADR-005/P07-G01 Open. Migration-chain/backward-compatibility and broader diff/merge evidence remain open.
+
+ 
+## Evidence checkpoint 003 — deterministic property and migration probe (2026-12-19)
+
+- Workflow: [HLA Package 1 property and migration evidence](https://github.com/shubinlabs/human-life-architecture/actions/runs/50403036163), **SUCCESS** on exact head `f8b249aff612764c518dcd64dd0eed34a59a1929`.
+- Environment: GitHub-hosted Ubuntu; Python 3.13.18; pinned dependencies from `adr005-harness/requirements.txt`.
+- Executed **962/962 assertions**: 128 deterministic synthetic F-02-derived documents × A/B/C (384 semantic round-trip assertions + 384 deterministic-encoding assertions); 64 illustrative v1→v3 migration chains with reverse migration, JSON import/export and staged-import rollback (192 assertions); two rejection checks for unknown schema version and lossy downgrade.
+- Machine-readable artifact: `hla-package-01-property-migration-2` (artifact ID `17273172002`); corpus SHA-256 `38e57dbcf26cd4dbd91c225f3254a3001bf5b4cfecab95d279dc32c50b28c603`.
+- Scope limits: F-02 synthetic seed only; F-01 excluded. Migration chain is an illustrative in-memory envelope, not a production migration engine or compatibility guarantee; rollback checks source snapshot isolation, not database transaction behavior. No format selected.
+- Disposition: additional bounded evidence only. ADR-005 / P07-G01 remain **Open** pending broader corpus/security/migration evidence and explicit owner decision.

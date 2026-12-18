@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.46  
+**Версия:** 1.3.47  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -632,3 +632,19 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Packages 1, 2, 4 and 6 start independently. Package 3 is restricted to event inventory/reconciliation until Package 2 authorization and Package 6 privacy decisions are available. Package 5 is restricted to generator/correctness-oracle preparation until Package 2 contracts and owner-approved workload/engine inputs are available.
 - Initial merge-commit Actions checks were still queued/in progress at first read; do not record them as passed until final check-run read-back.
 - Stage 3 remains In Progress; physical model remains Draft; physical audit remains NOT PASSED. Production SQL/DDL/ORM schema/migrations/provisioning remain prohibited. No engine/content/identity/event/workload/legal policy is selected by inference.
+
+
+## 2026-12-19 — Package 1 property/migration evidence checkpoint
+
+ 
+## Evidence checkpoint 003 — deterministic property and migration probe (2026-12-19)
+
+- Workflow: [HLA Package 1 property and migration evidence](https://github.com/shubinlabs/human-life-architecture/actions/runs/50403036163), **SUCCESS** on exact head `f8b249aff612764c518dcd64dd0eed34a59a1929`.
+- Environment: GitHub-hosted Ubuntu; Python 3.13.18; pinned dependencies from `adr005-harness/requirements.txt`.
+- Executed **962/962 assertions**: 128 deterministic synthetic F-02-derived documents × A/B/C (384 semantic round-trip assertions + 384 deterministic-encoding assertions); 64 illustrative v1→v3 migration chains with reverse migration, JSON import/export and staged-import rollback (192 assertions); two rejection checks for unknown schema version and lossy downgrade.
+- Machine-readable artifact: `hla-package-01-property-migration-2` (artifact ID `17273172002`); corpus SHA-256 `38e57dbcf26cd4dbd91c225f3254a3001bf5b4cfecab95d279dc32c50b28c603`.
+- Scope limits: F-02 synthetic seed only; F-01 excluded. Migration chain is an illustrative in-memory envelope, not a production migration engine or compatibility guarantee; rollback checks source snapshot isolation, not database transaction behavior. No format selected.
+- Disposition: additional bounded evidence only. ADR-005 / P07-G01 remain **Open** pending broader corpus/security/migration evidence and explicit owner decision.
+
+- Work branch: `stage-03/package-01-property-migration-002`; PR creation follows documentation synchronization. Do not mark P07-G01 Passed or select A/B/C from this bounded synthetic result.
+- Current Stage 3 controls remain unchanged: physical model Draft; physical audit NOT PASSED; no production SQL/DDL/ORM schema/migrations/provisioning; physical-model acceptance not prepared.

@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.66  
+**Версия документа:** 1.1.67  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (HLA) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.7 NOT PASSED; review report 1.2.31 NOT PASSED; P-07.5 unified execution package 0.1.8 active; P-07 evidence register 0.6.5 — six coordinated workstreams; independent gates remain open |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.7 NOT PASSED; review report 1.2.31 NOT PASSED; P-07.5 unified execution package 0.1.8 active; P-07 evidence register 0.6.8 — six coordinated workstreams; independent gates remain open |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitHub | shubinlabs/human-life-architecture; main; документы обновляются с read-back |
@@ -61,7 +61,7 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 **Текущий пакет:** P-07.5 Unified Evidence Closure & Physical Model Re-Audit — Active; package 0.1.8; evidence register 0.6.5; checkpoint 003 recorded; consolidated owner decision batch P07_OWNER_DECISION_BATCH.md 0.1.1 prepared, not approved. Все шесть потоков координируются в одном пакете; независимые evidence gates и owner decisions сохраняются.
 
 Последние подтверждённые результаты:
-- **WS-1 ADR-005:** corpus run 002 — 15/15 A/B/C synthetic round-trips / 51 assertions; parser/security — 29/29; component probe — 420/420; serializer-linked renderer/sanitizer probe — 87/87. Это ограниченные synthetic проверки, не fuzz suite и не XSS certification. F-01 excluded; format A/B/C not selected; ADR-005 0.4.2 Open.
+- **WS-1 ADR-005:** corpus run 002 — 15/15 A/B/C synthetic round-trips / 51 assertions; parser/security — 29/29; component probe — 420/420; serializer-linked renderer/sanitizer probe — 87/87; Package 1 property/migration run 002 — 962/962 assertions (128 generated F-02-derived A/B/C models; 64 illustrative migration/import/export/rollback cases). Это ограниченные synthetic проверки, не fuzz suite и не XSS certification. F-01 excluded; format A/B/C not selected; ADR-005 0.4.2 Open.
 - **WS-2 typed references:** 8/31 fields executed through generic owner-adapter test doubles, 100/100 Pass; resolver policy boundary 88/88; 23 fields remain blocked; production owner resolvers unverified.
 - **WS-3 IAM:** baseline 23/23 + supplementary boundary 12/12 = 35/35 pure-function checks Pass after correction of test-double fail-open behavior. ADR-010 full matrix and runtime enforcement remain open.
 - **WS-4 events:** consolidated owner decision batch prepared for 31 candidate event families / 141 candidate producer-consumer assignments; EVT-OPEN-001..008 remain Open; no schemas/edges approved.
@@ -729,3 +729,18 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - Packages 1, 2, 4 and 6 start independently. Package 3 is restricted to event inventory/reconciliation until Package 2 authorization and Package 6 privacy decisions are available. Package 5 is restricted to generator/correctness-oracle preparation until Package 2 contracts and owner-approved workload/engine inputs are available.
 - Initial merge-commit Actions checks were still queued/in progress at first read; do not record them as passed until final check-run read-back.
 - Stage 3 remains In Progress; physical model remains Draft; physical audit remains NOT PASSED. Production SQL/DDL/ORM schema/migrations/provisioning remain prohibited. No engine/content/identity/event/workload/legal policy is selected by inference.
+
+
+## 2026-12-19 — Package 1 property/migration evidence checkpoint
+
+ 
+## Evidence checkpoint 003 — deterministic property and migration probe (2026-12-19)
+
+- Workflow: [HLA Package 1 property and migration evidence](https://github.com/shubinlabs/human-life-architecture/actions/runs/50403036163), **SUCCESS** on exact head `f8b249aff612764c518dcd64dd0eed34a59a1929`.
+- Environment: GitHub-hosted Ubuntu; Python 3.13.18; pinned dependencies from `adr005-harness/requirements.txt`.
+- Executed **962/962 assertions**: 128 deterministic synthetic F-02-derived documents × A/B/C (384 semantic round-trip assertions + 384 deterministic-encoding assertions); 64 illustrative v1→v3 migration chains with reverse migration, JSON import/export and staged-import rollback (192 assertions); two rejection checks for unknown schema version and lossy downgrade.
+- Machine-readable artifact: `hla-package-01-property-migration-2` (artifact ID `17273172002`); corpus SHA-256 `38e57dbcf26cd4dbd91c225f3254a3001bf5b4cfecab95d279dc32c50b28c603`.
+- Scope limits: F-02 synthetic seed only; F-01 excluded. Migration chain is an illustrative in-memory envelope, not a production migration engine or compatibility guarantee; rollback checks source snapshot isolation, not database transaction behavior. No format selected.
+- Disposition: additional bounded evidence only. ADR-005 / P07-G01 remain **Open** pending broader corpus/security/migration evidence and explicit owner decision.
+
+- Stage 3 remains In Progress; physical model remains Draft; physical audit remains NOT PASSED. No P-07 gate is closed by this checkpoint. No production SQL/DDL/ORM schema/migrations/provisioning, content-format selection or physical-model acceptance.
