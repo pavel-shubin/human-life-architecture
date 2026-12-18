@@ -29,13 +29,32 @@ for line in locations_section.splitlines():
                           "lifecycle_and_deletion_path":"OPEN","retention":"DEFERRED_PENDING_LEGAL_REVIEW"})
 assert len(domains)==12, f"expected 12 data domains, got {len(domains)}"
 assert len(locations)==9, f"expected 9 processing locations, got {len(locations)}"
+# Explicit 12 x 9 traceability matrix. The source inventory does not map
+# individual data domains to individual processing locations, so every pair
+# remains unassessed rather than asserting an unsupported data flow.
+crosswalk=[]
+for domain in domains:
+    for location in locations:
+        crosswalk.append({
+            "data_domain_owner":domain["domain_owner"],
+            "processing_location":location["processing_location"],
+            "source_linkage_status":"UNASSESSED_NO_DOMAIN_TO_LOCATION_MAPPING_IN_SOURCE",
+            "accountable_owner":"NOT_ASSIGNED_IN_SOURCE",
+            "purpose":"REQUIRES_OWNER_CONFIRMATION",
+            "access_boundary":"REQUIRES_MAPPING",
+            "lifecycle_and_deletion_path":"OPEN",
+            "retention":"DEFERRED_PENDING_LEGAL_REVIEW"
+        })
+assert len(crosswalk)==len(domains)*len(locations)==108
+assert all(x["source_linkage_status"]=="UNASSESSED_NO_DOMAIN_TO_LOCATION_MAPPING_IN_SOURCE" for x in crosswalk)
+
 result={
  "run":"HLA-PKG06-PRIVACY-INVENTORY-TRACE-001",
  "source":"P07_PRIVACY_DATA_INVENTORY.md",
  "source_sha256":hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
  "python":sys.version.split()[0],"data_domains":len(domains),"processing_locations":len(locations),
  "legal_decisions_made":0,"retention_periods_invented":0,
- "domains":domains,"locations":locations,
+ "domains":domains,"locations":locations,"domain_location_crosswalk_rows":len(crosswalk),"domain_location_crosswalk":crosswalk,
  "safe_prepolicy_controls":[
   "External AI transmission disabled by default with allowlist/human approval.",
   "Minimize event/audit/transition payloads; exclude secrets and unrestricted personal data.",
@@ -52,4 +71,6 @@ with Path(__file__).with_name("PACKAGE-06-PROCESSING-LOCATION-REGISTER.csv").ope
     w=csv.DictWriter(f,fieldnames=list(locations[0].keys())); w.writeheader(); w.writerows(locations)
 with Path(__file__).with_name("PACKAGE-06-DATA-DOMAIN-REGISTER.csv").open("w",encoding="utf-8",newline="") as f:
     w=csv.DictWriter(f,fieldnames=list(domains[0].keys())); w.writeheader(); w.writerows(domains)
-print(json.dumps({k:result[k] for k in ["run","data_domains","processing_locations","legal_decisions_made","retention_periods_invented","disposition"]},ensure_ascii=False,indent=2))
+with Path(__file__).with_name("PACKAGE-06-DOMAIN-LOCATION-CROSSWALK.csv").open("w",encoding="utf-8",newline="") as f:
+    w=csv.DictWriter(f,fieldnames=list(crosswalk[0].keys())); w.writeheader(); w.writerows(crosswalk)
+print(json.dumps({k:result[k] for k in ["run","data_domains","processing_locations","domain_location_crosswalk_rows","legal_decisions_made","retention_periods_invented","disposition"]},ensure_ascii=False,indent=2))
