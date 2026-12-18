@@ -1,8 +1,8 @@
 # AZH — ADR-005 content-format comparison fixture manifest
 
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Дата:** 2026-12-18  
-**Статус:** Draft — fixture/test design plus limited isolated prototype run 001; canonical format remains unselected  
+**Статус:** Draft — fixture/test design plus isolated corpus run 002; canonical format remains unselected  
 **Связанные решения:** ADR-005; ARTICLE_CONTENT_POLICY.md (Option D accepted)
 
 ## 1. Назначение
@@ -98,3 +98,15 @@ See [ADR-005_COMPARISON_RUN_001.md](ADR-005_COMPARISON_RUN_001.md). One syntheti
 ## 10. Fixture syntax checks and limited comparison run — 2026-12-18
 
 F-02/F-03/F-04 YAML front matter and Markdown bodies parsed with PyYAML 6.0.3 and Mistune 3.2.1; F-05 JSON parsed; F-06 quarantine marker checked; F-04 native HTML local read-only copy checksum stability checked. These are syntax/boundary checks only. A/B/C serializer execution over the complete F-02..F-06 corpus remains outstanding. One synthetic semantic model was run through a temporary prototype harness: B/C passed; A lost a Markdown link and nested paragraph. Full evidence and limitations: ADR-005_COMPARISON_RUN_001.md 0.2.0. F-01 remains excluded pending provenance/permission.
+
+## 11. Full synthetic corpus comparison run 002 — 2026-12-18
+
+- Added a nested paragraph inside the first ordered-list item of F-03 to exercise the previously observed Option A nested-structure defect.
+- Implemented a reproducible isolated harness in `docs/data-model/adr005-harness/`: serializer source, pinned requirements, README and machine-readable results.
+- Executed all five synthetic fixtures F-02..F-06 through A/B/C: 15/15 round-trips passed; 51 assertions; zero failures.
+- Option A now preserves the exact Markdown body with constrained YAML front matter rather than reconstructing Markdown from a lossy AST. B/C validate typed block trees against the preserved Markdown source leaf.
+- F-04 native HTML original was preserved byte-for-byte through all candidate round-trips; F-06 raw/quarantined HTML remained opaque and preserved.
+- Additional checks: author marker, links, nested list paragraph, article-policy boundaries, deterministic serialization, one hostile rendering sample, malformed JSON rejection, unknown A version rejection, and a minimal synthetic migration smoke test.
+- Full run record: `ADR-005_COMPARISON_RUN_002.md`; machine output: `adr005-harness/run-results.json`.
+- Limits: F-01 excluded pending provenance/permission; full grammar/fuzz/security matrix, long migration/backward compatibility and editorial diff/merge study remain outstanding. The migration assertion is a minimal smoke test only.
+- ADR-005 remains **Open**; PM-AUD-011 remains **Open**. No candidate is selected or production-ready.
