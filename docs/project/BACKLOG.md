@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.48  
+**Версия:** 1.0.49  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -576,3 +576,8 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - WS-6 capability check: PostgreSQL binaries/server/client, Docker/Podman, Mermaid CLI, Hypothesis and PostgreSQL drivers unavailable. PostgreSQL full-model validation, cross-engine comparison and Mermaid render blocked.
 - WS-2/WS-3/WS-4/WS-5 remain active; resolver test doubles, additional IAM boundary tests, event decision reconciliation and synthetic corpus/ACL correctness oracles remain to execute.
 - No owner decision or policy inferred; no gate closed. Physical audit 1.10.5 and review report 1.2.19 NOT PASSED; Stage 3 In Progress; no physical acceptance or SQL/DDL/migrations.
+
+
+## P-07.5 WS-3 supplementary IAM boundary probe — 2026-12-18
+
+The additional pure-function boundary probe returned 8/12 Pass and 4 Fail. The isolated evaluator/test double fails open when policy state is unknown, no applicable policy exists, the policy is expired, or global policy scope is malformed. This is a test-double conformance defect, not evidence of a production bypass. Correct against already accepted IAM-02 fail-closed rules and rerun. ADR-010 / PM-AUD-002 remain open; no permission matrix or provider decision inferred.
