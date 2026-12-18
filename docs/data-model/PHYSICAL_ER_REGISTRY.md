@@ -1,7 +1,7 @@
 # AZH — исчерпывающий реестр ER-объектов и связей
 
 **Документ:** AZH-PHYSICAL-ER-REGISTRY  
-**Версия:** 0.4.1  
+**Версия:** 0.4.2  
 **Дата:** 2026-12-17  
 **Статус:** Draft — exhaustive static inventory assembled from current candidate model; not DB-verified  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; MODULE_CONTRACTS.md 1.0.6.
@@ -183,7 +183,7 @@
 
 ## 4. Полиморфные и межмодульные typed references
 
-Включено **31** field-specific candidate reference contracts из PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2. Восемь TR-OPEN-001..008 — отдельные owner decision gates, не записи field registry. Каждый контракт сохраняет собственный конечный набор типов и owner resolver; поля не объединяются в универсальную ссылку. Наборы остаются кандидатными до разрешения TR-OPEN-001..008.
+Включено **31** field-specific reference contracts из PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5. Восемь TR-OPEN-001..008 — отдельные owner decisions, не записи field registry; все восемь решений приняты на уровне design. Каждый контракт сохраняет собственный конечный набор типов и owner resolver; поля не объединяются в универсальную ссылку. Resolver evidence и runtime contract tests остаются открытыми.
 
 | ID | Consumer field | Candidate finite target kinds | Owner resolver | Snapshot/version | Status |
 |---|---|---|---|---|---|
@@ -196,27 +196,27 @@
 | TR-007 | science.argument_component.claim_profile_ref | claim_profile | Scientific Apparatus | Exact profile version required for immutable argument version | Candidate — owner-local resolver |
 | TR-008 | science.evidence_claim_association.claim_profile_ref | claim_profile | Scientific Apparatus | Exact claim profile/version snapshot required | Candidate — owner-local resolver |
 | TR-009 | science.citation.source_entity_ref | knowledge_entity restricted to K-07 | Knowledge Core | Stable source identity; source profile version separately addressable | Candidate — constrained |
-| TR-010 | science.citation.target_kind/ref | knowledge_entity, content_revision, relation_version, publication_event | respective owner: Knowledge Core, Content, Graph, Editorial | Snapshot/version required for mutable targets; immutable event/revision IDs are version-bound | Candidate — owner decision on citeability required |
+| TR-010 | science.citation.target_kind/ref | exactly knowledge_entity, content_revision, relation_version, publication_event | respective owner: Knowledge Core, Content, Graph, Editorial | Snapshot/version required for mutable targets; immutable event/revision IDs are version-bound | Owner-approved finite allowlist; resolver evidence pending |
 | TR-011 | graph.relation.source_entity_ref / target_entity_ref | knowledge_entity (K-01..K-09, then relation_type endpoint restrictions) | Knowledge Core | Stable identity; validate node type and lifecycle at relation command; relation_version stores endpoint snapshot refs | Candidate — constrained by relation type |
-| TR-012 | editorial.submission.target_kind/ref | content_item, content_revision, knowledge_entity, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, evidence_assessment, learning_path | respective owning module | Mandatory owner-issued immutable snapshot token/checksum at submission | Candidate — publishability policy must narrow |
-| TR-013 | editorial.publication_event.target_kind/ref | content_revision, knowledge_entity, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owning module | Mandatory exact published snapshot/version and visibility decision | Candidate — explicit publishable-kind approval required |
+| TR-012 | editorial.submission.target_kind/ref | exact finite set retained from prior candidate row; separate from publication allowlist; no expansion | respective owning module | Mandatory owner-issued immutable snapshot token/checksum at submission | Owner-approved finite allowlist; resolver evidence pending |
+| TR-013 | editorial.publication_event.target_kind/ref | exact finite set retained from prior candidate row; Learning direct publication only learning_path | respective owning module | Mandatory exact published snapshot/version and visibility decision | Owner-approved finite allowlist; resolver evidence pending |
 | TR-014 | editorial.publication_schedule.target_revision_ref | content_revision | Content Management | Exact frozen revision ID/checksum | Candidate — narrow |
 | TR-015 | learning.learning_step.target_kind/ref | knowledge_entity, content_revision | Knowledge Core / Content | Pin target version when path version is published; current availability rechecked at read | Candidate — excludes undefined Learning Activity target |
 | TR-016 | learning.learning_progress.path_ref | learning_path | Learning | Path version at progress event; stable path identity in current summary | Candidate — owner-local |
 | TR-017 | learning.learning_progress.step_ref | learning_step | Learning | Step version/path version captured by progress event | Candidate — owner-local |
-| TR-018 | iam.access_grant.subject_kind/ref | user_account, service_principal | Identity & Access / service identity registry | Principal identity stable; grant validity interval recorded | Candidate — service_principal schema must be specified |
+| TR-018 | iam.access_grant.subject_kind/ref | user_account only; service_principal excluded pending IAM-owned identity registry | Identity & Access | Principal identity stable; grant validity interval recorded | Owner-approved finite allowlist; resolver evidence pending |
 | TR-019 | iam.access_grant.target_kind/ref | role, permission | Identity & Access | Role/policy version where grant semantics depend on it | Constrained by approved Role XOR Permission invariant |
-| TR-020 | iam.access_grant.scope_kind/ref and iam.policy_assignment.scope_kind/ref | global, module, resource | IAM scope resolver + relevant owner resolver | Scope version/identity required for resource scope | Candidate — scope taxonomy not yet approved; no implicit tenant/org scope |
+| TR-020 | iam.access_grant.scope_kind/ref and iam.policy_assignment.scope_kind/ref | exactly global, module, resource | IAM scope resolver + relevant owner resolver | global => NULL; module => registered module code; resource => stable typed ref | Owner-approved taxonomy; resolver evidence pending |
 | TR-021 | ai.ai_job.scenario_ref | ai_scenario | AI Assistance | Exact scenario version | Candidate — owner-local |
-| TR-022 | ai.ai_suggestion.target_kind/ref | knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Exact context snapshot and source versions required; acceptance re-resolves and reauthorizes | Candidate — owner decision on suggestion targets required |
+| TR-022 | ai.ai_suggestion.target_kind/ref | exactly the nine finite kinds listed in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11 | respective owner | Exact context snapshot and source versions required; acceptance re-resolves and reauthorizes | Owner-approved finite allowlist; owner command required |
 | TR-023 | ai.ai_tool_invocation.result_ref | registered tool-result artifact kinds only | owning tool adapter / AI Assistance | Tool version, invocation ID and result checksum | Open — result artifact model not fully catalogued |
 | TR-024 | search.search_document.source_kind/ref/version | knowledge_entity, content_revision, relation, learning_path, publication_event | source owner | Mandatory source version + visibility watermark | Candidate — align to indexable/publicable set |
 | TR-025 | search.indexing_job.source_kind/ref/version | same finite source kinds as search document | source owner | Mandatory monotonic source version | Candidate — must match search_document |
 | TR-026 | public_view.public_page_projection.source_kind/ref/version | content_revision, knowledge_entity, relation, learning_path, publication_event | source owner | Mandatory source version, publication snapshot and visibility version | Candidate — public projection only |
 | TR-027 | public_view.public_route_alias.target_kind/ref | content_revision, knowledge_entity, learning_path | respective owner | Current canonical route resolver; redirect history retained | Candidate — distinct from entity_alias |
 | TR-028 | ingest.reconciliation_result.target_kind/ref | knowledge_entity, content_item, content_revision, relation, claim_profile, hypothesis_profile, argument_record, evidence_record, learning_path | respective owner | Import record fingerprint + owner operation result | Candidate — limited to importer-supported types |
-| TR-029 | admin.audit_event.actor_kind/ref | user_account, service_principal, system_process | IAM / service registry | Immutable actor identity snapshot | Candidate — system principal registry required |
-| TR-030 | admin.audit_event.subject_kind/ref | registered aggregate roots across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Candidate — registry and exact aggregate-root list required |
+| TR-029 | admin.audit_event.actor_kind/ref | user_account, system_process; service_principal excluded pending IAM identity registry | IAM / system-process resolver | Immutable actor identity snapshot | Owner-approved actor-kind policy; resolver evidence pending |
+| TR-030 | admin.audit_event.subject_kind/ref | exactly the 50 registered aggregate kinds across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Owner-approved finite allowlist; resolver evidence pending |
 | TR-031 | admin.governance_request.target_kind/ref | relation_type, relation_group, assessment_method, role, permission, ai_scenario | Graph, Science, IAM, AI owners | Target version and requested change snapshot | Candidate — delegated governance only; admin never writes target tables |
 
 ## 5. Сверка с Integrity Matrix typed/no-direct-FK rows
@@ -314,4 +314,8 @@ Read-back comparison confirms 90/90 base schema.table IDs and 14/14 corrective I
 
 The field-specific typed-reference registry contains **31** candidate reference fields (TR-001..TR-031). The eight TR-OPEN-001..008 policy questions are not reference-field rows and are maintained separately in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §4. This corrects the former inflated count of 40, which had incorrectly included the eight open decisions and a malformed header row as if they were field contracts.
 
-All target-kind sets remain candidate until owner decisions and contract tests are complete. TR-OPEN-001..008 remain open; this registry is not Approved. No new physical table, column, FK or target kind is authorized by this normalization.
+Owner target-kind decisions TR-OPEN-001..008 are recorded in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11 and are closed at design level. All 31 resolver implementations and contract tests remain pending. This registry is not Approved. No new physical table, column, FK or target kind is authorized by this normalization.
+
+## 14. P-06 typed-reference owner-decision synchronization — 2026-12-18
+
+The 31-row table in §4 is aligned with owner decisions TR-OPEN-001..008. Earlier statements describing all target sets or the eight questions as unresolved are superseded by this section and PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11. The owner-approved target-kind policies are design-level only; resolver implementation, authorization/visibility checks and executable tests remain open. No physical structures are added.
