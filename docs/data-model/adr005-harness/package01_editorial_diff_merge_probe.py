@@ -23,7 +23,7 @@ def diff_stats(before,after):
 
 def main():
     title_edit=copy.deepcopy(BASE); title_edit["metadata"]["title"]="Память и общественная передача"
-    body_edit=copy.deepcopy(BASE); body_edit["body"] += "\n\nДополнительный синтетический абзац для проверки редакторского изменения."
+    body_edit=copy.deepcopy(BASE); body_edit["body"] += "\n\nДополнительный синтетический абзац для проверки редакторского изменения."; body_edit["ast"]=h.PARSER(body_edit["body"])
     results={}
     for name in CANDIDATES:
         base=view(name,BASE)
@@ -33,8 +33,8 @@ def main():
         }
     # Non-overlapping three-way edit: title on one side, body on the other.
     left=copy.deepcopy(BASE); left["metadata"]["title"]="Заголовок из редакции A"
-    right=copy.deepcopy(BASE); right["body"] += "\n\nИзменение из редакции B."
-    merged=copy.deepcopy(BASE); merged["metadata"]["title"]=left["metadata"]["title"]; merged["body"]=right["body"]
+    right=copy.deepcopy(BASE); right["body"] += "\n\nИзменение из редакции B."; right["ast"]=h.PARSER(right["body"])
+    merged=copy.deepcopy(BASE); merged["metadata"]["title"]=left["metadata"]["title"]; merged["body"]=right["body"]; merged["ast"]=h.PARSER(merged["body"])
     # Same-field concurrent edits must be reported as conflict, not silently resolved.
     conflict_left=copy.deepcopy(BASE); conflict_left["metadata"]["title"]="Конфликт A"
     conflict_right=copy.deepcopy(BASE); conflict_right["metadata"]["title"]="Конфликт B"
