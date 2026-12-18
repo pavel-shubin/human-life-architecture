@@ -610,3 +610,10 @@ Created and executed a pure-function probe derived from accepted IAM-02 rules: 2
 Created P07_EVENT_GATE_RECONCILIATION.md 0.1.0. It maps EVT-OPEN-001..008 to current documentary evidence and gaps. The 31 event names/141 consumer assignments remain candidates; 306 lifecycle event profiles remain NotApplicable; no schema/edge approved. PM-AUD-009 remains Partially Addressed.
 
 Created P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md 0.1.0 from the candidate index-to-query map and accepted IAM/visibility rules. Workload families, ACL cases, required dataset parameters and measurement methodology are defined; no numeric volumes/SLOs or benchmark results are invented. PM-AUD-008 remains Partially Addressed.
+
+
+## 2026-12-18 — P-07.3 final synchronization
+
+P-07.3 progressed across independent streams. ADR-005 synthetic corpus run 002: 15/15 A/B/C round-trips, 51 assertions, zero failures; Option A exact Markdown preservation and F-03 nested paragraph case. SQLite 3.46.1 isolated synthetic behavior probe: 8/8 Pass. Accepted IAM-02 pure-function invariant probe: 23/23 Pass. Created event gate reconciliation and workload/ACL benchmark protocol; no event schemas/edges approved and no benchmark executed. Privacy inventory remains preparation only; LDM-OPEN-011 Deferred.
+
+Synchronized P07_EVIDENCE_GATE_REGISTER 0.4.5, PHYSICAL_MODEL_AUDIT 1.9.9 NOT PASSED, PHYSICAL_MODEL_REVIEW_REPORT 1.2.14 NOT PASSED, PROJECT_STATE 1.1.35, HANDOFF 1.3.16, ROADMAP 1.0.27 and BACKLOG 1.0.41. Read-back of changed artifacts is the final remaining verification step. No gate closed; Stage 3 In Progress; no SQL/DDL/migrations; physical acceptance not prepared.
