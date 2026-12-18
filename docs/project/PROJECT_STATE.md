@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.56  
+**Версия документа:** 1.1.57  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -679,3 +679,8 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - P07_EVIDENCE_GATE_REGISTER.md 0.6.2; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.7; P07_5_EXECUTION_CHECKPOINT_003.md created.
 - Focused evidence delta review updated PHYSICAL_MODEL_AUDIT.md 1.11.3 and PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.27. PM-AUD-002, PM-AUD-008 and PM-AUD-011 remain Partially Addressed. No independent gate closed.
 - Scope remains synthetic/test-double only. 23 typed-reference fields remain blocked; full IAM matrix, production owner resolvers, DB engine/full schema, event transport, benchmark/SLO, privacy/legal and Mermaid render remain open. Physical audit NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations or physical acceptance.
+
+
+## 17. Визуальная корректировка главной страницы — 2026-12-19
+
+В `prototype/v0.6.1/styles.css` повышен `z-index` контейнера `.hero-art` до `3`; декоративная `.hero-bottomline` остаётся на уровне `2`. Иллюстрация первой книги теперь располагается поверх нижней линии оформления первого экрана. Изменение ограничено слоями главного hero-блока; разметка и геометрия блока не менялись. Статическая проверка CSS и GitHub read-back выполнены; браузерный визуальный прогон в этой сессии не выполнялся.
