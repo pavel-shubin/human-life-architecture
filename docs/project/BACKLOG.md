@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.30  
+**Версия:** 1.0.31  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -433,3 +433,12 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Close ADR-005/009/010/011 and LDM-OPEN-011 with required evidence/approvals.
 - [ ] Mermaid render/relationship validation; workload/explain/ACL benchmarks; content round-trip evidence.
 - [ ] Physical audit Passed and separate explicit owner acceptance (required before SQL/DDL/migrations).
+
+## P-06 cross-document cleanup — 2026-12-18
+
+- [x] Synchronize owner-approved TR-OPEN-001..008 policies across Typed Reference Registry, ER Registry and Enforcement Design.
+- [x] Correct lifecycle/crosswalk/IAM/audit statements that incorrectly continued to label owner decisions as open.
+- [ ] Implement and execute the 31 owner resolver contract tests with authorization/visibility, stale/ambiguous/missing/timeout fail-closed cases after runtime harness and owner APIs are available.
+- [ ] Complete independent ADR-005/009/010/011, EVT-OPEN-001..008 and LDM-OPEN-011 gates with evidence/owner approvals.
+- [ ] Complete Mermaid render, DB relationship validation, workload/explain/ACL benchmarks and content round-trip evidence.
+- [ ] Repeat physical audit; issue separate acceptance package only if Passed.
