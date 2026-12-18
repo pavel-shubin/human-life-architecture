@@ -1,10 +1,10 @@
 # AZH — исчерпывающий реестр ER-объектов и связей
 
 **Документ:** AZH-PHYSICAL-ER-REGISTRY  
-**Версия:** 0.4.0  
+**Версия:** 0.4.1  
 **Дата:** 2026-12-17  
 **Статус:** Draft — exhaustive static inventory assembled from current candidate model; not DB-verified  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; MODULE_CONTRACTS.md 1.0.6.
 
 ## 1. Принятое представление
 
@@ -19,7 +19,7 @@
 
 ## 2. Полный реестр кандидатных таблиц
 
-Итого: **104/104** таблиц из PHYSICAL_DATA_MODEL.md 0.7.0 (90 prior + 14 owner-approved corrective structures). Условные module-local outbox/inbox structures не включены в 90, поскольку их создание зависит от утверждённых event contracts; ops migration_history, backup_catalog и health_snapshot включены.
+Итого: **104/104** таблиц из PHYSICAL_DATA_MODEL.md 0.18.5 (90 base + 14 owner-approved corrective structures). Условные module-local outbox/inbox structures не включены в 90, поскольку их создание зависит от утверждённых event contracts; ops migration_history, backup_catalog и health_snapshot включены.
 
 | Table | Owning module | Reference class | Candidate key/reference summary |
 |---|---|---|---|
@@ -27,12 +27,12 @@
 | iam.external_identity | Identity & Access | Local FK-bearing | id, user_id FK, issuer, subject, linked_at |
 | iam.credential_reference | Identity & Access | Local FK-bearing | id, user_id FK, credential_kind, secret_ref, status_code |
 | iam.user_session | Identity & Access | Local FK-bearing | id, user_id FK, issued_at, expires_at, revoked_at, session_fingerprint |
-| iam.role | Identity & Access | Root / registry / projection / independent | id, code, label, version_no, state_code |
-| iam.permission | Identity & Access | Root / registry / projection / independent | id, code, description, state_code |
-| iam.role_permission | Identity & Access | Local FK-bearing | role_id FK, permission_id FK |
-| iam.access_grant | Identity & Access | Typed refs, no local FK identified | id, subject_kind/ref, target_kind/ref, scope_kind/ref, grantor actor, validity, revoked_at |
-| iam.access_policy | Identity & Access | Root / registry / projection / independent | id, policy_code, version_no, rules_schema_version, rules_payload, state_code |
-| iam.policy_assignment | Identity & Access | Local FK-bearing | id, policy_id FK, scope_kind/ref, priority, active interval |
+| iam.role | Identity & Access | Root / registry / projection / independent | id, code, version_no, label, configuration_state, created_at, created_by |
+| iam.permission | Identity & Access | Root / registry / projection / independent | id, code, version_no, description, configuration_state, created_at, created_by |
+| iam.role_permission | Identity & Access | Local FK-bearing | role_id FK, permission_id FK, role_version_no, permission_version_no |
+| iam.access_grant | Identity & Access | Typed refs, no local FK identified | id, subject_kind/ref, target_kind/ref, target_version_no, scope_kind/ref, grantor actor, valid_from, valid_until, revoked_at, grant_state, created_at, operation_id |
+| iam.access_policy | Identity & Access | Root / registry / projection / independent | id, policy_code, version_no, rules_schema_version, rules_payload, policy_state, created_at/by, activated_at/by |
+| iam.policy_assignment | Identity & Access | Local FK-bearing | id, policy_id FK, policy_version_no, scope_kind/ref, priority, valid_from, valid_until, assignment_state, assigned_by, created_at, revoked_at, operation_id |
 | knowledge.knowledge_entity | Knowledge Core | Root / registry / projection / independent | id, public_id, node_type_code, lifecycle_state, created_at, retired_at |
 | knowledge.entity_version | Knowledge Core | Local FK-bearing | id, entity_id FK, version_no, snapshot_payload, checksum, actor, recorded_at |
 | knowledge.external_identifier | Knowledge Core | Local FK-bearing | id, entity_id FK, namespace, provider, identifier_value, verification_state |
@@ -46,7 +46,7 @@
 | content.content_element | Content Management | Local FK-bearing | id, revision_id FK, parent_element_id self-FK, ordinal, element_type, payload |
 | content.content_entity_binding | Content Management | Local FK + typed refs | id, content_id FK, entity_ref (Knowledge Core), binding_role, context |
 | content.publication_hierarchy_node | Content Management | Local FK-bearing | id, content_id FK, parent_node_id self-FK, sibling_order, structural_kind |
-| content.media_asset | Content Management | Root / registry / projection / independent | id, checksum_algorithm, checksum_value, media_kind, rights_state, source_ref, scan_state, storage_ref, lifecycle_state |
+| content.media_asset | Content Management | Root / registry / projection / independent | id, checksum_algorithm, checksum_value, media_kind, rights_status (versioned decision), source_ref, scan_status (checksum/policy-bound assessment), storage_ref, lifecycle_state (Active/Retired) |
 | content.content_asset_reference | Content Management | Local FK-bearing | id, revision_id FK, asset_id FK, usage_role, ordinal |
 | content.localization_lineage | Content Management | Local FK-bearing | id, content_id FK, locale, source_locale, state_code |
 | content.render_projection | Content Management | Local FK-bearing | id, revision_id FK, renderer_name/version, source_checksum, output_checksum, storage_ref, generated_at |
@@ -183,7 +183,7 @@
 
 ## 4. Полиморфные и межмодульные typed references
 
-Включено **40** field-specific candidate reference contracts из PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0. Каждый контракт сохраняет собственный конечный набор типов и owner resolver; поля не объединяются в универсальную ссылку. Наборы остаются кандидатными до разрешения TR-OPEN-001..008.
+Включено **31** field-specific candidate reference contracts из PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2. Восемь TR-OPEN-001..008 — отдельные owner decision gates, не записи field registry. Каждый контракт сохраняет собственный конечный набор типов и owner resolver; поля не объединяются в универсальную ссылку. Наборы остаются кандидатными до разрешения TR-OPEN-001..008.
 
 | ID | Consumer field | Candidate finite target kinds | Owner resolver | Snapshot/version | Status |
 |---|---|---|---|---|---|
@@ -218,15 +218,6 @@
 | TR-029 | admin.audit_event.actor_kind/ref | user_account, service_principal, system_process | IAM / service registry | Immutable actor identity snapshot | Candidate — system principal registry required |
 | TR-030 | admin.audit_event.subject_kind/ref | registered aggregate roots across the 12 modules; no arbitrary table/column names | aggregate owner registry | Stable opaque aggregate ID; event-time display snapshot optional | Candidate — registry and exact aggregate-root list required |
 | TR-031 | admin.governance_request.target_kind/ref | relation_type, relation_group, assessment_method, role, permission, ai_scenario | Graph, Science, IAM, AI owners | Target version and requested change snapshot | Candidate — delegated governance only; admin never writes target tables |
-| TR-032 | ID | Question | Required resolution |  | undefined |
-| TR-033 | TR-OPEN-001 | Which exact target types are citeable by science.citation? | Confirm whether the four candidate kinds are complete; specify whether individual scientific records/assessments are citeable independently of their canonical node. |  | undefined |
-| TR-034 | TR-OPEN-002 | Which exact target types are editorially submittable and publishable? | Separate submission target allowlist from publication target allowlist; approve policy per target type and workflow. |  | undefined |
-| TR-035 | TR-OPEN-003 | Are Learning Paths the only Learning objects eligible for editorial publication? | Confirm no other Learning aggregate is a publication target; do not invent an Activity entity. |  | undefined |
-| TR-036 | TR-OPEN-004 | What are the registered IAM principal and scope kinds? | Define service principal ownership and scope taxonomy; organization/tenant scope remains unapproved. |  | undefined |
-| TR-037 | TR-OPEN-005 | Which targets may AI suggestions address? | Approve proposal target families and exact owner commands/permissions; AI never writes canonical targets directly. |  | undefined |
-| TR-038 | TR-OPEN-006 | What is the complete aggregate-root registry for audit subjects? | Derive from the final 12-module physical inventory; avoid arbitrary table-level audit subjects. |  | undefined |
-| TR-039 | TR-OPEN-007 | What are supported indexable/public projection source kinds? | Reconcile with publication and visibility policy; exclude private or non-public states. |  | undefined |
-| TR-040 | TR-OPEN-008 | What stable identity represents a service principal/system process and tool result artifact? | Specify registry/adapter contracts before implementation. |  | undefined |
 
 ## 5. Сверка с Integrity Matrix typed/no-direct-FK rows
 
@@ -283,7 +274,7 @@ The matrix has 60 local FK constraint rows (57 simple, 3 composite), representin
 
 ## 11. Owner-approved corrective inventory addendum — 2026-12-17
 
-Owner-approved CD-OPEN-001..010 are materialized as 14 additional candidate tables in PHYSICAL_DATA_MODEL.md 0.7.0 and detailed in PHYSICAL_DATA_DICTIONARY.md 0.3.0. They are not catalog entities and do not change the 101/101 catalog mapping.
+Owner-approved CD-OPEN-001..010 are materialized as 14 additional candidate tables in PHYSICAL_DATA_MODEL.md 0.18.5 and detailed in PHYSICAL_DATA_DICTIONARY.md 0.13.5. They are not catalog entities and do not change the 101/101 catalog mapping.
 
 | Schema.table | Owner | Candidate field list (exactly as PDM) | Constraints | Purpose |
 |---|---|---|---|---|
@@ -316,3 +307,11 @@ A static parser compared the candidate physical inventory against the ER registr
 - Field-list comparison: prior inventory/registry entries 90/90 exact; corrective structures 14/14 exact; total 104/104 exact field-list matches for all entries where the inventory exposes a field list.
 
 This closes documentary source-to-registry table and field-list reconciliation. It does not close PM-AUD-005 by itself: aggregate-specific state machine transitions, field-by-field provenance requirements, lifecycle eligibility, resolver behavior, merge consumer contract details, privacy/legal gates and runtime enforcement still require further design/verification. No DB/DDL/runtime validation was performed.
+
+## 13. P-06 — source inventory and typed-reference normalization (2026-12-18)
+
+Read-back comparison confirms 90/90 base schema.table IDs and 14/14 corrective IDs, for 104/104 total candidate structures. All 87 domain-table key/reference summaries in this registry have been synchronized to the current PDM inventory; the three ops-owned summaries remain purpose descriptions because PDM does not define domain fields for them. The 14 corrective field lists match the PDM exactly.
+
+The field-specific typed-reference registry contains **31** candidate reference fields (TR-001..TR-031). The eight TR-OPEN-001..008 policy questions are not reference-field rows and are maintained separately in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §4. This corrects the former inflated count of 40, which had incorrectly included the eight open decisions and a malformed header row as if they were field contracts.
+
+All target-kind sets remain candidate until owner decisions and contract tests are complete. TR-OPEN-001..008 remain open; this registry is not Approved. No new physical table, column, FK or target kind is authorized by this normalization.
