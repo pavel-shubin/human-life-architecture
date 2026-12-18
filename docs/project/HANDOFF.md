@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.2.7  
+**Версия:** 1.2.8  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -315,3 +315,7 @@ Receipt storage остаётся owner-local через существующие
 LSM-XW-007 Addressed at design level. Владелец выбрал contextual availability (A): вычисление для конкретного typed use_context, без единого глобального availability флага. Документы: PDM 0.17.0 §24; dictionary 0.12.0 §4.10; lifecycle 0.9.0 §13; crosswalk 0.10.0 §14 и CT-CONT-03/04; corrective design 0.6.0 §10; event contracts 1.0.0 §14.
 
 Независимые измерения: scan_status Pending/Scanning/Passed/Failed/Error/Stale, checksum/scanner-policy bound; rights_status Unknown/PendingReview/Granted/Restricted/Denied/Revoked/Expired, versioned/evidenced/scope-bound; lifecycle Active/Retired; availability derived per use_context as Available/Restricted/Pending/Unavailable with fail-closed precedence. content_asset_reference activation and serving are usage-context-specific. No new table/column/context schema approved; exact physical mapping deferred to field-level reconciliation. CT-CONT-03/04 not executed. Physical audit NOT PASSED; DDL/migrations prohibited. Next: LSM-XW-008 (content item/revision freeze ownership and coupling).
+
+## Текущая рабочая точка — после P-01 (2026-12-18)
+
+P-01 принят полностью: LSM-XW-008..010, все 11 решений — A. Синхронизированы PDM 0.18.0, dictionary 0.13.0, lifecycle 0.10.0, crosswalk 0.11.0, corrective design 0.7.0, events 1.1.0, audit 1.8.0, review 1.2.0 и проектные регистры. Read-back/сверка выполнены. Frozen только у content_revision, immutable/no thaw; correction=new revision; одна активная линия content+locale; exact freeze token; Editorial owns unpublish/retract. Scientific lifecycle отделён от epistemic/evidence/consensus/editorial; Complete структурный; Evidence–Claim независима; Source Verified identity/provenance only. Graph сохраняет фиксированную восьмёрку; Graph owns taxonomy; type versions immutable; deprecation не переписывает relations. CT-CONT-05..08, CT-SCI-01..05, CT-GRAPH-01..04 определены, не выполнялись. Новых таблиц/полей нет; field mapping открыт. Следующий пакет P-02: LSM-XW-011..013. Перед работой читать crosswalk, editorial sections PDM/dictionary/lifecycle, WORKFLOWS, MODULE_CONTRACTS и event contracts. DDL/migrations запрещены до Passed audit и отдельной приёмки.
