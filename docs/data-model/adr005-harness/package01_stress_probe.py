@@ -17,7 +17,15 @@ parser = mistune.create_markdown(renderer="ast")
 ALLOWED_TAGS = {"p","a","em","strong","ul","ol","li","blockquote","code","pre","h1","h2","h3","br"}
 ALLOWED_ATTRS = {"a":{"href","title"}}
 ALLOWED_PROTOCOLS = {"http","https","mailto"}
-POLICY = {"tags":ALLOWED_TAGS,"attributes":ALLOWED_ATTRS,"protocols":ALLOWED_PROTOCOLS,"strip":True}
+def allow_attribute(tag, name, value):
+    if tag != "a": return False
+    if name == "title": return True
+    if name != "href": return False
+    # Bleach permits protocol-relative URLs by default; the HLA probe policy
+    # deliberately rejects them rather than treating //host as a safe relative path.
+    return not (value or "").strip().startswith("//")
+
+POLICY = {"tags":ALLOWED_TAGS,"attributes":allow_attribute,"protocols":ALLOWED_PROTOCOLS,"strip":True}
 
 class AuditHTML(html.parser.HTMLParser):
     def __init__(self):
