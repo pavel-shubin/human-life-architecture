@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.13.2  
+**Версия:** 0.13.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.18.1; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.3.
@@ -525,3 +525,13 @@ The existing Import aggregates remain unchanged. The accepted P-03 contract is r
 - Reported requires final accounted outcomes for all staging records, confirmed owner operations, no open reconciliation/conflict, and an immutable report linked to the exact manifest fingerprint and approved preview snapshot.
 
 Receipt metadata must be mapped to already-approved owner-local records during field-level reconciliation. No new table/column, field, central receipt ledger or event schema is approved by this section. No physical field mapping is inferred from this logical contract.
+
+## P-04 field-semantics addendum
+
+- Search retry semantics are logical job/attempt semantics: the same indexing job resumes only unconfirmed work against its pinned source revision, configuration version and visibility/ACL watermark. Configuration rollback creates and activates a new immutable version.
+- Learning path state governs the availability of the exact path version and all attached steps. Step lifecycle is not cascaded by path suspension/retirement. Progress facts retain their original user/path/step binding; retention and erasure remain subject to LDM-OPEN-011.
+- AI job lifecycle is distinct from provider/tool invocation outcomes. Invocation-level result and idempotency evidence must be represented using already-approved owner-local structures during field-level reconciliation; no physical field or table is inferred here. Unknown effects are not retryable until reconciled.
+- Public projection and sitemap rebuilds have distinct logical attempt/version identities. Only the current successful build matching canonical source and visibility watermark is servable. Route Disabled reactivation requires fresh validation; Redirected and Rejected remain terminal.
+- Governance completion is receipt-driven from the domain owner. Unknown result remains NeedsReconciliation; safe retry uses the original idempotency key. audit_event is append-only.
+
+No field additions or physical storage mapping are approved by this addendum. No new tables/columns or event schemas.
