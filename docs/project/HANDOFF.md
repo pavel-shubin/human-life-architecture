@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.16  
+**Версия:** 1.3.17  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -47,7 +47,7 @@
 - `PHYSICAL_INTEGRITY_MATRIX.md` 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns.
 - `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1; 60/60 distinct child columns reconciled statically.
 - `PHYSICAL_MODEL_AUDIT.md` 1.9.9 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.14 **NOT PASSED**; owner acceptance not requested.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.4.5; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.4.6; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
 - `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
