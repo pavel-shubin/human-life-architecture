@@ -1,9 +1,9 @@
 # AZH — модель выдачи прав и назначения политик (IAM-02)
 
 **Документ:** AZH-IAM-ACCESS-CONTROL-MODEL  
-**Версия:** 0.3.2  
+**Версия:** 0.3.3  
 **Дата:** 2026-12-18  
-**Статус:** Design baseline — IAM-02-OPEN-01..06 Accepted by owner on 2026-12-18; IAM-03 credential rotation remains under design; not approved for DDL
+**Статус:** Design baseline — IAM-02-OPEN-01..06 and IAM-03-OPEN-01..05 Accepted by owner on 2026-12-18; ADR-010 exact permissions matrix/provider remain Open; not approved for DDL
 
 ## 1. Цель и границы
 
@@ -114,9 +114,18 @@ The owner accepted Option A. `Superseded` prevents new assignments to that polic
 
 IAM-02-OPEN-01..06 are Accepted at design level. TR-OPEN-004 is resolved at design level: service_principal is excluded pending an IAM-owned stable identity registry; scope kinds remain global/module/resource. ADR-010 capability/role matrix and EVT-OPEN-006 implementation boundary remain open. Contract tests are design-only and have not run. No DDL, SQL, migrations or runtime tests are authorized.
 
-## 9. IAM-03 — credential rotation (active design work)
+## 9. IAM-03 — credential rotation (accepted design baseline)
 
-Existing lifecycle candidate `credential_reference` includes `Compromised → Revoked` for the old credential and a separate `register ∅ → PendingVerification` transition for the new credential. These are distinct aggregate transitions and may share one rotation correlation. Whether they commit in one Identity & Access local transaction is a proposed decision for owner review. Secret material remains external and must never enter IAM tables, transition snapshots, event payloads or audit. Rotation ordering, secret-manager provisioning contract, credential-kind allowlist, active-credential cardinality and verification-failure handling remain under IAM-03 review; see `IAM_CREDENTIAL_ROTATION_MODEL.md` 0.1.0. LSM-XW-003 remains open.
+IAM-03-OPEN-01..05 were explicitly accepted by the owner on 2026-12-18 and are specified in IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0. LSM-XW-003 is addressed at design level, subject to cross-document reconciliation.
+
+The accepted contract:
+- Old compromised and new replacement credentials are separate aggregates and separate transitions: old Compromised → Revoked; new ∅ → PendingVerification. After successful external secret provisioning, both facts commit in one local IAM transaction and share operation_id/correlation_id; no distributed transaction is assumed.
+- PendingVerification cannot authenticate. Proof-of-control is required for Active. Transient verification failure preserves state; definitive failure or challenge expiry revokes the new credential; retry uses a new aggregate.
+- Rotation targets the exact compromised credential; sibling credentials are not automatically changed. Confirmed compromise rejects compromised credentials immediately and revokes all active sessions for the affected user; subsequent protected requests fail closed.
+- Multiple Active credentials of the same kind are permitted; rotation changes only the exact credential identity.
+- secret_ref remains an opaque external pointer. Secret material is excluded from IAM persistence, history, audit, logs and event payloads.
+
+This acceptance does not select an identity provider or secret manager, define credential-kind allowlists/provider proof, assign retry/TTL values, infer a new event, close ADR-010's capability matrix, close EVT-OPEN-006 implementation evidence or resolve LDM-OPEN-011. IAM-03 future tests are specified in the linked model but have not been executed. No DDL, SQL, migrations or runtime implementation is authorized by this design decision.
 
 ## 10. P-05 — authorization boundary refinement
 
