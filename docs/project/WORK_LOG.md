@@ -706,3 +706,10 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 - Added atomic manifest persistence. Successful `acquire` now writes downloaded state, local path and SHA-256 back to the manifest; successful `process` writes derivative records and a `processed_pending_visual_review` state. JSON receipts/manifests are newline-terminated correctly.
 - Added a manifest persistence unit test and updated the expected manifest record count to 15.
 - CI cannot be run: GitLab rejects pipeline creation with HTTP 400 because account identity verification is required. No tests have executed in CI; no test pass is claimed.
+
+
+## 2026-12-19 — Operator intake runner added
+
+- Added `scripts/run_author_visual_library_intake.sh` for network-enabled execution of acquisition + processing for Kant, Darwin, Scheler and Elias. Geertz is excluded until IAS direct file endpoint is resolved.
+- Runner validates manifest, invokes gated acquire/process CLI, reads recorded original paths, and revalidates the manifest. Processed assets remain pending human visual review.
+- Documented runner in README and pipeline specification. It has not been executed in this environment; no binaries or hashes have been produced.

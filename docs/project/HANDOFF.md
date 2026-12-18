@@ -503,3 +503,8 @@ A direct HTTPS download attempt from this environment failed. Use a network-enab
 The intake CLI now imports the JSON Schema validator explicitly, reports a clear missing-dependency error, and atomically persists manifest state after successful acquisition and processing. `acquire` records local SHA-256/path and acquired status; `process` records derivative outputs and leaves the asset pending human visual review. Receipt and manifest JSON newline handling was corrected. A manifest-save unit test was added and the fixture count updated to 15.
 
 CI remains blocked: GitLab pipeline creation returns HTTP 400 requiring account identity verification; zero jobs ran. No tests are claimed as executed. The current runtime also cannot fetch external image binaries, so network-enabled execution is still required.
+
+
+## 2026-12-19 — Network-enabled intake runner
+
+Run `bash scripts/run_author_visual_library_intake.sh` from the checked-out feature branch on a network-enabled workstation/runner after installing `scripts/requirements-author-visual-library.txt`. It acquires/processes the four approved direct-URL candidates: Kant, Darwin, Scheler, Elias. It updates the manifest with original SHA-256/local paths and derivative records. Geertz is held pending IAS binary endpoint resolution. Human visual review remains mandatory; no asset becomes primary automatically. The runner has not been executed here because this environment cannot fetch external binaries.

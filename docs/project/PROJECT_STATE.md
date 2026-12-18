@@ -606,3 +606,10 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - Added atomic manifest persistence after acquisition and processing; local SHA-256, original path, acquisition state, derivative paths/hashes and processing state are recorded automatically.
 - Corrected newline handling in manifest/receipt JSON and added a persistence test; manifest test expects 15 candidate records.
 - CI execution remains blocked by GitLab identity verification (HTTP 400); no tests executed. External binary downloads remain unavailable in this runtime; no assets acquired or processed.
+
+
+## 33. HLA Author Visual Library — network intake runner (2026-12-19)
+
+- Added `scripts/run_author_visual_library_intake.sh` and documented its network-enabled execution for Kant, Darwin, Scheler and Elias. Geertz remains rights-cleared but excluded from the runner until a direct IAS binary URL is resolved.
+- Runner invokes validation, gated acquisition, local SHA-256 receipt, derivative generation, manifest persistence and final validation. Assets remain pending human visual review.
+- Runner not executed in current environment; no binaries, local hashes or derivatives exist. CI remains blocked by GitLab identity verification; no tests executed.
