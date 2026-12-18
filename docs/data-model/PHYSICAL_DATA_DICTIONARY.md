@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.9.0  
+**Версия:** 0.10.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.14.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.2.
@@ -435,3 +435,14 @@ The dictionary's common ledger fields remain unchanged. Candidate state vocabula
 - Confirmed compromise revokes all active `iam.user_session` records for the affected user; this is an owner-local IAM operation and does not require a session-to-credential relationship.
 - Pending verification is not eligible for authentication. Transient verification errors do not transition the credential; definitive failure/expiry closes it as Revoked with reason code. Retry uses a new credential aggregate.
 - Provider-specific credential-kind allowlist, proof protocol, challenge TTL/retry limits and secret-manager recovery contract remain undefined until their respective decisions/contracts are completed.
+
+
+### 4.8 LSM-XW-005 accepted field semantics — 2026-12-18
+
+| Aggregate | Existing candidate fields | State/uniqueness and field contract |
+|---|---|---|
+| knowledge.entity_alias | id, entity_id, namespace, normalized_value, locale, alias_state | State allowlist PendingReview/Active/Rejected/Retired. Active unique key: namespace + normalized_value + locale. Normalization algorithm/version is namespace-specific and must be reproducible. Collision fails closed. Alias target must be eligible canonical entity. |
+| knowledge.external_identifier | id, entity_id, namespace, provider, identifier_value, verification_state | State allowlist PendingVerification/Active/Rejected/Revoked. Identity key namespace + provider + normalized value. Enforce uniqueness across PendingVerification and Active only where provider guarantees uniqueness and define provider uniqueness scope explicitly. Otherwise permit multiplicity but reject ambiguous resolution. Verification evidence is required to activate. |
+| knowledge.duplicate_candidate | id, entity_a_id, entity_b_id, status, confidence, evidence_ref, detected_at | State allowlist Open/UnderReview/Confirmed/Dismissed/Superseded. Distinct endpoints, canonical pair ordering, at most one non-terminal active pair. Pin compared versions and evidence snapshot/checksum. Confirmed is not merge authorization. |
+
+Rejected/Retired aliases, Rejected/Revoked external identifiers and Confirmed/Dismissed/Superseded duplicate candidates are terminal. Retry/reassessment creates a new aggregate; historical decisions are immutable. A successor candidate may identify supersedes_candidate_id as a logical relationship; its physical column remains subject to explicit field-level inventory reconciliation before materialization. Alias normalization algorithm/version, provider uniqueness scope, and evidence snapshot representation are required contract metadata but must not be invented as physical columns without field-level review. No additional table is approved.
