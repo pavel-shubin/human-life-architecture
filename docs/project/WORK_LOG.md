@@ -415,3 +415,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 Accepted. Обновлены PDM 0.13.0, dictionary 0.8.0, lifecycle state machines 0.5.0, crosswalk 0.5.0, event contracts 0.8.0, audit 1.7.0, review report 1.1.0 и project registers.
 - LSM-XW-003 Addressed at design level. No new physical table/column/event type; no DDL, migrations, runtime code or tests. Read-back verification performed for updated files.
 - PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. Continue remaining lifecycle/field/typed-reference/event findings. Separate ADR-010, TR-OPEN-004, EVT-OPEN-006 and LDM-OPEN-011 gates remain.
+
+
+## 2026-12-18 — LSM-XW-004 Knowledge Entity lifecycle owner decision
+
+- Пользователь выбрал вариант C: lifecycle_state у knowledge_entity имеет ровно четыре значения Active, Protected, Retired, Merged; Retiring исключён из enum и остаётся только состоянием процесса retire_operation.
+- Уточнены guards: Protected блокирует обычные изменения, merge и retire; снятие защиты допускается только после release исходной authority и при отсутствии независимых holds. Retire Applying/NeedsReconciliation блокирует конфликтующие команды через owner-local operation record, не меняя lifecycle сущности; завершение атомарно переводит Active→Retired и устанавливает retired_at. Merge атомарно переводит source Active→Merged и активирует entity_resolution; target должен быть canonical Active, same node type by default, без цикла.
+- Согласованы terminality Retired/Merged, retired_at iff Retired, resolver output (requested ID отдельно от canonical ID), исторические ссылки и запрет blind cross-module rewrites.
+- Обновлены PDM 0.14.0, dictionary 0.9.0, lifecycle state machines 0.6.0, crosswalk 0.6.0, corrective design 0.3.0, PROJECT_STATE 1.1.12, HANDOFF 1.2.4, BACKLOG 1.0.19.
+- LSM-XW-004 Addressed at design level; CT-KNOW-01 criteria updated, not executed. LSM-XW-006 remains open for exact operation-state/recovery/consumer-receipt semantics.
+- Read-back verification is required before reporting completion. No SQL/DDL/migrations, runtime code or tests; physical audit remains NOT PASSED.
