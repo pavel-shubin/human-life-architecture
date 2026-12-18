@@ -4,7 +4,7 @@
 **Версия:** 0.4.2  
 **Дата:** 2026-12-17  
 **Статус:** Draft — exhaustive static inventory assembled from current candidate model; not DB-verified  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; MODULE_CONTRACTS.md 1.0.6.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; MODULE_CONTRACTS.md 1.0.6.
 
 ## 1. Принятое представление
 
