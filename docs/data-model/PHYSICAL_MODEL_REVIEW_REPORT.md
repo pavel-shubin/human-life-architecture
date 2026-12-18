@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 0.7.0  
-**Дата:** 2026-12-17  
+**Версия:** 0.8.0  
+**Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
-**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.7.0  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.3.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.2.0.
+**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.9.0  
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.4.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.4.0.
 
 ## 1. Итог аудита
 
@@ -143,3 +143,10 @@ Review disposition remains **NOT PASSED**. PM-AUD-005 is Partially Addressed: so
 The documentary inventory crosswalk now passes: PDM 0.7.0, ER registry 0.4.0 and lifecycle matrix 0.5.0 each contain the same 104 unique schema.table IDs (missing=0, extra=0, duplicate=0). PDM↔registry field lists match 104/104 (90 prior + 14 corrective structures), mismatch=0. The 14 corrective structures include 12 owner-local transition ledgers and 2 Knowledge Core merge support tables.
 
 This is a static/documentary pass only. PM-AUD-005 remains Partially Addressed because aggregate-specific state machines, provenance applicability, resolver and consumer reconciliation contracts, typed-reference allowlists, event payload/edge schemas and operational enforcement remain incomplete. Overall review **NOT PASSED**; owner acceptance package not issued; no SQL/DDL/migrations or runtime tests.
+
+
+## 16. Strict aggregate lifecycle crosswalk — 2026-12-18
+
+Reviewed PDM 0.9.0, physical dictionary 0.4.0, module contracts 1.0.1, workflows 1.0.0, lifecycle state machines 0.2.0 and crosswalk/test matrix 0.1.0. Structural match: 12/12 module allowlists and 50/50 aggregate kinds; inventory remains 104 candidate tables. The crosswalk records 25 unresolved semantic/field/workflow findings and defines 50 aggregate-level plus 16 cross-cutting future contract-test suites.
+
+PM-AUD-005 remains Partially Addressed. No executable tests, DB/runtime validation or owner acceptance occurred. Overall review remains NOT PASSED; no SQL/DDL/migrations are authorized.
