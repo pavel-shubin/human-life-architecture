@@ -533,3 +533,13 @@ GitLab create-file API вернул успешные ответы для трё�
 - Updated PDM 0.18.5, dictionary 0.13.5, ER registry 0.4.1, provenance reconciliation 0.7.2, lifecycle state machines 0.10.5, crosswalk 0.11.6, typed reference registry 0.4.2, event contracts 1.1.5, enforcement design 0.1.1, audit 1.8.5, review report 1.2.5, PROJECT_STATE 1.1.22, ROADMAP 1.0.16, BACKLOG 1.0.29, HANDOFF 1.3.4.
 - Static reconciliation is not final semantic acceptance: five transition-code cases, per-code field profiles, TR-OPEN-001..008, EVT-OPEN-001..008 and ADR/privacy/legal/database gates remain. Audit NOT PASSED; Stage 3 In Progress.
 - No new tables/columns/event schemas, SQL/DDL/migrations, database validation, Mermaid rendering, runtime implementation or executable tests.
+
+## 2026-12-18 — P-06 owner acceptance, synchronization and repeat audit
+
+Пользователь принял все 13 рекомендуемых решений A: пять нормализаций transition codes и восемь typed-reference allowlist decisions. Синхронизированы PDM, dictionary, lifecycle state machines, crosswalk/test matrix, typed-reference registry, provenance reconciliation, event contracts, enforcement design, audit/review report и проектные регистры.
+
+Lifecycle registry содержит 306 стабильных aggregate-scoped codes в 50 aggregate kinds. Per-transition field profiles завершены для всех 306 codes по operation_id, correlation_id, causation_id, reason, decision_ref, snapshot_ref, aggregate_version_after и event (Required/Optional/NotApplicable). Event = NotApplicable пока нет owner-approved edge; EVT-OPEN-001..008 остаются открытыми.
+
+TR-OPEN-001..008 закрыты как owner decision questions на уровне design; 31 field-specific reference rows сохранены без добавления новых полей. Resolver implementation/tests остаются незавершёнными.
+
+Повторный аудит: NOT PASSED. PM-AUD-001/002/003/005/008/009/012 Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-004/006/007 Addressed at documentary level. 104/104 table IDs, 14/14 corrective fields, 101/101 catalog mappings, 50/50 aggregate kinds сохраняются. Исполняемые тесты, DB/runtime/renderer/workload/content-format/privacy gates не запускались/не закрыты. SQL/DDL/migrations не создавались; этап 3 In Progress.
