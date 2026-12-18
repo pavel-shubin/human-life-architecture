@@ -1,0 +1,29 @@
+name: HLA Package 1 synthetic stress evidence
+on:
+  push:
+    branches: [stage-03/package-01-content-format]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hla-package-01-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package-01:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned harness dependencies
+        run: python -m pip install --disable-pip-version-check -r docs/data-model/adr005-harness/requirements.txt
+      - name: Run synthetic stress probe
+        run: python docs/data-model/adr005-harness/package01_stress_probe.py
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hla-package-01-${{ github.run_number }}
+          path: docs/data-model/adr005-harness/package01-stress-run.json
+          if-no-files-found: error
