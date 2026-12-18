@@ -31,10 +31,17 @@ class AuthorVisualLibraryTests(unittest.TestCase):
             "acquisition_status": "acquired_verified",
             "derivatives_allowed": True,
             "processing_allowed": True,
-            "rights_evidence_ref": "permissions/test-grant.pdf"
+            "rights_evidence_ref": "permissions/test-grant.pdf",
+            "attribution": "Test portrait attribution",
+            "license": "CC0 1.0",
+            "source_page_url": "https://example.org/test-portrait"
         }
         avl.rights_gate(asset)
         asset["processing_allowed"] = False
+        with self.assertRaises(PermissionError):
+            avl.rights_gate(asset)
+        asset["processing_allowed"] = True
+        asset["attribution"] = None
         with self.assertRaises(PermissionError):
             avl.rights_gate(asset)
 
