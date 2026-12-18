@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.38  
+**Версия:** 1.0.39  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -500,3 +500,10 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Establish workload/ACL baseline and execute repeatable benchmarks.
 - [ ] Render Mermaid ER artifacts with a pinned renderer.
 - [ ] Obtain legal review and owner-approved policy for LDM-OPEN-011.
+
+- [x] Execute pure-function probe for accepted IAM-02 invariants (23/23 Pass); keep ADR-010 Open.
+- [x] Reconcile EVT-OPEN-001..008 against current event/lifecycle evidence without approving schemas or edges.
+- [x] Prepare workload/ACL benchmark protocol from candidate query map; no benchmark or numeric target invented.
+- [ ] Complete owner-approved action × capability × role × scope matrix and real resolver/security tests.
+- [ ] Obtain approved workload/data scale assumptions and execute repeatable DB/search/ACL benchmarks.
+- [ ] Resolve EVT owner contracts and execute event failure/replay tests after exact edges are approved.
