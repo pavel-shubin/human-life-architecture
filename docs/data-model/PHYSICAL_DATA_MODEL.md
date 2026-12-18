@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.8.0  
+**Версия:** 0.9.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -509,3 +509,8 @@ Owner command transaction: authorize → validate → update aggregate/current p
 The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.1.0. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
 
 The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. Its capability names and transitions are Draft candidates; ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and owner review remain open. No DDL or migration is authorized.
+
+
+### 21.6 Lifecycle crosswalk and future contract-test baseline — 2026-12-18
+
+See [PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md](PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md) 0.1.0 for the 50/50 aggregate crosswalk against the physical dictionary, module contracts and workflows, 25 unresolved findings, and future owner-module contract-test suite IDs. The crosswalk does not change table inventory or authorize DDL. Ambiguous transitions remain blocked from executable specification until the relevant owner decision/contract is resolved.
