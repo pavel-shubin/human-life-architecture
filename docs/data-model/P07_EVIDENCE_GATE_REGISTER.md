@@ -1,6 +1,6 @@
 # HLA — P-07 evidence gate register
 
-**Версия:** 0.6.8  
+**Версия:** 0.6.9  
 **Дата:** 2026-12-19  
 **Статус:** Active — inventory and closure criteria; P07-G08 Passed, remaining gates open/deferred  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -392,3 +392,13 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - Disposition: additional bounded evidence only. ADR-005 / P07-G01 remain **Open** pending broader corpus/security/migration evidence and explicit owner decision.
 
 - Gate disposition unchanged: P07-G01 remains Open; the new synthetic probe does not establish production migration compatibility, XSS certification, human editorial ergonomics or a canonical format decision.
+
+
+## Merge checkpoint — Packages 1 and 3 evidence PRs (2026-12-19)
+
+- PR #19 (Package 1 property/migration evidence) merged into `main`: merge commit `44151759899b2760c1e0c3b245de2b84e2b6ec48`; exact PR head `58518728611546edc12744f3967599b1c74d504d`. Before merge, `main` was `2420f21fcd008bb7135db53b7357fcdf050cca7c`; all exact-head checks completed successfully (Package 1 property/migration workflow and Mermaid rendering).
+- PR #20 (Package 3 event inventory guard) merged into `main`: merge commit `7381fa2ef45d175bff3d2f74e5cab5e5777c8788`; exact PR head `c2f1c21f21071820cd2a3dfcef713c43b2caa1ed`. Before merge, `main` was `44151759899b2760c1e0c3b245de2b84e2b6ec48`; exact-head Package 3 guard and Mermaid checks succeeded. A duplicate Mermaid run was cancelled and superseded by a successful run.
+- Post-merge `main` read-back: `7381fa2ef45d175bff3d2f74e5cab5e5777c8788`. Both PRs report merged; both merge commits are on the mainline.
+- Package 1 evidence remains bounded synthetic evidence (962/962 assertions; artifact `17273172002`); ADR-005 and P07-G01 remain Open. No content format selected.
+- Package 3 evidence remains static inventory consistency (8/8 assertions; exact PR-head artifact `17273242337`); 31 event families, 141 candidate consumer assignments, 12 producer modules and 306 lifecycle rows reconciled; zero approved event edges. EVT-OPEN-001..008 remain Open.
+- **No P-07 gate is closed by these merges.** Stage 3 remains In Progress. Packages 2, 4, 5 and 6 and the integrated physical audit remain outstanding. No production SQL/DDL/ORM schema/migrations/provisioning or physical-model acceptance is authorized.
