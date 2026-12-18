@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.10.2  
+**Версия:** 0.10.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.3; WORKFLOWS.md 1.0.2; PHYSICAL_DATA_MODEL.md 0.18.1; PHYSICAL_DATA_DICTIONARY.md 0.13.1; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 1.1.1.
@@ -184,7 +184,7 @@
 
 | Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
 |---|---|---|---|
-| indexing_job | Queued, Running, Completed, CompletedWithErrors, FailedRetryable, FailedTerminal, Cancelled, Superseded | enqueue ∅→Queued; start Queued/FailedRetryable→Running; complete→Completed; partial→CompletedWithErrors; retryable_failure→FailedRetryable; terminal_failure→FailedTerminal; cancel Queued/Running→Cancelled; supersede Queued/Running→Superseded | search.index.run/retry; G-AUTH/G-VERSION/G-IDEMP; source version and visibility/ACL watermark pinned; stale/out-of-order updates cannot overwrite newer index version. |
+| indexing_job | Queued, Running, Completed, CompletedWithErrors, FailedRetryable, FailedTerminal, Cancelled, Superseded | enqueue ∅→Queued; start Queued/FailedRetryable→Running; complete→Completed; partial→CompletedWithErrors; retry CompletedWithErrors/FailedRetryable→Queued; retryable_failure→FailedRetryable; terminal_failure→FailedTerminal; cancel Queued/Running→Cancelled; supersede Queued/Running→Superseded | search.index.run/retry; G-AUTH/G-VERSION/G-IDEMP; same job and pinned source/config/visibility/ACL watermarks; retry only unconfirmed work; stale/out-of-order updates cannot overwrite newer index version. |
 | search_config_version | Draft, Validated, Active, Superseded, Rejected | create ∅→Draft; validate→Validated; activate→Active; supersede Active→Superseded; reject Draft/Validated→Rejected | search.config.manage; G-AUTH/G-SOD/G-VERSION; immutable activated version; rollback is a new activation, not history rewrite. |
 
 **Инварианты:** index disposable/rebuildable and noncanonical. Unpublish, retire, permission revocation or visibility uncertainty triggers fail-closed invalidation. Consistency SLA and retry limits remain Open.
@@ -193,7 +193,7 @@
 
 | Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
 |---|---|---|---|
-| learning_path | Draft, Validated, Published, Suspended, Superseded, Retired | create ∅→Draft; validate→Validated; publish→Published; suspend Published→Suspended; reinstate Suspended→Published; supersede Published/Suspended→Superseded; retire Draft/Validated/Superseded→Retired | learning.path.create/edit/publish; G-AUTH/G-REF/G-SNAPSHOT/G-VERSION/G-POLICY; all steps/links resolve; source visibility/editorial eligibility checked; published version immutable. |
+| learning_path | Draft, Validated, Published, Suspended, Superseded, Retired | create ∅→Draft; validate→Validated; publish→Published; suspend Published→Suspended; reinstate Suspended→Published; supersede Published/Suspended→Superseded; retire Draft/Validated/Suspended/Superseded→Retired | learning.path.create/edit/publish; G-AUTH/G-REF/G-SNAPSHOT/G-VERSION/G-POLICY; exact path version gates all steps; no automatic step-state cascade; source visibility/editorial eligibility checked; published version immutable. |
 | learning_step | Draft, Validated, Active, Suspended, Superseded, Removed | create ∅→Draft; validate→Validated; activate→Active; suspend Active→Suspended; reinstate Suspended→Active; supersede Active/Suspended→Superseded; remove Draft/Validated/Superseded→Removed | learning.path.edit; G-AUTH/G-REF/G-VERSION; belongs to exact path version; ordering/prerequisites valid; target eligible; history preserved. |
 
 **Append-only progress:** learning_progress_event immutable; current progress is user-scoped projection. Record requires learner scope. Hidden content cannot leak through progress metadata. Retention/erasure remains gated by LDM-OPEN-011.
@@ -203,7 +203,7 @@
 | Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
 |---|---|---|---|
 | ai_scenario | Draft, Validated, Active, Suspended, Retired | create ∅→Draft; validate→Validated; activate→Active; suspend Active→Suspended; reinstate Suspended→Active; retire Draft/Validated/Suspended→Retired | ai.scenario.manage; G-AUTH/G-SOD/G-POLICY/G-VERSION; provider/scenario/data-class allowlist; external transfer disabled by default; policy/tool/prompt versions pinned. |
-| ai_job | Queued, ContextRetrieval, AwaitingProvider, Running, Validating, Completed, FailedRetryable, FailedTerminal, Cancelled, Denied | enqueue ∅→Queued; retrieve→ContextRetrieval; invoke→AwaitingProvider→Running; validate→Validating; complete→Completed; fail/retry/cancel/deny from eligible preterminal states | ai.job.run; G-AUTH/G-REF/G-SNAPSHOT/G-POLICY/G-IDEMP; minimal permission-filtered context; allowlisted provider/data class; tool invocation independently authorized; no canonical write. |
+| ai_job | Queued, ContextRetrieval, AwaitingProvider, Running, Validating, Completed, FailedRetryable, FailedTerminal, Cancelled, Denied | enqueue ∅→Queued; retrieve Queued→ContextRetrieval; invoke ContextRetrieval→AwaitingProvider; provider_started AwaitingProvider→Running; validate Running→Validating; complete Validating→Completed; retryable_failure ContextRetrieval/AwaitingProvider/Running/Validating→FailedRetryable; terminal_failure ContextRetrieval/AwaitingProvider/Running/Validating/FailedRetryable→FailedTerminal; retry FailedRetryable→Queued; cancel Queued/ContextRetrieval/AwaitingProvider/Running→Cancelled; deny Queued/ContextRetrieval/AwaitingProvider→Denied | ai.job.run; G-AUTH/G-REF/G-SNAPSHOT/G-POLICY/G-IDEMP; allowlisted provider/data class; invocation outcomes independently tracked; same-key retry only with confirmed safe evidence and fresh authorization/context; unknown outcome reconciled; no canonical write. |
 | ai_suggestion | Proposed, Validated, AwaitingHumanDecision, Accepted, Rejected, Expired, Superseded | create ∅→Proposed; validate→Validated; request_decision→AwaitingHumanDecision; accept/reject→Accepted/Rejected; expire from nonterminal→Expired; supersede from nonterminal→Superseded | ai.suggestion.decide; G-AUTH/G-SNAPSHOT/G-POLICY/G-VERSION; diff/provenance visible; acceptance re-resolves and reauthorizes target and calls owner command; acceptance is not proof of target mutation. |
 
 **Инварианты:** AI output untrusted. Job completion and suggestion acceptance are distinct. Accepted suggestion cannot autonomously merge, decide editorially or publish. New decision after rejection/expiry requires a new suggestion.
@@ -213,7 +213,7 @@
 | Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
 |---|---|---|---|
 | public_page_projection | Pending, Building, Ready, Stale, Invalidated, Failed | request_build ∅→Pending; start→Building; complete→Ready; source_changed Ready→Stale; invalidate any nonterminal→Invalidated; fail Building→Failed | public.projection.build; G-OWNER/G-REF/G-SNAPSHOT/G-POLICY/G-VERSION; only published/visible source; source revision and policy watermark pinned; no serving while restrictive change is uncertain. |
-| public_route_alias | PendingReview, Active, Redirected, Disabled, Rejected | propose ∅→PendingReview; approve→Active; redirect Active→Redirected; disable Active/Redirected→Disabled; reject→Rejected | public.route.manage; G-AUTH/G-REF/G-POLICY/G-VERSION; route uniqueness, visibility and redirect-loop checks; distinct from Knowledge alias. |
+| public_route_alias | PendingReview, Active, Redirected, Disabled, Rejected | propose ∅→PendingReview; approve→Active; redirect Active→Redirected; disable Active/Redirected→Disabled; reject PendingReview→Rejected; reactivate Disabled→Active only after fresh validation | public.route.manage; G-AUTH/G-REF/G-POLICY/G-VERSION; Redirected and Rejected terminal; Disabled reactivation requires route uniqueness, target publication, visibility and redirect-loop checks; distinct from Knowledge alias. |
 | sitemap_entry | Pending, Included, Excluded, Stale, Invalidated | enqueue ∅→Pending; include→Included; exclude Pending/Included→Excluded; source_changed Included→Stale; invalidate any nonterminal→Invalidated | public.projection.build; G-OWNER/G-POLICY/G-VERSION; public-eligible routes only; derived/rebuildable. |
 
 **Инварианты:** Public Experience owns projections, not canonical content/entity/relation data. URL refresh/back-forward cannot weaken visibility. Invalidation is fail-closed.
@@ -222,7 +222,7 @@
 
 | Aggregate kind | Состояния | Допустимые переходы | Полномочие и guards |
 |---|---|---|---|
-| governance_request | Draft, Submitted, UnderReview, Approved, Rejected, Withdrawn, Executed, Failed, NeedsReconciliation | create ∅→Draft; submit→Submitted; review→UnderReview; approve/reject→Approved/Rejected; withdraw Draft/Submitted→Withdrawn; execute Approved→Executed; fail Approved→Failed; reconcile Failed→NeedsReconciliation; complete NeedsReconciliation→Executed | admin.governance.request/review; G-AUTH/G-SOD/G-SNAPSHOT/G-VERSION; route to owning domain; owner executes its own command; Admin stores request/receipt only, no direct taxonomy/domain writes. |
+| governance_request | Draft, Submitted, UnderReview, Approved, Rejected, Withdrawn, Executed, Failed, NeedsReconciliation | create ∅→Draft; submit Draft→Submitted; review Submitted→UnderReview; approve/reject UnderReview→Approved/Rejected; withdraw Draft/Submitted→Withdrawn; owner_receipt Approved→Executed; terminal_owner_failure Approved→Failed; unknown_outcome Approved→NeedsReconciliation; matching_receipt NeedsReconciliation→Executed; confirmed_no_effect NeedsReconciliation→Approved for same-key retry | admin.governance.request/review; G-AUTH/G-SOD/G-SNAPSHOT/G-VERSION/G-IDEMP; domain owner receipt is authoritative; unknown/mismatched result remains NeedsReconciliation; safe retry preserves idempotency key; Admin stores request/receipt only, no direct taxonomy/domain writes. |
 | admin_setting | Draft, Active, Superseded, Disabled | propose ∅→Draft; activate→Active; supersede Active→Superseded; disable Draft/Active/Superseded→Disabled | admin.settings.manage; G-AUTH/G-SOD/G-VERSION; allowlisted non-domain settings only; secrets remain in secret provider; safe fingerprints/reason recorded. |
 
 **Append-only audit:** audit_event has no update/delete lifecycle. Creation records actor, action, target, timestamp, outcome and correlation/reason as applicable. Correction appends a new event. Audit query is permission-gated and itself audited; durable sink failure semantics remain EVT-OPEN-004.
@@ -525,3 +525,31 @@ Each owner module durably records its own receipt/disposition (Applied, Skipped,
 Reported requires: (1) every staging record has a final accounted disposition; (2) every dispatched owner command has a matching durable owner receipt or explicit NotApplicableApproved; (3) no unresolved reconciliation item or open conflict remains; (4) package fingerprint and approved preview snapshot still match; (5) immutable report snapshot includes totals, failures/skips/conflicts, warnings, target mappings and provenance. Final Skipped and Failed outcomes are allowed when explicit and included in the report. Reported never means that every record was successfully applied.
 
 Future tests: CT-ING-01..06 plus shared idempotency, local atomicity, owner-boundary and recovery suites. None executed.
+
+## P-04 — accepted owner lifecycle refinements
+
+The following transitions and guards supersede any less-specific wording in the candidate rows above.
+
+### Search & Discovery
+- indexing_job: retry/resume is permitted from CompletedWithErrors and FailedRetryable to Queued, then Queued→Running. Resume retains the same logical job identity and pinned source/config/visibility/ACL watermarks; only unconfirmed work is retried. Completed work is not replayed. FailedTerminal, Cancelled and Superseded are terminal.
+- search_config_version: Draft→Validated→Active; Active→Superseded; Draft/Validated→Rejected. Activated versions are immutable. Rollback is performed by validating and activating a new version; Superseded is not reopened.
+
+### Learning
+- learning_path: Draft→Validated→Published; Published→Suspended; Suspended→Published only by explicit reinstatement after eligibility checks; Published/Suspended→Superseded; Draft/Validated/Suspended/Superseded→Retired. Retired is terminal.
+- learning_step retains its own lifecycle and exact path-version binding. Path suspension or retirement does not cascade step state transitions. A step is not served unless its exact parent path version is Published and eligible. Reinstatement requires explicit path action; no implicit step activation occurs.
+- learning_progress_event remains append-only and user-scoped. Path lifecycle does not rewrite or erase progress history; privacy/retention remains gated.
+
+### AI Assistance
+- ai_job legal edges: ∅→Queued; Queued→ContextRetrieval or Denied or Cancelled; ContextRetrieval→AwaitingProvider or FailedRetryable or FailedTerminal or Denied or Cancelled; AwaitingProvider→Running or FailedRetryable or FailedTerminal or Denied or Cancelled; Running→Validating or FailedRetryable or FailedTerminal or Cancelled; Validating→Completed or FailedRetryable or FailedTerminal. Completed, FailedTerminal, Cancelled and Denied are terminal. FailedRetryable→Queued is the only retry edge and requires confirmed no-effect/retryable invocation evidence, same operation identity and idempotency keys, and fresh authorization/context checks. Provider-disabled or non-allowlisted requests terminate as Denied before invocation.
+- Provider and tool invocations have independent outcomes and idempotency/reconciliation evidence. Parent job completion requires all required invocations to have final outcomes. A confirmed invocation is never repeated; unknown outcome remains in reconciliation and blocks unsafe retry. Invocation outcomes do not authorize canonical writes.
+- ai_suggestion remains noncanonical; human acceptance triggers a separately authorized owner command.
+
+### Public Experience
+- public_page_projection and sitemap_entry rebuilds are new logical attempts. Stale/Invalidated/Failed entries are never served; a new attempt may be enqueued from the current source/version and visibility watermark. Only Ready/current projections are served.
+- public_route_alias: PendingReview→Active or Rejected; Active→Redirected or Disabled; Redirected→Disabled; Disabled→Active only after fresh route uniqueness, loop, target publication and visibility checks. Redirected and Rejected are terminal; no automatic reactivation.
+
+### Administration & Audit
+- governance_request: ∅→Draft→Submitted→UnderReview; UnderReview→Approved or Rejected; Draft/Submitted→Withdrawn; Approved→Executed only on matching owner receipt; Approved→Failed only on explicit terminal owner failure; Approved→NeedsReconciliation on unknown/ambiguous outcome; NeedsReconciliation→Executed only on matching applied receipt, or →Approved for safe same-key retry only after owner confirms no effect and request remains valid. Rejected, Withdrawn, Executed and Failed are terminal. A retry never creates a new idempotency key.
+- admin_setting remains restricted to allowlisted non-domain settings. audit_event is append-only with no update/delete lifecycle.
+
+These are design-level transitions; physical field mapping and executable enforcement remain open. No new tables/columns are approved.
