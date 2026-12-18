@@ -1,6 +1,6 @@
 # AZH — P-07 IAM capability inventory and permission-matrix gap analysis
 
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Date:** 2026-12-18  
 **Status:** Inventory only — no final role/capability mapping, IdP or runtime authorization implementation  
 **Related gate:** ADR-010 / P07-G03 / PM-AUD-002
@@ -88,3 +88,12 @@ The current documents do not provide a complete, owner-approved mapping for:
 ## 6. P-07.4 resolver evidence preparation — 2026-12-18
 
 `P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md` 0.1.0 maps the 31/31 field-specific typed-reference registry rows into a common owner-adapter contract and 20 positive/negative conformance vectors. This is test design only: no owner resolver or complete authorization boundary was executed. Exact action-to-capability-to-role/scope mapping, COI/SoD policy matrix, emergency-access implementation, IdP/session/MFA and runtime enforcement remain open under ADR-010. Existing accepted IAM-02 invariants remain binding; no new permission codes or identity-provider decisions are inferred.
+
+
+## P-07.5 WS-3 supplementary IAM boundary probe — 2026-12-18
+
+- Added `p07-iam-probes/iam_boundary_probe.py`, `iam-boundary-run.json` and `P07_IAM_BOUNDARY_PROBE.md`.
+- Re-executed supplementary boundary vectors against the existing isolated pure-function evaluator: **8/12 Pass, 4 Fail**.
+- Fail-open defects found in the test double: unknown policy state ignored; empty applicable-policy set allows; expired policy filtered out but still allows; malformed global policy scope ignored but still allows.
+- These are defects in the isolated evaluator/test double, not evidence of a production authorization bypass. They expose insufficient coverage in the earlier 23/23 probe and must be corrected against accepted IAM-02 fail-closed rules before rerun.
+- ADR-010 and PM-AUD-002 remain Open/Partially Addressed. No role/capability mapping, IdP/session/MFA, COI/SoD or emergency-access policy inferred. No production implementation or schema change.
