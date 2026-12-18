@@ -305,3 +305,9 @@ Quarantine трактуется как handling condition, не lifecycle; Rejec
 Пользователь принял вариант A для P03-01: повторный запуск возобновляет существующую import_job с сохранением import_job_id и operation_id, начиная с последней подтверждённой контрольной точки. Уже выполненные операции владельцев не повторяются; повторяются только неподтверждённые идемпотентные команды с устойчивыми idempotency keys. Частичное применение остаётся NeedsReconciliation до сверки результатов.
 
 P03-02..05 пока не согласованы. LSM-XW-014 не закрывается; полный контракт и синхронизация спецификаций выполняются после согласования оставшихся решений. DDL/SQL/migrations и исполняемые тесты не создавались/не запускались.
+
+## 2026-12-18 — P-03 complete owner decision set
+
+Пользователь принял P03-01 и P03-02 по отдельности, затем единым пакетным выбором P03-03, P03-04 и P03-05 — все варианты A. Полный набор решений P-03: retry/resume с сохранением import_job_id и operation_id и последней подтверждённой контрольной точкой; запрет повторного исполнения подтверждённых owner operations; cancel/reject только до Applying; после начала применения — reconciliation без глобального rollback; durable receipts хранятся каждым owner module локально; staging recovery — только по owner evidence и безопасный retry с прежним idempotency key; Reported только после окончательной сверки всех records/commands и полного immutable report.
+
+Это owner acceptance решений, а не приёмка физической модели. LSM-XW-014 может считаться addressed at design level только после синхронизации и read-back; physical audit NOT PASSED; SQL/DDL/migrations и исполняемые тесты не разрешены/не выполнялись.
