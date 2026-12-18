@@ -120,3 +120,10 @@ Run 001 provides limited executable evidence on one synthetic logical document. 
 The reproducible isolated harness in `docs/data-model/adr005-harness/` was executed against F-02..F-06. Result: 15/15 fixture/candidate round-trips passed (A/B/C × five fixtures), 51 assertions, zero failures. Python 3.13.5, PyYAML 6.0.3, Mistune 3.2.1 and Bleach 4.1.0 were used. Candidate A stores the exact Markdown body with constrained YAML front matter; B and C preserve typed AST plus the source Markdown leaf. F-04's native HTML original and F-06's quarantined HTML were preserved byte-identically.
 
 This evidence is bounded to synthetic fixtures and the assertions in `ADR-005_COMPARISON_RUN_002.md`. The migration check is a minimal smoke test, safe rendering uses one hostile sample, and no fuzz/property tests, comprehensive security matrix, long compatibility chain or human diff/merge study has been performed. The run does not select a candidate or establish production readiness. F-01 remains excluded. ADR-005 and PM-AUD-011 remain Open/Partially Addressed respectively; no payload type, SQL, DDL or production migration is authorized.
+
+
+## P-07.3 supplementary parser/sanitizer evidence — 2026-12-18
+
+A supplementary isolated component probe passed 29/29 checks on Python 3.13.5, Mistune 3.2.1, PyYAML 6.0.3 and Bleach 4.1.0: 16 Markdown grammar/edge samples produced ASTs; 12 hostile HTML/URL sanitizer cases passed the configured allowlist checks; PyYAML SafeLoader rejected a Python object-construction tag. Artifacts: `docs/data-model/ADR-005_PARSER_SECURITY_PROBE.md`, `docs/data-model/adr005-harness/parser_security_probe.py`, and `parser-security-run.json`.
+
+This is not an A/B/C serializer round-trip, comprehensive Markdown grammar validation, property/fuzz test, XSS certification, migration/backward-compatibility test or editorial ergonomics study. ADR-005 remains Open; F-01 remains excluded pending provenance/permission; no canonical format or physical payload type is selected.
