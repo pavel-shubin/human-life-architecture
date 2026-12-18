@@ -27,6 +27,18 @@ def load_fixture(path):
         return {"fixture_id":obj["fixture_id"],"kind":"non_article_boundary","format":"json","metadata":{},"structured":obj}
     raise ValueError(path)
 
+def jsonable(x):
+    if isinstance(x,bytes): return {"$bytes":base64.b64encode(x).decode()}
+    if isinstance(x,dict): return {k:jsonable(v) for k,v in x.items()}
+    if isinstance(x,list): return [jsonable(v) for v in x]
+    return x
+
+def unjsonable(x):
+    if isinstance(x,dict) and set(x)=={"$bytes"}: return base64.b64decode(x["$bytes"])
+    if isinstance(x,dict): return {k:unjsonable(v) for k,v in x.items()}
+    if isinstance(x,list): return [unjsonable(v) for v in x]
+    return x
+
 def semantic(m):
     x=copy.deepcopy(m)
     if x.get("format")=="markdown": x["ast"]=PARSER(x["body"])
@@ -62,13 +74,13 @@ def decode_a(b):
 
 # B — typed JSON block tree, retaining source Markdown for lossless source reconstruction.
 def encode_b(m):
-    p=copy.deepcopy(m)
+    p=jsonable(m)
     if p.get("format")=="markdown": p["block_tree"]={"type":"document","children":p["ast"],"source_markdown":p["body"]}
     return json.dumps({"format":"B","version":1,"document":p},ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
 def decode_b(b):
     o=json.loads(b)
     if o.get("format")!="B" or o.get("version")!=1: raise ValueError("unsupported B version")
-    m=o["document"]
+    m=unjsonable(o["document"])
     if m.get("format")=="markdown":
         tree=m.pop("block_tree")
         if tree["source_markdown"]!=m["body"] or tree["children"]!=PARSER(m["body"]): raise ValueError("B tree/source mismatch")
@@ -76,14 +88,14 @@ def decode_b(b):
 
 # C — hybrid envelope with typed structure and constrained Markdown leaves.
 def encode_c(m):
-    p=copy.deepcopy(m)
+    p=jsonable(m)
     if p.get("format")=="markdown": p["content"]={"kind":"hybrid_markdown_tree","version":1,"blocks":p["ast"],"markdown_leaf":p["body"]}
     elif p.get("format")=="html": p["content"]={"kind":"opaque_native_source","media_type":"text/html","bytes":base64.b64encode(p["body_bytes"]).decode()}
     return json.dumps({"format":"C","version":1,"envelope":p},ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
 def decode_c(b):
     o=json.loads(b)
     if o.get("format")!="C" or o.get("version")!=1: raise ValueError("unsupported C version")
-    m=o["envelope"]
+    m=unjsonable(o["envelope"])
     if m.get("format")=="markdown":
         c=m.pop("content")
         if c["markdown_leaf"]!=m["body"] or c["blocks"]!=PARSER(m["body"]): raise ValueError("C tree/source mismatch")
