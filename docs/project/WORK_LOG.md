@@ -518,3 +518,18 @@ GitLab create-file API вернул успешные ответы для трё�
 - Independent gates ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and LDM-OPEN-011 remain open. PM-AUD-005 Partially Addressed; overall physical audit NOT PASSED; Stage 3 In Progress.
 - GitLab read-back completed for all 17 affected specifications/registers; version markers, all six finding dispositions, future test IDs and independent gate statuses checked. Cross-document consistency checks passed.
 - No new tables/columns/event schemas, cross-module writes, SQL/DDL/migrations, runtime implementation or executable tests.
+
+## 2026-12-18 — P-06 final static reconciliation checkpoint
+
+- Read HANDOFF.md, PROJECT_STATE.md and ROADMAP.md before continuing; detected and corrected stale handoff/state references while preserving historical checkpoints.
+- Verified 90/90 base candidate table IDs across PDM and ER Registry; 14/14 corrective IDs across PDM, ER Registry and lifecycle/provenance reconciliation; total 104/104.
+- Verified 101/101 Entity Catalog IDs mapped in PHYSICAL_DATA_DICTIONARY.
+- Identified seven stale base key/reference summaries in ER Registry (iam.role, iam.permission, iam.role_permission, iam.access_grant, iam.access_policy, iam.policy_assignment, content.media_asset) and synchronized them to current PDM.
+- Verified 14/14 corrective field lists exact; normalized typed-reference count to 31 actual field rows (TR-001..031), with eight TR-OPEN decisions maintained separately.
+- Verified 50/50 aggregate kinds across PDM allowlists, lifecycle state machines, crosswalk and future aggregate suites; counted 296 transition edges.
+- Identified five transition-code ambiguities: media_asset create/ingest; import_job partial/uncertain apply; ai_suggestion accept/reject; governance_request approve/reject; staging_record confirmed owner receipt vs confirmed no-effect.
+- Verified 31 candidate event names and 141 candidate producer/consumer assignments; EVT-OPEN-001..008 remain open. Aligned PDM, event contracts and enforcement design so outbox insertion occurs only for explicitly approved event edges.
+- Verified 79 unique future CT IDs (50 aggregate suites + 29 cross-cutting/extension); none executed.
+- Updated PDM 0.18.5, dictionary 0.13.5, ER registry 0.4.1, provenance reconciliation 0.7.2, lifecycle state machines 0.10.5, crosswalk 0.11.6, typed reference registry 0.4.2, event contracts 1.1.5, enforcement design 0.1.1, audit 1.8.5, review report 1.2.5, PROJECT_STATE 1.1.22, ROADMAP 1.0.16, BACKLOG 1.0.29, HANDOFF 1.3.4.
+- Static reconciliation is not final semantic acceptance: five transition-code cases, per-code field profiles, TR-OPEN-001..008, EVT-OPEN-001..008 and ADR/privacy/legal/database gates remain. Audit NOT PASSED; Stage 3 In Progress.
+- No new tables/columns/event schemas, SQL/DDL/migrations, database validation, Mermaid rendering, runtime implementation or executable tests.
