@@ -1,7 +1,7 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.5  
-**Дата актуализации:** 2026-12-17  
+**Версия документа:** 1.1.6  
+**Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
 
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.7.0 Draft (PostgreSQL candidate); corrective design 0.2.0 (CD-OPEN-001..010 Accepted); physical audit 1.2.0 NOT PASSED with PM-AUD-001..012 |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.8.0 Draft (PostgreSQL candidate); lifecycle state machines 0.1.0 Draft (12/12 modules); corrective design 0.2.0 (CD-OPEN-001..010 Accepted); physical audit 1.3.0 NOT PASSED with PM-AUD-001..012 |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -322,3 +322,13 @@ CD-OPEN-001..010 Accepted by owner 2026-12-17. TR-OPEN-001..008, EVT-OPEN-001..0
 - PDM ↔ ER registry field lists: 90/90 исходных записей + 14/14 corrective = 104/104 exact, mismatches=0.
 
 Документарная сверка inventory/field lists завершена. PM-AUD-005 остаётся Partially Addressed: ещё нужны aggregate-specific state machines/allowed transitions/permissions, per-record provenance applicability, canonical resolver/merge consumer contract tests, final TR/EVT contracts, privacy/legal gate и повторный полный аудит. Общий аудит NOT PASSED; приёмка физической модели не запрашивалась. DDL запрещён.
+
+
+## 2026-12-18 — Aggregate lifecycle matrix checkpoint
+
+- Создано `docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md` 0.1.0 Draft: candidate state machines and legal transition allowlists for aggregate kinds across all 12 modules.
+- Матрица фиксирует logical capability keys (не утверждённая IAM policy), guards, actor/reason/decision requirements, versioning, idempotency, terminality/reversibility, provenance, cross-module effects and future contract-test criteria.
+- PDM обновлён до 0.8.0, physical dictionary до 0.4.0, lifecycle/provenance reconciliation до 0.6.0, event contracts до 0.4.0, physical audit до 1.3.0.
+- PM-AUD-005 остаётся Partially Addressed; owner review, ADR-010 permissions, TR/EVT contracts, resolver/merge tests, privacy/legal gate and runtime enforcement remain open. Overall physical audit NOT PASSED.
+- 12 module-local state_transition tables and 104-table inventory unchanged. No SQL/DDL/migrations or production code created.
+- Следующий шаг: crosswalk aggregate/state vocabulary against full table/field contracts and workflows; review ambiguous transitions and event/typed-reference mappings; do not request physical-model acceptance until audit Passed.
