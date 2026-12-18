@@ -1,7 +1,7 @@
 # ADR-005 — Canonical Content Representation
 
 **Document:** AZH-ADR-005  
-**Version:** 0.4.1  
+**Version:** 0.4.2  
 **Date:** 2026-12-18  
 **Status:** Proposed — article-policy scope accepted; synthetic corpus run 002 passed; canonical format decision pending  
 **Decision owner:** Project owner
@@ -129,43 +129,10 @@ A supplementary isolated component probe passed 29/29 checks on Python 3.13.5, M
 This is not an A/B/C serializer round-trip, comprehensive Markdown grammar validation, property/fuzz test, XSS certification, migration/backward-compatibility test or editorial ergonomics study. ADR-005 remains Open; F-01 remains excluded pending provenance/permission; no canonical format or physical payload type is selected.
 
 
-## P-07.5 execution checkpoint 001 — 2026-12-18
+## P-07.5 WS-1 bounded component property probe — 2026-12-18
 
-### WS-1 — ADR-005 component evidence
-- Added `adr005-harness/component_property_probe.py`, machine result `component_property-run.json`, and `ADR-005_COMPONENT_PROPERTY_PROBE.md`.
-- Executed bounded deterministic component probe: seed 20261218; Python 3.13.5; Mistune 3.2.1; Bleach 4.1.0.
-- 200 generated Markdown inputs were parsed twice with stable AST outputs (400 assertions); 20 hostile HTML/URL cases were sanitized and inspected (20 assertions): **420 assertions, 0 failures**.
-- Input corpus SHA-256: `5dae6a6333d614d6f8677ddb506e0772ea651d703837b9f75a1ef9ea595e86f5`; sanitized output corpus SHA-256: `e7d7f424e2e6ddf331ed9eb928fc52257c354d0c9a25e75804d2382971fd54e2`.
-- Evidence is component-level only: it does not execute A/B/C serializers, renderer integration, property-testing framework/external fuzz engine, migration chains or editorial ergonomics. It is not XSS certification. F-01 remains excluded.
-- ADR-005 remains Open; no format selected; PM-AUD-011 remains Partially Addressed.
-
-### WS-6 — environment capability recheck
-- Current execution environment: Python 3.13.5, Node.js 22.16.0; PyYAML, Mistune, Bleach, pytest and SQLAlchemy are importable.
-- Hypothesis, psycopg/psycopg2, PostgreSQL binaries/server/client, Docker/Podman and Mermaid CLI are not available.
-- PostgreSQL full-model validation, PostgreSQL/SQLite comparison and actual Mermaid rendering remain blocked. SQLite probes remain synthetic engine-behavior evidence only; no engine is selected.
-
-### Integrated disposition
-- WS-2 resolver test doubles, WS-3 additional IAM boundary tests, WS-4 owner event decision reconciliation and WS-5 corpus/ACL oracle implementation remain to execute.
-- No owner decision, event schema/edge, role/capability mapping, workload baseline, legal policy, engine or content format was inferred.
-- No gate closed. Physical audit remains **NOT PASSED**; Stage 3 remains **In Progress**. No SQL/DDL/migrations or physical-model acceptance.
-
-
-## P-07.5 execution checkpoint 001 — 2026-12-18
-
-### WS-1 — ADR-005 component evidence
-- Added `adr005-harness/component_property_probe.py`, machine result `component_property-run.json`, and `ADR-005_COMPONENT_PROPERTY_PROBE.md`.
-- Executed bounded deterministic component probe: seed 20261218; Python 3.13.5; Mistune 3.2.1; Bleach 4.1.0.
-- 200 generated Markdown inputs were parsed twice with stable AST outputs (400 assertions); 20 hostile HTML/URL cases were sanitized and inspected (20 assertions): **420 assertions, 0 failures**.
-- Input corpus SHA-256: `5dae6a6333d614d6f8677ddb506e0772ea651d703837b9f75a1ef9ea595e86f5`; sanitized output corpus SHA-256: `e7d7f424e2e6ddf331ed9eb928fc52257c354d0c9a25e75804d2382971fd54e2`.
-- Evidence is component-level only: it does not execute A/B/C serializers, renderer integration, property-testing framework/external fuzz engine, migration chains or editorial ergonomics. It is not XSS certification. F-01 remains excluded.
-- ADR-005 remains Open; no format selected; PM-AUD-011 remains Partially Addressed.
-
-### WS-6 — environment capability recheck
-- Current execution environment: Python 3.13.5, Node.js 22.16.0; PyYAML, Mistune, Bleach, pytest and SQLAlchemy are importable.
-- Hypothesis, psycopg/psycopg2, PostgreSQL binaries/server/client, Docker/Podman and Mermaid CLI are not available.
-- PostgreSQL full-model validation, PostgreSQL/SQLite comparison and actual Mermaid rendering remain blocked. SQLite probes remain synthetic engine-behavior evidence only; no engine is selected.
-
-### Integrated disposition
-- WS-2 resolver test doubles, WS-3 additional IAM boundary tests, WS-4 owner event decision reconciliation and WS-5 corpus/ACL oracle implementation remain to execute.
-- No owner decision, event schema/edge, role/capability mapping, workload baseline, legal policy, engine or content format was inferred.
-- No gate closed. Physical audit remains **NOT PASSED**; Stage 3 remains **In Progress**. No SQL/DDL/migrations or physical-model acceptance.
+- Added `adr005-harness/component_property_probe.py` and `component_property-run.json`.
+- Seed 20261218; Python 3.13.5; Mistune 3.2.1; Bleach 4.1.0.
+- 200 generated Markdown inputs parsed twice with stable AST output (400 assertions); 20 hostile HTML/URL cases sanitized and inspected (20 assertions): **420/420 assertions Pass**.
+- This is a bounded component-level probe only. It does not exercise A/B/C serializers, renderer integration, a property-based framework/external fuzz engine, migration chains or editorial ergonomics. It is not XSS certification.
+- F-01 remains excluded; A/B/C remain unselected; ADR-005 remains Open; PM-AUD-011 remains Partially Addressed.
