@@ -33,3 +33,12 @@
 - Existing synthetic test-double evidence remains **100/100 assertions across 8/31 fields**; the remaining **23/31 fields are explicitly blocked**. No production owner adapter is verified by this checkpoint.
 - This run is a static registry/evidence reconciliation, not an execution of resolver or authorization behavior. It does not complete the action × resource × scope × subject × state × context matrix, SoD/COI, emergency access, revocation races, audit persistence or runtime enforcement.
 - Disposition: IN_PROGRESS. ADR-010, P07-G03 and P07-G09 remain Open/Partially Addressed; no new permission policy or resolver scope inferred.
+
+
+## Evidence checkpoint 002 — IAM deny-by-default and SoD vectors (2026-12-19)
+
+- Workflow: [Package 2 IAM deny and SoD hardening](https://github.com/shubinlabs/human-life-architecture/actions/runs/50401166802), SUCCESS on commit `3d080001980ca165415a5ef09c407d3098a0d588`.
+- Executed **107/107** in-memory test-double assertions: the existing 8/31 typed-reference field subset plus explicit IAM decision cases for valid context, expired session, revoked grant, stale policy version, invalid scope, self-grant and self-approval.
+- The additional IAM vectors reflect accepted IAM-02 deny-by-default, synchronous revocation and separation-of-duties guards; they do not define a complete role/capability matrix.
+- Limits: no production owner adapters, session provider, persistent authorization audit, database/runtime enforcement, cache race or concurrency test. The 23/31 remaining typed-reference fields remain blocked pending exact field-specific owner contract/resolver details.
+- Disposition: IN_PROGRESS. ADR-010, P07-G03 and P07-G09 remain Open/Partially Addressed; no identity provider or permission policy selected.
