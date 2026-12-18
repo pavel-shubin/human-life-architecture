@@ -424,4 +424,4 @@ GitLab create-file API вернул успешные ответы для трё�
 - Согласованы terminality Retired/Merged, retired_at iff Retired, resolver output (requested ID отдельно от canonical ID), исторические ссылки и запрет blind cross-module rewrites.
 - Обновлены PDM 0.14.0, dictionary 0.9.0, lifecycle state machines 0.6.0, crosswalk 0.6.0, corrective design 0.3.0, PROJECT_STATE 1.1.12, HANDOFF 1.2.4, BACKLOG 1.0.19.
 - LSM-XW-004 Addressed at design level; CT-KNOW-01 criteria updated, not executed. LSM-XW-006 remains open for exact operation-state/recovery/consumer-receipt semantics.
-- Read-back verification is required before reporting completion. No SQL/DDL/migrations, runtime code or tests; physical audit remains NOT PASSED.
+- Read-back verification of all ten updated documents was completed successfully. No SQL/DDL/migrations, runtime code or tests; physical audit remains NOT PASSED.
