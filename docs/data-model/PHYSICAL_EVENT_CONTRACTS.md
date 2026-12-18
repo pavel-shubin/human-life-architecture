@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 1.0.0  
+**Версия:** 1.1.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -204,3 +204,7 @@ Scan assessment, rights decision, asset lifecycle and derived availability are s
 A consumer must invalidate or version out contextual availability/projections when a dependency changes: scan result becomes Failed/Stale/Error; checksum changes; rights are Restricted/Denied/Revoked/Expired or otherwise revised; lifecycle becomes Retired; storage verification fails; applicable hold/policy/context registry changes. Rights revocation and confirmed security threat require immediate fail-closed serving behavior; asynchronous projection cleanup is not permission to continue serving. Each owner updates its own projection/cache; no cross-module writes.
 
 Availability cache keys, if implemented, must include asset byte identity, scan result/policy version, rights decision version, lifecycle version, storage verification version, typed use-context fingerprint and policy version. Cross-context reuse is forbidden. No exactly-once delivery or synchronous global invalidation is assumed; serving performs a current authoritative eligibility check or uses a bounded, version-validated result. Event names, transport and synchronous cache boundary remain open under EVT-OPEN-006.
+
+## 15. P-01 event boundaries — LSM-XW-008..010 (2026-12-18)
+
+Event payload schemas and exact synchronous cache boundary are not fully approved; EVT-OPEN-006 remains open. Content freeze event is emitted only after exact revision freeze and immutable snapshot token commit; it identifies item, revision/version, checksum, locale and token. Consumers pin exact snapshot. Content retirement signals ineligibility for new work, not an editorial unpublish command; Editorial performs its own authorized action. Scientific events identify exact record/version and method/scope; Evidence–Claim events pin both endpoint versions; no event asserts truth/publication. Source verification means identity/provenance only. Graph events identify taxonomy/group/type versions; new relations require Active group/type; deprecation does not rewrite existing relations. Relation revision pins endpoint snapshots and exact type/group version. Owner-local outbox/effect atomicity and at-least-once idempotent inbox remain; no distributed transaction/exactly-once. Authorization/visibility rechecked synchronously; cache boundary remains EVT-OPEN-006.
