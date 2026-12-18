@@ -1,7 +1,7 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.7.2  
+**Версия:** 0.7.3  
 **Дата:** 2026-12-18  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
@@ -452,3 +452,9 @@ No new table, column, global attempt/appeal registry, global history store or cr
 All five P-03 owner decisions are accepted, option A throughout. Import retry preserves the same job/operation identity and resumes from the last confirmed checkpoint; confirmed owner operations are not replayed and only unconfirmed idempotent commands may retry with the original key. Cancel/reject is allowed only before Applying; after the boundary a stop request halts new dispatch and requires reconciliation, not global rollback. Each owner persists its own durable receipt; Import stores only reconciliation summaries and never writes foreign data. Staging recovery requires matching owner evidence, with same-key retry only after confirmed no-effect. Reported requires final accounted results, no unresolved reconciliation/conflicts, exact package/preview binding and a complete immutable report.
 
 No new tables/columns, central receipt registry, cross-module FK or event schema is approved. Exact receipt evidence/field mapping remains open. LSM-XW-014 is addressed at design level only; physical audit NOT PASSED and no DDL/migration/runtime test is authorized.
+
+## P-04 corrective lifecycle design
+
+The accepted Search/Learning/AI/Public/Administration decisions refine existing owner aggregates without changing module ownership. Search resumes only unconfirmed indexing work and never rewrites immutable configuration history. Learning path version availability gates steps without cascading step state or rewriting learner progress. AI job lifecycle is a finite edge list, while provider/tool invocation outcomes are independent owner-local facts; unknown effects block unsafe retry. Public rebuilds are distinct attempts and only current, visibility-valid projections are served. Administration accepts execution only from a matching domain-owner receipt and retains append-only audit history.
+
+The design deliberately does not introduce invocation, build-attempt, receipt, or status tables/columns. Their mapping to existing approved structures is a field-level reconciliation task. No cross-module persistence access is introduced.
