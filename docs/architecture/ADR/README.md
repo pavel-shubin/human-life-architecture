@@ -1,7 +1,7 @@
 # AZH — реестр архитектурных решений (ADR)
 
-**Версия:** 1.2.0  
-**Дата:** 2026-12-17
+**Версия:** 1.2.1  
+**Дата:** 2026-12-18
 
 ADR отделяют решения владельца от технических предложений. Accepted означает подтверждённое решение в указанной области; детали, прямо отложенные до последующих этапов, сохраняют Proposed/Open статус.
 
@@ -23,6 +23,8 @@ ADR отделяют решения владельца от технически
 | ADR-014 | Accessibility target | Accepted | WCAG 2.2 AA; доступная альтернатива графу |
 | ADR-015 | AI data governance | Accepted | Внешняя передача выключена по умолчанию; allowlist и человеческое подтверждение |
 | ADR-016 | Доменные границы и ownership модулей | Accepted | 12 логических модулей; ownership и явные межмодульные контракты |
+| ADR-017 | Версионируемые каталоги ролей и разрешений | Accepted | Роли/permissions — immutable versioned reference catalogs, не lifecycle aggregates |
+| ADR-018 | IAM grants, policies и scopes | Accepted | Точные version pins, global/module/resource scopes, синхронный fail-closed enforcement; Superseded/Retired semantics приняты |
 
 ## Формат ADR
 
@@ -99,13 +101,15 @@ ADR-001..008 сохраняют утверждённые принципы и sco
 
 ## ADR-018 — IAM-02: прямые назначения, политики и области доступа
 
-**Статус:** Accepted by owner — 2026-12-18 (IAM-02-OPEN-01..05). **IAM-02-OPEN-06 remains Open.**
+**Статус:** Accepted by owner — 2026-12-18 (IAM-02-OPEN-01..06).
 
 **Решение:** access_grant pins exact role/permission version; policy_assignment pins exact policy version; no implicit latest. Scope taxonomy is exactly global (NULL ref), module (registered module code), resource (owner-resolved typed reference); organization/group/tenant scope excluded. valid_from inclusive, valid_until exclusive, NULL upper bound means no scheduled end; expiry checked synchronously at every authorization request. Domain workflow approval never creates IAM grant/assignment implicitly; only explicit IAM commands mutate IAM aggregates. Deny overrides allow; all applicable mandatory constraints must pass; priority cannot override deny. Policy assignment applies constraints, never grants a permission. Revocation/account/session disablement/expiry are enforced synchronously at the authorization boundary; async events only invalidate downstream projections/caches.
 
-**Ограничения:** IAM-02-OPEN-06 remains open for the effect of Superseded/Retired policy versions on existing assignments. Service-principal identity remains open under TR-OPEN-004. Exact capability/role matrix, delegation, COI, emergency/MFA and EVT-OPEN-006 implementation boundary remain open. No runtime enforcement is claimed.
+**Дополнительно принято владельцем (IAM-02-OPEN-06):** Superseded запрещает новые назначения, сохраняя действующие назначения, закреплённые за точной версией; Retired немедленно отключает политику для всех запросов, включая действующие назначения, и требует fail-closed до явной замены или отзыва. Автоматическая переназначение/миграция версий запрещена.
 
-**Связанные документы:** IAM_ACCESS_CONTROL_MODEL.md 0.2.0; PHYSICAL_DATA_MODEL.md 0.11.0; PHYSICAL_DATA_DICTIONARY.md 0.6.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.6.0; MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1.
+**Ограничения:** service-principal identity remains excluded pending an IAM-owned stable identity registry (TR-OPEN-004). Exact capability/role matrix, delegation, COI, emergency/MFA and EVT-OPEN-006 implementation boundary remain open. No runtime enforcement is claimed.
+
+**Связанные документы:** IAM_ACCESS_CONTROL_MODEL.md 0.3.2; PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.5; PHYSICAL_EVENT_CONTRACTS.md 1.1.6; MODULE_CONTRACTS.md 1.0.6; WORKFLOWS.md 1.0.5.
 
 ## ADR-011 — Поисковый движок
 
@@ -161,3 +165,8 @@ ADR-001..008 сохраняют утверждённые принципы и sco
 ## ADR-018 — IAM-02: grants, policies and scopes
 
 **Status:** Accepted by owner — IAM-02-OPEN-01..06, 2026-12-18. See [ADR-018-IAM-GRANTS-POLICIES-AND-SCOPES.md](ADR-018-IAM-GRANTS-POLICIES-AND-SCOPES.md).
+
+
+## P-07 evidence scope — 2026-12-18
+
+ADR-009, ADR-010 and ADR-011 remain normative decision sections in this registry; separate ADR files are not required for their existence. ADR-009 remains Open for component-wise technology selection; ADR-010 retains accepted security principles while the exact capability/role matrix and identity/session/MFA provider remain Open; ADR-011 retains the accepted evaluation policy while the search engine remains Open. P-07 evidence and execution status are tracked in docs/data-model/P07_EVIDENCE_GATE_REGISTER.md. No candidate technology is selected by this registry update.
