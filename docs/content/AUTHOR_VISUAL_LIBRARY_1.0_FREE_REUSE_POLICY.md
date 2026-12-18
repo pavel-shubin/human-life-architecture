@@ -60,7 +60,7 @@ No asset may be marked acquired, approved, or primary until its binary file is p
 
 ## 5. Scope boundaries
 
-This decision does not authorize UI/design changes, author data-model changes, SQL/DDL, migrations, or production integration. The author initials fallback remains valid. The existing Draft MR remains open until the asset package is independently validated and accepted.
+This historical free-reuse decision remains binding for third-party assets. On 2026-12-19 the owner separately authorised prototype UI integration for the new AI-reconstruction asset class and its mandatory disclosure. No canonical data-model, SQL/DDL, migration, or production integration changes are authorised. The initials fallback remains valid.
 
 ## 6. Work log
 
