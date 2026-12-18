@@ -1,4 +1,4 @@
-# AZH — P-07 SQLite isolated constraint probe
+# HLA — P-07 SQLite isolated constraint probe
 
 **Version:** 0.1.0  
 **Date:** 2026-12-18  
@@ -29,6 +29,6 @@
 
 ## 3. Limits and disposition
 
-This probe demonstrates selected SQLite engine behaviors only. It is not the AZH physical schema, does not cover all 60 FK constraints or all composite memberships, and does not validate hierarchy cycles, same-revision parent rules, concurrent writer races, merge locking/idempotency, production RLS equivalents, backup/restore, workload, or migration tooling.
+This probe demonstrates selected SQLite engine behaviors only. It is not the HLA physical schema, does not cover all 60 FK constraints or all composite memberships, and does not validate hierarchy cycles, same-revision parent rules, concurrent writer races, merge locking/idempotency, production RLS equivalents, backup/restore, workload, or migration tooling.
 
 No PostgreSQL comparison run was possible in this environment. SQLite remains a candidate only; this evidence does not select it or close ADR-009. PM-AUD-001/003/006 remain open or partially addressed; P07-G07 remains Open. No production DDL or migration was created.

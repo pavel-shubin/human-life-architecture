@@ -1,6 +1,6 @@
-# AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
+# HLA — корректирующее проектирование provenance, lifecycle, merge и versioning
 
-**Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
+**Документ:** HLA-PHYSICAL-CORRECTIVE-DESIGN  
 **Версия:** 0.7.3  
 **Дата:** 2026-12-18  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
