@@ -1,6 +1,6 @@
 # AZH — P-07 evidence gate register
 
-**Версия:** 0.4.4  
+**Версия:** 0.4.5  
 **Дата:** 2026-12-18  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -89,7 +89,7 @@ This inventory supersedes no normative model or owner decision.
 - P-07.3 execution: **Started**; ADR-005 synthetic prototype run 001 and separate F-02..F-06 syntax/boundary checks recorded. Full corpus A/B/C comparison remains outstanding; current A prototype has a known semantic-loss defect.
 - Executed checks: one synthetic model, 12 harness assertions (including explicit detection of A's known defect); separate fixture syntax/boundary checks. These do not close any independent gate.
 - Gate closures: **None**.
-- Physical audit: **1.9.3 — NOT PASSED**.
+- Physical audit: **1.9.8 — NOT PASSED**.
 - Stage 3: **In Progress**.
 - Physical-model acceptance: **Not prepared / not requested**.
 - SQL/DDL/migrations: **Not created; prohibited until Passed audit and separate explicit owner acceptance**.
@@ -181,3 +181,20 @@ Current source-reference headers were synchronized and read back for the physica
 - Physical audit remains NOT PASSED; Stage 3 In Progress.
 - LDM-OPEN-011 remains Deferred; no legal basis, retention schedule or erasure exception inferred.
 - No SQL/DDL/migrations or production implementation.
+
+
+## P-07.3 final session synchronization — 2026-12-18
+
+Current source references: ADR-005 0.3.0; fixture manifest 0.4.0; comparison run 002 0.1.0; IAM access model 0.3.3; event contracts 1.1.6; lifecycle state machines 0.10.8; physical model 0.18.9; audit 1.9.8 NOT PASSED; review report 1.2.13 NOT PASSED.
+
+Executed evidence this session:
+- ADR-005: 15/15 synthetic A/B/C round-trips, 51 assertions, 0 failures.
+- SQLite: 8/8 selected in-memory engine behavior checks.
+- IAM: 23/23 pure-function checks of accepted IAM-02 invariants.
+
+Preparation only:
+- Event gate reconciliation; all EVT-OPEN-001..008 remain Open.
+- Workload/ACL benchmark protocol; no measurements or numeric targets.
+- Privacy/data inventory remains technical preparation; LDM-OPEN-011 Deferred pending legal review and owner policy.
+
+No gate closed; Stage 3 In Progress; physical-model acceptance not prepared; no SQL/DDL/migrations.
