@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.59  
+**Версия документа:** 1.1.60  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -692,7 +692,7 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - Canonical repository: https://github.com/shubinlabs/human-life-architecture (Public); default integration branch: main. Canonical public site: https://shubinlabs.github.io/human-life-architecture/.
 - Current project references and new links must use shubinlabs. Historical pavel-shubin references may remain in dated migration records and historical GitLab provenance; historical Git commits are not rewritten.
 - Branch governance: per-stage/work-package stage-<number>/<work-package> based on main; independent corrections from parallel chats use separate chat-fixes/<topic> branches based on the active stage branch and PR back to that stage branch; unrelated project-wide fixes use a separate chat-fixes/<topic> based on main and PR into main; maintenance uses maintenance/<topic>. Integrate a completed stage into main only through a Pull Request after checks, audit and acceptance.
-- Active Stage 3 Mermaid/ER audit branch: stage-03/mermaid-er-audit. Account/reference synchronization branch: maintenance/github-account-rename-v2.
+- Account/reference synchronization PR #4 is merged. Mermaid/ER audit PR #7 is merged. Active Stage 3 continuation branch: stage-03/p07-next-evidence-gates.
 - GitHub API currently reports branch protection disabled (protected=false) on existing branches. Enabling main protection/ruleset and required status checks remains pending; until then the no-direct-main-commit rule is procedural, not enforced by GitHub.
 - Project stage/evidence status is unchanged: Stage 3 In Progress; physical audit NOT PASSED; independent evidence gates remain open; no SQL/DDL/migrations or physical-model acceptance.
 
@@ -707,3 +707,15 @@ Pipeline could not execute jobs because GitLab identity verification is required
 - Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
 - P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
 - PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## 2026-12-19 — HLA branch handoff after Mermaid/ER closure
+
+- PR #4 (GitHub account rename and branch governance) merged into main: https://github.com/shubinlabs/human-life-architecture/pull/4.
+- PR #7 (Mermaid rendering and ER coverage) merged into main: https://github.com/shubinlabs/human-life-architecture/pull/7.
+- Canonical GitHub identity remains the same account ID 52544144, now named shubinlabs. Canonical repository and Pages URLs use shubinlabs.
+- Active Stage 3 continuation branch: stage-03/p07-next-evidence-gates, created from the post-merge main.
+- P07-G08 and PM-AUD-012 are Passed at bounded documentary/render scope. Run 36 revalidated the latest PR branch: 9/9 Mermaid blocks rendered; ER node mapping 63/63; 104 registry tables; artifact hla-mermaid-rendered-36 uploaded.
+- Next executable workstream: P07-G01 expanded property/fuzz testing plus migration/backward-compatibility and editorial diff/merge evidence using only synthetic fixtures F-02..F-06. F-01 remains excluded until provenance/permission is confirmed. Do not select a canonical content format; ADR-005 remains Open.
+- After executable P07-G01 work, continue other unblocked evidence workstreams, preserve unresolved owner decisions as blockers, then run the integrated PM-AUD-001..012 re-audit.
+- Other gates remain open/deferred; physical audit remains NOT PASSED; Stage 3 remains In Progress. No SQL/DDL/migrations or physical-model acceptance.
