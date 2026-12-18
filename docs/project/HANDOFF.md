@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.2.2  
+**Версия:** 1.2.3  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -47,7 +47,7 @@
 - `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.4.0 Draft; 22/104 intentional overview nodes; static inventory reconciliation 104/104.
 - `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.7.0 Draft; aggregate lifecycle matrix cross-reference added; 90 prior rows + 14 corrective structures; 104/104 IDs and field lists reconciled.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.4.0 Draft; IAM scope taxonomy accepted; TR-OPEN-001..008 remain, including service-principal identity.
-- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.8.0 Draft; synchronous IAM authorization boundary includes Retired policy disablement; EVT-OPEN-001..008 remain.
+- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.8.0 Draft; IAM synchronous enforcement boundary; EVT-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.4.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
 - `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.7.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
 - `docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md` — 0.5.0 Draft; 50 aggregate kinds; IAM credential rotation separates old/new aggregate transitions.
@@ -77,7 +77,13 @@ ADR-009 — конкретный стек; ADR-005 — формат канони
 
 ## Точка продолжения
 
-Логическая модель 0.3.0 принята владельцем; этап 3 активен. CD-OPEN-001..010 Accepted by owner 2026-12-17. Текущий baseline: PDM 0.8.0; physical dictionary 0.4.0; lifecycle state machines 0.2.0 Draft; crosswalk/test matrix 0.1.0 with 50/50 aggregate coverage and 25 findings; lifecycle reconciliation 0.6.0; typed-reference registry 0.3.0; event contracts 0.4.0; physical audit 1.3.0 NOT PASSED. Следующий шаг: crosswalk всех aggregate kinds/states/transitions с physical dictionary, module contracts и workflows; затем уточнить TR/EVT mappings и повторить PM-AUD-005 review. Не создавать SQL/DDL/миграции до Passed audit и отдельной явной приёмки физической модели.
+Этап 3 остаётся In Progress: логическая модель принята; физическая модель Draft 0.13.0; аудит 1.7.0 NOT PASSED. Структурные сверки выполнены: 101/101 catalog mappings; 104/104 candidate table IDs/field lists; 12/12 module allowlists; 50/50 aggregate kinds. Подготовлены 50 aggregate и 16 cross-cutting future contract-test suites (не исполнялись). Из LSM-XW-001..025 три finding addressed at design level (IAM-01/02/03); остаются LSM-XW-004..025.
+
+**Следующий конкретный шаг — пакет 3A Knowledge Core:** LSM-XW-004 (entity lifecycle/merge/retire/resolver), затем 005 (alias/external identifier/duplicate candidate), затем 006 (merge/retire operation states, consumer receipts and recovery). Для каждого — сверить physical dictionary, module contracts и workflows, предложить владельцу варианты только по неразрешённым доменным решениям, синхронизировать спецификации и будущие tests, выполнить read-back.
+
+Далее следовать пакетам 3B Content/Media (007–008), 3C Science/Graph (009–010), 3D Editorial (011–013), 3E Import (014), 3F Search/Learning/AI/Public/Admin (015–019), 3G cross-cutting contracts (020–025), 3H canonical registries/test vectors/full audit. Не повторять 104-table inventory reconciliation без изменения источника. После каждого успешно сверенного пакета автоматически переходить к следующему.
+
+Выход из этапа 3: все lifecycle contracts согласованы; PM-AUD-001..012 имеют обоснованный disposition; physical audit Passed; пакет физической модели отдельно принят владельцем. До этого DDL/SQL/migrations запрещены. PM-AUD-005 остаётся Partially Addressed; LDM-OPEN-011 privacy/legal остаётся отдельным deferred gate.
 
 ## Ограничения достоверности
 
