@@ -1,10 +1,10 @@
 # AZH — построчная сверка provenance, lifecycle, aliases, merge и versioning
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-PROVENANCE-RECONCILIATION  
-**Версия:** 0.7.1  
+**Версия:** 0.7.2  
 **Дата:** 2026-12-18  
 **Статус:** Draft — 104-row static reconciliation complete; per-aggregate semantics and full audit remain  
-**Источники:** PHYSICAL_ER_REGISTRY.md 0.4.0; PHYSICAL_DATA_MODEL.md 0.9.0; PHYSICAL_DATA_DICTIONARY.md 0.4.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0; PHYSICAL_EVENT_CONTRACTS.md 0.5.0.
+**Источники:** PHYSICAL_ER_REGISTRY.md 0.4.1; PHYSICAL_DATA_MODEL.md 0.18.5; PHYSICAL_DATA_DICTIONARY.md 0.13.5; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.6; REQUIREMENTS.md 1.0.0; WORKFLOWS.md 1.0.5; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2; PHYSICAL_EVENT_CONTRACTS.md 1.1.5; PHYSICAL_LIFECYCLE_STATE_MACHINES.md 0.10.5.
 
 ## 1. Результат и границы
 
@@ -215,8 +215,8 @@
 
 ## 7. Открытые gates
 
-- PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0 remains candidate; TR-OPEN-001..008 remain open. The row matrix does not approve allowlists.
-- PHYSICAL_EVENT_CONTRACTS.md 0.1.0 remains candidate; EVT-OPEN-001..008 remain open. Lifecycle rows do not approve event names or async edges.
+- PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.2 contains 31 field-specific candidate references; TR-OPEN-001..008 remain separate owner decision gates. The row matrix does not approve allowlists.
+- PHYSICAL_EVENT_CONTRACTS.md 1.1.5 contains 31 candidate event names and 141 candidate producer/consumer assignments; EVT-OPEN-001..008 remain open, and no candidate edge is a production approval. Lifecycle rows do not approve event names or async edges.
 - ADR-009 database engine remains Open; ADR-005 canonical content format remains Open.
 - LDM-OPEN-011 privacy/legal retention and erasure remains Deferred.
 - No organization/tenant/Membership domain activated; no universal bitemporal model introduced.
@@ -326,3 +326,24 @@ Event schema version, aggregate version, immutable fact revision and source snap
 The common transition envelope uses deterministic per-code applicability: operation_id for side effects/retries/orchestration; correlation_id for multi-step/cross-module flows; causation_id for causal derivation; reason/decision/snapshot refs only when the transition class requires them. Required/Optional/NotApplicable is declared in the transition registry. Exact field mapping for all aggregate kinds remains a P-06 task.
 
 Privacy boundary: this reconciliation does not invent retention periods, erasure/anonymization or legal-hold rules. Operational expiry is distinct from personal-data retention. Minimize personal data in transition snapshots, events and audit; secrets are excluded. LDM-OPEN-011 remains deferred. No new fields/tables are approved.
+
+## 14. P-06 — 104-row provenance and lifecycle reconciliation (2026-12-18)
+
+### Structural read-back
+- PDM and ER Registry: 90/90 base table IDs match; PDM and lifecycle/provenance reconciliation: 90/90 base table IDs match.
+- Corrective addendum: 14/14 IDs match across PDM, ER Registry and this reconciliation artifact.
+- Total: **104/104 unique candidate schema.table IDs**, no missing, extra or duplicate IDs.
+- Corrective field lists: **14/14 exact**. Base PDM-to-ER key/reference summaries: seven stale summaries were found and synchronized in ER Registry 0.4.1; the three ops-owned summaries remain purpose descriptions, not domain field lists.
+- Aggregate crosswalk: **50/50** aggregate kinds match the PDM allowlists, lifecycle state-machine rows and future aggregate test suites.
+
+### Semantic disposition
+P-01..P-05 owner decisions now refine lifecycle, provenance, versioning, authorization, typed-reference and event boundaries at design level. The row inventory is structurally reconciled, but it does not by itself prove that every field has an executable constraint or every transition has a final code profile.
+
+LPR-001..008 disposition:
+- LPR-001/002: common transition envelope and 12 owner-local ledgers plus 50 aggregate state machines are specified; per-transition field applicability and final transition-code normalization remain open.
+- LPR-003: mutable aggregate version ownership, immutable fact revisions and projection source watermarks are specified; exact per-aggregate field mapping remains in P-06 owner review.
+- LPR-004/005/006: Knowledge alias/identifier/duplicate and merge/retire contracts, plus P-01..P-04 lifecycle decisions, are addressed at design level; typed target and event gates remain open.
+- LPR-007: operation/correlation/causation and owner-local audit boundaries are specified; durable cross-module audit failure semantics remain EVT-OPEN-004.
+- LPR-008: privacy minimization is specified, but retention/erasure/legal hold remain blocked by LDM-OPEN-011.
+
+The lifecycle matrix has 296 transition edges. Five transition-code ambiguities remain and are not normalized by assumption. The typed-reference field registry contains 31 candidate fields and eight open owner decisions. Event inventory contains 31 candidate events and 141 candidate consumer assignments, not approved production edges. Overall PM-AUD-005 remains Partially Addressed; no SQL/DDL, runtime tests or physical-model acceptance is claimed.
