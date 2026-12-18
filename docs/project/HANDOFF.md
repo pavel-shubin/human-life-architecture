@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.2.5  
+**Версия:** 1.2.6  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -299,3 +299,11 @@ PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 синхронизиро�
 ## Current continuation — LSM-XW-006
 
 LSM-XW-005 is owner-accepted and addressed at design level. Current data-model versions: PDM 0.15.0; dictionary 0.10.0; lifecycle state machines 0.7.0; crosswalk 0.7.0; corrective design 0.4.0. Future suites CT-KNOW-02..04 added (not executed). Next inspect exact LSM-XW-006 crosswalk row and relevant merge/retire operation, consumer receipt, event and module workflow contracts. Resolve state transitions, mandatory receipt dispositions, partial failure, retry/idempotency, cancellation and recovery. Do not infer exactly-once or distributed transactions. Physical audit remains NOT PASSED; SQL/DDL/migrations prohibited.
+
+
+
+## Обновление 2026-12-18 — LSM-XW-006 принят владельцем
+
+LSM-XW-006 Addressed at design level. Решения: owner-local durable receipts для retire без отдельной таблицы; Failed terminal, восстановление только через NeedsReconciliation до Failed, после Failed — compensating operation. Спецификации: PDM 0.16.0 §23; dictionary 0.11.0 §4.9; lifecycle state machines 0.8.0 §12; crosswalk 0.9.0 §13; event contracts 0.9.0 §13; corrective design 0.5.0 §9. Будущие CT-KNOW-05..07 детализированы, не запускались.
+
+Receipt storage остаётся owner-local через существующие reconciliation/inbox/aggregate-history механизмы; нет новой retire receipt table/global receipt table. Точное field mapping не утверждено и требует отдельной сверки. No new physical fields approved. Не заявлять runtime/DB enforcement или тестовый evidence. Physical audit NOT PASSED; DDL/migrations запрещены. Следующий шаг — LSM-XW-007 (media asset: scan, rights and availability dimensions).
