@@ -266,13 +266,13 @@ PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 синхронизиро�
 - PDM 0.11.0; physical dictionary 0.6.0; lifecycle state machines 0.3.0; lifecycle crosswalk 0.3.0; typed refs 0.4.0; event contracts 0.6.0; module contracts 1.0.2; workflows 1.0.1; physical audit 1.5.0 NOT PASSED. LSM-XW-001 addressed at design level.
 - IAM-02 полностью согласован на уровне owner decisions IAM-02-OPEN-01..06; LSM-XW-002 addressed at design level. ADR-018 и связанные документы синхронизированы.
 - IAM-03: см. docs/data-model/IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0. Предложены отдельные transitions старого Compromised→Revoked и нового ∅→PendingVerification, связанные operation_id/correlation_id; подготовлены пять owner decisions IAM-03-OPEN-01..05.
-- Следующий шаг: получить решения владельца по пяти предложениям IAM-03 (нажимные кнопки), затем синхронизировать field/lifecycle/crosswalk/contracts. LSM-XW-003 не закрывать до этого.
+- Следующий шаг: продолжить LSM-XW-004..025 и связанные field/typed-reference/event contracts; LSM-XW-003 addressed at design level.
 - Physical audit NOT PASSED; SQL/DDL/migrations запрещены до Passed audit + отдельной явной приёмки.
 
 
 ## Следующий шаг
 
-- Согласовать IAM-03-OPEN-01..05 через кнопки выбора; см. IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0.
+- IAM-03-OPEN-01..05 accepted; see IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0.
 - Не закрывать TR-OPEN-004 (service_principal), EVT-OPEN-006 (точная sync/cache boundary), ADR-010 capability/role matrix и LDM-OPEN-011 privacy/legal retention без отдельных решений/проверок.
 - Этап 3 In Progress; physical audit 1.6.0 NOT PASSED; SQL/DDL/migrations запрещены.
 
