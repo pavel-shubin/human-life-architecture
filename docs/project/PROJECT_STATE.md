@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.24  
+**Версия документа:** 1.1.25  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -467,3 +467,11 @@ Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and 
 - Event inventory remains 31 candidate names / 141 candidate consumer assignments; EVT-OPEN-001..008 remain open; event applicability is NotApplicable for all current codes pending explicit edge approval.
 - Repeat audit: NOT PASSED. PM-AUD-001/002/003/005/008/009/012 Partially Addressed; PM-AUD-010 Deferred; PM-AUD-011 Open; PM-AUD-004/006/007 Addressed at documentary level.
 - Stage 3 remains In Progress. ADR-005/009/010, ADR-011 workload baseline, LDM-OPEN-011, Mermaid/DB/runtime/test evidence remain open. No SQL/DDL/migrations or physical-model acceptance.
+
+## P-06 cross-document cleanup checkpoint — 2026-12-18
+
+- Устранены противоречия после owner acceptance TR-OPEN-001..008: обновлены Typed Reference Registry 0.4.5, Enforcement Design 0.1.3, ER Registry 0.4.2, Lifecycle State Machines 0.10.8, Crosswalk 0.11.10, IAM Access Control Model 0.3.2, Physical Audit 1.8.7; PDM 0.18.8.
+- Все восемь TR решений закрыты как owner decisions на design-level. 31 owner resolver implementation, authorization/visibility checks и executable tests остаются открытыми; PM-AUD-002 Partially Addressed.
+- LSM-XW-022 и crosswalk summary скорректированы; service_principal исключён из активных grant subjects до IAM-owned registry.
+- Сохраняются независимые gates: ADR-005, ADR-009, ADR-010, ADR-011/workload, EVT-OPEN-001..008, LDM-OPEN-011, resolver/runtime, Mermaid и DB relationship evidence.
+- Stage 3 In Progress; audit NOT PASSED. No SQL/DDL/migrations or physical-model acceptance.
