@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
@@ -98,12 +98,12 @@
 | I-02 | iam.external_identity | child | user/issuer/subject/linked_at NOT NULL; UNIQUE issuer+subject |
 | I-03 | iam.role | versioned configuration reference | stable code + version_no + label + configuration_state; immutable version row; not lifecycle aggregate |
 | I-04 | iam.permission | versioned configuration reference | stable code + version_no + description + configuration_state; immutable version row; not lifecycle aggregate |
-| I-05 | iam.access_grant | table | subject/target/target_version/scope/grantor/validity/state; Role XOR Permission |
+| I-05 | iam.access_grant | table | subject/target/target_version/scope/grantor/validity/grant_state; Role XOR Permission; exact target version |
 | I-06 | Deferred pending organization/group domain approval | deferred | no table until scope approved |
 | I-07 | iam.user_session | table | user/issued/expires/fingerprint NOT NULL; revoked_at optional |
 | I-08 | iam.credential_reference | child | user/kind/secret_ref/state NOT NULL; secret bytes external |
-| I-09 | iam.access_grant.scope + policy_assignment.scope | value object | kind/id paired and allowlist-validated |
-| I-10 | iam.access_policy + policy_assignment | tables | code/version/rules schema/payload/state NOT NULL |
+| I-09 | iam.access_grant.scope + policy_assignment.scope | value object | approved finite kinds global/module/resource; global ref NULL; module registered code; resource owner-resolved typed ref |
+| I-10 | iam.access_policy + policy_assignment | tables | policy code/version/schema/payload/policy_state; assignment pins exact policy version and has independent assignment_state/validity |
 | M-01 | ingest.import_job | table | operation ID/initiator/state/created_at NOT NULL; unique operation |
 | M-02 | ingest.import_manifest | 1:1 child | job/schema version/fingerprint/payload NOT NULL |
 | M-03 | ingest.quarantine_object + object storage | table + storage | job/checksum/media/scan/object ref NOT NULL |
@@ -198,6 +198,59 @@ Root and non-root sibling uniqueness both require enforcement. Candidate options
 
 Evidence assessment component scope must use composite FK (component_id,evidence_id) to evidence_component(id,evidence_id). Whole-evidence scope requires component_id NULL; component scope requires non-NULL component_id. CHECK couples scope kind and nullability.
 
+### 4.5 Identity & Access grant and policy contracts — I-05/I-09/I-10
+
+These field contracts materialize owner-approved IAM-02 decisions. Candidate SQL types are illustrative; no DDL is authorized.
+
+**iam.access_grant**
+
+| Field | Candidate type | Null | Contract |
+|---|---|---:|---|
+| id | uuid | NO | PK; stable grant identity |
+| subject_kind / subject_ref | varchar / uuid | NO | Field-specific principal allowlist and IAM resolver; user_account supported; service_principal remains subject to TR-OPEN-004 |
+| target_kind / target_ref | varchar / uuid | NO | Exactly one target: role XOR permission; finite target-kind check |
+| target_version_no | integer | NO | Exact role/permission version; no implicit latest resolution |
+| scope_kind / scope_ref | varchar / typed ref | conditional | global => NULL; module => registered module code; resource => stable typed reference validated by owning resolver |
+| grantor_actor_kind / grantor_actor_ref | varchar / text | NO | Actor who issued the grant; cannot be self-grant |
+| valid_from | timestamptz | NO | Inclusive lower bound, evaluated using authoritative server UTC time |
+| valid_until | timestamptz | YES | Exclusive upper bound; NULL means no scheduled end; if present must be greater than valid_from |
+| grant_state | varchar(24) | NO | Pending, Active, Suspended, Revoked, Expired; only Active within validity interval can contribute a grant |
+| revoked_at | timestamptz | YES | Required for Revoked; immutable revocation timestamp |
+| created_at / operation_id | timestamptz / uuid | NO / NO | Creation provenance and idempotent command identity |
+
+**iam.access_policy**
+
+| Field | Candidate type | Null | Contract |
+|---|---|---:|---|
+| id | uuid | NO | PK; stable version identity |
+| policy_code | varchar(128) | NO | Stable logical policy identity |
+| version_no | integer | NO | Positive version; UNIQUE(policy_code, version_no) |
+| rules_schema_version | varchar(64) | NO | Versioned schema for declarative policy payload |
+| rules_payload | jsonb | NO | Schema-validated declarative rules; arbitrary executable code prohibited |
+| policy_state | varchar(24) | NO | Draft, Active, Superseded, Retired; version configuration state |
+| created_at / created_by | timestamptz / actor ref | NO | Immutable creation provenance |
+| activated_at / activated_by | timestamptz / actor ref | conditional | Required on activation; activation audited |
+
+An activated policy version is immutable. A changed policy is a new version. IAM-02-OPEN-06 governs the effect of Superseded/Retired on already-active assignments; do not infer it from policy_state alone.
+
+**iam.policy_assignment**
+
+| Field | Candidate type | Null | Contract |
+|---|---|---:|---|
+| id | uuid | NO | PK; stable assignment identity |
+| policy_id / policy_version_no | uuid / integer | NO | Exact policy version pin; no floating latest |
+| scope_kind / scope_ref | varchar / typed ref | conditional | Same approved global/module/resource rules as access_grant |
+| priority | integer | NO | Stable ordering/explanation only; cannot override deny |
+| valid_from / valid_until | timestamptz | NO / YES | Inclusive lower bound; exclusive upper bound; NULL upper bound means no scheduled end |
+| assignment_state | varchar(24) | NO | Pending, Active, Suspended, Revoked, Expired; Pending never applies |
+| assigned_by / created_at | actor ref / timestamptz | NO | Assignment provenance |
+| revoked_at / operation_id | timestamptz / uuid | conditional / NO | Revocation provenance and idempotent command identity |
+
+Policy assignment applies policy constraints to matching requests; it never grants a role or permission. At authorization time, IAM evaluates current grants, exact pinned versions, scope/time matching, applicable policy assignments and resource/assignment constraints. Any unresolved reference, invalid policy schema/evaluator error, missing positive grant or failed mandatory condition denies. Explicit deny overrides allow. Cached effective permissions are advisory only and cannot preserve access after revocation, expiry or account/session disablement.
+
+Expiry is a security-time check at every protected request: valid_from inclusive; valid_until exclusive; NULL valid_until means no scheduled end. A scheduler may append an Expired transition for history but is not the security enforcement boundary.
+
+Domain workflow approvals do not create IAM grants or policy assignments implicitly. The domain owner may request an explicit IAM command through a documented contract; the IAM module alone owns and commits the grant/assignment.
 ## 5. Typed target registries
 
 | Reference family | Owner | Allowlisted target kinds (candidate) | Validation |
