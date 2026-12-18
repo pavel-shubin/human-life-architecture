@@ -47,7 +47,7 @@
 - `docs/data-model/PHYSICAL_ER_COVERAGE.md` — 0.4.0 Draft; 22/104 intentional overview nodes; static inventory reconciliation 104/104.
 - `docs/data-model/PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md` — 0.7.0 Draft; aggregate lifecycle matrix cross-reference added; 90 prior rows + 14 corrective structures; 104/104 IDs and field lists reconciled.
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.4.0 Draft; IAM scope taxonomy accepted; TR-OPEN-001..008 remain, including service-principal identity.
-- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.6.0 Draft; synchronous IAM authorization boundary clarified; EVT-OPEN-001..008 remain.
+- `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.7.0 Draft; synchronous IAM authorization boundary includes Retired policy disablement; EVT-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.4.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
 - `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.6.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
 - `docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md` — 0.4.0 Draft; 50 aggregate kinds; IAM credential rotation separates old/new aggregate transitions.
