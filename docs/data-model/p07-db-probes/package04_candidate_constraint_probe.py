@@ -226,14 +226,14 @@ for fk_id, child_table, child_column, parent_table, nullable in remaining_fk_spe
 fk_errors=list(db.execute("PRAGMA foreign_key_check"))
 assert not fk_errors, fk_errors
 result={
- "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-008-FK026-FK027",
- "scope":"disposable in-memory synthetic schema for selected documented constraints only",
+ "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-009-FK001-FK060",
+ "scope":"disposable in-memory synthetic schema: selected existing checks plus 46 isolated per-FK probes; all 60 candidate local FKs behavior-tested",
  "python":sys.version.split()[0],"sqlite":sqlite3.sqlite_version,
  "foreign_keys_enabled":bool(db.execute("PRAGMA foreign_keys").fetchone()[0]),
  "checks":checks,"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),
  "foreign_key_check_rows":len(fk_errors),
- "limitations":["Not the complete HLA candidate schema; only selected same-revision, same-content hierarchy, cycle, subtype-slot and duplicate-pair constraints.",
- "SQLite behavior only; PostgreSQL and cross-engine semantics remain untested.",
+ "limitations":["Not the complete HLA candidate schema; the 46 new FK probes use isolated per-constraint parent/child tables, not complete owning-module tables.",
+ "SQLite-specific artifact; matching PostgreSQL assertions are executed by the separate PostgreSQL probe.",
  "No production DDL, migration, ORM schema, or engine selection."]
 }
 out=Path(__file__).with_name("package04-sqlite-candidate-run.json")
