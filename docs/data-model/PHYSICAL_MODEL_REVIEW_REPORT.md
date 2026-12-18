@@ -1,11 +1,11 @@
 # HLA — отчёт повторного аудита физической модели
 
 **Документ:** HLA-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.26  
-**Дата:** 2026-12-18  
+**Версия:** 1.2.27  
+**Дата:** 2026-12-19  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.11.2; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.11.3; P07_EVIDENCE_GATE_REGISTER.md 0.6.2; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.7; P07_5_EXECUTION_CHECKPOINT_003.md; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
 
 ## 1. Итог аудита
 
@@ -31,16 +31,16 @@
 | Finding | Severity | Current disposition | Gate to close |
 |---|---|---|---|
 | PM-AUD-001 | High | Partially addressed | После ADR-009 — executable cross-table constraint/trigger design, race-safe DB test; ensure slot/profile lifecycle semantics |
-| PM-AUD-002 | High | Partially addressed | 31 candidate typed-reference fields are reconciled; owner decisions TR-OPEN-001..008, final target-kind allowlists and resolver tests remain. |
+| PM-AUD-002 | High | Partially addressed | Owner-approved test-double coverage now 100/100 for 8/31 fields and resolver policy boundary 88/88; remaining 23 fields, production owner adapters, full authorization/visibility enforcement and runtime matrix remain open. |
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 Entity Catalog IDs map in PHYSICAL_DATA_DICTIONARY.md 0.13.5; re-open if catalog changes. |
 | PM-AUD-005 | High | Partially addressed | 104/104 table IDs and 14/14 corrective fields reconcile; 50/50 aggregate kinds and 296 transition edges are cross-checked. Five transition-code ambiguities, per-code field profiles, per-aggregate provenance, typed-reference and event gates remain. |
 | PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
-| PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
+| PM-AUD-008 | Medium | Partially addressed | Synthetic workload/ACL correctness 19/19 passed; representative volume/concurrency baseline, DB/search EXPLAIN, ranking, p50/p95/p99 and SLO evidence remain outstanding. |
 | PM-AUD-009 | Medium | Partially addressed | 31 candidate event names and 141 candidate consumer assignments inventoried; EVT-OPEN-001..008 remain for exact schemas/edges, durable audit and transport/replay. Event/outbox is opt-in only. |
 | PM-AUD-010 | Medium | Deferred gate | Privacy/legal policy and workload baseline before retention, erasure, partitioning and TTL decisions |
-| PM-AUD-011 | Medium | Open | Complete ADR-005 content format comparison and round-trip/editor/migration evidence |
+| PM-AUD-011 | Medium | Partially addressed | Corpus 15/15 / 51 assertions, component 420/420, parser/security 29/29 and serializer-linked 87/87 passed on synthetic F-02..F-06; F-01, property/fuzz, migration/backward-compatibility, editorial ergonomics and owner format choice remain open. |
 | PM-AUD-012 | Medium | Partially addressed | Exhaustive registry covers 104/104; compact views remain 22/104 by approved approach; Mermaid renderer and DB relationship validation remain unrun. |
 
 ## 4. Blocking findings
@@ -350,3 +350,10 @@ The remaining P-07 evidence activities are now coordinated under `P07_UNIFIED_EX
 ## P-07.5 consolidated owner decision batch — 2026-12-18
 
 Created P07_OWNER_DECISION_BATCH.md 0.1.0 consolidating OD-01..OD-08: ADR-005 format; ADR-009 engine; ADR-010 authorization matrix; remaining typed-reference policies; EVT-OPEN-001..008; ADR-011 workload baseline; LDM-OPEN-011 privacy/legal; and separate physical-model acceptance. Recommended package disposition is to continue evidence work under already approved contracts and keep all unresolved gates open. The owner may accept this package-level disposition or amend individual rows. No architecture decision is assumed or approved by the batch.
+
+
+## 22. P-07.5 evidence delta review — GitHub Actions run 13, 2026-12-19
+
+The focused delta review read back P07_5_EXECUTION_CHECKPOINT_003.md, P07_EVIDENCE_GATE_REGISTER.md 0.6.2, P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.7 and the successful GitHub Actions artifact for run 13. The run completed with success and the six configured JSON result files were downloaded and inspected. ADR-005, typed resolver, IAM and workload/ACL results are recorded in the current gate register.
+
+Disposition changes are evidentiary only: PM-AUD-002, PM-AUD-008 and PM-AUD-011 remain Partially Addressed with expanded synthetic/test-double evidence. No finding is promoted to Passed; all other PM-AUD dispositions remain unchanged. The successful probes do not validate production owner adapters, the complete authorization matrix, a database schema/engine, event transport, representative workload/benchmark, privacy/legal policy or XSS certification. Twenty-three typed-reference fields remain blocked. Overall verdict remains **NOT PASSED**. No owner acceptance package is issued; no SQL/DDL/migrations or production implementation is authorized.
