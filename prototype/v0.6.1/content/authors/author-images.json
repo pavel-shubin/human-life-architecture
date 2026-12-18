@@ -17,7 +17,7 @@
       "rights_scope": "Commons file page states PD in country of origin and US; faithful reproduction of a two-dimensional PD artwork. Re-check local public-domain status for any additional target jurisdictions.",
       "attribution": "Anonymous portrait, c.1790; via Wikimedia Commons.",
       "modification_note": null,
-      "asset_status": "candidate_rights_review",
+      "asset_status": "superseded_by_cc0_candidate",
       "is_primary": false,
       "sha256": null,
       "downloaded": false,
@@ -26,7 +26,8 @@
         "height": 1802,
         "bytes": 1050000,
         "checksum": null
-      }
+      },
+      "rights_status": "review"
     },
     {
       "asset_id": "HLA-AIMG-DARWIN-001",
@@ -50,7 +51,10 @@
         "width": 2448,
         "height": 3456,
         "bytes": 1190000,
-        "checksum": null
+        "checksum": {
+          "algorithm": "SHA-1",
+          "value": "77a4eb04c68e4568413aba515b0bdba94a9fee42"
+        }
       },
       "rights_status": "cleared",
       "acquisition_status": "approved_to_acquire",
@@ -279,9 +283,19 @@
         "bytes": 145870,
         "checksum": {
           "algorithm": "MD5",
-          "value": "3087dddadabdef3aad9f8a7d553dbb61"
+          "value": "3087dddadabdef3aad8f9a7d553dbb61"
         }
-      }
+      },
+      "rights_status": "cleared",
+      "acquisition_status": "not_acquired",
+      "display_allowed": true,
+      "hosting_allowed": true,
+      "derivatives_allowed": true,
+      "processing_allowed": true,
+      "commercial_use_allowed": true,
+      "rights_evidence_ref": "https://albert.ias.edu/entities/archivalmaterial/eefde79c-c0d9-4adb-a014-0abe3212610c",
+      "territory": "Worldwide under CC BY 4.0",
+      "acquisition_allowed": false
     },
     {
       "asset_id": "HLA-AIMG-SCHELER-002",
@@ -449,5 +463,5 @@
     }
   ],
   "research_checked_on": "2026-12-19",
-  "acquisition_status": "Two new rights-cleared candidates added (Kant CC0 1.0, Scheler CC BY 4.0); Darwin and Elias rights gates cleared for acquisition. Binary acquisition could not be completed in the current execution environment; all candidates remain downloaded=false and sha256=null."
+  "acquisition_status": "Rights-cleared candidates: Kant (CC0), Darwin (PD/PDM), Scheler (CC BY 4.0), Elias (CC0), Geertz (CC BY 4.0). Geertz direct file endpoint remains unresolved. All 15 candidate records remain downloaded=false; local SHA-256 and derivatives do not yet exist."
 }
