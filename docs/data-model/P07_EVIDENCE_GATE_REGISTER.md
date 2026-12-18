@@ -1,6 +1,6 @@
 # HLA — P-07 evidence gate register
 
-**Версия:** 0.6.1  
+**Версия:** 0.6.2  
 **Дата:** 2026-12-19  
 **Статус:** Active — inventory and closure criteria; no gate is closed by this register  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -18,17 +18,17 @@ P-07 объединяет независимые проверки в один у
 - Owner approval P-07 разрешает инвентаризацию, подготовку и выполнение согласованных проверок; он не является предварительным выбором DB engine, content format, IdP, permission matrix, event schema, transport или retention policy.
 - Каждый результат классифицировать отдельно: owner decision; documentary sync; read-back; test designed; test executed; audit disposition.
 
-## 2. Исходная точка, проверенная в GitLab
+## 2. Исходная точка, первоначально проверенная в GitLab; текущая копия на GitHub
 
-На ветке main прочитаны docs/project/HANDOFF.md, docs/project/PROJECT_STATE.md, docs/project/ROADMAP.md и относящиеся к P-07 спецификации.
+Исходная baseline inventory первоначально выполнялась в GitLab. Текущая authoritative copy: https://github.com/shubinlabs/human-life-architecture (ветка main); актуальные проектные документы и спецификации сверяются через GitHub.
 
 Подтверждено:
 - Stage 3 = In Progress; logical model accepted; physical model remains Draft.
-- PHYSICAL_MODEL_AUDIT.md version 1.8.9 is explicitly NOT PASSED.
+- PHYSICAL_MODEL_AUDIT.md version 1.11.2 is explicitly NOT PASSED.
 - PHYSICAL_DATA_MODEL.md version 0.18.9 remains a PostgreSQL candidate; ADR-009 is not selected.
 - PHYSICAL_EVENT_CONTRACTS.md version 1.1.6 remains Draft; EVT-OPEN-001..008 remain open.
-- IAM_ACCESS_CONTROL_MODEL.md version 0.3.2 is a design baseline; it explicitly does not approve the full permissions matrix, identity provider or DDL.
-- ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md version 0.3.0 has synthetic F-02..F-06 fixtures; F-01 provenance/permission remains unconfirmed; serializers and executable tests are absent.
+- IAM_ACCESS_CONTROL_MODEL.md version 0.3.3 is a design baseline; it explicitly does not approve the full permissions matrix, identity provider or DDL.
+- ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md version 0.4.0 has synthetic F-02..F-06 fixtures; F-01 provenance/permission remains unconfirmed; bounded serializers and executable harnesses exist and have been run as recorded in P07.5 checkpoint 003.
 - PHYSICAL_ER_VIEWS.md version 0.3.0 documents Mermaid source but states renderer/DB were not executed.
 - ADR-009, ADR-010 and ADR-011 are present as normative sections in docs/architecture/ADR/README.md; they do not have separate standalone files. ADR-009 is Open for technology selection; ADR-010 has accepted principles but exact capability/role matrix and provider/session/MFA remain Open; ADR-011 has accepted evaluation policy but engine selection remains Open. Do not create duplicate ADRs unless later governance requires them.
 - Project registers were synchronized to P-07 checkpoints; historical P-06 text remains as dated history and must not be mistaken for current state.
@@ -47,15 +47,15 @@ An additional isolated synthetic probe was executed on Python 3.13.5 / SQLite 3.
 
 | Gate | Current disposition | Evidence required to close / disposition | Dependencies / owner boundary |
 |---|---|---|---|
-| P07-G01 ADR-005 content representation | Open; Option D accepted; corpus run 002 passed 15/15 synthetic round-trips and 51 assertions; supplementary parser/sanitizer probe passed 29/29 component checks; A/B/C remain unselected | Extend beyond F-02..F-06: confirm/exclude F-01, add property/fuzz tests and broader serializer-linked grammar/security matrix, full migration/backward compatibility and editorial diff/merge study; prepare evidence-based owner decision | No production payload type or DDL. Canonical format selection requires owner decision after sufficient evidence. |
+| P07-G01 ADR-005 content representation | Open; Option D accepted; corpus run 002 passed 15/15 synthetic round-trips / 51 assertions; component probe 420/420; parser/security 29/29; serializer-linked A/B/C renderer/sanitizer probe 87/87 over F-02..F-06 and 10 hostile inputs; A/B/C remain unselected and F-01 excluded | Extend beyond F-02..F-06: confirm/exclude F-01, add broader property/fuzz tests, migration/backward compatibility and editorial diff/merge study; prepare evidence-based owner decision | No production payload type or DDL. Canonical format selection requires owner decision after sufficient evidence. |
 | P07-G02 ADR-009 database engine and constraints | Open; PostgreSQL candidate only; SQLite 3.46.1 extended synthetic probe 6/6 Pass (in addition to earlier 8/8); PostgreSQL unavailable in current environment | Compare viable engines against local-first portability, data integrity/deferrability/concurrency, security/RLS/privileges, operations/backup, migration tooling, performance and licensing; map every engine-specific constraint to executable isolated validation; document versions, trade-offs and recommendation | Final engine choice is an owner architectural decision. No production DDL/migrations. |
-| P07-G03 ADR-010 identity and authorization | Open; 23 pure-function checks of accepted IAM-02 invariants passed; full permission matrix/runtime boundary absent | Complete action × resource × scope × subject × state × context matrix; add SoD/COI, emergency access, real resolver, visibility, session/revocation/cache race, audit persistence and owner-module enforcement tests | IdP/MFA/session choices and substantive policy decisions require owner approval. Existing IAM-02 decisions remain authoritative. |
-| P07-G04 ADR-011 workload and ACL | Open; candidate query map plus benchmark protocol created; no workload/ACL measurements | Approve representative data volumes and concurrency; establish deterministic synthetic corpus; execute DB/search explain and p50/p95/p99 benchmarks plus live ACL/revocation correctness scenarios | Depends on owner-approved workload assumptions, ADR-010 matrix and isolated DB/search test environment. Search engine remains unselected. |
+| P07-G03 ADR-010 identity and authorization | Open; accepted IAM-02 baseline 23/23 plus supplementary boundary 12/12 (35/35 combined pure-function checks); full permission matrix/runtime boundary absent | Complete action × resource × scope × subject × state × context matrix; add SoD/COI, emergency access, real resolver, visibility, session/revocation/cache race, audit persistence and owner-module enforcement tests | IdP/MFA/session choices and substantive policy decisions require owner approval. Existing IAM-02 decisions remain authoritative. |
+| P07-G04 ADR-011 workload and ACL | Open; bounded synthetic ACL correctness smoke 19/19 passed; no representative workload baseline, DB/search EXPLAIN, p50/p95/p99 benchmark or SLO | Approve representative data volumes and concurrency; establish deterministic synthetic corpus; execute DB/search explain and p50/p95/p99 benchmarks plus live ACL/revocation correctness scenarios | Depends on owner-approved workload assumptions, ADR-010 matrix and isolated DB/search test environment. Search engine remains unselected. |
 | P07-G05 EVT-OPEN-001..008 | All eight open | Reconcile event candidates to exact owner commands/transitions; define versioned minimal payload schemas; approve exact producer/consumer edges and sync/async semantics; define durable audit failure behavior; merge reconciliation commands/receipts; verify synchronous IAM enforcement independent of async invalidation; define operational retry/poison/retention only with baseline/privacy inputs; define ordering/replay and failure recovery; test idempotency, duplicate, reorder, retry and outage paths | Event types/edges/payloads require owner/contract review; do not infer event for every transition. Transport depends on ADR-009 and operations. Retention depends on LDM-OPEN-011. |
 | P07-G06 LDM-OPEN-011 privacy/legal | Deferred / open | Identify data classes, purposes, processing locations, actors, access, lawful basis, user rights, retention triggers, erasure exceptions, legal holds, audit retention, backups and derived projections; obtain jurisdiction-specific legal review and explicit owner-approved policy; map each rule to data inventory and executable lifecycle tests | Cannot be closed by technical inference or generic policy text. Requires authoritative legal advice and owner approval. No retention periods or legal bases invented. |
 | P07-G07 DB relationship/constraint validation | Static mapping plus SQLite 3.46.1 synthetic probes: 8/8 initial + 6/6 extended checks Pass; full HLA model validation absent; PostgreSQL unavailable in current environment | Validate all candidate local FK, composite constraints, subtype XOR, same-revision parent references, hierarchy root/non-root uniqueness, cycles, delete/update/deferrability and concurrency invariants on an isolated engine; compare PostgreSQL when environment is available; capture exact versions, commands and results | Requires owner-approved isolated candidate schema fixture and engine comparison. No production schema or migration. |
 | P07-G08 Mermaid rendering and ER coverage | Source exists; renderer not executed | Render all Mermaid blocks in ER views and any normative diagrams using a pinned renderer; fail on syntax/render errors; verify diagram entities/edges against ER Registry and explicitly distinguish compact overview views from exhaustive registry | Renderer is documentation validation only; does not prove database relationships. |
-| P07-G09 typed-reference resolver and visibility | Owner policies accepted at design level; 31/31 registry fields inventoried; P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md 0.1.0 prepared; no resolver executed | Implement isolated contract-level resolver test doubles or executable owner adapters; test each field-specific allowlist, invalid/missing/retired targets, authorization, visibility, version and fail-closed behavior; verify all 31 registry fields and all accepted TR dispositions | Must not invent tables/columns or replace owner module contracts. |
+| P07-G09 typed-reference resolver and visibility | Owner policies accepted at design level; test doubles executed 100/100 for 8/31 fields; resolver policy-boundary probe 88/88 over the same eight approved policies; remaining 23/31 fields blocked; no production owner resolver | Complete exact policy/resolver coverage for all 31 registry fields where approved; identify named blockers for unresolved fields; add real owner adapters, production visibility/authorization and cross-module enforcement when their contracts/runtime are available | Must not invent tables/columns or replace owner module contracts. |
 | P07-G10 final physical audit | NOT PASSED | Reconcile authoritative current versions; rerun PM-AUD-001..012; every finding must be Passed with evidence, or explicitly remain open/deferred and prevent overall Passed; test evidence and static evidence distinguished | Audit cannot pass while blocking gates remain unresolved. |
 | P07-G11 physical-model acceptance | Not prepared; not requested | Only after P07-G10 Passed: prepare a separate acceptance package listing exact model version, constraints, residual risks, evidence, exclusions and permitted next actions; obtain explicit owner acceptance | P-07 approval is not physical-model acceptance and does not close Stage 3. |
 
@@ -66,7 +66,7 @@ An additional isolated synthetic probe was executed on Python 3.13.5 / SQLite 3.
 3. **P-07.3 Independent workstreams** — content serializers; DB constraint harness; authorization/resolver contracts; event contract reconciliation; Mermaid rendering; workload/ACL baseline; privacy/legal evidence gathering.
 4. **P-07.4 Defect correction and retest** — update candidate design only where evidence supports it; request owner approval for substantive architectural changes.
 5. **P-07.5 Synchronization** — update authoritative specs, test plans/results, audit findings, backlog, work log and chat log.
-6. **P-07.6 Read-back** — fetch every changed file from GitLab and compare exact expected content/version markers and cross-document references.
+6. **P-07.6 Read-back** — fetch every changed file from GitHub and compare exact expected content/version markers and cross-document references.
 7. **P-07.7 Repeat audit** — audit PM-AUD-001..012 with explicit evidence classification; do not convert untested design into Passed.
 8. **P-07.8 Report** — report closed/open/deferred gates, executed tests, failures, owner decisions still needed and audit status. Prepare separate acceptance package only if audit Passed.
 
@@ -325,3 +325,15 @@ Created P07_OWNER_DECISION_BATCH.md 0.1.0 consolidating OD-01..OD-08: ADR-005 fo
 - Latest repository HEAD: `ed7aef79a0f412445860b5b5553d1e306d575178`. All independent gates remain Open; no results are promoted.
 
 Machine output files are configured for the next permitted CI run; their existence in the repository is not asserted until the job executes. Gate status unchanged.
+
+
+## P-07.5 execution checkpoint 003 — GitHub Actions, 2026-12-19
+
+- Canonical repository: https://github.com/shubinlabs/human-life-architecture; branch main. Evidence workflow: .github/workflows/evidence.yml.
+- Successful workflow run 13: https://github.com/shubinlabs/human-life-architecture/actions/runs/50388991634; conclusion success; read-back HEAD 466bbb28ca2d83a1807a46db3871a4bb78f9b115.
+- Artifact hla-p07-evidence-13 (ID 17267243520) downloaded and inspected. It contains six JSON reports: ADR-005 corpus; serializer-linked; typed resolver; resolver policy boundary; IAM boundary; workload/ACL.
+- Executed results: ADR-005 corpus 51 assertions; component property 420/420; parser/security 29/29; serializer-linked 87/87; typed resolver test doubles 100/100 for 8/31 fields; resolver policy boundary 88/88; IAM supplementary 12/12 plus baseline 23/23; workload/ACL correctness 19/19.
+- Runtime: Python 3.13.18; Mistune 3.2.1; Bleach 4.1.0; PyYAML 6.0.3. Tests are bounded synthetic, pure-function or test-double evidence. No production owner resolver, full IAM matrix, DB engine/full schema, event transport, benchmark/SLO, legal/privacy policy or XSS certification was tested.
+- Two harness defects were corrected before successful execution: escaped inert payload text no longer creates false positives in serializer-linked checks; typed resolver module is import-safe so resolver policy-boundary checks execute and write their JSON output.
+- P07-G01, G03, G04 and G09 dispositions are updated above to reflect additional partial evidence. **No gate is closed.** ADR-005, ADR-009, ADR-010, ADR-011, EVT-OPEN-001..008 and LDM-OPEN-011 remain Open/Deferred as applicable; physical audit remains NOT PASSED; Stage 3 remains In Progress.
+- Next step: focused evidence delta review for PM-AUD-002, PM-AUD-008 and PM-AUD-011, followed by integrated PM-AUD-001..012 re-audit. No SQL/DDL/migrations or physical-model acceptance.
