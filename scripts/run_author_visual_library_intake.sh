@@ -17,17 +17,17 @@ ASSET_IDS=(
   "HLA-AIMG-ELIAS-001"
 )
 
-python "$CLI" validate --manifest "$MANIFEST"
+python3 "$CLI" validate --manifest "$MANIFEST"
 
 for ASSET_ID in "${ASSET_IDS[@]}"; do
   echo "== Acquiring $ASSET_ID =="
-  python "$CLI" acquire \
+  python3 "$CLI" acquire \
     --manifest "$MANIFEST" \
     --asset-id "$ASSET_ID" \
     --output-dir "$ORIGINALS" \
     --confirm-download
 
-  ORIGINAL_PATH="$(python - "$MANIFEST" "$ASSET_ID" <<'PY'
+  ORIGINAL_PATH="$(python3 - "$MANIFEST" "$ASSET_ID" <<'PY'
 import json, sys
 manifest_path, asset_id = sys.argv[1], sys.argv[2]
 with open(manifest_path, encoding="utf-8") as stream:
@@ -40,14 +40,19 @@ PY
 )"
 
   echo "== Processing $ASSET_ID =="
-  python "$CLI" process \
+  python3 "$CLI" process \
     --manifest "$MANIFEST" \
     --asset-id "$ASSET_ID" \
     --input "$ORIGINAL_PATH" \
     --output-dir "$DERIVATIVES/$ASSET_ID"
+
+  SITE_DERIVATIVES="prototype/v0.6.1/assets/author-visual-library/derivatives/$ASSET_ID"
+  mkdir -p "$SITE_DERIVATIVES"
+  cp "$DERIVATIVES/$ASSET_ID/primary.webp" "$SITE_DERIVATIVES/primary.webp"
+  cp "$DERIVATIVES/$ASSET_ID/thumbnail.webp" "$SITE_DERIVATIVES/thumbnail.webp"
 done
 
-python "$CLI" validate --manifest "$MANIFEST"
+python3 "$CLI" validate --manifest "$MANIFEST"
 
 echo
 echo "Acquisition and derivative generation completed."
