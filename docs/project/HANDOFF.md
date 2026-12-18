@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.32  
+**Версия:** 1.3.33  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -46,12 +46,12 @@
 - `PHYSICAL_ENFORCEMENT_DESIGN.md` 0.1.3 Draft; conditional event/outbox atomicity; no executable DDL.
 - `PHYSICAL_INTEGRITY_MATRIX.md` 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns.
 - `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1; 60/60 distinct child columns reconciled statically.
-- `PHYSICAL_MODEL_AUDIT.md` 1.11.1 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.25 **NOT PASSED**; owner acceptance not requested.
-- `P07_EVIDENCE_GATE_REGISTER.md` 0.5.8; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
+- `PHYSICAL_MODEL_AUDIT.md` 1.11.2 **NOT PASSED**; `PHYSICAL_MODEL_REVIEW_REPORT.md` 1.2.26 **NOT PASSED**; owner acceptance not requested.
+- `P07_EVIDENCE_GATE_REGISTER.md` 0.5.9; `ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.4.0; `ADR-005_COMPARISON_RUN_002.md` 0.1.0; ADR-005 harness and results committed; SQLite and IAM invariant probes, event reconciliation and workload/ACL protocol recorded.
 - `PHYSICAL_CORRECTIVE_DESIGN.md` 0.7.3; CD-OPEN-001..010 and P-01..P-04 contracts incorporated.
 - `IAM_ACCESS_CONTROL_MODEL.md` 0.3.3; common authorization boundary; ADR-010 exact matrix remains open.
 
-- P-07_OWNER_DECISION_BATCH.md 0.1.1 — consolidated owner review OD-01..OD-08; no new decision assumed.\n\n## P-07.5 текущие evidence-артефакты
+- P07_OWNER_DECISION_BATCH.md 0.1.1 — consolidated owner review OD-01..OD-08; no new decision assumed.\n\n## P-07.5 текущие evidence-артефакты
 
 - `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.3 — единый execution envelope; шесть потоков.
 - `P07_EVIDENCE_GATE_REGISTER.md` 0.5.8 — все независимые gates; ни один не закрыт.
@@ -93,7 +93,7 @@ Latest confirmed evidence:
 - **WS-5 workload/ACL:** parameterized synthetic corpus smoke 19/19 Pass. Not a representative workload baseline, performance benchmark, EXPLAIN or SLO.
 - **WS-6 DB/ER:** SQLite synthetic probes 8/8 + 6/6. PostgreSQL binaries/server/client/drivers, Docker/Podman and Mermaid CLI unavailable; full DB validation, cross-engine comparison and renderer execution blocked.
 - LDM-OPEN-011 remains Deferred; no qualified legal review or privacy/retention/erasure policy.
-- Current audit 1.11.1 and review report 1.2.25 remain **NOT PASSED**. Stage 3 In Progress; physical model not accepted; no SQL/DDL/migrations.
+- Current audit 1.11.2 and review report 1.2.26 remain **NOT PASSED**. Stage 3 In Progress; physical model not accepted; no SQL/DDL/migrations.
 
 Next: continue remaining serializer-linked ADR-005 tests, expand resolver coverage only where exact approved policy exists, continue IAM test-double corrections within accepted contracts, complete workload corpus/ACL oracle coverage, and keep database/renderer/legal blockers explicit. Prepare one consolidated owner decision batch after executable independent work is complete. Do not infer unresolved policy or close gates without evidence.
 
