@@ -1,6 +1,6 @@
 # AZH — бэклог
 
-**Версия:** 1.0.44  
+**Версия:** 1.0.45  
 **Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
@@ -519,3 +519,11 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 - [ ] Obtain owner-approved workload volumes/concurrency before generating benchmark corpus or selecting numeric SLOs; then execute DB/search/ACL benchmarks.
 - [ ] Run Mermaid renderer/ER coverage validation when a pinned renderer is available.
 - [ ] Obtain qualified legal review and explicit owner policy for LDM-OPEN-011.
+
+
+## P-07.4 resolver test design checkpoint — 2026-12-18
+
+- [x] Reconcile all 31 field-specific typed-reference registry entries into a dedicated resolver conformance test plan; define 20 positive/negative vectors (design only).
+- [ ] Implement isolated test doubles for approved finite allowlists; keep candidate-only field policies blocked rather than guessed.
+- [ ] Execute per-field resolver, visibility, version/snapshot, lifecycle and authorization vectors; retain machine-readable results.
+- [ ] Complete owner-approved action × capability × role × scope matrix and real authorization-boundary tests under ADR-010.
