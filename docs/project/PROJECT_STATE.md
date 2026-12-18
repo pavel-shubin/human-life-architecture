@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.40  
+**Версия документа:** 1.1.41  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (AZH) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.10.0 NOT PASSED; P-07 active — ADR-005 corpus run 002 and SQLite behavior probe executed; independent gates remain open |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.10.4 NOT PASSED; P-07.5 unified execution package active — six coordinated workstreams; independent gates remain open |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitLab | main; документы обновляются с read-back |
@@ -546,3 +546,8 @@ P-07.3 дополнен SQLite extended probe: Python 3.13.5 / SQLite 3.46.1, 6/
 ## P-07.3 ADR-005 parser/sanitizer evidence — 2026-12-18
 
 Дополнительный изолированный ADR-005 probe прошёл 29/29: 16 Markdown grammar/edge samples, 12 hostile HTML/URL sanitizer cases, 1 PyYAML SafeLoader rejection. Артефакты: ADR-005_PARSER_SECURITY_PROBE.md 0.1.0 и adr005-harness/parser_security_probe.py + parser-security-run.json. Это компонентные проверки, не A/B/C serializer round-trip, не fuzz/XSS certification и не migration evidence. ADR-005 обновлён до 0.4.1; P07_EVIDENCE_GATE_REGISTER 0.5.0; PHYSICAL_MODEL_AUDIT 1.10.3 NOT PASSED; PHYSICAL_MODEL_REVIEW_REPORT 1.2.17 NOT PASSED. F-01 remains excluded; no format selected; Stage 3 In Progress; no DDL/SQL/migrations.
+
+
+## ## P-07.5 unified execution package — 2026-12-18
+
+Вся оставшаяся работа P-07.3/P-07.4 и последующие зависимые действия объединены в `docs/data-model/P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0. Пакет координирует шесть потоков: ADR-005; typed-reference resolver; IAM authorization; event reconciliation; workload/search/ACL; DB constraints/ER/engine validation. Это один управляемый цикл исполнения, но независимые evidence gates и владельческие решения сохраняются. Текущие подтверждённые статусы: ADR-005 0.4.1; SQLite probes 8/8 + 6/6 synthetic; ADR-005 parser/sanitizer 29/29 component checks; resolver plan 31 fields/20 vectors (design only); audit 1.10.4 NOT PASSED; review 1.2.18 NOT PASSED. PostgreSQL, workload assumptions and qualified legal review remain external blockers. Stage 3 In Progress; no gate closed; no SQL/DDL/migrations or physical acceptance.
