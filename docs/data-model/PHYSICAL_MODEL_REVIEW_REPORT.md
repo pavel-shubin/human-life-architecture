@@ -1,11 +1,11 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 0.9.0  
+**Версия:** 1.0.0  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
-**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.11.0  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.6.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.5.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.3.0; IAM_ACCESS_CONTROL_MODEL.md 0.2.0; ADR-018.
+**Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.12.0  
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.7.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.2.0 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_COVERAGE.md 0.4.0; PHYSICAL_MODEL_AUDIT.md 1.6.0; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.4.0; IAM_ACCESS_CONTROL_MODEL.md 0.3.0; IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0; ADR-018.
 
 ## 1. Итог аудита
 
@@ -34,7 +34,7 @@
 | PM-AUD-002 | High | Partially addressed | Final per-field target-kind allowlists reconciled with FRs, MODULE_CONTRACTS, workflows and IAM permissions; contract test matrix |
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 catalog entries mapped; re-open if catalog changes |
-| PM-AUD-005 | High | Partially addressed | 104/104 inventory and field lists reconciled; 50/50 aggregate coverage; IAM-01/02 field semantics and scope/version/validity decisions now addressed at design level (ADR-017/018; PDM 0.11.0; dictionary 0.6.0; crosswalk 0.3.0). Other lifecycle/provenance, capability matrix, service-principal, IAM-02-OPEN-06, typed/event, privacy/retention and runtime/DB gates remain. |
+| PM-AUD-005 | High | Partially addressed | 104/104 inventory and field lists reconciled; 50/50 aggregate coverage; IAM-01/02 field semantics, scopes/version/validity, and Superseded/Retired policy behavior are addressed at design level (ADR-017/018; PDM 0.12.0; dictionary 0.7.0; crosswalk 0.4.0). IAM-03 credential rotation/LSM-XW-003 remains open alongside other lifecycle/provenance, capability matrix, service-principal, typed/event, privacy/retention and runtime/DB gates. |
 | PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
 | PM-AUD-008 | Medium | Partially addressed | Workload baseline, query plans, language/ACL benchmarks and index tuning |
@@ -101,7 +101,7 @@ Evidence: `PHYSICAL_FK_COLUMN_RECONCILIATION.md` 0.1.1, read back from GitLab ma
 
 A naming mismatch was corrected: the physical inventory now uses `science.evidence_assessment.component_id` (nullable composite FK) consistently with the data dictionary and matrix. The previous 59 count omitted this explicitly modeled composite member.
 
-No database catalog, DDL compilation, DB engine or runtime tests were performed. Engine-specific validation remains pending ADR-009. IAM-01/02 owner decisions do not close PM-AUD-005 or authorize implementation. Overall physical-model review remains **NOT PASSED** due to other findings and open gates; no owner acceptance package is issued.
+No database catalog, DDL compilation, DB engine or runtime tests were performed. Engine-specific validation remains pending ADR-009. IAM-01/02 owner decisions, including IAM-02-OPEN-06, do not close PM-AUD-005 or authorize implementation. Overall physical-model review remains **NOT PASSED** due to other findings and open gates; no owner acceptance package is issued.
 
 
 ## 11. PM-AUD-005 row-level reconciliation evidence — 2026-12-17
