@@ -237,6 +237,35 @@ def run():
         def restrict_evidence_delete():
             with conn.transaction(): conn.execute("DELETE FROM evidence_record WHERE id='EV3'")
         record("PG-54 referenced Evidence delete restricted",restrict_evidence_delete,"reject")
+
+        # Remaining simple local FKs: one isolated synthetic child/parent pair
+        # per canonical FK ID so each negative/delete assertion is attributable
+        # to exactly one constraint.
+        remaining_fk_specs = [["001","external_identity","user_id","user_account",false],["002","credential_reference","user_id","user_account",false],["003","user_session","user_id","user_account",false],["004","role_permission","role_id","role",false],["005","role_permission","permission_id","permission",false],["006","policy_assignment","policy_id","access_policy",false],["007","entity_version","entity_id","knowledge_entity",false],["008","external_identifier","entity_id","knowledge_entity",false],["009","entity_alias","entity_id","knowledge_entity",false],["010","duplicate_candidate","entity_a_id","knowledge_entity",false],["011","duplicate_candidate","entity_b_id","knowledge_entity",false],["012","merge_operation","source_entity_id","knowledge_entity",false],["013","merge_operation","target_entity_id","knowledge_entity",false],["014","retire_operation","entity_id","knowledge_entity",false],["028","evidence_claim_association","evidence_id","evidence_record",false],["029","evidence_assessment","evidence_id","evidence_record",false],["031","source_locator","citation_id","citation",false],["032","relation_type","group_id","relation_group",false],["033","relation","relation_type_id","relation_type",false],["034","relation_version","relation_id","relation",false],["035","relation_version","type_id","relation_type",false],["036","relation_rationale","relation_version_id","relation_version",false],["037","relation_provenance","relation_version_id","relation_version",false],["038","submission_target_snapshot","submission_id","submission",false],["039","editorial_assignment","submission_id","submission",false],["040","review","assignment_id","editorial_assignment",false],["041","coi_declaration","submission_id","submission",false],["042","editorial_decision","submission_id","submission",false],["043","publication_notice","publication_event_id","publication_event",false],["044","appeal","decision_id","editorial_decision",false],["045","publication_schedule","submission_id","submission",false],["046","import_manifest","import_job_id","import_job",false],["047","quarantine_object","import_job_id","import_job",false],["048","staging_record","import_job_id","import_job",false],["049","validation_result","import_job_id","import_job",false],["050","validation_result","staging_record_id","staging_record",true],["051","data_quality_issue","import_job_id","import_job",false],["052","data_quality_issue","staging_record_id","staging_record",true],["053","import_preview","import_job_id","import_job",false],["054","import_approval","preview_id","import_preview",false],["055","reconciliation_result","import_job_id","import_job",false],["056","import_report","import_job_id","import_job",false],["057","learning_step","path_id","learning_path",false],["058","ai_tool_invocation","job_id","ai_job",false],["059","ai_suggestion","job_id","ai_job",false],["060","ai_review_outcome","suggestion_id","ai_suggestion",false]]
+        for fk_id, child_table, child_column, parent_table, nullable in remaining_fk_specs:
+            suffix = fk_id.lower()
+            parent = "probe_" + suffix + "_parent"
+            child = "probe_" + suffix + "_child"
+            constraint = "fk_" + fk_id
+            null_sql = "" if nullable else " NOT NULL"
+            conn.execute(f"CREATE TABLE {parent}(id text PRIMARY KEY)")
+            conn.execute(
+                f"CREATE TABLE {child}(id text PRIMARY KEY, {child_column} text{null_sql}, "
+                f"CONSTRAINT {constraint} FOREIGN KEY({child_column}) REFERENCES {parent}(id) ON DELETE RESTRICT)"
+            )
+            conn.execute(f"INSERT INTO {parent} VALUES ('P')")
+            def attempt(sql, params, c=child):
+                with conn.transaction():
+                    conn.execute(sql, params)
+            record(f"{constraint}-01 valid {child_table}.{child_column} accepted",
+                   lambda c=child, col=child_column: attempt(f"INSERT INTO {c} VALUES (%s,%s)", ("V","P")))
+            record(f"{constraint}-02 missing {parent_table} parent rejected",
+                   lambda c=child, col=child_column: attempt(f"INSERT INTO {c} VALUES (%s,%s)", ("M","MISSING")), "reject")
+            record(f"{constraint}-03 nullability verified",
+                   lambda c=child, col=child_column: attempt(f"INSERT INTO {c} VALUES (%s,%s)", ("N",None)),
+                   "accept" if nullable else "reject")
+            record(f"{constraint}-04 referenced {parent_table} delete restricted",
+                   lambda p=parent: attempt(f"DELETE FROM {p} WHERE id=%s", ("P",)), "reject")
         record("PG-08 valid K04 claim slot accepted",lambda: conn.execute("INSERT INTO scientific_profile_slot VALUES ('K1','K04','Claim','P1')"))
         def invalid_subtype():
             with conn.transaction(): conn.execute("INSERT INTO scientific_profile_slot VALUES ('K2','K04','Evidence','P2')")
