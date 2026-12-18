@@ -588,3 +588,13 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - Permission-request campaign and paid licensing removed from scope. Authors without a qualifying image retain the initials/no-image fallback; no weakening the policy to reach ten portraits.
 - Added `docs/content/AUTHOR_VISUAL_LIBRARY_1.0_FREE_REUSE_POLICY.md` and recorded preliminary candidate dispositions.
 - No original binaries acquired, no local SHA-256 hashes, no primary portraits approved. No UI/design, canonical/physical model, SQL/DDL/migrations, or main-branch changes. Draft MR remains open; network-enabled asset acquisition and validation remain pending.
+
+
+## 31. HLA Author Visual Library — free-reuse source research (2026-12-19)
+
+- Manifest `1.0.0-draft.5`: 15 candidate records / ten authors. Added Kant CC0 1.0 Rijksmuseum engraving and Scheler CC BY 4.0 Rudolf Großmann 1925 drawing.
+- Rights-cleared candidates for controlled intake: Kant, Darwin (PD/PDM), Scheler, Elias (CC0), and Geertz (CC BY 4.0). Geertz's direct binary endpoint remains unresolved.
+- Boas, Vygotsky, Cassirer, Leontiev and Rubinstein have no accepted image in the current pass; territorial-only, unclear, permission-dependent and paid sources excluded. Preserve initials fallback.
+- Added source research report and revised acquisition plan/README; test manifest count updated to 15.
+- External image binary download failed in this execution environment. No original binaries, local SHA-256 hashes, derivatives, or primary-approved assets. Acquisition/processing/visual validation/final acceptance remain pending network-enabled execution.
+- No UI/design, canonical/physical model, SQL/DDL/migrations, or main-branch changes. Draft MR remains open.

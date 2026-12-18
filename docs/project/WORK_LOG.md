@@ -688,3 +688,13 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 - Removed rights-request correspondence and paid license purchase from scope. If no qualifying image is found for an author, preserve the no-image/initials fallback; do not relax the rule.
 - Added `docs/content/AUTHOR_VISUAL_LIBRARY_1.0_FREE_REUSE_POLICY.md` with candidate dispositions and intake gates.
 - No binaries downloaded, no SHA-256 computed, no asset approved, and no UI/data-model/SQL/DDL/migration changes. Draft MR remains open; acquisition still requires network-enabled execution.
+
+
+## 2026-12-19 — Free-reuse source research and manifest draft.5
+
+- Expanded the manifest from 13 to 15 candidates across ten authors; added Rijksmuseum Kant engraving RP-P-1886-A-10329 under CC0 1.0 and Rudolf Großmann's 1925 Max Scheler drawing under CC BY 4.0.
+- Reconciled Darwin (PD/PDM 1.0) and Elias (CC0 1.0) as rights-cleared candidates; Geertz IAS 1992 record identifies CC BY 4.0, but the direct binary endpoint remains unresolved.
+- Rejected territorial-only/unclear/permission-dependent/paid candidates for Scheler, Boas, Cassirer, Leontiev and Rubinstein. Vygotsky remains held because the underlying 1923 photograph's authorship/rights chain is unresolved. Do not substitute unrelated persons or a grave image for a portrait.
+- Added `FREE_REUSE_SOURCE_RESEARCH_2026-12-19.md`; revised acquisition plan and package README; updated manifest and test fixture count.
+- Network download attempt for the Elias original failed in the current execution environment. No original binaries, local SHA-256 values or derivatives exist; no primary assets are approved. No UI/model/SQL/DDL/migration changes.
+- Next: run controlled intake from a network-enabled runner/workstation, starting with Kant, Darwin, Scheler and Elias; resolve the IAS Geertz file endpoint; then perform local hashes, derivative processing and visual checks. Search remaining five authors only for open-licence/clear global-PD candidates; otherwise preserve initials.

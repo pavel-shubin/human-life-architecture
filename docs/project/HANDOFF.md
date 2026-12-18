@@ -487,3 +487,12 @@ CI is configured but GitLab pipeline creation is blocked by account identity ver
 Owner narrowed the library to assets freely reusable by anyone without individual permission, correspondence, or payment. Apply only CC0, standard CC licenses permitting commercial reuse and derivatives (e.g. CC BY / CC BY-SA), or clearly established worldwide Public Domain/PDM. Exclude territorial-only PD claims, NC/ND, research-only/educational-only restrictions, paid licenses, permission-required archives, and ambiguous rights. Do not contact archives or purchase licenses. If no qualifying portrait exists, retain initials/no-image fallback.
 
 Decision and candidate triage: `docs/content/AUTHOR_VISUAL_LIBRARY_1.0_FREE_REUSE_POLICY.md`. Existing acquisition tooling remains gated; do not mark any asset acquired/approved until the binary is actually downloaded, hashed, visually verified, and its rights record passes the policy. No UI/design, author model, SQL/DDL/migration, or main-branch changes. Network-enabled acquisition remains the next execution dependency.
+
+
+## 2026-12-19 — Free-reuse research and intake handoff
+
+Manifest is `1.0.0-draft.5` with 15 candidate records across ten authors. Rights-cleared candidates for controlled intake: Kant (Rijksmuseum CC0 1.0 engraving RP-P-1886-A-10329), Darwin (Maull & Fox c.1854, Commons PD/PDM), Scheler (Rudolf Großmann 1925 drawing, CC BY 4.0), Elias (Rob Bogaerts/Anefo 1987, CC0 1.0), and Geertz (IAS 1992 Randall Hagadorn photograph, CC BY 4.0). Geertz's direct file endpoint still needs resolution. No files have been downloaded; all local SHA-256 values remain null and no derivative exists.
+
+Boas candidates have territorial-only rights assertions; Vygotsky's underlying photo chain is unresolved; Cassirer remains unclear/permission-dependent; Leontiev's TASS file is paid; Rubinstein's archive and reproductions lack an open licence. Continue only with freely reusable alternatives; do not contact rights holders or pay. Keep initials fallback.
+
+A direct HTTPS download attempt from this environment failed. Use a network-enabled runner/operator workstation with the repository's gated acquisition CLI. No UI/design, data-model, SQL/DDL/migration or main-branch changes. Draft MR remains open; CI currently has failed pipeline creation and zero jobs, so no tests are claimed as run.
