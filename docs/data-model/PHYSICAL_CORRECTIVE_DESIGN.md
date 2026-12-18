@@ -1,7 +1,7 @@
 # AZH — корректирующее проектирование provenance, lifecycle, merge и versioning
 
 **Документ:** AZH-PHYSICAL-CORRECTIVE-DESIGN  
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Owner-approved design principles (CD-OPEN-001..010 Accepted 2026-12-17); physical source-model materialization in progress  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_LIFECYCLE_PROVENANCE_RECONCILIATION.md 0.2.1; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.1.0; PHYSICAL_EVENT_CONTRACTS.md 0.1.0; MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; accepted LOGICAL_DATA_MODEL.md 0.3.0.
@@ -119,13 +119,14 @@ Transition append-only. Текущее state в корневой записи �
 
 Stable public_id и внутренний entity ID не меняются при rename, alias, reclassification, retire или merge. Knowledge Core остаётся единственным владельцем canonical identity, node type и canonical resolution.
 
-Candidate lifecycle:
-- Active — доступна для обычных owner-validated operations;
-- Retired — обычное создание новых связей/публикаций запрещено согласно type policy; historical reads разрешены;
-- Merged — source identity сохраняется, но current canonical resolution указывает на target; прямые новые ссылки на source не создаются;
-- Restricted — optional policy state, если утверждённый security/legal workflow требует ограничить использование; не вводить до permission/privacy policy review.
+**Owner decision LSM-XW-004 (2026-12-18):** canonical lifecycle enum is exactly Active, Protected, Retired, Merged. Variant C was selected; Retiring is not an entity state and is represented only by retire_operation. The optional Restricted candidate is not part of the enum.
 
-Это не утверждённый окончательный enum: owner должен проверить применимость Restricted и точные eligibility rules по типам K-01..K-09. Merged не синоним Retired. Alias string, external identifier, public route alias и entity redirect — разные сущности.
+- Active — canonical entity is eligible for ordinary owner-validated operations subject to authorization, visibility and policy.
+- Protected — explicit protection imposed by an authorized owner/authority; blocks ordinary mutation, merge and retirement while effective. Historical/administrative reads remain permission-gated. Release requires the imposing authority to confirm that its protection basis has ended; an independent legal/privacy/safety hold cannot be bypassed.
+- Retired — retirement completed; no new canonical bindings/publication or ordinary mutation; historical identity and reads remain available subject to authorization/privacy policy. retired_at is set.
+- Merged — source identity is preserved, but canonical resolution points to an eligible target; no new direct references to the source. retired_at remains NULL.
+
+Retired and Merged are terminal. There is no direct restore or unmerge; a repair is a new compensating operation with its own authorization, version and audit trail. Alias string, external identifier, public route alias and entity-to-entity resolution remain distinct.
 
 ### 4.2 Preconditions и validation
 
@@ -359,3 +360,31 @@ This design addresses the conceptual corrective gaps but does not by itself clos
 7. Re-run PM-AUD-005 and the full physical audit; no DDL until overall audit Passed and physical model separately accepted.
 
 Current result: CD-OPEN-001..010 Accepted by owner; 14 corrective structures materialized; 104/104 table IDs and field lists statically reconciled. PM-AUD-005 remains Partially Addressed due to remaining state-machine, provenance applicability, resolver, typed-reference, event and runtime-enforcement gaps; overall physical audit remains NOT PASSED.
+
+
+### 4.7 Owner decision LSM-XW-004 — exact lifecycle and guards
+
+**Allowed entity transitions**
+1. ∅ → Active (register): fixed K-01..K-09 node type, stable identity, authorized create capability and creation provenance.
+2. Active → Protected (protect): authorized protection capability; non-empty reason code; expected aggregate version; decision/context reference when protection is based on a formal hold or governance decision.
+3. Protected → Active (unprotect): only the authority that imposed the protection (or its explicitly authorized successor) may release it; release decision/reason and expected version are mandatory. Any still-effective independent hold keeps the operation denied.
+4. Active → Retired (retire): only in the same Knowledge Core local transaction that completes an approved retire_operation after policy/hold and mandatory consumer gates pass. Set retired_at and append the entity transition/version atomically.
+5. Active → Merged (merge_source): only in the same Knowledge Core local transaction that commits the approved merge and activates entity_resolution. Source and target differ; node types match by default; target is canonical Active; no cycle or active competing operation; both versions are rechecked.
+
+No other entity transition is allowed. Protected cannot be retired or merged directly. It must be released first, and release cannot override a legal/privacy/safety hold. Retired and Merged cannot return to Active. A merge target cannot be Protected, Retired or Merged.
+
+**Retirement without a Retiring entity state**
+- Proposed/Approved retirement does not alter the entity lifecycle.
+- When retire_operation enters Applying or NeedsReconciliation, Knowledge Core treats the entity as operation-locked: reject conflicting edits, merge, duplicate resolution changes, new bindings and publication-affecting mutations that could invalidate the pinned impact manifest. The entity lifecycle remains Active.
+- Only successful operation completion changes Active→Retired and sets retired_at. A failed/rejected/cancelled pre-apply operation leaves entity lifecycle unchanged. Exact operation failure/retry/receipt state machine is LSM-XW-006 and is not invented here.
+- The lock is enforced by Knowledge Core command/resolver checks against its own retire_operation record; it is not a new lifecycle state or cross-module lock table.
+
+**Resolver and field semantics**
+- Active: resolves to itself; eligible for new owner-validated references.
+- Protected: resolves to itself but is protected; new bindings/public exposure fail closed until policy explicitly permits them. Protection is not an access grant.
+- Retired: resolves to itself as historical identity; no new canonical binding/publication.
+- Merged: resolves through exactly one active entity_resolution to the canonical target; resolver returns both requested source ID and resolved canonical ID, source state, resolution status and resolution version. The active target must itself be canonical Active. No cycles, chains or target redirects are accepted at merge commit.
+- Historical references retain their original requested ID and snapshot. Consumers resolve current canonical identity only through their registered field-specific owner contract; no blind cross-module rewrite.
+- retired_at is non-NULL iff lifecycle_state = Retired; it remains NULL for Active, Protected and Merged. Transition history records actor, reason, decision and immutable context where required.
+
+These guards are a documentary design baseline. Exact permission-to-role mapping remains ADR-010; typed-reference allowlists remain TR-OPEN-001..008; event/cache behavior remains EVT-OPEN-001..008; privacy/legal hold/retention remains subject to LDM-OPEN-011. No DDL or runtime enforcement is implied.
