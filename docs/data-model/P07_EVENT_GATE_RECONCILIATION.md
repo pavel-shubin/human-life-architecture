@@ -47,6 +47,7 @@
 
 - Workflow: [HLA Package 3 event inventory guard](https://github.com/shubinlabs/human-life-architecture/actions/runs/50403508620), **SUCCESS** on exact code head `ad06245f87c01c0b516b98a6956ff5478077172b`.
 - Environment: GitHub-hosted Ubuntu; Python 3.13.18; standard-library parser.
+- Initial workflow attempt 50403448124 failed because the probe resolved source paths one directory too high; corrected in the test harness, not in the HLA model. Corrected run 50403508620 passed.
 - Executed **8/8 assertions**: 31 source event families; 31 owner-decision rows aligned field-for-field (producer, event code, aggregate candidate and consumer text); 141 candidate consumer assignments; all 12 producer modules mapped to the module-contract inventory; 306/306 lifecycle transition rows remain `NotApplicable*`; zero approved event edges.
 - Machine-readable artifact: `hla-package-03-event-inventory-guard` (artifact ID `17274086274`).
 - Scope limits: static cross-document consistency only. This does not establish owner command/transition identity, event schemas, approved edges, transport, outbox/inbox placement or runtime delivery. Package 2 IAM and Package 6 privacy/retention dependencies remain.
