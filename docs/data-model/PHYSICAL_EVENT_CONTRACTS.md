@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 1.1.1  
+**Версия:** 1.1.2  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -222,3 +222,15 @@ The owner-approved LSM-XW-011..013 lifecycle contracts require the existing Edit
 - Corrected/retracted events preserve prior event and notice history. Failed publication attempts emit no publication-published event. A retry uses a new attempt identity.
 
 Producer-local aggregate mutation, transition and outbox record remain atomic; consumers use inbox idempotency and owner-local projection invalidation/rebuild. At-least-once delivery only; no exactly-once/distributed transaction assertion. Event payload schemas, transport, retries, synchronous cache invalidation and durable audit failure behavior remain subject to EVT-OPEN-001..008, particularly EVT-OPEN-006. No new event type is approved by this addendum.
+
+## 17. P-03 Import apply and owner receipt event boundary
+
+The accepted P-03 contract preserves the existing event boundary; it does not approve a new event type or payload schema.
+
+- ingest.job.state_changed may communicate committed Import job transitions, including Applying, NeedsReconciliation, Applied and Reported, to registered consumers. ingest.reconciliation.required may signal that owner outcomes require reconciliation. These events do not assert that a domain mutation occurred.
+- A durable owner receipt is authoritative at the owning module. It may be returned synchronously by the owner command contract; if an asynchronous response is required, it must use an explicitly approved owner-produced event/inbox path and stable correlation/idempotency identity. No new event name, transport or central receipt store is authorized here.
+- Import must not infer success from command dispatch, timeout, transport acknowledgement or event delivery. It reconciles against the owner's durable outcome and exact command/target/version evidence.
+- Producer-local state/receipt/outbox atomicity and consumer-local inbox/effect atomicity remain required where an approved asynchronous path is used. Delivery is at-least-once; duplicate receipts are idempotently recognized; mismatched or stale receipts fail closed.
+- The Import module emits its own job/reconciliation state only after its local commit. Owner modules remain the sole producers of their canonical domain change facts.
+
+No new event schema or delivery guarantee is approved. EVT-OPEN-001..008 remain open; in particular exact asynchronous transport/cache/visibility guarantees are not changed by P-03.
