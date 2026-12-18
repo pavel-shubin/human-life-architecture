@@ -642,3 +642,8 @@ Environment rechecked: Python 3.13.5, SQLite 3.46.1, FTS5 enabled; PostgreSQL se
 ## P-07.3 ADR-005 parser/sanitizer probe — 2026-12-18
 
 Выполнен supplementary component probe: 16 Markdown parser edge samples, 12 hostile HTML/URL sanitizer cases и 1 PyYAML SafeLoader constructor rejection; 29/29 Pass. Скрипт, JSON results и отчёт созданы и записаны в GitLab. ADR-005 обновлён до 0.4.1; gate register 0.5.0; audit 1.10.3 NOT PASSED; review report 1.2.17 NOT PASSED. Ограничения явно зафиксированы: нет A/B/C serializer-linked fuzz/security, XSS certification, migration chain или ergonomics evidence.
+
+
+## P-07.5 unified package preparation — 2026-12-18
+
+Создан `docs/data-model/P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0, объединяющий оставшуюся работу и последующие зависимости в шесть согласованных workstreams: ADR-005; resolver; IAM; events; workload/search/ACL; DB/ER/engine. Пакет определяет интегрированный цикл исполнения, общие evidence/read-back требования, блокеры и условия возобновления, единый decision batch и повторный аудит. Обновлены P07_EVIDENCE_GATE_REGISTER 0.5.1, PHYSICAL_MODEL_AUDIT 1.10.4, PHYSICAL_MODEL_REVIEW_REPORT 1.2.18, PROJECT_STATE 1.1.41, HANDOFF 1.3.22, ROADMAP 1.0.33, BACKLOG 1.0.47. Это подготовка и синхронизация плана; новые тесты не запускались, gates не закрывались.
