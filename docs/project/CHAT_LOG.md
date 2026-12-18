@@ -572,3 +572,12 @@ User confirmed that the project must be called **HLA**. Legacy `прежнее �
 ## 2026-12-19 — Главная страница: статьи и обложка книги
 
 По обратной связи владельца подготовлено изменение главной страницы: две карточки доступных статей вместо одиночной кнопки, которая всегда открывала `01-02`; кликабельная обложка ведёт к оглавлению книги 01. Обложка выровнена, добавлены адаптивная компоновка и состояния клавиатурного фокуса. Изменения находятся в ветке `fix/home-article-discovery-and-cover-link`; merge, автоматические проверки и публикация GitHub Pages ещё ожидаются. Визуальную приёмку после публикации должен подтвердить владелец. Статусы этапа 3 не изменены.
+
+
+## 2026-12-19 — PR #27 merged and GitHub Pages published
+
+- Пользователь одобрил пакетное изменение главной страницы; PR [#27](https://github.com/shubinlabs/human-life-architecture/pull/27) успешно влит в `main` merge commit `0a8748725416ed819b402e1bde4787c9febff082`.
+- GitHub Actions на merge SHA: Mermaid validation run [50408971138](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971138) (при последней проверке ещё выполнялся); evidence checks run [50408971145](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971145) — SUCCESS; Pages deploy run [50408971182](https://github.com/shubinlabs/human-life-architecture/actions/runs/50408971182) — SUCCESS, все шаги deploy завершены успешно.
+- Pages artifact `github-pages` ID `17275069137`, 116,968 bytes. Архив artifact был скачан и проверен: содержит `index.html`, `styles.css`, `src/ui/renderers.js`, `src/app.js`, article data и markdown для `01-01` и `01-02`; renderer содержит карточки статей и `data-book="01"`, CSS — стили карточек и интерактивной обложки.
+- GitHub Pages deployment job сообщил `Reported success!` и environment URL https://shubinlabs.github.io/human-life-architecture/ . Прямой внешний браузерный fetch через доступный web-инструмент вернул Internal Error; следовательно, успешная публикация и содержимое опубликованного артефакта подтверждены, но живое визуальное отображение на стороне браузера пользователя не подтверждено. Требуется пользовательская визуальная приёмка (обновить страницу без кеша и проверить обе статьи и обложку).
+- В `main` выполнен read-back renderer и CSS: изменения PR присутствуют. Этап 3, физическая модель и evidence gates по смыслу UI-задачи не меняются.
