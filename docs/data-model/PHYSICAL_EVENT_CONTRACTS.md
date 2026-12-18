@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 1.1.0  
+**Версия:** 1.1.1  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -208,3 +208,17 @@ Availability cache keys, if implemented, must include asset byte identity, scan 
 ## 15. P-01 event boundaries — LSM-XW-008..010 (2026-12-18)
 
 Event payload schemas and exact synchronous cache boundary are not fully approved; EVT-OPEN-006 remains open. Content freeze event is emitted only after exact revision freeze and immutable snapshot token commit; it identifies item, revision/version, checksum, locale and token. Consumers pin exact snapshot. Content retirement signals ineligibility for new work, not an editorial unpublish command; Editorial performs its own authorized action. Scientific events identify exact record/version and method/scope; Evidence–Claim events pin both endpoint versions; no event asserts truth/publication. Source verification means identity/provenance only. Graph events identify taxonomy/group/type versions; new relations require Active group/type; deprecation does not rewrite existing relations. Relation revision pins endpoint snapshots and exact type/group version. Owner-local outbox/effect atomicity and at-least-once idempotent inbox remain; no distributed transaction/exactly-once. Authorization/visibility rechecked synchronously; cache boundary remains EVT-OPEN-006.
+
+
+
+## 16. P-02 Editorial event contract alignment — 2026-12-18
+
+The owner-approved LSM-XW-011..013 lifecycle contracts require the existing Editorial event families to preserve the following semantic distinctions. This section does not approve new event schemas or imply an event for every transition.
+
+- Submission state change event references the committed submission identity, canonical machine state, aggregate version and transition/provenance context. Resubmission references the new review-cycle/snapshot identity; consumers must not substitute a latest revision.
+- Decision-recorded event distinguishes editorial decision from appeal decision outcome. Appeal outcome is one of Uphold/ReopenReview/Remand and never itself means publication.
+- Publication-published event is emitted only after a committed publication_event bound to the exact frozen revision/snapshot and current authorization/eligibility checks. Republish emits a new publication event; it does not mutate the earlier event.
+- Visibility-changed event covers ordinary and emergency unpublish. Emergency suppression requires durable owner commit/audit and fail-closed public behavior; the event carries safe reason/actor/operation and exact publication/snapshot references, not confidential reviewer content.
+- Corrected/retracted events preserve prior event and notice history. Failed publication attempts emit no publication-published event. A retry uses a new attempt identity.
+
+Producer-local aggregate mutation, transition and outbox record remain atomic; consumers use inbox idempotency and owner-local projection invalidation/rebuild. At-least-once delivery only; no exactly-once/distributed transaction assertion. Event payload schemas, transport, retries, synchronous cache invalidation and durable audit failure behavior remain subject to EVT-OPEN-001..008, particularly EVT-OPEN-006. No new event type is approved by this addendum.
