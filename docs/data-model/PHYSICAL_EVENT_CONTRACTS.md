@@ -1,7 +1,7 @@
 # AZH — каталог доменных событий и Outbox/Inbox contracts
 
 **Документ:** AZH-PHYSICAL-EVENT-CONTRACTS  
-**Версия:** 0.6.0  
+**Версия:** 0.7.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate producer/consumer inventory; event contracts not yet approved  
 **Основание:** MODULE_CONTRACTS.md 1.0.1; WORKFLOWS.md 1.0.0; PHYSICAL_DATA_MODEL.md 0.8.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.3.0.
@@ -120,10 +120,11 @@ Outbox/inbox tables are not to be added mechanically to all modules. Final place
 
 ### 3.1 IAM-02 authorization and invalidation boundary — owner decision 2026-12-18
 
-- Grant revocation, account/session disablement and validity expiry are enforced synchronously at the Identity & Access authorization boundary for every subsequent protected request.
+- Grant revocation, account/session disablement, validity expiry and Retired policy disablement are enforced synchronously at the Identity & Access authorization boundary for every subsequent protected request. Superseded does not invalidate already-active assignments pinned to that exact policy version; Retired makes the policy non-effective immediately even if an assignment record remains Active.
 - Outbox events and downstream cache/projection invalidation are asynchronous optimization/notification mechanisms only; delayed delivery MUST NOT preserve authorization.
 - Consumers re-check current authorization for each protected operation. Cached effective permissions are advisory and cannot override current grant, policy, assignment, account, session, resource lifecycle or visibility state.
 - Domain workflow approval does not create an IAM grant/assignment. Only explicit IAM owner commands mutate IAM-owned aggregates.
+- IAM-02-OPEN-06 is owner-approved: Superseded blocks new assignments while preserving existing pinned assignments; Retired disables the policy immediately and authorization fails closed until explicit replacement/revocation.
 - This owner decision narrows the security invariant but does not close EVT-OPEN-006: exact synchronous request boundary, cache consistency strategy, event payloads, producer/consumer edges, ordering and failure/recovery semantics still require implementation-level contract and verification.
 
 ## 7. Audit disposition
