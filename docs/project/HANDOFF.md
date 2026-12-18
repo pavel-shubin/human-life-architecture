@@ -366,3 +366,10 @@ Cross-document contradictions left by P-06 are being reconciled. Owner decisions
 ## ADR-005 continuation — 2026-12-18
 
 ADR-005 decision package created at `docs/architecture/ADR/ADR-005-CANONICAL-CONTENT-REPRESENTATION.md` 0.1.0. It compares Markdown, structured JSON block tree and hybrid canonical envelope; defines fixture corpus, round-trip, safety, diff/migration tests and acceptance criteria. No format is selected and no test evidence is claimed. Before building isolated serializers, obtain owner clarification whether ARTICLE_CONTENT_POLICY.md applies to all platform-managed content or only project-authored articles. ADR-005 and PM-AUD-011 remain Open. Keep `content_body.payload` format-neutral; no DDL/SQL/migrations.
+
+
+## ADR-005 scope decision — 2026-12-18 (latest continuation)
+
+Owner approved Option D. ARTICLE_CONTENT_POLICY.md now applies the separate Markdown source-file rule to all articles admitted to the canonical AZH editorial corpus, regardless of origin. It excludes raw external source files, arbitrary user messages/comments/discussions, technical records, metadata and structured data. Native non-Markdown originals must be retained and not replaced by Markdown conversion.
+
+The policy-scope question is resolved, but ADR-005 remains OPEN and PM-AUD-011 remains Open: no canonical A/B/C format is selected, serializers and comparative round-trip tests have not been implemented or executed, and no physical payload type is selected. Next: prepare a fixture manifest and test protocol covering AZH-authored, imported/editorially accepted and external/editorially processed articles, native non-Markdown originals, and non-article content as a boundary control; then run isolated A/B/C comparison. Record measured evidence and defects. Do not create SQL/DDL/migrations. Stage 3 remains In Progress and physical-model acceptance is a separate owner decision even after a Passed audit.
