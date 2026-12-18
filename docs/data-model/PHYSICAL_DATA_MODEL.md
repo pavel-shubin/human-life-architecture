@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.18.0  
+0 18.1.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -661,3 +661,41 @@ Design-only; 104-table inventory unchanged; no new tables/columns or DDL approve
 **Graph (XW-010).** Fixed eight-group baseline. Add/remove/rename/redefine requires explicit owner decision and new taxonomy version. Graph is sole taxonomy owner/executor; Administration & Audit can only initiate delegated governance. relation_group/relation_type use Draft/Active/Deprecated/Retired. New relations require Active group/type. Semantic changes create immutable type versions; existing relations pin exact type/group version. Deprecated/Retired blocks new use but does not rewrite, invalidate or mass-transition existing relations. Migration is a separately authorized, audited relation revision with endpoint validation and rationale.
 
 All consumers pin exact snapshots; owner-local at-least-once/idempotent event processing remains. No distributed transaction/exactly-once claim. LDM-OPEN-011 remains Deferred. Exact snapshot/lineage, association/assessment and taxonomy-version field mapping remains open; no DDL/migrations.
+
+
+
+## 26. P-02 owner-approved Editorial Workflow contracts — LSM-XW-011..013 (2026-12-18)
+
+**Normative precedence.** This owner-approved addendum is authoritative for Editorial Workflow submission, appeal and publication semantics. It supersedes conflicting candidate transition wording in §3.6 and earlier crosswalk descriptions. The existing editorial aggregate inventory is retained; this addendum does not approve a new table or column.
+
+### 26.1 Submission lifecycle and canonical codes (LSM-XW-011)
+
+Canonical machine codes remain: Draft, Submitted, InTriage, InReview, ChangesRequested, Resubmitted, Approved, Scheduled, Published, Corrected, Retracted, Rejected, Withdrawn, Unpublished. Human display labels are separate presentation strings; e.g. InTriage displays “In Triage”, InReview displays “In Review”. Display labels are not persisted state codes and may be localized without changing the contract.
+
+Allowed transitions: create → Draft; submit Draft→Submitted; triage Submitted/Resubmitted→InTriage; start_review InTriage→InReview; request_changes InTriage/InReview→ChangesRequested; resubmit ChangesRequested→Resubmitted; approve InReview→Approved; reject InTriage/InReview→Rejected; schedule Approved→Scheduled; publish Approved/Scheduled→Published; correct Published→Corrected; publish_corrected Corrected→Published with a new immutable publication snapshot/event; retract Published/Corrected/Unpublished→Retracted; unpublish Published/Corrected→Unpublished; republish Unpublished→Published only through a new explicit authorized publication action and new publication event/snapshot; withdraw Draft/Submitted/InTriage/ChangesRequested/Approved/Scheduled→Withdrawn where policy permits. No unlisted edge is legal. Rejected, Withdrawn and Retracted are terminal; Unpublished is nonterminal only for the explicit republish path.
+
+Return-to-author from triage or review uses ChangesRequested, requires reason/instructions and preserves the current submission/cycle history. Resubmission reuses the same submission identity but starts a new review cycle, pins a new exact frozen revision/snapshot and invalidates all stale review/decision eligibility for the prior cycle. A single active working line per content+locale remains a Content contract; Editorial never thaws a Frozen revision. Stale submitted snapshot or revision is rejected.
+
+Assignment retains Proposed/Active/Completed/Revoked/ConflictBlocked. Reassignment creates a new assignment identity; revoked/completed/conflict-blocked assignments are not reopened. Reviewer eligibility and COI are checked before any restricted material access and again before a decision; conflicts block access unless a separately authorized, reasoned and audited exception applies. Reviewer cannot publish. Review confidentiality follows the selected review policy, which remains open and is not selected here.
+
+### 26.2 Appeal lifecycle and outcomes (LSM-XW-012)
+
+Appeal states remain Submitted, AdmissibilityReview, AcceptedForReview, RejectedAsInadmissible, Decided, Withdrawn. Legal edges: create/submit→Submitted; triage→AdmissibilityReview; admit→AcceptedForReview; reject_inadmissible Submitted/AdmissibilityReview→RejectedAsInadmissible; decide AcceptedForReview→Decided; withdraw Submitted/AdmissibilityReview→Withdrawn. RejectedAsInadmissible, Decided and Withdrawn are terminal. One appeal is permitted for a specific immutable editorial decision version; a later distinct decision may be appealed separately. A terminal appeal is never reopened or overwritten.
+
+Every Decided appeal records exactly one immutable outcome: Uphold, ReopenReview or Remand, together with decision actor, rationale, time, pinned original decision version and grounds/evidence snapshot. Uphold leaves the original decision unchanged. ReopenReview creates a new review cycle with fresh assignments and applicable COI/eligibility checks. Remand returns the case to an authorized editor for a fresh reasoned decision; it does not itself reopen reviewer access unless the editor separately starts a review cycle. Neither outcome directly publishes, unpublishes or alters the original decision. Appeal review is independent of the original decision-maker where practicable; any exception is explicit and audited.
+
+The outcome is a required decision attribute of the existing appeal decision record/contract. No separate appeal_outcome table or speculative column is approved; exact field-level representation is deferred to reconciliation.
+
+### 26.3 Publication attempts, republish and emergency unpublish (LSM-XW-013)
+
+Each publication_schedule aggregate represents one immutable execution attempt identity. A retry after Failed creates a new publication_schedule attempt identity linked through operation/correlation context to the failed attempt; it never reopens or overwrites the Failed attempt. States remain Draft, Scheduled, Cancelled, Executed, Failed. Failed and Cancelled are terminal for that attempt. Execution revalidates authorization, approved decision, exact Frozen revision/snapshot, target eligibility, current rights/visibility policy and idempotency. Failed execution emits no publication event and exposes no content.
+
+Republish is a new explicit authorized action from submission Unpublished to Published, bound to a new publication_event and exact eligible snapshot. It does not reactivate or rewrite the prior publication event. It is forbidden for Retracted submissions and requires current policy/eligibility checks. Ordinary unpublish and emergency unpublish both fail closed for public visibility; historical publication events remain append-only.
+
+Emergency unpublish is a distinct privileged operation using the existing Editorial owner boundary and dedicated capability (exact permission key remains ADR-010). It immediately requests/commits canonical visibility suppression and emits the visibility-change event with reason, actor, timestamp, operation identity and durable audit evidence. A mandatory post-incident editorial review obligation must be recorded and resolved by a separate reasoned outcome; it does not automatically restore publication. System administrators may perform technical service isolation only, not acquire editorial authority by implication. If canonical suppression cannot be confirmed, public serving must fail closed at the relevant authorization/projection boundary; the exact synchronous event/cache contract remains EVT-OPEN-006.
+
+### 26.4 Ownership, snapshots and physical boundary
+
+Editorial Workflow owns submission, review, assignment, appeal, decision, schedule attempt, publication event and publication notice. Content Management owns content item/revision and freeze token. Each review/decision/publication pins the exact immutable submission snapshot and content revision token; no “latest” substitution is permitted. Public, Search, Graph and Learning consume committed owner events and rebuild/invalidate their own projections; they do not write Editorial records. Event delivery remains owner-local outbox/inbox, at-least-once and idempotent; this addendum does not approve new event schemas or exactly-once delivery.
+
+No new table, physical column, global attempt registry, appeal registry, history store or cross-module FK is approved. Candidate outcome, attempt-linkage and emergency-review metadata must be mapped to existing owner-local records through field-level reconciliation before physical materialization. The 104-table candidate inventory is unchanged. Design-only; no DDL, SQL, migration or runtime test was performed.
