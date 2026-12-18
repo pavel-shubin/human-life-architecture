@@ -1,6 +1,6 @@
 # AZH — границы и контракты доменных модулей
 
-**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.2 · **Дата:** 2026-12-17  
+**Документ:** AZH-MODULE-CONTRACTS · **Версия:** 1.0.3 · **Дата:** 2026-12-17  
 **Статус:** 12 логических модулей и принцип ownership приняты DEC-01/02, ADR-016. Версия 1.0.1 уточняет Source identity/profile, relation taxonomy ownership и delegated governance; физические API и таблицы определяются на следующих этапах.
 
 ## 1. Обязательные правила
@@ -150,3 +150,11 @@ flowchart TB
 ## 6. Contract testing
 
 Каждая команда/запрос определяет input, output, permission, invariants, error taxonomy и idempotency. Contract tests проверяют владельца и ожидания потребителей. Architecture tests запрещают forbidden dependency edges и cross-module persistence access. Integration tests покрывают publication, import apply/retry, search deindex/rebuild, AI suggestion acceptance и permission revocation. Runtime tests проектируются на соответствующих этапах; не заявляются выполненными на этапе 2.
+
+
+
+## P-02 Editorial Workflow contract refinement — 2026-12-18
+
+Editorial Workflow remains the sole owner of submission, editorial_assignment, review, coi_declaration, editorial_decision, appeal, publication_schedule, publication_event and publication_notice. Content Management remains owner of content_item, content_revision and immutable freeze token. No cross-module table writes are permitted.
+
+The accepted LSM-XW-011..013 contract requires: (1) canonical submission machine codes and explicit ChangesRequested return from triage/review; resubmission preserves submission identity but starts a new review cycle pinned to a new exact frozen snapshot; (2) immutable appeal outcome Uphold/ReopenReview/Remand with no direct publication side effect; (3) one publication_schedule aggregate per attempt, retries as new attempt identities, explicit republish with a new publication event/snapshot, and emergency unpublish with durable audit plus mandatory post-review. Assignment/COI checks precede reviewer access and decision. Reviewer cannot publish. Public/Search/Graph/Learning consume committed events and own projections. Exact permission matrix remains ADR-010; synchronous visibility/cache boundary remains EVT-OPEN-006. No new tables, columns or event schemas are approved by this refinement.
