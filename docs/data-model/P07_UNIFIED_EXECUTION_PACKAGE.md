@@ -1,0 +1,178 @@
+# AZH — P-07.5 Unified Evidence Closure & Physical Model Re-Audit
+
+**Version:** 0.1.0  
+**Date:** 2026-12-18  
+**Status:** Prepared as one execution package; execution may proceed under the existing P-07 authorization  
+**Project:** Stage 3 — Physical Data Model  
+**Branch:** main
+
+## 1. Purpose
+
+P-07.5 consolidates the remaining P-07.3/P-07.4 evidence work and all dependent follow-up into one coordinated execution package. The six workstreams remain independently evidenced and independently gated, but share one execution plan, evidence index, defect register, synchronization cycle and final physical-model re-audit.
+
+This package is an execution envelope, not an approval of unresolved architecture choices. The existing owner approval of P-07 authorizes evidence preparation and execution of checks within already approved contracts. It does not select a content format, database/search engine, identity provider, permission matrix, event schema/edge/transport, workload SLO, privacy/legal policy or physical model.
+
+## 2. Package execution rules
+
+1. Run independent evidence workstreams in parallel where dependencies permit; sequence dependent work only when prerequisite evidence or owner decisions exist.
+2. Prefer reproducible local harnesses, pinned dependencies, synthetic fixtures and machine-readable results. Preserve source, command, environment, version, seed, exit status, raw output and report.
+3. Every outcome is classified separately: owner decision; documentary synchronization; read-back; test designed; test executed; test passed/failed; audit disposition.
+4. A test plan, stub, fixture, static mapping or successful synthetic probe is not production/runtime evidence.
+5. Candidate-only policies remain blocked; never infer an allowlist, event edge, permission, legal basis, workload volume, numeric SLO or engine behavior.
+6. Owner-decision gates are raised as a consolidated decision batch when actionable. Work not dependent on those decisions continues.
+7. When a gate is blocked by external capability (e.g. PostgreSQL runtime, qualified legal review, approved workload assumptions), record exact blocker, required input and resumption condition; continue other streams.
+8. Do not create production SQL, DDL, ORM schema, migrations, provisioning or new tables/columns/event types/edges before a Passed physical audit and separate explicit owner acceptance.
+9. Do not close a gate merely because another stream passes. Preserve independent gate owners and criteria.
+10. Repeat cross-document read-back and audit after all currently executable work is complete; if the audit is not Passed, create the next corrective iteration inside this same package rather than claiming completion.
+
+## 3. Workstreams
+
+### WS-1 — ADR-005 canonical content representation
+
+**Scope**
+- Extend the existing A/B/C comparison harness with property-based and fuzz tests.
+- Validate malformed/unknown metadata, YAML/JSON parser limits, schema/version validation, parser errors and adversarial inputs.
+- Expand hostile-content matrix and test sanitizer behavior through each candidate serializer and renderer, including URL schemes, HTML/SVG, attributes, nested blocks, links, images, code and Unicode.
+- Add nested-list/paragraph and boundary corpus cases, deterministic round-trip checks and byte-preservation assertions for native non-Markdown originals.
+- Exercise migration and backward-compatibility chains across supported candidate versions; test invalid, interrupted and repeated migrations.
+- Record editorial diff/merge ergonomics evidence with a repeatable method.
+- Preserve F-01 exclusion until provenance and permission are confirmed. Do not select A/B/C without evidence and explicit owner decision.
+
+**Exit evidence**
+- Reproducible A/B/C corpus/property/fuzz reports with seeds and zero unexplained failures.
+- Explicit pass/fail disposition for malformed metadata, hostile content, deterministic round-trip, original-file preservation and migration compatibility.
+- Editorial ergonomics findings and unresolved trade-offs recorded.
+- ADR-005 remains Open until evidence is complete and the owner selects a candidate.
+
+### WS-2 — Typed-reference resolver conformance
+
+**Scope**
+- Implement isolated owner-adapter test doubles for each field whose finite policy is already owner-approved.
+- Execute applicable positive/negative vectors from P07_TYPED_REFERENCE_RESOLVER_TEST_PLAN.md across all 31 registry entries.
+- Include type/subtype, owner boundary, lifecycle, visibility, authorization, version/snapshot, ambiguity, missing target, adapter failure/timeout, idempotency and fail-closed behavior.
+- Keep candidate-only allowlists as blocked vectors; do not invent policy to force a green result.
+- Verify no consumer bypasses owner adapters through cross-module table access.
+
+**Exit evidence**
+- Per-field/per-vector machine-readable result matrix; every unexecuted vector has a named blocker.
+- Test-double behavior explicitly distinguished from real owner resolver/runtime evidence.
+- PM-AUD-002 and TR-related gates dispositioned without overstating implementation coverage.
+
+### WS-3 — Authorization and IAM evidence
+
+**Scope**
+- Extend the accepted IAM-02 invariant harness with boundary, expiry, revocation, cache invalidation, exact-version pinning, scope validation and deny-overrides-allow cases.
+- Test only already accepted semantics and finite approved catalogs.
+- Add negative tests for inactive principal/session, stale policy, unknown scope, self-grant/self-approval, owner resolver failure and revocation race where deterministic test doubles can establish the contract.
+- Maintain explicit unresolved matrix for action × capability × role × scope, COI/SoD, emergency access, IdP/session/MFA and identity registry.
+- Do not create role/capability mappings or choose an IdP/provider without owner approval.
+
+**Exit evidence**
+- Executable results for approved IAM invariants and a precise coverage/blocker matrix for unresolved authorization decisions.
+- Clear distinction between pure-function evidence, adapter test-double evidence and actual runtime enforcement.
+- ADR-010 remains Open until its owner decisions and required runtime evidence are complete.
+
+### WS-4 — Event contract reconciliation
+
+**Scope**
+- Reconcile each EVT-OPEN-001..008 against current owner commands, lifecycle transitions, aggregate identity/version, candidate producers/consumers, delivery mode, ordering, replay, failure and audit requirements.
+- Produce a decision-ready table identifying only the exact event/edge candidates that require owner action.
+- Validate documentary consistency with the 31 candidate event names, 141 candidate producer/consumer assignments and 306 lifecycle transition codes.
+- Do not convert candidate names/assignments into approved event schemas or subscriptions.
+- Prepare failure/replay/idempotency test designs only for mappings that have been explicitly approved.
+
+**Exit evidence**
+- Gate-by-gate reconciliation, owner decision list and traceable approved/rejected/deferred dispositions.
+- No invented event payload schemas, transport or edges.
+- Executable failure/replay tests only where approved contracts and a runnable adapter/transport exist.
+
+### WS-5 — Workload, search and ACL benchmark readiness
+
+**Scope**
+- Derive a synthetic corpus generator and query/ACL scenario catalogue from the approved query/index map and visibility/IAM invariants.
+- Keep corpus sizes, concurrency, retention, data skew, request mix and latency targets unset until the owner approves workload assumptions.
+- Prepare repeatable seedable data generation, correctness oracles, benchmark scripts, EXPLAIN capture and ACL leakage checks.
+- Execute correctness smoke tests that do not depend on unapproved volume assumptions; execute performance benchmarks only after workload assumptions and a pinned engine are available.
+- Compare search/index alternatives only under a documented, reproducible workload; do not select an engine from isolated FTS5 smoke tests.
+
+**Exit evidence**
+- Corpus generator and correctness suite ready, with assumptions clearly parameterized.
+- Workload/ACL run report only after approved volumes/concurrency and runnable engine exist.
+- ADR-011 remains Open until owner-approved baseline and comparative evidence support a decision.
+
+### WS-6 — Database constraints, ER and engine validation
+
+**Scope**
+- Re-run environment capability detection and preserve exact tool/runtime versions.
+- When PostgreSQL is available, execute full candidate-model validation: local/composite FKs, uniqueness, partial indexes, subtype XOR, same-revision references, hierarchy roots/cycles, delete/update/deferrability, transaction rollback, concurrency and constraint timing.
+- Compare PostgreSQL behavior with the existing SQLite synthetic probes; SQLite remains a probe environment, not a selected production engine.
+- Validate all candidate FK/relationship mappings and render Mermaid diagrams with a pinned renderer; reconcile rendered coverage with ER Registry and physical dictionary.
+- Where PostgreSQL remains unavailable, continue SQLite tests that are relevant and clearly synthetic, and record the PostgreSQL blocker rather than substituting another engine as equivalent.
+
+**Exit evidence**
+- Reproducible engine-specific result set and cross-engine comparison where available.
+- Full relationship/FK reconciliation and actual Mermaid render evidence.
+- ADR-009 remains Open until engine decision and required model validation are supported by evidence.
+
+## 4. Integrated execution sequence
+
+1. Refresh HANDOFF, PROJECT_STATE, ROADMAP and current gate/spec versions; resolve source-version drift before extending tests.
+2. Establish one shared test/evidence index and normalize artifact naming, dependency pins, commands and result schemas.
+3. Run WS-1 and WS-6 environment/isolated checks in parallel; prepare WS-2 and WS-3 test doubles; reconcile WS-4; prepare WS-5 generator and correctness oracles.
+4. Execute all tests that are unblocked by approved contracts and available runtimes.
+5. Produce one consolidated owner-decision batch for remaining policy choices (content format; exact resolver/authorization gaps; event mappings; workload assumptions; engine selection; privacy/legal policy). Each item remains independently selectable or amendable.
+6. After decisions arrive, resume only dependent vectors/benchmarks; do not repeat unaffected work unless artifacts or contracts changed.
+7. Synchronize normative specs, harnesses, machine results, audit, gate register, backlog and project-state documents.
+8. Read back every changed artifact; verify versions, references, machine result counts and cross-document consistency.
+9. Run the integrated physical-model re-audit and publish one consolidated report with per-finding disposition and remaining blockers.
+10. If audit is not Passed, create corrective sub-iteration P-07.5.x within this package and continue; do not request a separate package merely to repeat the same evidence cycle.
+11. Only after audit Passed, prepare a separate physical-model acceptance package and request explicit owner acceptance. Production SQL/DDL/migrations remain prohibited until that acceptance is granted.
+
+## 5. Owner decision gates — do not infer
+
+The package may prepare a single consolidated decision batch, but the following require explicit owner decision and/or qualified external review:
+
+- ADR-005: choose canonical content representation A/B/C after complete evidence.
+- ADR-009: select database engine after engine validation.
+- ADR-010: complete exact permission matrix, identity/session/MFA and emergency/COI policy decisions.
+- EVT-OPEN-001..008: approve exact event-to-command/transition mappings, payload contracts and producer/consumer edges.
+- ADR-011: approve workload assumptions and search-engine evaluation baseline.
+- LDM-OPEN-011: obtain qualified legal review and explicit owner-approved privacy/retention/erasure policy.
+- Physical model: separate explicit acceptance after a Passed audit.
+
+These decisions are not implied by approval of this execution package.
+
+## 6. Current known blockers and resumption conditions
+
+| Blocker | Current state | Resume condition |
+|---|---|---|
+| PostgreSQL validation | PostgreSQL binaries/runtime/drivers unavailable in the last check | Isolated PostgreSQL environment becomes available |
+| Resolver policy | 31 fields inventoried; some fields retain candidate-only policy | Exact finite owner policy or explicitly approved unresolved disposition |
+| Authorization matrix | Accepted IAM-02 invariants only; full action/capability/role/scope matrix incomplete | Owner-approved matrix and required identity/session context |
+| Event contract | EVT-OPEN-001..008 open; candidate assignments only | Owner-approved command/transition and producer/consumer edge mappings |
+| Workload baseline | No approved volume/concurrency/SLO assumptions | Owner-approved representative usage assumptions |
+| Privacy/legal | LDM-OPEN-011 deferred | Qualified legal review plus explicit owner policy |
+| Mermaid | Renderer not available in last check | Pinned renderer available |
+
+## 7. Package completion criteria
+
+P-07.5 is complete only when:
+- all executable evidence across WS-1..WS-6 has been run and read back;
+- all non-executable evidence has a precise owner/external blocker and a resumption condition;
+- every owner decision has an explicit accepted/rejected/deferred status;
+- all six workstreams are synchronized with source specifications and test artifacts;
+- integrated audit is Passed, or a clearly bounded corrective sub-iteration is active;
+- no unsupported gate closure, engine/format choice or physical acceptance is claimed.
+
+A Passed audit is necessary but not sufficient for physical-model acceptance. Separate explicit owner acceptance remains mandatory.
+
+## 8. Baseline at package creation
+
+- Stage 3 In Progress; physical model Draft; audit 1.10.3 NOT PASSED; review report 1.2.17 NOT PASSED.
+- ADR-005 0.4.1; A/B/C not selected; corpus run 002 15/15 round-trips and supplementary parser/sanitizer 29/29 component checks.
+- SQLite initial synthetic probe 8/8 and extended synthetic probe 6/6; no PostgreSQL comparison.
+- Typed-reference resolver plan covers 31/31 registry fields and 20 common vectors; no resolver execution.
+- Events: 31 candidate event names, 141 candidate producer/consumer assignments; EVT-OPEN-001..008 Open.
+- Workload/ACL protocol exists; no approved workload baseline or performance benchmark.
+- LDM-OPEN-011 Deferred; Mermaid rendering and full ER/DB validation remain unverified.
+- No gate closed by this package document; no SQL/DDL/migrations; no physical acceptance.
