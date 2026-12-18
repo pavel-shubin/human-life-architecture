@@ -198,7 +198,7 @@ export const authors = [
   {
     id: 'aristotle',
     visualLibrary: true,
-    portrait: { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle.jpg?width=900', type: 'historical', label: 'Историческое изображение', source: 'https://commons.wikimedia.org/wiki/File:Aristotle.jpg', license: 'Public Domain Mark 1.0', description: 'Портрет из Iconographie Grecque, 1808; автор Visconti' },
+    portrait: { src: './content/authors/portraits/aristotle.svg', type: 'historical', label: 'Историческое изображение', source: 'https://commons.wikimedia.org/wiki/File:Aristotle.jpg', license: 'Public Domain Mark 1.0', description: 'Портрет из Iconographie Grecque, 1808; автор Visconti' },
     initials: 'АР',
     name: 'Аристотель',
     years: '384–322 до н. э.',
@@ -427,6 +427,7 @@ export const authors = [
   {
     "id": "plato",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/plato.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Day_in_Athens_with_Socrates_-_Plato.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:A_Day_in_Athens_with_Socrates_-_Plato.jpg", "license": "Public Domain Mark 1.0", "description": "Изображение бюста Платона из издания 1884 года" },
     "initials": "ПЛ",
     "name": "Платон",
@@ -451,6 +452,7 @@ export const authors = [
   {
     "id": "confucius",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/confucius.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Confucius_by_Michinobu_Kano.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Confucius_by_Michinobu_Kano.jpg", "license": "Public Domain (Japan; work dated 1784)", "description": "Историческая живописная традиция; не фотография" },
     "initials": "КЦ",
     "name": "Конфуций",
@@ -648,6 +650,7 @@ export const authors = [
   {
     "id": "descartes",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/augustine.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Rene_Descartes.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Rene_Descartes.jpg", "license": "Public Domain Mark 1.0", "description": "Портрет XVII века; Leiden University" },
     "initials": "РД",
     "name": "Рене Декарт",
@@ -670,6 +673,7 @@ export const authors = [
   {
     "id": "locke",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/aquinas.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Locke.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:John_Locke.jpg", "license": "Public Domain Mark 1.0", "description": "Портрет Джона Локка работы Годфри Кнеллера, 1697" },
     "initials": "ДЛ",
     "name": "Джон Локк",
@@ -692,6 +696,7 @@ export const authors = [
   {
     "id": "hume",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/descartes.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/David_Hume.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:David_Hume.jpg", "license": "Public Domain", "description": "Портрет кисти Аллана Рамсея" },
     "initials": "ДЮ",
     "name": "Дэвид Юм",
@@ -714,6 +719,7 @@ export const authors = [
   {
     "id": "augustine",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/locke.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Augustinus_von_Hippo.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Hippo.jpg", "license": "Public Domain", "description": "Историческая живопись XVII века" },
     "initials": "АБ",
     "name": "Августин Блаженный",
@@ -736,6 +742,7 @@ export const authors = [
   {
     "id": "aquinas",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/hume.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/St-thomas-aquinas.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg", "license": "Public Domain Mark 1.0", "description": "Алтарный образ Карло Кривелли, XV век" },
     "initials": "ФА",
     "name": "Фома Аквинский",
@@ -878,6 +885,7 @@ export const authors = [
   {
     "id": "darwin",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/darwin.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_seated.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated.jpg", "license": "Public Domain Mark 1.0", "description": "Фотография Чарльза Дарвина; Maull & Fox, около 1854" },
     "initials": "ЧД",
     "name": "Чарльз Дарвин",
@@ -940,6 +948,7 @@ export const authors = [
   {
     "id": "epictetus",
     "visualLibrary": true,
+    "portrait": { "src": "./content/authors/portraits/epictetus.svg", "type": "original-illustration", "label": "Авторская иллюстрация HLA", "source": "Создано для HLA", "license": "Original artwork", "description": "Оригинальная стилизованная иллюстрация, не исторический портрет." },
     "portrait": { "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Epictetus.jpg?width=900", "type": "historical", "label": "Историческое изображение", "source": "https://commons.wikimedia.org/wiki/File:Epictetus.jpg", "license": "Public Domain Mark 1.0", "description": "Историческое изображение философа; не прижизненная фотография" },
     "initials": "ЭП",
     "name": "Эпиктет",
