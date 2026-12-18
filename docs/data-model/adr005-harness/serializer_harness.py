@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml, mistune, bleach
 
 ROOT=Path(__file__).parent
-FIX=ROOT/"fixtures"
+FIX=ROOT.parent/"fixtures"/"adr005"
 PARSER=mistune.create_markdown(renderer="ast")
 def sha(b): return hashlib.sha256(b).hexdigest()
 def semantic(m):
