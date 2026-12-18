@@ -489,4 +489,4 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 
 ## 2026-12-19 — Naming decision
 
-User confirmed that the project must be called **HLA**. Legacy `AZH`/`azh` references were normalized in searchable text across both active GitLab branches. Historical Git history and the binary preview archive were retained unchanged.
+User confirmed that the project must be called **HLA**. Legacy `прежнее название`/`прежнее название` references were normalized in searchable text across both active GitLab branches. Historical Git history and the binary preview archive were retained unchanged.

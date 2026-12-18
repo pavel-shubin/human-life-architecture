@@ -645,6 +645,6 @@ Pipeline could not execute jobs because GitLab identity verification is required
 ## 2026-12-19 — HLA naming normalization
 
 - Canonical project name: **HLA — Human Life Architecture**.
-- Searchable text references `AZH`/`azh` were normalized to `HLA`/`hla` in both active repository branches; identifier prefixes and references were updated consistently.
-- Post-change GitLab search: zero matches for `AZH`, `azh` and `Azh` on `main` and `docs/author-visual-library-1.0`.
+- Searchable text references `прежнее название`/`прежнее название` were normalized to `HLA`/`hla` in both active repository branches; identifier prefixes and references were updated consistently.
+- Post-change GitLab search: zero matches for `прежнее название`, `прежнее название` and `прежнее название` on `main` and `docs/author-visual-library-1.0`.
 - Historical Git commits and the binary preview ZIP remain archival artifacts; neither was rewritten. Project stage and evidence status are unchanged.

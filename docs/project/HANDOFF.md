@@ -546,7 +546,7 @@ Next action: complete GitLab identity verification, run pipeline 3219823364's ev
 
 ## 2026-12-19 — HLA naming normalization
 
-- Canonical project name is **HLA**. All searchable text references to `AZH`/`azh` were replaced with `HLA`/`hla` across `main` and `docs/author-visual-library-1.0`, including document identifiers and prototype text.
-- GitLab repository search returned zero matches for `AZH`, `azh` and `Azh` on both branches after the changes.
+- Canonical project name is **HLA**. All searchable text references to `прежнее название`/`прежнее название` were replaced with `HLA`/`hla` across `main` and `docs/author-visual-library-1.0`, including document identifiers and prototype text.
+- GitLab repository search returned zero matches for `прежнее название`, `прежнее название` and `прежнее название` on both branches after the changes.
 - Git history is preserved and therefore retains the former name in historical commits. The binary preview ZIP is an archived artifact and was not rewritten in this text-only normalization.
 - This naming-only change does not alter project stage, evidence-gate dispositions, or CI execution status.
