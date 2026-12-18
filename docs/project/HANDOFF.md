@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.49  
+**Версия:** 1.3.50  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -668,3 +668,12 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Ветка `chat-fixes/homepage-article-entry` обновляется переносом кнопки `data-article="01-02"` поверх актуального `main`; актуальная версия `renderers.js` взята из `main`, чтобы сохранить недавние изменения портретной галереи.
 - `PROJECT_STATE.md`, `HANDOFF.md`, `WORK_LOG.md`, `CHAT_LOG.md` дополнены на основе актуальных версий `main`, чтобы не перезаписывать свежую документацию.
 - Следующие действия: read-back и проверки; проверить mergeability PR #23, затем выполнить merge по уже полученному разрешению пользователя; дождаться GitHub Pages workflow и проверить фактическую публикацию.
+
+
+## 2026-12-19 — Завершение PR #23 и публикация
+
+- PR #23 успешно влит в `main`; merge commit: `57621322530b1bea239667e21d99eb4772d80392`.
+- После merge `main` дополнительно продвинулся commit `d560793b7edd1dc0123fea4822ba710f76e924f1` (обновление галереи авторов); read-back подтвердил, что CTA «Читать статью» с `data-article="01-02"` сохранилась.
+- GitHub Pages workflow `Deploy HLA to GitHub Pages`, run `50407633526`, завершился **SUCCESS**. Job `deploy`: checkout, configure, prepare, upload artifact и Deploy — все SUCCESS. Логи: `Reported success!`; URL окружения: https://shubinlabs.github.io/human-life-architecture/.
+- Artifact `github-pages` ID `17275072950` содержит `src/ui/renderers.js`, `src/app.js`, статью `01-02` и её данные. Это подтверждает, что сборка публикации содержит файлы приложения и статьи. Прямой визуальный браузерный fetch в текущей сессии недоступен; попросить владельца проверить отображение в браузере, если требуется пиксельная приёмка.
+- HLA evidence checks и Mermaid checks на merge commit были отменены конкурентными pushes; не считать их успешными. Последующий Pages deploy на актуальном main успешен.

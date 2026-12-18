@@ -562,3 +562,8 @@ User confirmed that the project must be called **HLA**. Legacy `прежнее �
 ## 2026-12-19 — Merge PR #23 и конфликт с обновлённым main
 
 Пользователь разрешил merge PR #23 и поручил проверить Pages deployment и публикацию. Первая попытка merge отклонена GitHub из-за merge conflicts: `main` успел получить более свежие изменения галереи портретов. Принято решение сохранить их и перенести CTA «Читать статью» на актуальный main renderer, а журналы дополнить на базе свежих версий main. После синхронизации — повторные проверки, merge и контроль публикации.
+
+
+## 2026-12-19 — PR #23 влит и опубликован
+
+Пользователь разрешил merge PR #23. После синхронизации с актуальным main PR успешно влит (merge commit `57621322530b1bea239667e21d99eb4772d80392`). Последующий commit main `d560793b7edd1dc0123fea4822ba710f76e924f1` сохранил CTA «Читать статью» (`data-article="01-02"`). GitHub Pages deployment run `50407633526` завершился SUCCESS; Deploy step сообщил `Reported success!`; environment URL: https://shubinlabs.github.io/human-life-architecture/. Artifact `github-pages` содержит приложение и статью 01-02. Прямой браузерный визуальный fetch не удался в этой сессии; визуальную приёмку на стороне владельца можно выполнить отдельно.

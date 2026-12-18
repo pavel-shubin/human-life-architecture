@@ -798,3 +798,8 @@ Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.
 ## 2026-12-19 — Синхронизация PR #23 с актуальным main
 
 Первая попытка merge PR #23 была отклонена GitHub (HTTP 405, merge conflicts): `main` продвинулся и включил обновления галереи портретов авторов после создания PR. Для сохранения этих изменений рабочая ветка синхронизируется путём повторного применения только кнопки «Читать статью» к актуальному `prototype/v0.6.1/src/ui/renderers.js`. Проектные журналы дополняются на основе актуальных версий `main`, не заменяя свежие записи. После переноса требуются read-back, повторные проверки и подтверждение mergeability.
+
+
+## 2026-12-19 — Merge и GitHub Pages deployment PR #23
+
+PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e21d99eb4772d80392`). Ветка синхронизировалась с более свежим `main` без потери обновлений галереи авторов; после merge актуальный `main` commit `d560793b7edd1dc0123fea4822ba710f76e924f1` был повторно прочитан, кнопка `data-article="01-02"` присутствует. GitHub Pages deployment run `50407633526` — SUCCESS; все шаги deploy завершились успешно, логи содержат `Reported success!`; опубликованная среда: https://shubinlabs.github.io/human-life-architecture/. Artifact `github-pages` ID `17275072950` содержит `src/ui/renderers.js`, `src/app.js`, `src/data/article-01-02.js` и markdown статьи. Визуальная проверка сайта через web/container в этой сессии не удалась из-за недоступности внешнего HTTP fetch; поэтому фиксируем подтверждённую публикацию артефакта и успешный Pages deployment, но не заявляем визуальную браузерную приёмку. Workflow checks на merge commit были отменены конкурентными push; они не обозначаются как passed.
