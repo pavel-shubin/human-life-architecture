@@ -1,6 +1,6 @@
 # AZH — доменные процессы и последовательности
 
-**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.3 · **Дата:** 2026-12-17  
+**Документ:** AZH-WORKFLOWS · **Версия:** 1.0.4 · **Дата:** 2026-12-17  
 **Статус:** Архитектурная спецификация этапа 2.
 
 ## 1. Редакционный процесс
@@ -248,3 +248,20 @@ The owner accepted all five P-03 decisions, option A throughout.
 6. Reporting: Reported is reached only after every staging record and dispatched owner command has a final accounted disposition, no open reconciliation/conflict remains, exact package/preview binding is verified, and the immutable report includes applied/skipped/failed/conflicted outcomes, warnings, mappings and provenance. Skipped/Failed may be final and reportable when explicitly accounted.
 
 The importer's operation and report do not imply publication. No new tables, columns, events or cross-module persistence permissions are approved. Physical receipt-field mapping remains subject to field-level reconciliation.
+
+## 7. Search, Learning, AI, Public and Administration recovery refinements (P-04)
+
+### 7.1 Search
+A retry resumes the same logical indexing job against its pinned source revision, config version and visibility/ACL watermarks. Only unconfirmed work is retried; confirmed effects are not replayed. Out-of-order or stale results cannot overwrite a newer index. Configuration rollback is a newly validated/activated version; immutable Superseded versions are never reopened.
+
+### 7.2 Learning
+A path version is the availability boundary for its steps. Suspended or Retired means the entire version is unavailable; step lifecycle is not automatically cascaded. Reinstatement is explicit and requires eligibility checks. Progress history remains user-scoped and append-only; no lifecycle action silently erases it.
+
+### 7.3 AI
+The job follows a finite, enumerated transition graph. Provider and tool invocations have independent outcomes. Only confirmed no-effect/retryable invocations may be retried with the same idempotency key after fresh authorization/context checks; unknown outcomes require reconciliation. Provider allowlist, data-class policy, permission filtering, separate tool authorization and human approval remain mandatory. AI never writes canonical records directly.
+
+### 7.4 Public
+Projection and sitemap rebuilds are new attempts/versions. Stale, invalidated, failed or watermark-mismatched projections are not served. Redirected and Rejected route aliases are terminal; Disabled may be reactivated only after route uniqueness, redirect-loop, target publication and visibility checks pass.
+
+### 7.5 Administration
+A governance request is Executed only after a matching durable receipt from the owning domain module. Unknown outcome requires reconciliation; retry after confirmed no effect reuses the original idempotency key. Explicit owner terminal failure is terminal. audit_event remains append-only; domain settings remain outside the admin_setting allowlist.
