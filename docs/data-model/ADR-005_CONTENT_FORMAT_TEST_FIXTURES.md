@@ -68,7 +68,7 @@ The final ADR-005 recommendation weighs semantic fidelity, authoring ergonomics,
 
 - Fixture categories and assertions: **specified**.
 - F-01 source path: **located**; provenance/permission to use as fixture not yet confirmed.
-- F-02..F-06: **synthetic fixtures created in `docs/data-model/fixtures/adr005/` and read-back pending**.
+- F-02..F-06: **synthetic fixtures created in `docs/data-model/fixtures/adr005/` and read back successfully**.
 - Candidate serializers and isolated harness: **not implemented**.
 - Round-trip, safety, determinism and migration tests: **not executed**.
 - ADR-005: **Open**; PM-AUD-011: **Open**.
@@ -84,3 +84,5 @@ The final ADR-005 recommendation weighs semantic fidelity, authoring ergonomics,
 - F-06: `fixtures/adr005/F-06-raw-external-source.html` — raw/quarantined non-Markdown source before editorial acceptance.
 
 F-02..F-06 are synthetic test artifacts, not real user or external-author content. F-01 remains a real prototype sample pending provenance/permission confirmation. These files are fixtures only; candidate serializers and executable tests remain unimplemented.
+
+F-04 is explicitly a dual-artifact accepted-article case: the Markdown editorial source is required by the article policy, while the native HTML original is retained as an additional immutable source artifact.
