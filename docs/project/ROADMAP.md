@@ -293,3 +293,8 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 ## Контрольная точка этапа 3 — P-07.5, 2026-12-19
 
 Добавлены исполняемые serializer-linked ADR-005 и resolver policy-boundary probes и CI job для повторного запуска ADR-005, resolver, IAM и workload/ACL проверок. GitLab pipeline завершился до создания jobs из-за обязательной identity verification; новые probes не исполнены. Этап 3 остаётся In Progress, физический аудит NOT PASSED, независимые gates Open. Следующий шаг — пройти identity verification, выполнить CI и только затем обновить disposition по фактическим machine-readable результатам.
+
+
+## 2026-12-19 — Переход на GitHub
+
+Каноническое место разработки: https://github.com/shubinlabs/human-life-architecture, ветка main. GitHub Pages deployment workflow прошёл успешно. P-07.5 evidence CI перенесён в .github/workflows/evidence.yml; первый запуск выполняется. До завершения запуска и read-back artifacts нельзя считать новые probes выполненными или обновлять evidence gates. Следующий шаг — проверить результат GitHub Actions, устранить ошибки workflow/probes при наличии, затем обновить evidence register и повторить физический аудит по подтверждённым данным. Защита main ещё не настроена (ветка reported protected=false).
