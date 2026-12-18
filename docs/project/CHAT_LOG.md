@@ -231,3 +231,11 @@ Read-back 10/10 целевых документов из GitLab main подтв�
 - Пользователь выбрал вариант B: версионируемые каталоги конфигурации ролей и разрешений, а не immutable unversioned vocabularies и не самостоятельные lifecycle aggregates.
 - Решение закреплено ADR-017. Синхронизированы PDM, physical dictionary и lifecycle crosswalk; изменения проверены read-back из GitLab.
 - Для IAM-02 подготовлен Draft, который различает прямые access_grant, версионируемые access_policy и policy_assignment. Пять owner decisions ожидают ответа: version pinning, finite scopes, validity semantics, explicit IAM commands vs implicit business approval, policy combination/priority.
+
+
+## 2026-12-18 — IAM-02: пять решений владельца приняты
+
+- Пользователь явно принял все пять предложений IAM-02. Утверждены exact version pinning, scopes global/module/resource, validity boundaries, explicit IAM commands without implicit domain-workflow side effects, deny-overrides-allow.
+- Создан ADR-018 и обновлён ADR index. Синхронизированы physical model/dictionary, lifecycle state machines/crosswalk, typed-reference registry, event contracts, module contracts, workflows, audit/review reports and project state/handoff/backlog.
+- Открытым оставлен отдельный вопрос IAM-02-OPEN-06: что происходит с уже активными policy assignments при Superseded/Retired версии политики. Service principal identity and exact event/cache implementation boundary also remain open.
+- Пользователь попросил в последующих согласованиях предоставлять нажимные кнопки для выбора/подтверждения, а не требовать копирования текста.
