@@ -729,3 +729,8 @@ Replaced legacy `прежнее название`/`прежнее названи
 - Updated P07_EVIDENCE_GATE_REGISTER.md to 0.6.2 and P07_UNIFIED_EXECUTION_PACKAGE.md to 0.1.7. G01, G03, G04 and G09 now reflect the additional bounded evidence; no gate was closed.
 - Performed a focused evidence delta review for PM-AUD-002, PM-AUD-008 and PM-AUD-011. Updated PHYSICAL_MODEL_AUDIT.md to 1.11.3 and PHYSICAL_MODEL_REVIEW_REPORT.md to 1.2.27. All three findings remain Partially Addressed; overall audit remains NOT PASSED.
 - Synchronized HANDOFF.md, PROJECT_STATE.md and ROADMAP.md; read-back is the next required check. Production owner resolvers, full IAM matrix, DB engine/full schema, event contracts, workload benchmark and privacy/legal evidence remain open. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## 2026-12-19 — Final GitHub read-back
+
+Read back the current canonical GitHub copies of P07_5_EXECUTION_CHECKPOINT_003.md, P07_EVIDENCE_GATE_REGISTER.md 0.6.2, P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.7, PHYSICAL_MODEL_AUDIT.md 1.11.3, PHYSICAL_MODEL_REVIEW_REPORT.md 1.2.27, HANDOFF.md, PROJECT_STATE.md, ROADMAP.md and CHAT_LOG.md. Version references and the current evidence dispositions were reconciled. P07-G01..G11 remain independently open/deferred as applicable; overall audit NOT PASSED; Stage 3 In Progress. Latest main HEAD at this read-back: 812610000ad61ea456714cd12fbc53ca593ad8f5. No SQL/DDL/migrations or physical-model acceptance.
