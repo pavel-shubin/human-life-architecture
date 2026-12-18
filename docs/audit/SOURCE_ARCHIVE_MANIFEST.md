@@ -1,4 +1,4 @@
-# Source archive manifest — AZH prototype v0.6.1
+# Source archive manifest — HLA prototype v0.6.1
 
 - Received filename: `arkhitektura-chelovecheskoy-zhizni-preview-v0.6.1(2).zip`
 - SHA-256 of original received archive: `ae8e020ff814cbfd62f06d53ec4e97d86c0c28b140024d280a231eb13c8a7b9c`
@@ -16,7 +16,7 @@
 ## Imported source tree — verified 2026-12-17
 
 - The extracted prototype source tree is committed under `prototype/v0.6.1/` in GitLab branch `main`.
-- User's local commit: `755612d` — `chore(azh): import prototype v0.6.1 source files`.
+- User's local commit: `755612d` — `chore(hla): import prototype v0.6.1 source files`.
 - Push result reported by Git: `540915d..755612d main -> main` (successful).
 - GitLab Repository Tree was queried after the push; it returned the expected directory structure and 19 tracked file blobs under `prototype/v0.6.1/`, including the HTML entry point, CSS, Markdown content, application modules, UI modules and launch scripts.
 - The two macOS `.DS_Store` files were excluded.

@@ -1,4 +1,4 @@
-# AZH — матрица архитектурной трассировки
+# HLA — матрица архитектурной трассировки
 
 **Версия:** 1.0.0 · **Дата:** 2026-12-17  
 **Статус:** Построчная трассировка требований и решений владельца.
@@ -80,18 +80,18 @@
 
 | Finding | Архитектурное следствие | Этапы | Ограничение |
 |---|---|---|---|
-| AZH-DEF-001: все статьи открывают одну статью | Stable article ID, route resolver, direct URL/not-found | 5, 6, 12, 15 | Не исправлено в прототипе |
-| AZH-DEF-002: выбор главы не влияет на содержимое | Canonical chapter ID и resolver | 3, 6, 12, 15 | Отдельный runtime тест не подтверждён |
-| AZH-DEF-003: риск неполного Markdown export | Canonical content model и round-trip | 3, 6, 15 | Не означает фактическую потерю данных |
-| AZH-DEF-004: Markdown/HTML дублируются | Один source, versioned projections | 3, 6 | Не означает, что миграция выполнена |
-| AZH-DEF-005: риск небезопасного HTML insertion | Sanitize-before-render, CSP, security tests | 5, 6, 15 | XSS не воспроизведён |
-| AZH-DEF-006: неполная URL/history | Route contract, deep links, browser history | 5, 12, 15 | Не исправлено |
-| AZH-DEF-007: ограниченный поиск | Unified typed index and search | 11, 15 | Не реализовано |
-| AZH-DEF-008: крупные монолитные файлы | Domain module boundaries and dependency tests | 5, 15 | Не требует микросервисов |
-| AZH-DEF-009: несогласованные версии | App/content/schema/import version policy | 3, 6, 10, 15 | Не исправлено в прототипе |
-| AZH-SCOPE-001: граф-заглушка | Полноценный граф и фильтры | 3, 8, 12, 15 | Planned scope |
-| AZH-SCOPE-002: обучение-заглушка | Learning paths, steps and progress | 3, 13, 15 | Planned scope |
-| AZH-SCOPE-003: исследования-карточки | Research/source records and workflows | 6, 7, 11, 12, 15 | Planned scope |
+| HLA-DEF-001: все статьи открывают одну статью | Stable article ID, route resolver, direct URL/not-found | 5, 6, 12, 15 | Не исправлено в прототипе |
+| HLA-DEF-002: выбор главы не влияет на содержимое | Canonical chapter ID и resolver | 3, 6, 12, 15 | Отдельный runtime тест не подтверждён |
+| HLA-DEF-003: риск неполного Markdown export | Canonical content model и round-trip | 3, 6, 15 | Не означает фактическую потерю данных |
+| HLA-DEF-004: Markdown/HTML дублируются | Один source, versioned projections | 3, 6 | Не означает, что миграция выполнена |
+| HLA-DEF-005: риск небезопасного HTML insertion | Sanitize-before-render, CSP, security tests | 5, 6, 15 | XSS не воспроизведён |
+| HLA-DEF-006: неполная URL/history | Route contract, deep links, browser history | 5, 12, 15 | Не исправлено |
+| HLA-DEF-007: ограниченный поиск | Unified typed index and search | 11, 15 | Не реализовано |
+| HLA-DEF-008: крупные монолитные файлы | Domain module boundaries and dependency tests | 5, 15 | Не требует микросервисов |
+| HLA-DEF-009: несогласованные версии | App/content/schema/import version policy | 3, 6, 10, 15 | Не исправлено в прототипе |
+| HLA-SCOPE-001: граф-заглушка | Полноценный граф и фильтры | 3, 8, 12, 15 | Planned scope |
+| HLA-SCOPE-002: обучение-заглушка | Learning paths, steps and progress | 3, 13, 15 | Planned scope |
+| HLA-SCOPE-003: исследования-карточки | Research/source records and workflows | 6, 7, 11, 12, 15 | Planned scope |
 
 ## 5. Риски и контроль
 
