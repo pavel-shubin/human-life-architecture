@@ -658,3 +658,7 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 - Current manifest remains research-only: all ten images are unacquired; no original binaries, derivatives or local SHA-256 values were added. Paid licence purchase remains unapproved and no permissions requests have been sent by this commit.
 - No production UI, canonical/physical data model, SQL/DDL, migrations, or main-branch changes. MR !1 remains Draft.
 - Next: trigger and inspect CI; reconcile any defects; complete exact manifest-schema validation; prepare restricted evidence storage and send owner-approved rights requests; acquire only assets that pass rights and acquisition gates.
+
+
+- CI execution attempt: GitLab rejected pipeline creation with HTTP 400 because identity verification is required before CI jobs can run. The validation job is configured but not executed; tests remain unverified. Owner action required in GitLab account to complete identity verification, then rerun branch pipeline.
+- Created tracking task [HLA Author Visual Library 1.0 — rights clearance and controlled asset acquisition](https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1) (#1) with 12 execution checklist items and explicit no-purchase/no-UI-change constraints.

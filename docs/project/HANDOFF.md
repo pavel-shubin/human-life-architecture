@@ -461,3 +461,6 @@ CI now contains an MR validation job; it has not yet been run/verified in this c
 The current ten-image manifest remains unchanged as a research draft. No binaries have been acquired; no derivative files or local SHA-256 hashes exist. The processing script deliberately fails closed until a record explicitly carries cleared rights, verified acquisition, derivative/processing permission, and a rights evidence reference. Permission templates are prepared but not sent. No paid licence has been purchased.
 
 Continue with CI execution and defect correction, then rights requests and alternatives. Keep correspondence and licence evidence in restricted storage, not a public repository. Do not modify author UI, canonical/physical data model, SQL/DDL, or migrations in this workstream. Main HLA Stage 3 remains In Progress.
+
+
+CI validation is configured but GitLab blocked pipeline creation because identity verification is required before CI jobs can run. Do not claim tests passed. Owner must complete GitLab identity verification and rerun the branch pipeline. Tracking task: [Work item #1](https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1).

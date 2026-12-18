@@ -27,3 +27,6 @@ This directory contains the implementation plan and controls for acquiring, clea
 - `ASSET_MANIFEST.schema.json` — versioned JSON Schema for the ten-author manifest and future acquisition/rights fields.
 - `tests/test_author_visual_library.py` — tests for current manifest structure, fail-closed rights gates, original integrity and derivative generation.
 - GitLab CI runs the validation/test suite on merge requests and relevant asset-pipeline changes.
+
+- CI job is configured for merge requests, but pipeline creation is currently blocked by GitLab account identity verification; no tests have run. After identity verification, rerun the branch pipeline and review job logs.
+- Execution tracker: GitLab Work item #1 — https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1.

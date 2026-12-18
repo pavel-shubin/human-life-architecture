@@ -561,3 +561,7 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - Fail-closed processing requires explicit rights clearance, verified acquisition, derivative permission, processing permission and evidence reference.
 - No UI/design integration, canonical/physical model changes, SQL/DDL/migrations or main-branch changes. Stage 3 remains In Progress.
 - Next: execute CI and fix any failures; send rights requests through an authorised communication channel; resolve alternatives and permissions; acquire original bytes in a permitted network environment; calculate hashes and produce derivatives; complete technical/visual/legal acceptance before a separate UI integration decision.
+
+
+- GitLab CI pipeline creation was attempted and rejected with HTTP 400: identity verification is required to run CI jobs. Job configuration exists, but no CI tests have executed. Owner action: complete GitLab identity verification, then rerun pipeline for `docs/author-visual-library-1.0`.
+- Created execution tracker GitLab Work item #1: https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1 (12 checklist items; no paid purchase or UI/model change authorised).
