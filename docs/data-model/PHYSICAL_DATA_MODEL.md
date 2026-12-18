@@ -4,7 +4,7 @@
 **Версия:** 0.12.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
-**Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.1; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
+**Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
 
 ## 1. Назначение и статус
 
@@ -508,7 +508,7 @@ Owner command transaction: authorize → validate → update aggregate/current p
 
 ### 21.5 Aggregate lifecycle state-machine cross-reference — 2026-12-18
 
-The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.3.0. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
+The normative candidate state vocabulary, transition allowlists, logical capability keys, guards, aggregate-specific terminality, replay/reversibility, provenance applicability and future contract-test criteria are specified in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.4.0. This document is the detailed lifecycle design companion to the owner-local ledger structures above.
 
 The 12 state_transition tables remain module-local. The state-machine document does not add tables or alter the 104-table inventory. IAM-02-OPEN-01..06 are accepted design constraints; ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008, LDM-OPEN-011 and other owner reviews remain open. IAM-03 credential rotation is under design. Capability names and transitions remain Draft candidates. No DDL or migration is authorized.
 
