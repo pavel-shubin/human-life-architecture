@@ -1,7 +1,7 @@
 # AZH — матрица lifecycle-состояний и переходов агрегатов
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-STATE-MACHINES  
-**Версия:** 0.9.0  
+**Версия:** 0.10.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate owner-module state-machine contracts; not approved as a complete physical-model baseline  
 **Основание:** MODULE_CONTRACTS.md 1.0.2; WORKFLOWS.md 1.0.1; PHYSICAL_DATA_MODEL.md 0.14.0; PHYSICAL_DATA_DICTIONARY.md 0.9.0; PHYSICAL_CORRECTIVE_DESIGN.md 0.3.0; PHYSICAL_TYPED_REFERENCE_REGISTRY.md 0.4.0; PHYSICAL_EVENT_CONTRACTS.md 0.8.0.
@@ -441,3 +441,34 @@ content_asset_reference: Pending→Active after exact usage-role/context validat
 CT-CONT-03 verifies independent scan/rights/lifecycle dimensions, exact transitions, checksum/policy binding, immutable scan and rights evidence, fail-closed behavior, contextual policy evaluation, precedence, restriction enforcement, cache isolation/invalidation, rights revocation, threat/scan invalidation, storage loss, and no global persisted availability.
 
 CT-CONT-04 verifies reference activation against actual usage role/context; active-reference serving re-evaluation; no implicit rights/scan cascade; explicit invalidation provenance; frozen revision history preservation; projection invalidation/rebuild ownership; and fail-closed publication/render behavior.
+
+## 14. P-01 owner-approved state machines — LSM-XW-008..010 (2026-12-18)
+
+| Aggregate | States | Legal transitions / guards |
+|---|---|---|
+| content_item | Draft, Active, Retired | create→Draft; activate Draft→Active; retire Draft/Active→Retired. Retired terminal; no new work; Editorial handles existing publication. |
+| content_revision | Draft, Validated, Frozen, Superseded, Withdrawn | create→Draft; validate Draft→Validated; freeze Draft/Validated→Frozen; supersede Frozen→Superseded; authorized withdraw Draft/Validated/Frozen→Withdrawn. Frozen immutable/no thaw; correction=new ID; one active line per content+locale; stale edit rejected. |
+| argument_record | Draft, Complete, Superseded, Withdrawn | create→Draft; complete Draft→Complete; supersede Draft/Complete→Superseded; withdraw Draft/Complete→Withdrawn. Complete requires Premise+Conclusion; structural only. |
+| evidence_record | Draft, Validated, Superseded, Withdrawn | create→Draft; validate Draft→Validated; supersede Draft/Validated→Superseded; withdraw Draft/Validated→Withdrawn. Validated is not truth; assessment separate. |
+| evidence_claim_association | Proposed, Active, Challenged, Superseded, Withdrawn | propose→Proposed; activate; challenge Active→Challenged; resolve→Active or Superseded; supersede/withdraw explicit. Pins endpoint versions; no implicit cascade. |
+| source_profile | Draft, Verified, Superseded, Withdrawn | create→Draft; verify Draft→Verified; supersede Verified→Superseded; withdraw Draft/Verified→Withdrawn. Verified means identity/provenance only. |
+| relation_group/type | Draft, Active, Deprecated, Retired | create→Draft; activate; deprecate Active→Deprecated; retire Draft/Deprecated→Retired. Fixed eight groups; new relations require Active group/type. |
+| relation | Existing §3.5 states/edges | Retain existing allowlist; exact endpoints and type/group versions pinned; migration is explicit audited revision. |
+
+Freeze requires immutable token bound to revision/version/checksum/locale/reference manifest before commit. Consumers pin exact token. Scientific lifecycle, assessments, consensus and Editorial publication are independent. Deprecation/retirement prevents new relation use but does not rewrite existing relations. Graph owns taxonomy; delegated Admin cannot write it.
+
+### 14.1 Future contract tests — specified, not executed
+- CT-CONT-05 freeze immutability/token binding/idempotency/no thaw/new revision correction.
+- CT-CONT-06 single working line and stale concurrent edit rejection.
+- CT-CONT-07 item retirement vs Editorial publication ownership and fail-closed projections.
+- CT-CONT-08 exact snapshot pinning by Editorial/AI/Import; no latest substitution.
+- CT-SCI-01 Argument structural completeness only.
+- CT-SCI-02 Evidence validation vs immutable method-versioned assessment.
+- CT-SCI-03 independent Evidence–Claim lifecycle, endpoint pinning and no cascade.
+- CT-SCI-04 Source Verified identity-only; no trust score.
+- CT-SCI-05 scientific and editorial dimension separation.
+- CT-GRAPH-01 fixed eight-group governance.
+- CT-GRAPH-02 immutable relation type version pinning.
+- CT-GRAPH-03 deprecation/retirement no mass transition.
+- CT-GRAPH-04 explicit audited relation migration with endpoint validation.
+No tests, runtime/database/renderer/concurrency evidence executed.
