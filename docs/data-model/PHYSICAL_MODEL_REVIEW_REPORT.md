@@ -258,3 +258,24 @@ Parser/sanitizer component probe passed 29/29 (16 Markdown parser samples, 12 ho
 ## ## P-07.5 unified execution package — 2026-12-18
 
 The remaining P-07 evidence activities are now coordinated under `P07_UNIFIED_EXECUTION_PACKAGE.md` 0.1.0. Six workstreams share a single execution and read-back cycle, but their evidence gates and owner approvals remain independent. This is a planning/scope consolidation only; no new test result or gate closure is implied. Review remains NOT PASSED; Stage 3 In Progress; physical acceptance not prepared.
+
+
+## P-07.5 execution checkpoint 001 — 2026-12-18
+
+### WS-1 — ADR-005 component evidence
+- Added `adr005-harness/component_property_probe.py`, machine result `component_property-run.json`, and `ADR-005_COMPONENT_PROPERTY_PROBE.md`.
+- Executed bounded deterministic component probe: seed 20261218; Python 3.13.5; Mistune 3.2.1; Bleach 4.1.0.
+- 200 generated Markdown inputs were parsed twice with stable AST outputs (400 assertions); 20 hostile HTML/URL cases were sanitized and inspected (20 assertions): **420 assertions, 0 failures**.
+- Input corpus SHA-256: `5dae6a6333d614d6f8677ddb506e0772ea651d703837b9f75a1ef9ea595e86f5`; sanitized output corpus SHA-256: `e7d7f424e2e6ddf331ed9eb928fc52257c354d0c9a25e75804d2382971fd54e2`.
+- Evidence is component-level only: it does not execute A/B/C serializers, renderer integration, property-testing framework/external fuzz engine, migration chains or editorial ergonomics. It is not XSS certification. F-01 remains excluded.
+- ADR-005 remains Open; no format selected; PM-AUD-011 remains Partially Addressed.
+
+### WS-6 — environment capability recheck
+- Current execution environment: Python 3.13.5, Node.js 22.16.0; PyYAML, Mistune, Bleach, pytest and SQLAlchemy are importable.
+- Hypothesis, psycopg/psycopg2, PostgreSQL binaries/server/client, Docker/Podman and Mermaid CLI are not available.
+- PostgreSQL full-model validation, PostgreSQL/SQLite comparison and actual Mermaid rendering remain blocked. SQLite probes remain synthetic engine-behavior evidence only; no engine is selected.
+
+### Integrated disposition
+- WS-2 resolver test doubles, WS-3 additional IAM boundary tests, WS-4 owner event decision reconciliation and WS-5 corpus/ACL oracle implementation remain to execute.
+- No owner decision, event schema/edge, role/capability mapping, workload baseline, legal policy, engine or content format was inferred.
+- No gate closed. Physical audit remains **NOT PASSED**; Stage 3 remains **In Progress**. No SQL/DDL/migrations or physical-model acceptance.
