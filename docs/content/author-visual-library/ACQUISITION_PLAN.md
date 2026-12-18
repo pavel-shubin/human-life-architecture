@@ -1,72 +1,60 @@
 # HLA Author Visual Library 1.0 — Acquisition Plan
 
-**Status:** Approved scope; execution in progress  
-**Version:** 1.0.0  
-**Date:** 2026-12-18  
+**Status:** Free-reuse candidate research complete for current pass; controlled binary intake pending network-enabled execution.  
+**Version:** 1.0.1  
+**Date:** 2026-12-19  
 **Branch:** `docs/author-visual-library-1.0`
 
 ## Objective
 
-Deliver a provenance-first, rights-cleared, reproducible collection of authentic historical portraits for the ten authors in the current manifest. This is an editorial asset package, not a change to the canonical data model or production UI.
+Deliver a provenance-first package of authentic historical portraits for ten HLA authors. The owner-approved rights rule is strict: use only assets any third party may reuse without individual permission, correspondence, or payment.
 
-## Non-negotiable controls
+## Accepted rights
 
-1. No AI-generated, reconstructed, or lookalike portraits.
-2. A source URL is not an acquired asset and is not proof of reuse rights.
-3. Do not download, mirror, transform, or publish an asset until its rights gate permits the relevant action.
-4. Do not buy licences, accept paid terms, or incur costs without explicit owner approval of the exact price and scope.
-5. Preserve originals byte-for-byte. Derivatives are separate files and must retain provenance to the original.
-6. Keep unapproved assets out of public builds and public repositories.
-7. Keep the current initials fallback. No UI/design integration in this package.
-8. Do not change the HLA canonical/physical data model, SQL, DDL, or migrations.
+- CC0 1.0.
+- Standard Creative Commons licences that allow commercial reuse and derivatives, including CC BY 4.0 and CC BY-SA 4.0, with required attribution/share-alike obligations.
+- Public Domain / PDM only when the source record supports sufficiently clear worldwide reuse.
 
-## Work packages
+Exclude NC, ND, research-only/educational-only restrictions, paid licences, individual-permission requirements, ambiguous rights, territorial-only PD, and identity mismatches. If no suitable image is found, preserve the initials fallback.
+
+## Current work packages
 
 | WP | Work | Deliverable | Exit condition |
 |---|---|---|---|
-| WP-01 | Inventory | Reconciled ten-author register | Every candidate and open issue identified |
-| WP-02 | Rights clearance | Requests, replies, licence copies, rights register | Intended uses and territories documented |
-| WP-03 | Alternatives | Alternative candidates for blocked/unavailable images | Candidate provenance and rights reviewed |
-| WP-04 | Acquisition | Original files and acquisition receipts | Original bytes and local SHA-256 recorded |
-| WP-05 | Processing | Reproducible derivatives | Processing profile and output hashes recorded |
-| WP-06 | Metadata | Validated manifest and provenance records | Manifest agrees with files and evidence |
-| WP-07 | Validation | Automated and visual test reports | All blocking checks pass |
-| WP-08 | Integration readiness | Integration contract and handoff | Developer package complete; no UI changes made |
-| WP-09 | Acceptance | Final acceptance report | Owner accepts package or explicitly accepts per-author no-image dispositions |
+| WP-01 | Inventory and research | Ten-author source register | Every candidate disposition documented |
+| WP-02 | Rights screening | Free-reuse-only rights register | Only accepted licences/PD candidates proceed |
+| WP-03 | Alternatives | Additional open-licence candidates | No paid or permission-required options |
+| WP-04 | Acquisition | Original files and receipts | Local SHA-256 and source metadata recorded |
+| WP-05 | Processing | Reproducible WebP/JPEG derivatives | Parameters, tool versions and output hashes recorded |
+| WP-06 | Metadata | Validated manifest and provenance | Manifest agrees with actual files |
+| WP-07 | Validation | Technical and visual reports | All blocking checks pass |
+| WP-08 | Integration readiness | Manifest and integration contract | Approved assets plus no-image decisions |
+| WP-09 | Acceptance | Final acceptance report | Owner accepts package |
 
-## Per-asset state model
+## Current rights-cleared intake candidates
 
-- `research_candidate`: source identified; no acquisition permission implied.
-- `rights_review`: evidence is being assessed.
-- `permission_requested`: request sent; no permission assumed.
-- `blocked`: known restriction or missing required permission.
-- `rights_cleared`: documentary basis supports the specified intended use.
-- `acquisition_approved`: rights-cleared and owner-approved to acquire.
-- `acquired_unverified`: bytes obtained but integrity/source checks incomplete.
-- `acquired_verified`: original verified and SHA-256 recorded.
-- `processed`: derivatives generated and validated.
-- `editorially_approved`: identity, quality, crop, and attribution approved.
-- `integration_ready`: all gates passed for the intended HLA release.
+- Kant: Rijksmuseum CC0 1.0 engraving, RP-P-1886-A-10329.
+- Darwin: Maull & Fox c.1854 photograph, Public Domain / PDM 1.0.
+- Scheler: Rudolf Großmann 1925 drawing, CC BY 4.0.
+- Elias: Rob Bogaerts / Anefo 1987 photograph, CC0 1.0.
+- Geertz: IAS archive 1992 photograph by Randall Hagadorn, CC BY 4.0; direct binary endpoint still needs to be resolved from the archive's IIIF/download interface.
 
-Never infer a later state from an earlier one. In particular, `rights_cleared` does not mean `acquired_verified`, and `acquired_verified` does not mean `integration_ready`.
+No candidate becomes an accepted primary until its original binary is acquired, locally hashed, visually checked and recorded. Rights clearance alone does not mean the asset is acquired or integration-ready.
 
-## Acquisition order
+## Authors without a qualifying image in this research pass
 
-1. Resolve the four stronger candidates first: Kant, Darwin, Elias, Geertz.
-2. In parallel, request/verify source and territorial evidence for Boas and Vygotsky.
-3. Request rights/provenance clarification for Cassirer and Rubinstein; identify alternatives.
-4. Find a US-facing alternative for Scheler unless a suitable permission is obtained.
-5. Keep Leontiev blocked until the exact licence, scope, fee, and budget are approved.
-6. Reconcile all ten authors and record an approved no-image disposition where no suitable asset can be cleared.
+- Boas: existing candidates have territorial-only PD evidence.
+- Vygotsky: underlying photograph rights chain and territory are not sufficiently clear.
+- Cassirer: provenance/rights remain unclear or permission-dependent.
+- Leontiev: found candidate is paid and excluded.
+- Rubinstein: archival/reproduced images have no qualifying open licence evidence.
 
-## Required acquisition record
+Continue searching only for CC0, CC BY, CC BY-SA or clear worldwide Public Domain. Do not send permission requests or buy licences. If no qualifying source is found after reasonable search, record an owner-accepted no-image disposition and retain initials.
 
-For every downloaded original, record: asset ID; author ID; exact source page; exact file URL or archive object identifier; acquisition timestamp (UTC); operator; original filename; MIME type; format; width and height; byte length; SHA-256; source-provided checksum and algorithm if any; licence/permission evidence reference; and any download or conversion notes.
+## Acquisition record
 
-## Release gate
+For each file record asset ID, author ID, exact source page, original URL, UTC retrieval timestamp, operator, filename, MIME, format, dimensions, byte length, source checksum and algorithm (if supplied), local SHA-256, rights evidence, licence and attribution. Preserve original bytes unchanged.
 
-A package may be labelled Ready for Integration only when each author has either:
-- one editorially approved primary asset with verified rights, original bytes, derivatives, attribution, and checksums; or
-- an owner-accepted no-image disposition that preserves the existing initials fallback.
+## Network execution
 
-No unresolved permission, rights, identity, provenance, or integrity issue may be silently waived.
+The current container cannot download external binaries (HTTPS request failed). Run the controlled CLI from a network-enabled runner or operator workstation after checking out this branch. Do not upload external image binaries to the public repository unless redistribution is permitted by the licence and repository visibility is acceptable. Keep original files in controlled storage; public-safe derivatives may be committed only after licence and repository checks.

@@ -1,12 +1,12 @@
 # HLA Author Visual Library 1.0 — Working Package
 
-This directory contains the implementation plan and controls for acquiring, clearing, processing, validating, and preparing authentic author portraits.
+This directory contains research, policy, acquisition, processing, validation, integration and acceptance controls for authentic historical author portraits.
 
 ## Documents
 
+- [Free-reuse-only policy](../AUTHOR_VISUAL_LIBRARY_1.0_FREE_REUSE_POLICY.md)
+- [Free-reuse source research (2026-12-19)](FREE_REUSE_SOURCE_RESEARCH_2026-12-19.md)
 - [Acquisition Plan](ACQUISITION_PLAN.md)
-- [Rights Clearance Plan](RIGHTS_CLEARANCE_PLAN.md)
-- [Permission Request Templates](PERMISSION_REQUESTS.md)
 - [Asset Pipeline Specification](ASSET_PIPELINE_SPEC.md)
 - [Integration Contract](INTEGRATION_CONTRACT.md)
 - [Acceptance Criteria](ACCEPTANCE_CRITERIA.md)
@@ -19,17 +19,14 @@ This directory contains the implementation plan and controls for acquiring, clea
 - `scripts/requirements-author-visual-library.txt` — pinned Pillow and JSON Schema dependencies.
 - `tests/test_author_visual_library.py` — manifest, rights-gate, integrity, derivative and embedded-metadata tests.
 
-## Safety and execution notes
+## Execution status
 
-- The current prototype manifest is draft.4 with 13 candidate assets across 10 authors; all remain unacquired.
-- Use the `acquire` command only after rights and owner-approval gates pass; it requires `--confirm-download` and records an acquisition receipt.
-- The tooling fails closed unless explicit rights flags and acquisition state are present in the manifest.
-- Do not store confidential correspondence, invoices, private contact details, or unlicensed image binaries in a public repository.
-- No production UI or canonical/physical data model change is part of this package.
-
-
-- The manifest currently contains 13 candidate assets across 10 authors; all remain unacquired.
-- GitLab CI runs the schema validation and test suite on merge requests and relevant asset-pipeline changes.
-
-- CI job is configured for merge requests, but pipeline creation is currently blocked by GitLab account identity verification; no tests have run. After identity verification, rerun the branch pipeline and review job logs.
-- Execution tracker: GitLab Work item #1 — https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1.
+- Manifest `1.0.0-draft.5`: 15 candidate records across 10 authors.
+- Five current candidates have a qualifying rights basis identified: Kant (CC0), Darwin (PD/PDM), Scheler (CC BY 4.0), Elias (CC0), Geertz (CC BY 4.0). Geertz's file download endpoint remains to be resolved.
+- All candidate records remain `downloaded=false`; no local SHA-256 or derivative files exist. No primary portrait is approved.
+- Boas, Vygotsky, Cassirer, Leontiev and Rubinstein have no qualifying image in the current research pass; continue only with freely reusable sources or retain initials.
+- No permission requests or paid licences are in scope.
+- Current environment cannot retrieve external image binaries; controlled acquisition must run from a network-enabled runner/workstation.
+- Keep UI/design, author model, SQL/DDL, migrations and production integration unchanged.
+- GitLab CI pipeline creation/execution remains unverified; do not claim tests passed until a job actually runs.
+- Execution tracker: https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1.
