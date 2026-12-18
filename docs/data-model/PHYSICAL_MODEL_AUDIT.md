@@ -399,3 +399,8 @@ The owner accepted Option D for `ARTICLE_CONTENT_POLICY.md`: its separate Markdo
 ## ADR-005 fixture manifest prepared — 2026-12-18
 
 Created `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0 with F-01..F-06 categories, semantic fixture requirements and ten comparative assertions for candidates A/B/C. F-01 points to an existing prototype article but provenance/permission must be confirmed; F-02..F-06 are synthetic and have not yet been created. This is test design evidence only. No serializer/harness or executable test has run; PM-AUD-011 remains Open and audit remains NOT PASSED.
+
+
+## ADR-005 fixture artifacts read-back — 2026-12-18
+
+Created synthetic F-02..F-06 under `docs/data-model/fixtures/adr005/`; all five fixture groups were read back from GitLab. F-05 JSON parsed successfully. F-04 includes both the Markdown editorial source required for a corpus article and its separate native HTML original. The fixture manifest was updated to mark these artifacts created/read back. F-01 remains conditional pending provenance/permission confirmation. This is artifact/structural validation only; no A/B/C serializer or round-trip test has run. PM-AUD-011 remains Open; audit NOT PASSED.
