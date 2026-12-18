@@ -617,3 +617,8 @@ Created P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md 0.1.0 from the candidate index-to
 P-07.3 progressed across independent streams. ADR-005 synthetic corpus run 002: 15/15 A/B/C round-trips, 51 assertions, zero failures; Option A exact Markdown preservation and F-03 nested paragraph case. SQLite 3.46.1 isolated synthetic behavior probe: 8/8 Pass. Accepted IAM-02 pure-function invariant probe: 23/23 Pass. Created event gate reconciliation and workload/ACL benchmark protocol; no event schemas/edges approved and no benchmark executed. Privacy inventory remains preparation only; LDM-OPEN-011 Deferred.
 
 Synchronized P07_EVIDENCE_GATE_REGISTER 0.4.5, PHYSICAL_MODEL_AUDIT 1.9.9 NOT PASSED, PHYSICAL_MODEL_REVIEW_REPORT 1.2.14 NOT PASSED, PROJECT_STATE 1.1.35, HANDOFF 1.3.16, ROADMAP 1.0.27 and BACKLOG 1.0.41. Read-back of changed artifacts is the final remaining verification step. No gate closed; Stage 3 In Progress; no SQL/DDL/migrations; physical acceptance not prepared.
+
+
+## 2026-12-18 — P-07 final read-back checkpoint
+
+Read-back confirmed the ADR-005 harness, pinned requirements, README, machine result JSON (15 rows, all Pass), SQLite probe source/result (8/8 Pass), IAM probe source/result (23/23 Pass), event reconciliation, workload/ACL protocol, privacy inventory, physical audit 1.9.9 NOT PASSED, review report 1.2.14 NOT PASSED, and project registers. Final register versions: P07_EVIDENCE_GATE_REGISTER 0.4.6; PROJECT_STATE 1.1.36; HANDOFF 1.3.17; ROADMAP 1.0.28; BACKLOG 1.0.42. No gate closed; Stage 3 In Progress; no physical-model acceptance; no SQL/DDL/migrations.
