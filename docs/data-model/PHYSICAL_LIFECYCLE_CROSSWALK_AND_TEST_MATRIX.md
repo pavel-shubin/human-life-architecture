@@ -1,7 +1,7 @@
 # AZH — сверка lifecycle-агрегатов и матрица будущих contract tests
 
 **Документ:** AZH-PHYSICAL-LIFECYCLE-CROSSWALK-AND-TEST-MATRIX  
-**Версия:** 0.4.0  
+**Версия:** 0.5.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — documentary crosswalk and test design; no owner approval, implementation or test execution implied.
 
@@ -85,7 +85,7 @@
 |---|---|---|---|---|
 | LSM-XW-001 | High | IAM roles/permissions | Owner decision IAM-01: `iam.role` and `iam.permission` are versioned configuration reference catalogs, not lifecycle aggregates. | Addressed at design level: stable code + immutable version rows; controlled configuration-state activation/deprecation; role composition pins exact permission versions. No role/permission state machine or `state_transition` aggregate kind is added. Runtime authorization and DB enforcement remain unverified. |
 | LSM-XW-002 | High | IAM grants/policies | Owner accepted IAM-02-OPEN-01..06 on 2026-12-18. PDM 0.12.0, dictionary 0.7.0 and IAM_ACCESS_CONTROL_MODEL.md 0.3.0 define direct grants vs policy assignments, exact version pins, scopes, validity, explicit commands, deny precedence and Superseded/Retired effects. | Addressed at design level. Residual TR-OPEN-004 service-principal identity, ADR-010 capability/role matrix and EVT-OPEN-006 synchronous boundary remain open. No DDL/runtime tests. |
-| LSM-XW-003 | High | Credential rotation | Lifecycle candidate includes Compromised→Revoked and a separate new credential ∅→PendingVerification; legacy rotate wording incorrectly combines two aggregates. | IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0 proposes distinct old/new transitions correlated by operation_id/correlation_id. Ordering, same-IAM-transaction atomicity, secret-manager provisioning, verification-failure handling, session revocation and credential-kind multiplicity await owner decisions IAM-03-OPEN-01..05. |
+| LSM-XW-003 | High | Credential rotation | Lifecycle candidate includes Compromised→Revoked and a separate new credential ∅→PendingVerification; legacy rotate wording incorrectly combines two aggregates. | Addressed at design level: owner accepted IAM-03-OPEN-01..05 and IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0 defines paired local-transaction transitions, proof-of-control and failure semantics, exact-credential scope, revoke-all-active-sessions and multiple Active credentials per kind. Provider provisioning/reconciliation, credential-kind/proof allowlists and runtime enforcement remain open/unverified. |
 | LSM-XW-004 | High | Knowledge lifecycle | `knowledge_entity.lifecycle_state` exists, but dictionary only explicitly ties `retired_at` to Retired; Protected/Retiring/Merged semantics and merge redirect/resolution relationship need a single state/field crosswalk. | Define lifecycle_state values and consistency with entity_resolution, merge_operation, retire_operation; state transition and resolution activation must be locally atomic where required. |
 | LSM-XW-005 | Medium | Knowledge alias/identifier/duplicate | P-02/P-03/P-04 map these records; detailed state columns/uniqueness/verification evidence and candidate dismissal/reopen semantics are not fully defined. | Add field-level contracts for alias, external_identifier and duplicate_candidate states; define whether Rejected/Dismissed/Superseded are terminal and whether reconsideration creates a new record. |
 | LSM-XW-006 | High | Merge/retire operations | Corrective dictionary defines fields and consumer status values, but matrix allows `complete Applying/NeedsReconciliation→Completed` without distinguishing all mandatory consumer receipts and approved exception; `Failed` has no explicit recovery/terminal disposition. | Define merge vs retire operation transition registry; Completed guard must require terminal consumer dispositions for every mandatory family or recorded owner-approved exception; Failed is terminal or explicitly retryable/compensatable, never implicit. |
@@ -204,3 +204,17 @@ Each row below is a future owner-module contract-test suite. For each aggregate 
 **PM-AUD-005:** remains **Partially Addressed**. This document provides an auditable crosswalk and future test design, but unresolved semantic and policy issues remain; no DB/runtime evidence exists. Overall physical audit remains **NOT PASSED**.
 
 No SQL, DDL, migrations, production code or executable tests were created or run. No owner acceptance is requested.
+
+
+## 7. IAM-03 owner decision reconciliation — 2026-12-18
+
+**LSM-XW-003: Addressed at design level; not a runtime or database pass.** The owner accepted all five IAM-03 proposals. The canonical decision source is IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; aligned design artifacts are PDM 0.13.0, physical dictionary 0.8.0, lifecycle state machines 0.5.0 and event contracts 0.8.0.
+
+Crosswalk additions for future contract tests (design only; not executed):
+- Credential aggregate suite must assert old `Compromised → Revoked` and new `∅ → PendingVerification` are separate transitions committed atomically in one local IAM transaction and correlated by common operation/correlation IDs.
+- PendingVerification rejects authentication; proof success activates; transient failure preserves state; definitive failure/expiry revokes with reason; retry creates a new aggregate.
+- Confirmed compromise revokes all active sessions for the user, with synchronous authorization-boundary enforcement.
+- Multiple Active credentials of the same kind are permitted; exact-ID rotation leaves siblings unchanged.
+- Secret exclusion and idempotent provisioning/reconciliation failure cases are covered.
+
+No new event type is inferred. Session revocation is an IAM-local synchronous security effect; downstream cache invalidation remains governed by EVT-OPEN-006 and cannot weaken the authorization boundary. No new table/field is introduced by IAM-03 acceptance.
