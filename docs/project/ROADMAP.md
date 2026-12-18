@@ -1,6 +1,6 @@
 # HLA — дорожная карта и контроль этапов
 
-**Версия:** 1.0.42  
+**Версия:** 1.0.43  
 **Дата:** 2026-12-19
 
 Порядок этапов утверждён и не меняется без обоснования и согласования. Каждый этап проходит цикл: планирование → реализация → проверка → аудит → отчёт → приёмка. Переход к следующему этапу — после успешной проверки и приёмки текущего.
@@ -297,4 +297,4 @@ Prepared P07_OWNER_DECISION_BATCH.md 0.1.1 with OD-01..OD-08: ADR-005 format, AD
 
 ## 2026-12-19 — Переход на GitHub
 
-Каноническое место разработки: https://github.com/shubinlabs/human-life-architecture, ветка main. GitHub Pages deployment workflow прошёл успешно. P-07.5 evidence CI перенесён в .github/workflows/evidence.yml; первый запуск выполняется. До завершения запуска и read-back artifacts нельзя считать новые probes выполненными или обновлять evidence gates. Следующий шаг — проверить результат GitHub Actions, устранить ошибки workflow/probes при наличии, затем обновить evidence register и повторить физический аудит по подтверждённым данным. Защита main ещё не настроена (ветка reported protected=false).
+Каноническое место разработки: https://github.com/shubinlabs/human-life-architecture, ветка main. GitHub Pages deployment подтверждён. P-07.5 evidence CI перенесён в .github/workflows/evidence.yml; run 8 завершился success, machine artifacts скачаны и проверены. Результаты: ADR-005 corpus 51; component 420/420; parser/security 29/29; serializer-linked 87/87; resolver test doubles 100/100 (8/31 fields); resolver boundary 88/88; IAM supplementary 12/12 + baseline 23/23; workload/ACL 19/19. Это synthetic/test-double evidence, не production validation; независимые gates остаются Open, physical audit NOT PASSED, Stage 3 In Progress. Следующий шаг — сверить эти результаты с P07_EVIDENCE_GATE_REGISTER и определить дальнейшие independent evidence tasks. Защита main не настроена (protected=false).
