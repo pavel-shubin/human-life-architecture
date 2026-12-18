@@ -349,7 +349,7 @@ Owner accepted all five recommended options A. The five findings are addressed a
 ### P-04 future contract-test extensions (not executed)
 - CT-SRCH-01/02: assert exact retry edges, same job identity and pinned watermarks; prove completed effects are not replayed; reject stale/out-of-order writes; prove config rollback creates a new version and never reopens Superseded.
 - CT-LRN-01/02: assert path-version availability gates every step; no step-state cascade on suspend/retire; reinstatement is explicit; progress events and user isolation remain intact.
-- CT-AI-02: enumerate and reject every unlisted ai_job edge; exercise provider-disabled/denied path; separate invocation outcomes; ensure same-key safe retry, reconciliation on unknown outcome, no duplicate side effects and no canonical writes.
+- CT-AI-02: enumerate and reject every unlisted ai_job edge; exercise provider-disabled/denied path; separate invocation outcomes; ensure same-key safe retry, reconciliation on unknown outcome, no duplicate side effects and no canonical writes; in-flight cancel is not terminal until cancellation/no-effect is confirmed.
 - CT-PUB-01..03: prove every rebuild is a new attempt/version; reject serving Stale/Invalidated/Failed or mismatched-watermark projections; test terminal Redirected/Rejected and guarded Disabled reactivation.
 - CT-ADM-01/02: prove owner receipt is required for Executed; unknown result remains NeedsReconciliation; retry retains key and requires no-effect evidence; Rejected/Failed terminality; audit append-only and settings allowlist.
 - Shared cross-module tests: owner-boundary enforcement, visibility fail-closed, idempotent replay, event ordering and recovery. No tests are executed by this design update.
