@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.10.0  
+**Версия:** 0.11.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.14.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.2.
@@ -446,3 +446,16 @@ The dictionary's common ledger fields remain unchanged. Candidate state vocabula
 | knowledge.duplicate_candidate | id, entity_a_id, entity_b_id, status, confidence, evidence_ref, detected_at | State allowlist Open/UnderReview/Confirmed/Dismissed/Superseded. Distinct endpoints, canonical pair ordering, at most one non-terminal active pair. Pin compared versions and evidence snapshot/checksum. Confirmed is not merge authorization. |
 
 Rejected/Retired aliases, Rejected/Revoked external identifiers and Confirmed/Dismissed/Superseded duplicate candidates are terminal. Retry/reassessment creates a new aggregate; historical decisions are immutable. A successor candidate may identify supersedes_candidate_id as a logical relationship; its physical column remains subject to explicit field-level inventory reconciliation before materialization. Alias normalization algorithm/version, provider uniqueness scope, and evidence snapshot representation are required contract metadata but must not be invented as physical columns without field-level review. No additional table is approved.
+
+
+
+### 4.9 LSM-XW-006 operation and receipt field semantics — 2026-12-18
+
+| Aggregate / contract | Existing candidate fields / owner | Required semantics |
+|---|---|---|
+| knowledge.merge_operation | Existing Knowledge Core operation record; operation_id, correlation/causation context, source/target identity and pinned versions, decision/snapshot/checksum, actor/reason, state, impact manifest/registry version and timestamps as already specified in §12.3 | State allowlist Proposed/Approved/Applying/NeedsReconciliation/Completed/Rejected/Cancelled/Failed; Failed terminal; same operation_id + same payload idempotent; same ID + different payload rejected. |
+| knowledge.retire_operation | Existing Knowledge Core operation record; entity/reason/actor/recorded/effective time plus operation/provenance overlays already defined in PDM | Same operation-state vocabulary and idempotency rules. Applying/NeedsReconciliation locks the still-Active entity. Completed atomically sets Retired + retired_at. Failed terminal; after Failed use a new compensating operation. |
+| knowledge.merge_consumer_status | Existing Knowledge Core orchestration projection keyed by merge_operation_id + consumer_module + reference_family | Merge-only orchestration summary; status reflects Pending/Processing/Terminal/Blocked/Failed, but Blocked/Failed are nonterminal for operation completion. Disposition allowlist: Preserved/RetargetedInNewVersion/ReviewRequired/Invalidated/NotApplicableApproved. It does not constitute the consumer's durable receipt. |
+| Owner-local consumer receipt (logical contract) | Existing consumer-owned reconciliation/inbox/aggregate-history mechanisms; no dedicated receipt table | Durable, idempotent receipt linked to operation_id and consumer/reference family, pinned registry version, explicit disposition, acknowledgement identity, resulting local aggregate version where applicable, recorded time and safe failure code. Consumer owns and exposes receipt; Knowledge Core never writes consumer data. |
+
+No new retire-receipt table, shared receipt table, global history table, or physical column is approved by LSM-XW-006. Exact mapping of receipt metadata to existing owner-local records and any required field additions must pass field-level reconciliation before materialization. A receipt missing, stale, blocked, failed or ambiguous is nonterminal. ReviewRequired is terminal for the technical disposition only if its follow-up obligation is independently tracked and auditable. NotApplicableApproved requires explicit authorized policy evidence.
