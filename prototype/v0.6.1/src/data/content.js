@@ -1106,6 +1106,20 @@ const authorPortraits = {
     "label": "Исторический портрет",
     "source": "https://commons.wikimedia.org/wiki/File:Avicenna_18th_c_lithograph.jpg",
     "license": "Public Domain (historical lithograph)"
+  },
+  "laozi": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Lao_Tzu.png",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:Lao_Tzu.png",
+    "license": "Public Domain Mark 1.0 (US and source-country public domain stated on file page)"
+  },
+  "xunzi": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/56/Portrait_of_Xun_Zi.jpg",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Xun_Zi.jpg",
+    "license": "Public Domain (US; faithful reproduction of a public-domain painting)"
   }
 };
 authors.forEach((author) => {
