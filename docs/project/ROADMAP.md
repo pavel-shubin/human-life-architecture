@@ -1,4 +1,4 @@
-# AZH — дорожная карта и контроль этапов
+# HLA — дорожная карта и контроль этапов
 
 **Версия:** 1.0.42  
 **Дата:** 2026-12-19
@@ -223,7 +223,7 @@ P-07 checkpoint: gate register 0.4.1; physical audit 1.9.3 NOT PASSED; review re
 
 ADR-005 corpus run 002 completed: 15/15 A/B/C round-trips across synthetic F-02..F-06, 51 assertions, 0 failures. Option A prototype now preserves exact Markdown body; F-03 includes nested paragraph coverage. Reproducible harness and machine results committed. PM-AUD-011 Partially Addressed; ADR-005 remains Open.
 
-SQLite 3.46.1 in-memory synthetic constraint probe: 8/8 selected engine-behavior checks passed. This is not complete AZH DB validation; ADR-009 and P07-G07 remain Open. Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations or physical acceptance.
+SQLite 3.46.1 in-memory synthetic constraint probe: 8/8 selected engine-behavior checks passed. This is not complete HLA DB validation; ADR-009 and P07-G07 remain Open. Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress; no SQL/DDL/migrations or physical acceptance.
 
 
 ## P-07.3 parallel workstreams checkpoint — 2026-12-18

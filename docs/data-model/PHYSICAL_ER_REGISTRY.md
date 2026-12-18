@@ -1,6 +1,6 @@
-# AZH — исчерпывающий реестр ER-объектов и связей
+# HLA — исчерпывающий реестр ER-объектов и связей
 
-**Документ:** AZH-PHYSICAL-ER-REGISTRY  
+**Документ:** HLA-PHYSICAL-ER-REGISTRY  
 **Версия:** 0.4.2  
 **Дата:** 2026-12-17  
 **Статус:** Draft — exhaustive static inventory assembled from current candidate model; not DB-verified  

@@ -1,4 +1,4 @@
-# AZH — текущее состояние проекта
+# HLA — текущее состояние проекта
 
 **Версия документа:** 1.1.53  
 **Дата актуализации:** 2026-12-19  
@@ -9,7 +9,7 @@
 
 | Параметр | Состояние |
 |---|---|
-| Проект | Архитектура человеческой жизни (AZH) |
+| Проект | Архитектура человеческой жизни (HLA) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
 | Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.2 NOT PASSED; review report 1.2.26 NOT PASSED; P-07.5 unified execution package active — six coordinated workstreams; independent gates remain open |
@@ -54,7 +54,7 @@ ADR-016, ADR-017 and ADR-018 Accepted. ADR-017: roles and permissions are versio
 
 Первичный аудит зафиксировал ARCH-FND-001..011. В рамках комплекта 1.0.0 подготовлены module contracts, domain model, detailed workflows, trust-boundary/deployment profiles, row-level traceability, expanded ADRs and quality criteria. Повторный аудит должен определить, какие findings закрыты документально, а какие остаются открытыми/перенесёнными на этапы 3–5 и 7–15.
 
-Этап 1 findings AZH-DEF-001..009 и AZH-SCOPE-001..003 остаются в DEFECT_REGISTER.md. Архитектурное проектирование не исправляет дефекты исходного прототипа.
+Этап 1 findings HLA-DEF-001..009 и HLA-SCOPE-001..003 остаются в DEFECT_REGISTER.md. Архитектурное проектирование не исправляет дефекты исходного прототипа.
 
 ## 6. Следующие действия — этап 3 «Модель данных»
 
@@ -161,7 +161,7 @@ Privacy/legal retention periods, legal basis и erasure exceptions не опре
 
 Mapping 101/101 выполнен. I-06 Membership явно Deferred до подтверждения organization/group domain. M-10 Import Report выявлен как пропуск в исходном physical inventory; кандидат ingest.import_report добавлен. PM-AUD-004 закрыт на уровне наличия mapping. PM-AUD-001/002/003/005 частично адресованы; точные constraints/resolvers и полная row-level reconciliation ещё требуют работы. PM-AUD-006/007/008/009/012 открыты; PM-AUD-010 deferred privacy/legal + workload gate; PM-AUD-011 остаётся Open по ADR-005.
 
-Backlog: AZH-DM-019 In Progress; AZH-DM-020 Done at mapping level; AZH-DM-021/022 In Progress; AZH-DM-023 Open; AZH-DM-024 Blocked. Этап 3 остаётся In Progress. SQL/DDL/миграции не создавались. PostgreSQL ADR-009 и content format ADR-005 остаются Open; LDM-OPEN-011 privacy/legal gate не снят.
+Backlog: HLA-DM-019 In Progress; HLA-DM-020 Done at mapping level; HLA-DM-021/022 In Progress; HLA-DM-023 Open; HLA-DM-024 Blocked. Этап 3 остаётся In Progress. SQL/DDL/миграции не создавались. PostgreSQL ADR-009 и content format ADR-005 остаются Open; LDM-OPEN-011 privacy/legal gate не снят.
 
 **Следующие работы:** завершить per-FK ON DELETE/UPDATE/deferrability matrix; row-level physical FR/NFR traceability; ER views/relationship validation; index-to-query mapping; exact subtype/typed-reference enforcement; повторный аудит. Не переходить к DDL до Passed audit и явной приёмки владельца.
 
@@ -490,10 +490,10 @@ Independent gates remain open: ADR-010, TR-OPEN-001..008, EVT-OPEN-001..008 and 
 
 ## ADR-005 scope decision — 2026-12-18 (latest)
 
-- Владелец утвердил Option D: правило отдельного Markdown-файла действует для каждой статьи, принятой в канонический редакционный корпус AZH, независимо от происхождения.
+- Владелец утвердил Option D: правило отдельного Markdown-файла действует для каждой статьи, принятой в канонический редакционный корпус HLA, независимо от происхождения.
 - Исключены необработанные внешние исходники, произвольные сообщения/комментарии/обсуждения, технические записи, метаданные и структурированные данные. Нативный не-Markdown оригинал сохраняется и не заменяется конвертацией.
 - Не выбран вариант канонического представления A/B/C. ADR-005 остаётся Open; PM-AUD-011 Open до serializer/round-trip/safe-rendering/deterministic/migration evidence.
-- Следующий evidence gate: подготовить fixture manifest и test protocol для AZH-authored/imported/external editorial articles, non-Markdown source originals и non-article content; затем выполнить изолированное сравнение A/B/C. Результаты тестов пока отсутствуют.
+- Следующий evidence gate: подготовить fixture manifest и test protocol для HLA-authored/imported/external editorial articles, non-Markdown source originals и non-article content; затем выполнить изолированное сравнение A/B/C. Результаты тестов пока отсутствуют.
 - Физический аудит остаётся NOT PASSED; этап 3 In Progress. ADR-009/010/011, EVT-OPEN-001..008, LDM-OPEN-011 и DB/runtime/Mermaid/workload gates независимы. SQL/DDL/migrations запрещены до Passed audit и отдельной явной приёмки физической модели.
 
 - Создан `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0: F-01..F-06, семантические критерии и 10 assertions для A/B/C. F-01 — найденная статья прототипа, её provenance/разрешение требуют подтверждения; F-02..F-06 — синтетические фикстуры, ещё не созданы. Это test design, не результат тестирования.
@@ -522,7 +522,7 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - Corpus run 002: 15/15 A/B/C fixture round-trips Pass; 51 assertions; 0 failures. F-03 includes a nested paragraph edge case. F-04 native HTML original and F-06 quarantined HTML are preserved.
 - Candidate A defect corrected in the prototype by preserving exact Markdown source body with constrained YAML metadata; this does not select Option A as canonical format.
 - PM-AUD-011 Partially Addressed; ADR-005 remains Open pending F-01 provenance/permission and broader grammar, fuzz/security, migration/backward-compatibility and editorial ergonomics evidence.
-- SQLite 3.46.1 in-memory synthetic probe: 8/8 engine behavior checks Pass. This is not AZH full-schema validation and does not select SQLite. ADR-009/P07-G07 remain Open.
+- SQLite 3.46.1 in-memory synthetic probe: 8/8 engine behavior checks Pass. This is not HLA full-schema validation and does not select SQLite. ADR-009/P07-G07 remain Open.
 - Gate closures: none. Authorization matrix/resolver, full DB constraints, PostgreSQL comparison, event gates, workload/ACL, Mermaid and privacy/legal evidence remain outstanding.
 - Physical audit 1.9.4 remains NOT PASSED; Stage 3 In Progress; physical acceptance not prepared. No production SQL/DDL/migrations.
 
@@ -530,7 +530,7 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 ## P-07.3 parallel workstreams checkpoint — 2026-12-18
 
 - ADR-005: F-02..F-06 × A/B/C run 002 = 15/15 round-trips Pass, 51 assertions, 0 failures. Harness, pinned requirements, README and machine results committed. PM-AUD-011 Partially Addressed; ADR-005 Open.
-- ADR-009/P07-G07: SQLite 3.46.1 isolated in-memory probe = 8/8 selected engine behavior checks Pass. No full AZH DB validation or PostgreSQL comparison; ADR-009 Open.
+- ADR-009/P07-G07: SQLite 3.46.1 isolated in-memory probe = 8/8 selected engine behavior checks Pass. No full HLA DB validation or PostgreSQL comparison; ADR-009 Open.
 - ADR-010/P07-G03: pure-function probe of accepted IAM-02 invariants = 23/23 Pass. No complete permissions matrix/runtime authorization boundary; ADR-010 Open.
 - EVT/P07-G05: documentary reconciliation created. 31 event names/141 producer-consumer assignments remain candidates; 306 lifecycle event applicability values remain NotApplicable; EVT-OPEN-001..008 Open.
 - ADR-011/P07-G04: workload/ACL benchmark protocol created; no benchmark, dataset baseline or numeric target executed/selected.
@@ -540,7 +540,7 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 
 ## P-07.3 / P-07.4 checkpoint — 2026-12-18
 
-P-07.3 дополнен SQLite extended probe: Python 3.13.5 / SQLite 3.46.1, 6/6 synthetic checks Pass (hierarchy cycle guard, deferred NO ACTION, immediate RESTRICT, concurrent writer serialization, FTS5 Cyrillic exact-token smoke, savepoint rollback). Результат не является валидацией полной AZH-схемы. PostgreSQL server/client, Docker/Podman и PostgreSQL drivers отсутствуют; cross-engine validation не выполнялась. Артефакты: P07_SQLITE_EXTENDED_PROBE.md 0.1.0, p07-db-probes/sqlite_extended_probe.py, sqlite-extended-run.json. P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0; P07_EVIDENCE_GATE_REGISTER 0.4.8; PHYSICAL_MODEL_AUDIT 1.10.1 NOT PASSED. ADR-009/011 Open; no gate closed. Resolver/authorization, full ADR-005 fuzz/migration/security, event approvals, workload baselines, Mermaid and privacy/legal remain open. Stage 3 In Progress; no SQL/DDL/migrations; no physical acceptance.
+P-07.3 дополнен SQLite extended probe: Python 3.13.5 / SQLite 3.46.1, 6/6 synthetic checks Pass (hierarchy cycle guard, deferred NO ACTION, immediate RESTRICT, concurrent writer serialization, FTS5 Cyrillic exact-token smoke, savepoint rollback). Результат не является валидацией полной HLA-схемы. PostgreSQL server/client, Docker/Podman и PostgreSQL drivers отсутствуют; cross-engine validation не выполнялась. Артефакты: P07_SQLITE_EXTENDED_PROBE.md 0.1.0, p07-db-probes/sqlite_extended_probe.py, sqlite-extended-run.json. P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0; P07_EVIDENCE_GATE_REGISTER 0.4.8; PHYSICAL_MODEL_AUDIT 1.10.1 NOT PASSED. ADR-009/011 Open; no gate closed. Resolver/authorization, full ADR-005 fuzz/migration/security, event approvals, workload baselines, Mermaid and privacy/legal remain open. Stage 3 In Progress; no SQL/DDL/migrations; no physical acceptance.
 
 
 ## P-07.4 resolver contract test design — 2026-12-18

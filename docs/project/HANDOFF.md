@@ -1,4 +1,4 @@
-# AZH — передача контекста
+# HLA — передача контекста
 
 **Версия:** 1.3.35  
 **Актуально на:** 2026-12-19  
@@ -160,7 +160,7 @@ Next: continue remaining serializer-linked ADR-005 tests, expand resolver covera
 
 ## 2026-12-17 — Физический словарь и mapping каталога
 
-Создан `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` 0.1.0 Draft: типовой профиль физических типов, 101/101 mapping каталожных записей, critical field contracts, typed target registry families, delete/update/version policy. В исходном inventory обнаружен пропуск M-10 Import Report; кандидат `ingest.import_report` добавлен в PHYSICAL_DATA_MODEL.md 0.2.0. PHYSICAL_MODEL_AUDIT.md обновлён до 0.2.0: PM-AUD-004 закрыт на уровне mapping; PM-AUD-001/002/003/005 частично адресованы; остальные findings остаются open/deferred. AZH-DM-019 In Progress; DM-020 done at mapping level; DM-021/022 In Progress; DM-023 Open; DM-024 blocked. Следующий шаг — complete FK behavior/deferrability matrix, row-level FR/NFR physical traceability, ER views, index-to-query map и дальнейшая детализация critical constraints. SQL/DDL/миграции не создавать до Passed audit и отдельной приёмки физической модели.
+Создан `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` 0.1.0 Draft: типовой профиль физических типов, 101/101 mapping каталожных записей, critical field contracts, typed target registry families, delete/update/version policy. В исходном inventory обнаружен пропуск M-10 Import Report; кандидат `ingest.import_report` добавлен в PHYSICAL_DATA_MODEL.md 0.2.0. PHYSICAL_MODEL_AUDIT.md обновлён до 0.2.0: PM-AUD-004 закрыт на уровне mapping; PM-AUD-001/002/003/005 частично адресованы; остальные findings остаются open/deferred. HLA-DM-019 In Progress; DM-020 done at mapping level; DM-021/022 In Progress; DM-023 Open; DM-024 blocked. Следующий шаг — complete FK behavior/deferrability matrix, row-level FR/NFR physical traceability, ER views, index-to-query map и дальнейшая детализация critical constraints. SQL/DDL/миграции не создавать до Passed audit и отдельной приёмки физической модели.
 
 
 ## 2026-12-17 — FK matrix, physical traceability and ER views
@@ -389,9 +389,9 @@ ADR-005 decision package created at `docs/architecture/ADR/ADR-005-CANONICAL-CON
 
 ## ADR-005 scope decision — 2026-12-18 (latest continuation)
 
-Owner approved Option D. ARTICLE_CONTENT_POLICY.md now applies the separate Markdown source-file rule to all articles admitted to the canonical AZH editorial corpus, regardless of origin. It excludes raw external source files, arbitrary user messages/comments/discussions, technical records, metadata and structured data. Native non-Markdown originals must be retained and not replaced by Markdown conversion.
+Owner approved Option D. ARTICLE_CONTENT_POLICY.md now applies the separate Markdown source-file rule to all articles admitted to the canonical HLA editorial corpus, regardless of origin. It excludes raw external source files, arbitrary user messages/comments/discussions, technical records, metadata and structured data. Native non-Markdown originals must be retained and not replaced by Markdown conversion.
 
-The policy-scope question is resolved, but ADR-005 remains OPEN and PM-AUD-011 remains Open: no canonical A/B/C format is selected, serializers and comparative round-trip tests have not been implemented or executed, and no physical payload type is selected. Next: prepare a fixture manifest and test protocol covering AZH-authored, imported/editorially accepted and external/editorially processed articles, native non-Markdown originals, and non-article content as a boundary control; then run isolated A/B/C comparison. Record measured evidence and defects. Do not create SQL/DDL/migrations. Stage 3 remains In Progress and physical-model acceptance is a separate owner decision even after a Passed audit.
+The policy-scope question is resolved, but ADR-005 remains OPEN and PM-AUD-011 remains Open: no canonical A/B/C format is selected, serializers and comparative round-trip tests have not been implemented or executed, and no physical payload type is selected. Next: prepare a fixture manifest and test protocol covering HLA-authored, imported/editorially accepted and external/editorially processed articles, native non-Markdown originals, and non-article content as a boundary control; then run isolated A/B/C comparison. Record measured evidence and defects. Do not create SQL/DDL/migrations. Stage 3 remains In Progress and physical-model acceptance is a separate owner decision even after a Passed audit.
 
 
 ## ADR-005 fixture protocol — 2026-12-18
@@ -422,21 +422,21 @@ P-07 latest artifacts: P07_EVIDENCE_GATE_REGISTER.md 0.4.1; P07_DATABASE_SEARCH_
 
 P-07.3 ADR-005 corpus run 002 completed: all five synthetic fixtures F-02..F-06 passed through A/B/C (15/15 round-trips, 51 assertions, zero failures). A now preserves the exact Markdown body with constrained YAML metadata; F-03 includes a nested paragraph edge case. Reproducible harness, pinned requirements, README and machine results are committed under docs/data-model/adr005-harness; run report is ADR-005_COMPARISON_RUN_002.md. F-01 remains excluded pending provenance/permission. ADR-005 remains Open; PM-AUD-011 Partially Addressed.
 
-SQLite 3.46.1 isolated in-memory probe passed 8/8 synthetic checks (deferred composite FK, deferred failure, XOR CHECK, partial unique root, duplicate-key rejection, rollback, FK pragma). Evidence: P07_SQLITE_CONSTRAINT_PROBE.md and p07-db-probes/. This does not validate the complete AZH model or select SQLite; ADR-009/P07-G07 remain Open.
+SQLite 3.46.1 isolated in-memory probe passed 8/8 synthetic checks (deferred composite FK, deferred failure, XOR CHECK, partial unique root, duplicate-key rejection, rollback, FK pragma). Evidence: P07_SQLITE_CONSTRAINT_PROBE.md and p07-db-probes/. This does not validate the complete HLA model or select SQLite; ADR-009/P07-G07 remain Open.
 
-Current state: P07_EVIDENCE_GATE_REGISTER 0.4.4; ADR-005 fixture manifest 0.4.0; audit 1.10.0 NOT PASSED; review report 1.2.13 NOT PASSED; PROJECT_STATE 1.1.33. No independent gate closed. Outstanding: broader ADR-005 fuzz/security/migration/editorial ergonomics evidence; PostgreSQL and full AZH constraint validation; full ADR-010 permission matrix/resolver; EVT-OPEN-001..008; workload/ACL baseline; Mermaid render; legal review and owner-approved privacy policy. Stage 3 In Progress; no SQL/DDL/migrations; no physical-model acceptance.
+Current state: P07_EVIDENCE_GATE_REGISTER 0.4.4; ADR-005 fixture manifest 0.4.0; audit 1.10.0 NOT PASSED; review report 1.2.13 NOT PASSED; PROJECT_STATE 1.1.33. No independent gate closed. Outstanding: broader ADR-005 fuzz/security/migration/editorial ergonomics evidence; PostgreSQL and full HLA constraint validation; full ADR-010 permission matrix/resolver; EVT-OPEN-001..008; workload/ACL baseline; Mermaid render; legal review and owner-approved privacy policy. Stage 3 In Progress; no SQL/DDL/migrations; no physical-model acceptance.
 
 
 Additional P-07.3 artifacts:
 - `P07_IAM_INVARIANT_PROBE.md` 0.1.0; pure-function accepted IAM-02 checks 23/23 Pass, but no complete permission matrix or runtime authorization boundary.
 - `P07_EVENT_GATE_RECONCILIATION.md` 0.1.1; EVT-OPEN-001..008 remain Open; 31 candidate events / 141 candidate consumer assignments; all 306 lifecycle event applicability values remain NotApplicable.
 - `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` 0.1.2; workload and ACL scenarios specified, no benchmark run or numeric targets selected.
-- `P07_SQLITE_CONSTRAINT_PROBE.md` 0.1.0; SQLite 3.46.1 synthetic probe 8/8 Pass; no full AZH schema or PostgreSQL comparison.
+- `P07_SQLITE_CONSTRAINT_PROBE.md` 0.1.0; SQLite 3.46.1 synthetic probe 8/8 Pass; no full HLA schema or PostgreSQL comparison.
 
 
 ## P-07.3 / P-07.4 checkpoint — 2026-12-18
 
-Текущие версии: P07_EVIDENCE_GATE_REGISTER 0.4.8; PHYSICAL_MODEL_AUDIT 1.10.1 NOT PASSED; P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0; P07_SQLITE_EXTENDED_PROBE 0.1.0. SQLite extended synthetic probe 6/6 Pass on Python 3.13.5 / SQLite 3.46.1. PostgreSQL binaries, container runtime and PostgreSQL drivers unavailable; no PostgreSQL comparison. Test source and machine result committed/read-back confirmed. This is not AZH full-schema validation. Next: extend ADR-005 parser/property/security/migration coverage; build field-specific resolver contract harness strictly from 31 approved registry rows and accepted TR/IAM invariants; continue event mapping without schema/edge invention; prepare workload fixture only after owner-approved scale/concurrency assumptions; render Mermaid only if renderer becomes available. Preserve owner decision gates. Stage 3 In Progress; audit NOT PASSED; no DDL/SQL/migrations or physical acceptance.
+Текущие версии: P07_EVIDENCE_GATE_REGISTER 0.4.8; PHYSICAL_MODEL_AUDIT 1.10.1 NOT PASSED; P07_DATABASE_SEARCH_TECH_EVIDENCE 0.2.0; P07_SQLITE_EXTENDED_PROBE 0.1.0. SQLite extended synthetic probe 6/6 Pass on Python 3.13.5 / SQLite 3.46.1. PostgreSQL binaries, container runtime and PostgreSQL drivers unavailable; no PostgreSQL comparison. Test source and machine result committed/read-back confirmed. This is not HLA full-schema validation. Next: extend ADR-005 parser/property/security/migration coverage; build field-specific resolver contract harness strictly from 31 approved registry rows and accepted TR/IAM invariants; continue event mapping without schema/edge invention; prepare workload fixture only after owner-approved scale/concurrency assumptions; render Mermaid only if renderer becomes available. Preserve owner decision gates. Stage 3 In Progress; audit NOT PASSED; no DDL/SQL/migrations or physical acceptance.
 
 
 ## P-07.4 resolver test-plan checkpoint — 2026-12-18
