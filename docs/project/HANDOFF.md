@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.40  
+**Версия:** 1.3.41  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 
@@ -587,4 +587,4 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 
 ## 2026-12-19 — Визуальная правка главной страницы
 
-В `prototype/v0.6.1/styles.css` установлен `.hero-art { z-index: 3; }`, чтобы обложка первой книги перекрывала `.hero-bottomline` (z-index 2), а не скрывалась за декоративной полосой. Изменение ограничено порядком наложения элементов. CSS и документация записаны в GitHub; read-back выполнен. Браузерная визуальная проверка не запускалась.
+Первоначальная правка была опубликована через GitHub Pages, но пользователь не увидел результата. Усилено правило слоёв: `.hero { isolation: isolate; }`, `.hero-art { position: relative; z-index: 4; }`, `.hero-bottomline { z-index: 2; }`. В `index.html` добавлен cache-busting query `?v=20261219-2`. Новый deployment необходимо проверить.
