@@ -1,6 +1,6 @@
 # AZH — текущее состояние проекта
 
-**Версия документа:** 1.1.14  
+**Версия документа:** 1.1.15  
 **Дата актуализации:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture  
 **Ветка:** main
@@ -393,3 +393,13 @@ Owner accepted the full entity_alias, external_identifier and duplicate_candidat
 Зафиксированы operation edges, mandatory consumer/reference-family receipt gate, пять dispositions, отдельный учёт ReviewRequired, authorized NotApplicableApproved, идемпотентность operation/acknowledgement, NeedsReconciliation retry, ограничения cancellation, terminal Failed и compensation. Для retire не добавлена таблица receipts; consumer остаётся владельцем receipt/effect, Knowledge Core проверяет его через owner contract. Точное физическое размещение receipt metadata оставлено на field-level reconciliation; новые поля/таблицы не утверждены.
 
 Добавлены/расширены будущие CT-KNOW-05..07; тесты не запускались. LSM-XW-006 Addressed at design level. Этап 3 In Progress; physical audit NOT PASSED; ADR-009 Open; SQL/DDL/migrations запрещены. Следующий finding: LSM-XW-007.
+
+
+
+## 2026-12-18 — LSM-XW-007 принят и синхронизирован
+
+Владелец выбрал вариант A: availability_state вычисляется для конкретного контекста использования, не является глобальным флагом media_asset и не редактируется независимо. Синхронизированы PDM 0.17.0 (§24), physical dictionary 0.12.0 (§4.10), lifecycle state machines 0.9.0 (§13), crosswalk 0.10.0 (§14 и строки LSM-XW-007/CT-CONT-03/04), corrective design 0.6.0 (§10), event contracts 1.0.0 (§14).
+
+Разделены независимые scan_status (checksum/scanner-policy bound), rights_status (versioned/evidenced scoped decision), lifecycle_state (Active/Retired) и derived availability_state по typed use_context (Available/Restricted/Pending/Unavailable). Зафиксированы fail-closed precedence, контекстные права, ревокация, изменение checksum, storage failure, reference-specific activation/serving и cache invalidation. Quarantine не является lifecycle-состоянием; rejected/revoked не являются состояниями media_asset.
+
+Новые таблицы/колонки/context registry schema не утверждены. Точное физическое отображение evidence/version/context и scan assessment остаётся на field-level reconciliation. CT-CONT-03/04 — будущие тесты, не запускались. LSM-XW-007 Addressed at design level; этап 3 In Progress; physical audit NOT PASSED; ADR-009 Open; SQL/DDL/migrations запрещены. Следующий finding: LSM-XW-008.
