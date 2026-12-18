@@ -21,6 +21,28 @@ class AuthorVisualLibraryTests(unittest.TestCase):
         self.assertEqual(15, len(manifest["assets"]))
         self.assertEqual(10, len({asset["author_id"] for asset in manifest["assets"]}))
 
+    def test_ai_reconstruction_requires_explicit_disclosure_and_generation_provenance(self):
+        asset = {
+            "asset_id": "HLA-AIMG-TEST-AI-001",
+            "author_id": "test",
+            "depicted_person": "Test Person",
+            "image_type": "ai_reconstruction",
+            "source_page_url": None,
+            "original_file_url": None,
+            "rights_status": "not_applicable",
+            "generation_metadata": {
+                "provider_model": "OpenAI ChatGPT",
+                "generated_at": "2026-12-19T00:00:00Z",
+                "operator": "OpenAI ChatGPT",
+                "prompt_summary": "Original synthetic editorial illustration.",
+                "reference_assets": [],
+                "disclosure": "AI-реконструкция"
+            }
+        }
+        self.assertEqual([], [e for e in avl.validate_manifest({"assets": [asset]}) if "schema" not in e])
+        asset["generation_metadata"]["disclosure"] = "Historical photograph"
+        self.assertTrue(any("disclosure" in e for e in avl.validate_manifest({"assets": [asset]})))
+
     def test_manifest_save_round_trips_atomically(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "manifest.json"
