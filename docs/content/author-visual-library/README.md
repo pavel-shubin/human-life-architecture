@@ -28,7 +28,7 @@ This directory contains research, policy, acquisition, processing, validation, i
 - Boas, Vygotsky, Cassirer, Leontiev and Rubinstein have no qualifying historical image in the current research pass; the owner has authorised a distinct AI-reconstruction class for these authors, subject to disclosure and provenance.
 - No permission requests or paid licences are in scope.
 - Current environment cannot retrieve external image binaries; controlled acquisition must run from a network-enabled runner/workstation.
-- Keep UI/design, author model, SQL/DDL, migrations and production integration unchanged.
+- Owner-authorised prototype UI integration is in scope for portrait display and mandatory AI reconstruction disclosure; canonical author model, SQL/DDL, migrations and production integration remain out of scope.
 - GitLab CI pipeline creation/execution remains unverified; do not claim tests passed until a job actually runs.
 - Execution tracker: https://gitlab.com/pavel-shubin/human-life-architecture/-/work_items/1.
 
