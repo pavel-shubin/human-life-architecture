@@ -4,7 +4,7 @@
 **Версия:** 0.3.0  
 **Дата:** 2026-12-17  
 **Статус:** Draft — Mermaid source and candidate query/index mapping; renderer/DB not executed  
-**Основание:** PHYSICAL_DATA_MODEL.md 0.5.0; PHYSICAL_DATA_DICTIONARY.md 0.1.0; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0.
+**Основание:** PHYSICAL_DATA_MODEL.md 0.18.9; PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ER_REGISTRY.md 0.4.2; LOGICAL_DATA_MODEL.md 0.3.0.
 
 ## 1. Scope and evidence
 
