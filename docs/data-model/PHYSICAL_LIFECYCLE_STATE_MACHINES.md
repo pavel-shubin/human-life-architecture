@@ -444,6 +444,8 @@ CT-CONT-04 verifies reference activation against actual usage role/context; acti
 
 ## 14. P-01 owner-approved state machines — LSM-XW-008..010 (2026-12-18)
 
+**Normative precedence:** this owner-approved section supersedes conflicting earlier candidate rows in §3.2 (content_item/content_revision), §3.4 (Argument/Evidence/Source Profile) and §3.5 (relation taxonomy) for LSM-XW-008..010. Earlier rows remain historical design context only; implementation must use §14.
+
 | Aggregate | States | Legal transitions / guards |
 |---|---|---|
 | content_item | Draft, Active, Retired | create→Draft; activate Draft→Active; retire Draft/Active→Retired. Retired terminal; no new work; Editorial handles existing publication. |
