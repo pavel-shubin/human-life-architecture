@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.2.0  
+**Версия:** 1.2.1  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -14,7 +14,7 @@
 - Этап 2 «Архитектурная спецификация» — **Accepted 2026-12-17**; явная приёмка владельца получена.
 - Этап 3 «Модель данных» — **In Progress**; логическая модель принята, физическая модель Draft и не прошла аудит.
 - Все решения владельца DEC-01..DEC-12 — **Accepted**.
-- ADR-016, ADR-017 и ADR-018 — **Accepted**; ADR-017 фиксирует versioned role/permission catalogs, ADR-018 — IAM-02-OPEN-01..05.
+- ADR-016, ADR-017 и ADR-018 — **Accepted**; ADR-017 фиксирует versioned role/permission catalogs, ADR-018 — IAM-02-OPEN-01..06, включая Superseded/Retired semantics.
 - Программирование production-системы не начиналось. Этап 2 принят; этап 3 активен.
 
 ## Принятые архитектурные ограничения
@@ -38,8 +38,8 @@
 - `docs/data-model/LOGICAL_MODEL_AUDIT.md` — 0.3.0 Passed (documentary/static).
 - `docs/data-model/DATA_DICTIONARY.md` — 0.2.0.
 - `docs/data-model/LOGICAL_MODEL_ACCEPTANCE.md` — 0.4.0 Accepted by owner 2026-12-17.
-- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.11.0 Draft; 104 candidate tables statically reconciled; IAM-02 decisions incorporated; PostgreSQL candidate only, ADR-009 remains Open.
-- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.6.0 Draft; 101/101 catalog mappings + corrective field contracts, including IAM grants/policies.
+- `docs/data-model/PHYSICAL_DATA_MODEL.md` — 0.12.0 Draft; 104 candidate tables statically reconciled; IAM-02 decisions incorporated; PostgreSQL candidate only, ADR-009 remains Open.
+- `docs/data-model/PHYSICAL_DATA_DICTIONARY.md` — 0.7.0 Draft; 101/101 catalog mappings + corrective field contracts, including IAM grants/policies and IAM-03 rotation notes.
 - `docs/data-model/PHYSICAL_INTEGRITY_MATRIX.md` — 0.5.0 Draft; 60 local FK constraints, 63 memberships, 60 distinct child columns; seven duplicate rows removed; 69 unique relationship/reference rows, column-level reconciliation complete: 60 constraints, 63 memberships, 60 distinct columns.
 - `docs/data-model/PHYSICAL_ENFORCEMENT_DESIGN.md` — 0.1.0 Draft.
 - `docs/data-model/PHYSICAL_TRACEABILITY.md` — 0.1.0 Draft; 25 FR/20 NFR.
@@ -49,9 +49,11 @@
 - `docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md` — 0.4.0 Draft; IAM scope taxonomy accepted; TR-OPEN-001..008 remain, including service-principal identity.
 - `docs/data-model/PHYSICAL_EVENT_CONTRACTS.md` — 0.6.0 Draft; synchronous IAM authorization boundary clarified; EVT-OPEN-001..008 remain.
 - `docs/data-model/PHYSICAL_ER_REGISTRY.md` — 0.4.0 Draft; 90 prior + 14 corrective candidate tables = 104; 60 local-FK constraints, 40 typed-reference contracts, 9 matrix crosswalk rows.
-- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.5.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
-- `docs/data-model/PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` — 0.3.0 Draft; 50/50 aggregate crosswalk; IAM-01/02 findings addressed at design level; future contract tests remain unexecuted.
-- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 0.9.0, NOT PASSED.
+- `docs/data-model/PHYSICAL_MODEL_AUDIT.md` — 1.6.0 Draft, **NOT PASSED**; PM-AUD-005 remains Partially Addressed; owner acceptance not requested.
+- `docs/data-model/PHYSICAL_LIFECYCLE_STATE_MACHINES.md` — 0.4.0 Draft; 50 aggregate kinds; IAM credential rotation separates old/new aggregate transitions.
+- `docs/data-model/PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md` — 0.4.0 Draft; 50/50 aggregate crosswalk; IAM-01/02 findings addressed at design level; LSM-XW-003/IAM-03 remains open.
+- `docs/data-model/IAM_CREDENTIAL_ROTATION_MODEL.md` — 0.1.0 Draft; five owner decisions proposed, not accepted.
+- `docs/data-model/PHYSICAL_MODEL_REVIEW_REPORT.md` — 1.0.0, NOT PASSED.
 - `docs/data-model/PHYSICAL_CORRECTIVE_DESIGN.md` — 0.2.0; CD-OPEN-001..010 Accepted by owner.
 - `docs/data-model/PHYSICAL_FK_COLUMN_RECONCILIATION.md` — 0.1.1; 60/60 distinct child columns reconciled, 0 missing/extra.
 
@@ -262,15 +264,14 @@ PDM 0.7.0, ER registry 0.4.0 и lifecycle matrix 0.5.0 синхронизиро�
 
 - IAM-01 принят: вариант B. См. docs/architecture/ADR/ADR-017-IAM-VERSIONED-ROLE-PERMISSION-CATALOGS.md.
 - PDM 0.11.0; physical dictionary 0.6.0; lifecycle state machines 0.3.0; lifecycle crosswalk 0.3.0; typed refs 0.4.0; event contracts 0.6.0; module contracts 1.0.2; workflows 1.0.1; physical audit 1.5.0 NOT PASSED. LSM-XW-001 addressed at design level.
-- IAM-02: владелец принял IAM-02-OPEN-01..05; см. IAM_ACCESS_CONTROL_MODEL.md 0.2.0 и ADR-018. LSM-XW-002 addressed at design level. IAM-02-OPEN-06 (effect of policy supersession/retirement on existing assignments) remains open; TR-OPEN-004 service-principal identity and EVT-OPEN-006 implementation boundary remain open.
-- Предложение разделяет access_grant (выдаёт role/permission) и policy_assignment (применяет policy); exact version pinning, scopes, validity, policy combination semantics требуют подтверждения.
-- После подтверждения синхронизировать PDM, dictionary, state machines, crosswalk, event/typed-reference contracts; затем IAM-03 credential rotation.
+- IAM-02 полностью согласован на уровне owner decisions IAM-02-OPEN-01..06; LSM-XW-002 addressed at design level. ADR-018 и связанные документы синхронизированы.
+- IAM-03: см. docs/data-model/IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0. Предложены отдельные transitions старого Compromised→Revoked и нового ∅→PendingVerification, связанные operation_id/correlation_id; подготовлены пять owner decisions IAM-03-OPEN-01..05.
+- Следующий шаг: получить решения владельца по пяти предложениям IAM-03 (нажимные кнопки), затем синхронизировать field/lifecycle/crosswalk/contracts. LSM-XW-003 не закрывать до этого.
 - Physical audit NOT PASSED; SQL/DDL/migrations запрещены до Passed audit + отдельной явной приёмки.
 
 
 ## Следующий шаг
 
-- Закрыть IAM-02-OPEN-06: эффект Superseded/Retired policy version на уже активные policy assignments. Для согласования использовать кнопки выбора в следующем чате.
-- Затем IAM-03: credential rotation — отдельная terminal transition старого credential Compromised→Revoked и отдельная регистрация нового credential aggregate с общими operation_id/correlation_id.
-- Не закрывать TR-OPEN-004 (service_principal), EVT-OPEN-006 (точная sync/cache boundary), ADR-010 capability/role matrix и прочие audit gates без отдельных решений/проверок.
-- Этап 3 In Progress; physical audit NOT PASSED; SQL/DDL/migrations запрещены.
+- Согласовать IAM-03-OPEN-01..05 через кнопки выбора; см. IAM_CREDENTIAL_ROTATION_MODEL.md 0.1.0.
+- Не закрывать TR-OPEN-004 (service_principal), EVT-OPEN-006 (точная sync/cache boundary), ADR-010 capability/role matrix и LDM-OPEN-011 privacy/legal retention без отдельных решений/проверок.
+- Этап 3 In Progress; physical audit 1.6.0 NOT PASSED; SQL/DDL/migrations запрещены.
