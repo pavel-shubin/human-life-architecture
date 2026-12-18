@@ -7,5 +7,3 @@ create-pages:
     - cp -a prototype/v0.6.1/. public/
   pages:
     publish: public
-  only:
-    - main
