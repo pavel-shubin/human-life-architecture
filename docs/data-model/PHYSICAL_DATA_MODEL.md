@@ -1,7 +1,7 @@
 # AZH — физическая модель данных (PostgreSQL candidate)
 
 **Документ:** AZH-PHYSICAL-DATA-MODEL  
-**Версия:** 0.18.2  
+**Версия:** 0.18.3  
 **Дата:** 2026-12-18  
 **Статус:** Draft — initial physical candidate for review; not approved as final technology stack  
 **Основание:** LOGICAL_DATA_MODEL.md 0.3.0 (Accepted by owner); DATA_DICTIONARY.md 0.2.0; ENTITY_CATALOG.md 1.0.0; MODULE_CONTRACTS.md 1.0.2; REQUIREMENTS.md 1.0.0; TRACEABILITY.md 1.0.0; DEC-01..DEC-12; ADR-005/009/010/011/013.
@@ -711,3 +711,15 @@ Owner accepted all five P-03 decisions (2026-12-18), options A throughout. This 
 - Reported completion gate: Reported is allowed only when every staging record has a final accounted disposition, every dispatched owner command has a matching durable owner receipt or an explicitly approved not-applicable disposition, no unresolved ReconciliationRequired record or open conflict remains, the package/manifest fingerprint and approval snapshot match, and the immutable report snapshot contains applied/skipped/failed/conflicted totals, warnings, mappings and provenance. Skipped and Failed may be final outcomes if explicitly accounted and reflected in the report; they do not imply silent success.
 
 No new table, column, event schema, global registry or cross-module FK is approved. Exact receipt evidence mapping to existing owner-local fields remains part of field-level reconciliation. Future CT-ING tests are specified in the crosswalk and have not been executed.
+
+## P-04 — Search, Learning, AI, Public and Administration lifecycle contracts
+
+Owner decision: all five P-04 recommendations A accepted. These are design-level contracts; they do not authorize new physical structures or imply runtime verification.
+
+- Search: an indexing job in CompletedWithErrors resumes the same logical job and pinned source/config/visibility/ACL watermarks. Only unconfirmed work is retried; confirmed indexed/deindexed effects are not replayed. A stale or out-of-order result cannot replace a newer version. Search configuration versions are immutable after activation; rollback is a new validated version activation, never reopening a Superseded version.
+- Learning: a learning_path version is the availability boundary for all its steps. Suspended or Retired path versions are unavailable as a whole; no automatic state transition is applied to learning_step rows. Retiring a Suspended path is allowed. Explicit path reinstatement/republication is required before steps can be served again. Learner progress/events remain historically bound and are not erased or rewritten by path lifecycle changes; privacy/retention remains gated by LDM-OPEN-011.
+- AI: ai_job transitions are enumerated in the lifecycle contract. Provider and tool invocation outcomes are tracked independently from the parent job; retries target only invocations with confirmed no effect or a retryable outcome and reuse the same idempotency key. Unknown invocation outcomes require reconciliation. No retry may duplicate a confirmed side effect. Provider/data-class allowlists, permission-filtered context, separate tool authorization, human decision and prohibition on canonical writes remain mandatory.
+- Public: each projection/sitemap rebuild is a new logical build attempt/version. Stale, Invalidated and Failed projections are not served; a new build is enqueued from the current canonical source and visibility watermark. Redirected and Rejected route aliases are terminal. Disabled routes may return to Active only after fresh route-uniqueness, redirect-loop, target-publication and visibility checks. No stale route or projection may bypass visibility.
+- Administration: governance execution is delegated to the owning module and is confirmed only by that module's durable receipt. A matching applied receipt completes the request; confirmed no-effect may be retried with the same idempotency key; unknown/mismatched outcomes remain NeedsReconciliation. Rejected is terminal; terminal owner failure is not silently retried. audit_event remains append-only.
+
+No new tables, columns, global receipt registry, cross-module FK, event schema or direct cross-module write is approved. Physical mapping of invocation outcomes, build attempts and receipts remains subject to field-level reconciliation.
