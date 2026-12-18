@@ -1,7 +1,7 @@
 # AZH — физический словарь данных и mapping каталога
 
 **Документ:** AZH-PHYSICAL-DATA-DICTIONARY  
-**Версия:** 0.6.0  
+**Версия:** 0.7.0  
 **Дата:** 2026-12-18  
 **Статус:** Draft — candidate mapping; not approved for DDL  
 **Основание:** PHYSICAL_DATA_MODEL.md 0.7.0; ENTITY_CATALOG.md 1.0.0; DATA_DICTIONARY.md 0.2.0; LOGICAL_DATA_MODEL.md 0.3.0; MODULE_CONTRACTS.md 1.0.1.
@@ -101,7 +101,7 @@
 | I-05 | iam.access_grant | table | subject/target/target_version/scope/grantor/validity/grant_state; Role XOR Permission; exact target version |
 | I-06 | Deferred pending organization/group domain approval | deferred | no table until scope approved |
 | I-07 | iam.user_session | table | user/issued/expires/fingerprint NOT NULL; revoked_at optional |
-| I-08 | iam.credential_reference | child | user/kind/secret_ref/state NOT NULL; secret bytes external |
+| I-08 | iam.credential_reference | child | user/kind/secret_ref/state NOT NULL; secret bytes external; rotation uses two distinct aggregate transitions linked by operation/correlation IDs |
 | I-09 | iam.access_grant.scope + policy_assignment.scope | value object | approved finite kinds global/module/resource; global ref NULL; module registered code; resource owner-resolved typed ref |
 | I-10 | iam.access_policy + policy_assignment | tables | policy code/version/schema/payload/policy_state; assignment pins exact policy version and has independent assignment_state/validity |
 | M-01 | ingest.import_job | table | operation ID/initiator/state/created_at NOT NULL; unique operation |
@@ -231,7 +231,7 @@ These field contracts materialize owner-approved IAM-02 decisions. Candidate SQL
 | created_at / created_by | timestamptz / actor ref | NO | Immutable creation provenance |
 | activated_at / activated_by | timestamptz / actor ref | conditional | Required on activation; activation audited |
 
-An activated policy version is immutable. A changed policy is a new version. IAM-02-OPEN-06 governs the effect of Superseded/Retired on already-active assignments; do not infer it from policy_state alone.
+An activated policy version is immutable. A changed policy is a new version. Superseded prevents new assignments but existing active assignments pinned to that exact version continue to apply; Retired immediately disables the policy for all requests, including existing assignments, and authorization fails closed until explicit replacement or revocation. No automatic reassignment.
 
 **iam.policy_assignment**
 
@@ -415,3 +415,8 @@ The 14 structures are additional cross-cutting physical structures beyond the 10
 Aggregate-specific state values and transition codes are defined in [PHYSICAL_LIFECYCLE_STATE_MACHINES.md](PHYSICAL_LIFECYCLE_STATE_MACHINES.md) 0.1.0, not as one global state enum. Each module-local state_transition row must resolve aggregate_kind/ref through the owner resolver and validate from_state, to_state and transition_code against that aggregate's registered contract.
 
 The dictionary's common ledger fields remain unchanged. Candidate state vocabularies, permission keys and transition codes are Draft; no finite executable CHECK values or DDL are asserted until owner review, ADR-010 and contract reconciliation are complete. Immutable facts remain append-only and do not receive artificial lifecycle states.
+
+
+### 4.6 IAM-03 credential-reference field contract — draft scope
+
+`iam.credential_reference` stores only an opaque reference to secret material held by an external secret manager. It must not store passwords, API keys, tokens, private keys, recovery codes, one-time codes or secret-bearing provider responses. The current field inventory (`id`, `user_id`, `credential_kind`, `secret_ref`, `status_code`) is insufficient to fully specify rotation: version/sequence, provider identity, verification metadata, supersession link, operation correlation and active-credential selection semantics require IAM-03 owner review. Do not add these fields to the canonical model until approved. A compromised credential must not return to Active. Rotation is not one cross-aggregate state transition: old credential `Compromised → Revoked` and new credential `∅ → PendingVerification` are separate owner-local transitions. LSM-XW-003 remains open pending IAM-03 decisions.
