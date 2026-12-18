@@ -1,0 +1,17 @@
+{
+  "engine": "SQLite 3.46.1",
+  "python": "3.13.5",
+  "database": "in-memory synthetic only",
+  "results": [
+    {"check":"composite deferred FK permits parent later in same transaction","status":"PASS"},
+    {"check":"deferred FK rejects unresolved reference at commit","status":"PASS"},
+    {"check":"subtype XOR accepts exactly one subtype","status":"PASS"},
+    {"check":"subtype XOR rejects mixed subtype","status":"PASS"},
+    {"check":"partial unique root index rejects duplicate active root","status":"PASS"},
+    {"check":"duplicate key raises transaction error","status":"PASS"},
+    {"check":"rollback leaves no partial row","status":"PASS"},
+    {"check":"foreign_keys pragma enabled","status":"PASS"}
+  ],
+  "passed": 8,
+  "failed": 0
+}
