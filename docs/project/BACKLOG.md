@@ -1,7 +1,7 @@
 # AZH — бэклог
 
-**Версия:** 1.0.12  
-**Дата:** 2026-12-17
+**Версия:** 1.0.13  
+**Дата:** 2026-12-18
 
 ## Этап 1 — аудит проекта
 
@@ -251,3 +251,17 @@
 - [ ] Validate Knowledge Core same-type resolver, cycle safety, merge preconditions and per-consumer idempotent reconciliation contract.
 - [ ] Close TR-OPEN-001..008 and EVT-OPEN-001..008 against module contracts and exact fields.
 - [ ] Re-run PM-AUD-005 and full physical audit; no DDL until Passed and explicit physical model acceptance.
+
+
+## Обновление 2026-12-18 — lifecycle state-machine design
+
+| ID | Задача | Приоритет | Статус |
+|---|---|---|---|
+| AZH-DM-031 | Разработать candidate aggregate lifecycle state machines для всех 12 модулей | High | Draft 0.1.0 создан; требуется owner/contract crosswalk |
+| AZH-DM-032 | Сверить aggregate kinds, состояния и transition codes с полным physical dictionary и workflows | High | Open |
+| AZH-DM-033 | Уточнить IAM capability/COI/scope policy по ADR-010 | High | Open |
+| AZH-DM-034 | Согласовать transition-to-event mapping и typed-reference guards (EVT/TR open items) | High | Open |
+| AZH-DM-035 | Подготовить contract-test cases для каждого разрешённого/запрещённого перехода | High | Planned |
+| AZH-DM-036 | Повторить PM-AUD-005 и полный physical audit | High | Blocked by AZH-DM-032..035 and privacy/legal gate |
+
+PM-AUD-005 remains Partially Addressed; overall physical audit NOT PASSED. No DDL/migrations.
