@@ -1,6 +1,6 @@
 # AZH — передача контекста
 
-**Версия:** 1.3.8  
+**Версия:** 1.3.9  
 **Актуально на:** 2026-12-18  
 **Репозиторий:** pavel-shubin/human-life-architecture · branch main
 
@@ -383,3 +383,14 @@ Prepared `docs/data-model/ADR-005_CONTENT_FORMAT_TEST_FIXTURES.md` 0.1.0. It def
 ## ADR-005 fixture artifacts — 2026-12-18
 
 Synthetic fixtures F-02..F-06 have been created under `docs/data-model/fixtures/adr005/` and read back successfully. F-05 JSON parsing passed. F-04 pairs the required Markdown editorial source with a separately retained native HTML original. F-01 remains conditional pending provenance/permission confirmation. Next: verify fixture semantics and prepare isolated A/B/C serializer harness; no comparative tests have run. ADR-005/PM-AUD-011 remain open.
+
+
+## P-07 — текущая точка передачи, 2026-12-18
+
+Владелец утвердил P-07 — комплексное закрытие независимых evidence gates одним пакетом. Первичная инвентаризация зафиксирована в docs/data-model/P07_EVIDENCE_GATE_REGISTER.md 0.2.0 (read-back пройден). Stage 3 остаётся In Progress; физический аудит 1.9.0 NOT PASSED; физическая модель Draft; никакой отдельной приёмки модели нет.
+
+ADR-005 run 001: docs/data-model/ADR-005_COMPARISON_RUN_001.md. Ограниченный synthetic prototype: B/C round-trip pass на одной модели; A prototype теряет Markdown link syntax и nested paragraph. F-02..F-06 прошли только отдельные syntax/boundary checks; full corpus serializer tests не выполнены; F-01 исключена до provenance/permission. ADR-005 и PM-AUD-011 Open.
+
+Среда: Python 3.13.5 / Node 22.16.0; PyYAML, Mistune, Bleach, pytest доступны. docker, psql, Mermaid CLI не обнаружены. Поэтому DB engine constraints, Mermaid render, workload/ACL benchmarks не выполнены. Version/source-reference drift выявлен между текущими PDM/dictionary/lifecycle и зависимыми документами; устранить до повторного аудита.
+
+Следующий шаг: продолжить P-07.1 authoritative version/source inventory и P-07.2 readiness; затем исправить Option A serializer и выполнить corpus-wide A/B/C tests; параллельно подготовить независимые ADR-009/010/011 evidence, EVT edge disposition, resolver/security tests. LDM-OPEN-011 не закрывать без юридического основания и owner-approved policy. Никакого SQL/DDL/migrations до Passed audit и отдельной явной приёмки физической модели.
