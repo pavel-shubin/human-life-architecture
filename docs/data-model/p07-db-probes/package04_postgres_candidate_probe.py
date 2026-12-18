@@ -127,8 +127,8 @@ def reset(conn):
     conn.execute("INSERT INTO hierarchy_node VALUES ('N1','C1',NULL),('N2','C1','N1'),('N3','C1','N2'),('N4','C3',NULL)")
     conn.execute("INSERT INTO content_entity_binding VALUES ('B1','C4')")
     conn.execute("INSERT INTO argument_record VALUES ('ARG1'),('ARG2'),('ARG3')")
-     conn.execute("INSERT INTO evidence_record VALUES ('EV1'),('EV2'),('EV3')")
-     conn.execute("INSERT INTO evidence_component VALUES ('EC3','EV3')")
+    conn.execute("INSERT INTO evidence_record VALUES ('EV1'),('EV2'),('EV3')")
+    conn.execute("INSERT INTO evidence_component VALUES ('EC3','EV3')")
     conn.execute("INSERT INTO evidence_component VALUES ('EC1','EV1'),('EC2','EV2')")
     conn.execute("INSERT INTO lock_probe VALUES (1,0)")
 
