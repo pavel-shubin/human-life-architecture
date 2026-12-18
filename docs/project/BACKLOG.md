@@ -325,7 +325,7 @@ PM-AUD-005 remains Partially Addressed; no DDL/migrations.
 
 - [x] Owner accepted owner-local durable receipts for retirement; no dedicated retire-receipt table or global receipt store.
 - [x] Owner accepted Failed as terminal; recovery stays in NeedsReconciliation before Failed; post-Failed correction requires a compensating operation.
-- [x] Synchronized PDM 0.16.0, dictionary 0.11.0, lifecycle state machines 0.8.0, crosswalk 0.9.0, event contracts 0.9.0, corrective design 0.5.0.
+- [x] Synchronized PDM 0.16.0, dictionary 0.11.0, lifecycle state machines 0.8.0, crosswalk 0.9.1, event contracts 0.9.0, corrective design 0.5.0.
 - [x] Defined merge/retire state edges, mandatory consumer/reference-family dispositions, completion gates, operation/ack idempotency, retry, cancellation and compensation.
 - [x] Expanded future CT-KNOW-05..07. Tests not executed; exact receipt field mapping remains subject to field-level reconciliation.
 - [ ] LSM-XW-007 — reconcile media asset scan status, rights status and derived availability; do not collapse independent dimensions without explicit contract.
