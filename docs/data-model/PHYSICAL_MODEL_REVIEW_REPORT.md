@@ -1,7 +1,7 @@
 # AZH — отчёт повторного аудита физической модели
 
 **Документ:** AZH-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.22  
+**Версия:** 1.2.23  
 **Дата:** 2026-12-18  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
@@ -325,6 +325,6 @@ The remaining P-07 evidence activities are now coordinated under `P07_UNIFIED_EX
 
 - Added parameterized synthetic generator `p07-workload/synthetic_workload_generator.py`, machine result `workload-acl-run-001.json` and report `P07_WORKLOAD_ACL_CORRECTNESS_001.md`.
 - Executed with explicit smoke parameters: 40 entities, 50 relations, 100 search documents, 8 users, seed 20261218; Python 3.13.5; no DB/search engine.
-- Deterministic corpus SHA-256: `107c6692a587af80efb84b10265f321ef43069377912f16dd1a8d4422b385d17`.
+- Deterministic corpus SHA-256: `fdf059bc610fdbbd4bab483f9fd9f0b222be2099da5d77e4b492c90e6e8cee5b`.
 - ACL correctness: **19/19 Pass**. Public serving requires one of the five owner-approved source kinds plus current + Published + Public state. Draft/retracted/private/restricted/stale/unknown/malformed cases deny. Protected access requires explicit owner-boundary allow; no role/capability mapping is modeled.
 - This is a bounded correctness smoke only, not a representative workload baseline, benchmark, EXPLAIN or SLO. No engine selected; ADR-011 remains Open; PM-AUD-008 remains Partially Addressed.
