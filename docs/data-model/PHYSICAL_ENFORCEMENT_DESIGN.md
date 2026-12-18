@@ -1,7 +1,7 @@
 # AZH — уточнение subtype XOR, typed target registry и event atomicity
 
 **Документ:** AZH-PHYSICAL-ENFORCEMENT-DESIGN  
-**Версия:** 0.1.2  
+**Версия:** 0.1.3  
 **Дата:** 2026-12-17  
 **Статус:** Draft — constraint and transaction design; no executable DDL
 
@@ -23,20 +23,20 @@ Unknown node type, missing/multiple profile, mismatch, resolver failure or confl
 
 A (target_kind,target_ref) pair is not an FK. Each consuming field has a finite allowlist and resolves through the owning module contract. No free-form kinds or arbitrary table-name resolution. Each registry entry defines stable kind code/version, owner module/resolver, accepted target types, ID namespace, snapshot semantics, visibility/authorization, lifecycle eligibility and fail-closed behavior. Registry does not own target data.
 
-| Consumer field | Allowed target families (candidate; reconcile with FR/contracts) | Owner |
+| Consumer field | Owner-approved finite target policy (design-level) | Owner |
 |---|---|---|
-| science.citation.target_kind/ref | Knowledge Entity, Content Revision, Relation Version, Editorial Publication Event, approved research record | respective owner |
-| editorial.submission.target_kind/ref | Content Item/Revision, Knowledge Entity, Relation, Scientific Profile/Assessment, approved Learning object | respective owner |
-| editorial.publication_event.target_kind/ref | only publishable target types supported by editorial workflow | respective owner |
-| learning.learning_step.target_kind/ref | public/eligible Content, Knowledge Entity, Learning Activity target | respective owner |
-| iam.access_grant.subject_kind/ref | registered IAM principal kinds only | IAM |
+| science.citation.target_kind/ref | exactly knowledge_entity, content_revision, relation_version, publication_event | respective owner |
+| editorial.submission.target_kind/ref | finite allowlist retained as enumerated in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §2; separate from publication allowlist | respective owner |
+| editorial.publication_event.target_kind/ref | finite allowlist retained as enumerated in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §2; Learning publication target is learning_path only | respective owner |
+| learning.learning_step.target_kind/ref | knowledge_entity, content_revision; learning_step/progress are not editorial publication targets | respective owner |
+| iam.access_grant.subject_kind/ref | user_account only; service_principal excluded pending IAM-owned registry | IAM |
 | iam.access_grant.target_kind/ref | exactly Role XOR Permission; CHECK in IAM | IAM |
 | iam.access_grant.scope_kind/ref | explicit IAM scope kinds only | IAM / scope owner |
-| ai.ai_suggestion.target_kind/ref | allowlisted proposal targets; owner command required on acceptance | respective owner |
-| admin.audit_event.actor_kind/ref | registered actor/principal kinds; immutable actor identity | IAM / service registry |
-| admin.audit_event.subject_kind/ref | registered aggregate kinds; stable ID, retirement-safe | aggregate owner |
+| ai.ai_suggestion.target_kind/ref | exactly the nine finite kinds in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11; owner command required | respective owner |
+| admin.audit_event.actor_kind/ref | user_account, system_process; service_principal excluded | IAM / system-process resolver |
+| admin.audit_event.subject_kind/ref | exactly the 50 registered aggregate kinds; arbitrary table/column subjects excluded | aggregate owner |
 
-Final values must be reconciled with authoritative module contracts and FRs before implementation. Validate kind, existence, canonical identity, subtype, lifecycle and authorization. Snapshot-bound workflows persist owner-issued token/checksum and compare before commit/apply. Reconciliation reports dangling/stale refs; it never silently retargets. Cross-module refs are not cascade-deleted.
+These finite owner policies are recorded in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11. Before implementation, reconcile resolver behavior and field-level authorization/visibility checks with module contracts and FRs. Validate kind, existence, canonical identity, subtype, lifecycle and authorization. Snapshot-bound workflows persist owner-issued token/checksum and compare before commit/apply. Reconciliation reports dangling/stale refs; it never silently retargets. Cross-module refs are not cascade-deleted.
 
 ## 3. Module-local outbox/inbox and atomicity
 
@@ -67,3 +67,7 @@ The producer-local outbox rule is conditional on an explicitly approved transiti
 ## P-06 owner decision alignment — 2026-12-18
 
 Enforcement design references the 306-code transition registry and per-code applicability matrix in PHYSICAL_LIFECYCLE_STATE_MACHINES.md §20. Required fields are rejected when missing; NotApplicable fields are omitted; event emission is denied unless an explicitly approved edge exists. Typed references follow the eight accepted finite allowlist decisions in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §11 and remain owner-resolved/fail-closed. Design only; no runtime enforcement or tests are claimed.
+
+## 6. P-06 owner allowlist reconciliation — 2026-12-18
+
+The table in §2 reflects the eight owner-approved TR decisions at design level. It does not claim that owner resolvers or enforcement are implemented. The exact field-level registry in PHYSICAL_TYPED_REFERENCE_REGISTRY.md §2 remains authoritative for all 31 references. service_principal is excluded until IAM-owned identity registry approval. Resolver failure, stale/ambiguous target, wrong type and insufficient authorization fail closed. No SQL/DDL/migrations or cross-module FK are approved.
