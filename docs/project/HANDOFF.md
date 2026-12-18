@@ -438,3 +438,26 @@ Updated artifacts on `docs/author-visual-library-1.0`:
 Key research changes: Vygotsky has a higher-resolution 1923 candidate (1,581x2,137); Boas is tied to Canadian Museum of History collection item 79-796; Rubinstein portrait URL is exposed by ARAN but rights are unstated; Scheler is only explicitly PD in EU and is blocked for US-facing use; Cassirer CARP provenance/rights basis remains unclear; Leontiev's TASS/Net-Film image is EUR 23 and requires explicit purchase/licence approval. Kant, Darwin, Elias and Geertz have stronger rights/source records (PD/PDM, PD/PDM, CC0, CC BY 4.0 respectively), but no binary files were downloaded.
 
 Execution constraint: outbound network/DNS is unavailable from the repository/container workspace. No image binaries, optimized derivatives, or SHA-256 checksums were produced. Do not represent web previews or source URLs as acquired files. Continue acquisition in a permitted network-enabled environment; retain initials fallback for unresolved authors.
+
+
+## 2026-12-18 — Author Visual Library implementation handoff
+
+Latest branch: `docs/author-visual-library-1.0`; Draft MR !1 remains open.
+
+Added:
+- `docs/content/author-visual-library/ACQUISITION_PLAN.md`
+- `RIGHTS_CLEARANCE_PLAN.md`
+- `PERMISSION_REQUESTS.md`
+- `ASSET_PIPELINE_SPEC.md`
+- `ASSET_MANIFEST.schema.json`
+- `INTEGRATION_CONTRACT.md`
+- `ACCEPTANCE_CRITERIA.md`
+- `scripts/author_visual_library.py`
+- `scripts/requirements-author-visual-library.txt`
+- `tests/test_author_visual_library.py`
+
+CI now contains an MR validation job; it has not yet been run/verified in this checkpoint. Run the branch pipeline and inspect actual job logs before reporting tests as passed.
+
+The current ten-image manifest remains unchanged as a research draft. No binaries have been acquired; no derivative files or local SHA-256 hashes exist. The processing script deliberately fails closed until a record explicitly carries cleared rights, verified acquisition, derivative/processing permission, and a rights evidence reference. Permission templates are prepared but not sent. No paid licence has been purchased.
+
+Continue with CI execution and defect correction, then rights requests and alternatives. Keep correspondence and licence evidence in restricted storage, not a public repository. Do not modify author UI, canonical/physical data model, SQL/DDL, or migrations in this workstream. Main HLA Stage 3 remains In Progress.

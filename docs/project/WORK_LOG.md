@@ -647,3 +647,14 @@ Read-back confirmed the ADR-005 harness, pinned requirements, README, machine re
 - No UI, physical model, schema, SQL/DDL or migrations changed. Next: acquire assets in an environment with permitted outbound access; obtain permissions for blocked items; record hashes and derivative metadata; then complete acceptance review.
 
 - Manifest advanced to 1.0.0-draft.3: added source-reported dimensions/file sizes and source checksums where available (Elias SHA-1; Geertz MD5). These are not local HLA file hashes; all local SHA-256 values remain null and downloaded=false.
+
+
+## 2026-12-18 — Author Visual Library implementation increment 1
+
+- Owner approved the complete acquisition, rights clearance, asset pipeline, validation, integration-readiness and acceptance scope.
+- Added working package under `docs/content/author-visual-library/`: acquisition plan, rights clearance plan, permission request templates (general, ARAN/Rubinstein, CARP/Cassirer, IAS/Geertz, Net-Film/TASS/Leontiev), pipeline specification, integration contract, acceptance criteria and README.
+- Added `docs/content/author-visual-library/ASSET_MANIFEST.schema.json` and `scripts/author_visual_library.py` with fail-closed rights/acquisition gates, SHA-256 verification, image validation and WebP derivative generation. Added pinned Pillow dependency and unit tests.
+- Replaced the branch's Pages-only CI definition with an author-visual-library validation job for merge requests and relevant changes. Pipeline execution is pending; no test result is claimed yet.
+- Current manifest remains research-only: all ten images are unacquired; no original binaries, derivatives or local SHA-256 values were added. Paid licence purchase remains unapproved and no permissions requests have been sent by this commit.
+- No production UI, canonical/physical data model, SQL/DDL, migrations, or main-branch changes. MR !1 remains Draft.
+- Next: trigger and inspect CI; reconcile any defects; complete exact manifest-schema validation; prepare restricted evidence storage and send owner-approved rights requests; acquire only assets that pass rights and acquisition gates.

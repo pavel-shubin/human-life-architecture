@@ -127,3 +127,12 @@ Direct image URLs and source metadata were resolved for Kant, Darwin, Scheler, B
 ## 9. References
 
 Research evidence was checked against the individual Wikimedia Commons file pages for Kant, Darwin, Scheler, Boas, Vygotsky and Cassirer; the Nationaal Archief record embedded in the Elias file page; the Institute for Advanced Study archive record for Geertz; the Net-Film/TASS licensing page for Leontiev; and the Archive of the Russian Academy of Sciences person record for Rubinstein. The original item/file page, not a search-result thumbnail, is the controlling reference for each image's metadata and reuse terms.
+
+
+## 12. Acquisition and processing implementation package
+
+The implementation package is maintained in `docs/content/author-visual-library/`. It includes acquisition planning, rights-clearance requirements, permission request templates, pipeline specification, manifest schema, integration contract, acceptance criteria and operational README. The executable tooling is `scripts/author_visual_library.py`, with tests under `tests/test_author_visual_library.py`.
+
+The pipeline is fail-closed: an asset cannot be processed until its manifest explicitly records cleared rights, verified acquisition, permission for derivatives and processing, and a rights-evidence reference. The current ten-record manifest has not yet been upgraded with those approvals; all originals remain unacquired and all local SHA-256 values remain null. No permission request or paid licence purchase is represented as completed.
+
+A GitLab CI validation job has been added. Its actual execution and logs must be reviewed before any test result is reported. The package remains a Draft and does not authorise UI integration or changes to the canonical/physical data model.

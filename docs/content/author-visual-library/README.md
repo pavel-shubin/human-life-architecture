@@ -22,3 +22,8 @@ This directory contains the implementation plan and controls for acquiring, clea
 - The tooling fails closed unless explicit rights flags and acquisition state are present in the manifest.
 - Do not store confidential correspondence, invoices, private contact details, or unlicensed image binaries in a public repository.
 - No production UI or canonical/physical data model change is part of this package.
+
+
+- `ASSET_MANIFEST.schema.json` — versioned JSON Schema for the ten-author manifest and future acquisition/rights fields.
+- `tests/test_author_visual_library.py` — tests for current manifest structure, fail-closed rights gates, original integrity and derivative generation.
+- GitLab CI runs the validation/test suite on merge requests and relevant asset-pipeline changes.

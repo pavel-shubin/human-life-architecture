@@ -550,3 +550,14 @@ P-07 latest checkpoint: P07_EVIDENCE_GATE_REGISTER 0.4.1; ADR README 1.2.1; ADR-
 - Rights disposition: Kant/Darwin — Commons PD/PDM кандидаты; Elias — CC0; Geertz — CC BY 4.0; Scheler — EU-only PD, блок для US-facing use; Cassirer — CARP rights basis unresolved; Boas/Vygotsky — provenance/territorial review; Leontiev — purchase approval required; Rubinstein — permission required.
 - В манифесте для всех десяти записей явно установлены `downloaded=false`, `sha256=null`, `is_primary=false`. Ни один оригинал не считается приобретённым.
 - Попытка скачивания из workspace не удалась: outbound network/DNS недоступен. Бинарные файлы, derivatives и SHA-256 не созданы. Не изменены UI, физическая модель, SQL/DDL и миграции. Основной Stage 3 остаётся In Progress.
+
+
+## 28. HLA Author Visual Library — implementation increment 1 (2026-12-18)
+
+- Owner approved the complete scope for acquisition, rights clearance, alternatives, original-file intake, reproducible processing, metadata, validation, integration readiness and acceptance.
+- Branch `docs/author-visual-library-1.0` / Draft MR !1: added acquisition plan, rights clearance plan, permission request templates, asset pipeline specification, manifest schema, integration contract, acceptance criteria, pipeline README, Python processing/verification script, pinned Pillow dependency, unit tests and MR CI validation job.
+- CI was configured but not yet executed/verified at this checkpoint. No test pass is claimed.
+- All ten image records remain research candidates; no originals or derivatives were downloaded, and local SHA-256 values remain absent. No permission requests were sent and no paid licence was purchased.
+- Fail-closed processing requires explicit rights clearance, verified acquisition, derivative permission, processing permission and evidence reference.
+- No UI/design integration, canonical/physical model changes, SQL/DDL/migrations or main-branch changes. Stage 3 remains In Progress.
+- Next: execute CI and fix any failures; send rights requests through an authorised communication channel; resolve alternatives and permissions; acquire original bytes in a permitted network environment; calculate hashes and produce derivatives; complete technical/visual/legal acceptance before a separate UI integration decision.
