@@ -28,6 +28,22 @@ function pageHeader(kicker, title, lead) {
   `;
 }
 
+function renderHierarchyBreadcrumbs(items, ariaLabel) {
+  return `
+    <nav class="reader-top-navigation hierarchy-breadcrumb-navigation" aria-label="${escapeHtml(ariaLabel)}">
+      <ol class="reader-breadcrumbs">
+        ${items.map((item, index) => `
+          <li${index === items.length - 1 ? ' aria-current="page"' : ''}>
+            ${item.action
+              ? `<button ${item.action.attribute}="${escapeHtml(item.action.value)}" type="button">${escapeHtml(item.label)}</button>`
+              : escapeHtml(item.label)}
+          </li>
+        `).join('')}
+      </ol>
+    </nav>
+  `;
+}
+
 function bookCard(book, index = 0, showStructure = false) {
   return `
     <button class="book-card book-tone-${(index % 4) + 1}" data-book="${book.id}" type="button">
@@ -165,6 +181,10 @@ function renderBookPage(state) {
     `;
 
   return `
+    ${renderHierarchyBreadcrumbs([
+      { label: 'Библиотека', action: { attribute: 'data-page', value: 'library' } },
+      { label: `Книга ${book.id}` },
+    ], 'Навигация по библиотеке')}
     ${pageHeader(`КНИГА ${book.id}`, book.title, book.description)}
     <section class="book-overview">
       <div class="book-overview-copy">
@@ -267,7 +287,11 @@ function renderChapterPage(state) {
     : 'Материалы этой главы будут добавляться по мере исследования и редакционной подготовки. Вы можете перейти к соседним главам или вернуться к оглавлению книги.';
 
   return `
-    ${pageHeader(`КНИГА 01 · ЧАСТЬ ${String(groupIndex + 1).padStart(2, '0')} · ГЛАВА ${String(chapterIndex + 1).padStart(2, '0')}`, chapterTitle, chapterIntro)}
+    ${renderHierarchyBreadcrumbs([
+      { label: `Книга ${state.currentBook}`, action: { attribute: 'data-book', value: state.currentBook } },
+      { label: `Глава ${String(chapterIndex + 1).padStart(2, '0')}` },
+    ], 'Навигация по главе')}
+    ${pageHeader(`КНИГА ${state.currentBook} · ЧАСТЬ ${String(groupIndex + 1).padStart(2, '0')} · ГЛАВА ${String(chapterIndex + 1).padStart(2, '0')}`, chapterTitle, chapterIntro)}
     <div class="reading-layout">
       <div class="reading-main">
         ${isFirstChapter ? `
