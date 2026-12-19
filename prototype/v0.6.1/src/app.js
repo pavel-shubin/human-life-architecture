@@ -1,6 +1,6 @@
 import { authors, books, chapterArticles, chapterGroups, pageTitles } from './data/content.js';
 import { AuthorPopover } from './ui/author-popover.js';
-import { renderPage, getBookTitle } from './ui/renderers.js';
+import { renderPage, getBookTitle } from './ui/renderers.js?v=20261219-32';
 import { ThemeController } from './ui/theme-controller.js';
 import { Toast } from './ui/toast.js';
 import { SidebarController } from './ui/sidebar-controller.js';
