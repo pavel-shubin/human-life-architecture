@@ -976,3 +976,11 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 - Package 2 workflow run 50426466390 completed/success on exact PR head `0a082534b8fa540b3dc26c3a2beed3f5121df79f`; 136/136 resolver assertions passed, 0 failed; 11 policy-clarification rows remain blocked; 0 production owner adapters verified.
 - Artifact 17283088950 uploaded successfully. This remains bounded synthetic test-double evidence and does not close P07-G09.
 - Mermaid validation run 50426466391 on the same head was in progress at the time of this entry.
+
+
+## 36. Latest integrated PR head verification — 2026-12-19
+
+- Latest PR #42 head: `b43412ba6f08539a9e29a64ec2362e294824b88f`; 65 commits ahead / 6 behind `main`; GitHub reports mergeable=false. No merge synchronization, merge or deployment.
+- Package 2 workflow 50426551587 completed/success on this exact head: 136/136 assertions, 0 failures; 11 policy-clarification rows remain blocked; 0 production owner adapters verified.
+- Mermaid validation run 50426551547 on this exact head remained in progress at the time of this entry.
+- Package 5 synthetic corpus and ACL evidence remain as recorded in sections 34 and the workload evidence report; no DB/search performance benchmark or production SLO has been executed.
