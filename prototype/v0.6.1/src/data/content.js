@@ -1155,7 +1155,7 @@ const authorPortraits = {
     "label": "Историческая фотография",
     "source": "https://commons.wikimedia.org/wiki/File:Paul_Ricoeur_Balzan.png",
     "license": "CC0 1.0"
-  },,
+  },
   "confucius": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/PSM_V67_D531_Image_of_confucius.png",
     "type": "historical",
