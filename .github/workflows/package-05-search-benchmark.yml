@@ -22,7 +22,6 @@ jobs:
           POSTGRES_USER: benchmark
           POSTGRES_PASSWORD: benchmark
           POSTGRES_DB: hla_benchmark
-          POSTGRES_INITDB_ARGS: --max-connections=600
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U benchmark -d hla_benchmark"
