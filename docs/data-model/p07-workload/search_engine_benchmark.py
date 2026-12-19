@@ -6,11 +6,10 @@ synthetic and exists only to exercise the two engines with identical documents.
 No HLA production schema, data, IAM adapter, or deployment is touched.
 """
 from __future__ import annotations
-import concurrent.futures, gzip, json, os, statistics, time, threading, urllib.request, urllib.error
+import concurrent.futures, json, os, statistics, time, threading, urllib.request, urllib.error
 from pathlib import Path
 
 import psycopg
-from psycopg.rows import dict_row
 
 PG_DSN = os.environ["PG_DSN"]
 OS_URL = os.environ.get("OS_URL", "http://localhost:9200").rstrip("/")
@@ -42,8 +41,9 @@ def make_docs():
         a, b = words[(i // 3) % len(words)], words[(i // 7 + 2) % len(words)]
         yield {
             "id": f"doc-{i:06d}", "locale": locale,
-            "publication_state": ("Published", "Draft", "Retracted")[i % 3],
-            "visibility": ("Public", "Private", "Restricted")[i % 3],
+            # Keep locale, publication state and visibility statistically independent.
+            "publication_state": ("Published", "Draft", "Retracted")[(i // 3) % 3],
+            "visibility": ("Public", "Private", "Restricted")[(i // 7) % 3],
             "is_current": i % 5 != 0,
             "body": f"{a} {b} {a} synthetic document {i:06d}",
         }
@@ -89,7 +89,10 @@ def load_os(docs):
         for d in chunk:
             lines.append(json.dumps({"index":{"_index":INDEX,"_id":d["id"]}}))
             lines.append(json.dumps(d))
-        http("POST","/_bulk?refresh=false",("\n".join(lines)+"\n").encode(),"application/x-ndjson")
+        response = http("POST","/_bulk?refresh=false",("\n".join(lines)+"\n").encode(),"application/x-ndjson")
+        if response.get("errors"):
+            failures = [item for item in response.get("items", []) if any(v.get("error") for v in item.values())]
+            raise RuntimeError(f"OpenSearch bulk indexing reported {len(failures)} failed items: {failures[:3]}")
     http("POST",f"/{INDEX}/_refresh",{})
 
 def pg_search(conn, locale, term):
@@ -120,9 +123,20 @@ def main():
     conn=psycopg.connect(PG_DSN)
     setup_pg(conn); setup_os()
     load_pg(conn,docs); load_os(docs)
-    # ACL invariant: every returned row must satisfy all public/current predicates.
+    with conn.cursor() as cur:
+        cur.execute("SELECT count(*) FROM p07_search_bench")
+        pg_count = cur.fetchone()[0]
+    os_count = http("GET", f"/{INDEX}/_count")["count"]
+    assert pg_count == len(docs), f"PostgreSQL loaded {pg_count}, expected {len(docs)}"
+    assert os_count == len(docs), f"OpenSearch loaded {os_count}, expected {len(docs)}"
+    # ACL invariant plus non-empty per-locale query coverage.
+    query_counts = []
     for locale,term in QUERIES:
         pg_ids=pg_search(conn,locale,term); os_ids=os_search(locale,term)
+        assert pg_ids, f"PostgreSQL returned no eligible hits for {locale}/{term}"
+        assert os_ids, f"OpenSearch returned no eligible hits for {locale}/{term}"
+        query_counts.append({"locale": locale, "term": term,
+                             "postgresql_hits": len(pg_ids), "opensearch_hits": len(os_ids)})
         with conn.cursor() as cur:
             if pg_ids:
                 cur.execute("SELECT count(*) FROM p07_search_bench WHERE id=ANY(%s) AND NOT(locale=%s AND publication_state='Published' AND visibility='Public' AND is_current=true)",(pg_ids,locale))
@@ -147,8 +161,10 @@ def main():
             list(pool.map(call,range(requests)))
         return round(time.perf_counter()-t,3)
     result={"run":"P07-SEARCH-ENGINE-BENCHMARK-001","status":"PASS",
-      "profile":{"documents":len(docs),"synthetic_only":True,"locales":["en","ru","de"]},
-      "correctness":{"acl_leakage":"0 observed for returned results","parity":"not asserted"},
+      "profile":{"documents":len(docs),"postgresql_indexed_documents":pg_count,
+         "opensearch_indexed_documents":os_count,"synthetic_only":True,"locales":["en","ru","de"]},
+      "correctness":{"acl_leakage":"0 observed for returned results",
+         "all_locale_queries_nonempty":True,"query_hit_counts":query_counts,"parity":"not asserted"},
       "latency":{"postgresql_fts_warm":pg_warm,"opensearch_warm":os_warm},
       "concurrency_smoke":{"workers":20,"requests":100,
          "postgresql_seconds":run_concurrent("postgresql",20,100),
