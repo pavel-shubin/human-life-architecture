@@ -28,7 +28,7 @@ function pageHeader(kicker, title, lead) {
   `;
 }
 
-function bookCard(book, index = 0) {
+function bookCard(book, index = 0, showStructure = false) {
   return `
     <button class="book-card book-tone-${(index % 4) + 1}" data-book="${book.id}" type="button">
       <span class="book-card-top">
@@ -37,6 +37,7 @@ function bookCard(book, index = 0) {
       </span>
       <span class="book-title">${escapeHtml(book.title)}</span>
       <span class="book-desc">${escapeHtml(book.description)}</span>
+      ${showStructure ? `<span class="book-card-meta"><span>${book.parts} частей</span><span class="book-meta-separator" aria-hidden="true">·</span><span>${book.chapters} глав</span></span>` : ''}
       <span class="book-card-arrow" aria-hidden="true">↗</span>
     </button>
   `;
@@ -124,7 +125,7 @@ function renderLibraryPage() {
       <span class="library-count"><span class="status-dot"></span> 12 книг в генеральной структуре</span>
       <span>Открытый доступ <span class="toolbar-separator">·</span> Русский язык</span>
     </div>
-    <div class="book-grid library-book-grid">${books.map(bookCard).join('')}</div>
+    <div class="book-grid library-book-grid">${books.map((book, index) => bookCard(book, index, true)).join('')}</div>
   `;
 }
 
