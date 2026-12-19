@@ -126,3 +126,10 @@ This is candidate-policy test-double evidence only. It does not approve owner co
 ### Latest exact-head CI rerun
 
 GitHub Actions run 50424032703 on head 7956eace9dc780e414b3a1423680b3b38176c2b1 completed successfully; 136/136 new Package 2 assertions passed, 0 failed; artifact 17282153600. This is synthetic-only evidence. Subsequent merge synchronization preserved the main-branch homepage change and the integrated P-07 files.
+
+
+## 8. Decision support for remaining execution — 2026-12-19
+
+See [P07_EXECUTION_OPTIONS_AND_SEARCH_ENGINE_EVALUATION.md](P07_EXECUTION_OPTIONS_AND_SEARCH_ENGINE_EVALUATION.md) for the comparative PostgreSQL FTS / OpenSearch / optional Meilisearch / hybrid benchmark matrix and execution variants for Packages 2, 3, 4, 5, 6, ADR-005, ADR-010, P07-G10 and P07-G11.
+
+Recommended benchmark scope is PostgreSQL FTS baseline plus OpenSearch challenger; Meilisearch remains optional and requires a product-relevant justification. This is approval to prepare/compare candidates only, not an engine or stack selection. All package boundaries and external-owner/legal dependencies remain unchanged. No P-07 gate is closed by this decision brief.
