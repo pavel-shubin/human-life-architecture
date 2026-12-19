@@ -34,6 +34,7 @@ jobs:
           python docs/data-model/p07-workload/synthetic_workload_generator.py \
             --entities 100000 \
             --relations 1000000 \
+            --revisions 250000 \
             --documents 100000 \
             --users 10000 \
             --seed 20261219
