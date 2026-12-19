@@ -257,6 +257,14 @@ def os_diagnostics():
 def main():
     docs=list(make_docs())
     conn=psycopg.connect(PG_DSN)
+    # The official postgres image does not accept max_connections as an initdb flag.
+    # Persist it with ALTER SYSTEM, then restart the disposable service before tests.
+    with conn.cursor() as cur:
+        cur.execute("ALTER SYSTEM SET max_connections = '600'")
+    conn.commit()
+    conn.close()
+    restart_services()
+    conn=psycopg.connect(PG_DSN,connect_timeout=90)
     setup_pg(conn); setup_os()
     load_pg(conn,docs); load_os(docs)
     with conn.cursor() as cur:
