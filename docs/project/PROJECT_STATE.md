@@ -873,11 +873,19 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 - Изменение относится только к UI и не меняет Stage 3 status, physical model, physical audit или independent evidence gates.
 
 
+## 2026-12-19 — Homepage hero: right-align introduction and move article links below
+
+- По запросу владельца композиция первого экрана изменена: обложка книги остаётся в левой колонке; вводный блок занимает верхнюю часть правой колонки и прижимается к её правому краю; блок доступных статей перемещён непосредственно под вводный блок в правой колонке. На мобильных экранах порядок: книга → вводный блок → доступные статьи.
+- Изменён только CSS layout в `prototype/v0.6.1/styles.css`; HTML-структура и содержимое карточек не менялись. CSS cache key повышен до `20261219-15` в `prototype/v0.6.1/index.html`.
+- PR #43; после merge проверить read-back файлов и GitHub Actions. Визуальная проверка браузера не выполнялась; публикацию считать подтверждённой только после успешного Pages deployment.
+- Изменение относится только к UI и не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
+
+
 ## 28. Integrated P-07 Package 2/5/6 checkpoint — 2026-12-19
 
 The remaining Package 2, Package 5 and Package 6 work is coordinated under P07_INTEGRATED_CLOSURE_PLAN.md and P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.9.
 
-- Package 2: 31/31 typed-reference rows inventoried; 20/31 have bounded synthetic test-double evidence (historical 8/31: 100/100; new 12/31 run: 136/136); 11/31 require owner-policy clarification; 0 production owner adapters verified.
+- Package 2: 31/31 typed-reference rows inventoried; 20/31 have bounded synthetic test-double evidence (historical 8/31: 100/100; new 12/31 run: 136/136); 11/31 require owner-policy clarification; 0 production owner adapters verified. Exact-head GitHub Actions run 50423824522 passed.
 - Package 5: PR #25 merged; 821/821 synthetic ACL Cartesian correctness assertions passed. Approved representative workload, DB/search EXPLAIN, p50/p95/p99 and SLO remain absent.
 - Package 6: PR #26 merged; 108 candidate domain/location pairs remain UNASSESSED; no source-backed flow mapping, qualified legal review or owner-approved retention/erasure policy.
 - P07-G03/G04/G06/G09 remain Open/Deferred as applicable; P07-G05 and P07-G02/G07 remain dependent on owner decisions and runtime evidence. P07-G08 remains Passed at bounded documentation/render scope only.
