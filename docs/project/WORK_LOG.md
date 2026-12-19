@@ -899,3 +899,12 @@ Implemented on `fix/home-article-discovery-and-cover-link`: replaced the single 
 - CSS cache key в index.html обновлён до `20261219-13`, чтобы браузер запросил новую таблицу стилей.
 - Browser visual verification не выполнялась. Статус GitHub Pages deployment и CI проверяется отдельно; до подтверждения workflow не заявлять о завершённой публикации.
 - Эта UI-корректировка не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
+
+
+## 2026-12-19 — PR #41 merged: make homepage hero right column visibly more compact
+
+- После обратной связи пользователя, что PR #40 визуально не дал заметной разницы, скорректирован масштаб правой колонки Hero. PR [#41](https://github.com/shubinlabs/human-life-architecture/pull/41) merged в `main`; merge commit [26151aacda9c510333c00dd6e92f6877246269ad](https://github.com/shubinlabs/human-life-architecture/commit/26151aacda9c510333c00dd6e92f6877246269ad).
+- В `prototype/v0.6.1/styles.css`: max-width правого блока 580px, заголовок `clamp(38px, 4.2vw, 54px)`, описание 16px. Это более заметное уменьшение, чем PR #40; мобильные специфические правила заголовка сохранены.
+- В `prototype/v0.6.1/index.html` обновлён stylesheet cache key до `20261219-14`.
+- Browser visual verification не выполнялась. GitHub Actions / Pages deployment status проверяется; до успешного workflow не считать live deployment подтверждённым.
+- Изменение относится только к UI и не меняет Stage 3 status, physical model, physical audit или independent evidence gates.
