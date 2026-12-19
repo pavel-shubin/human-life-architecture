@@ -1,8 +1,8 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "generated_on": "2026-12-19",
-  "purpose": "Verified open-use historical portrait assets mapped to HLA author records; only Public Domain or CC0 candidates are attached to cards.",
-  "policy": "Portraits are mapped by stable author_id. Each asset retains its Wikimedia Commons source page and stated rights status. Rights claims are jurisdiction-specific; see each source page. Files with a conflicting or non-PD reuse license are excluded. Ancient authors are represented by later artistic depictions, not verified likenesses. Where no sufficiently verified Public Domain/CC0 portrait was found, the site displays the author's initials.",
+  "purpose": "Verified open-use historical portrait and depiction assets mapped to HLA author records; only Public Domain or CC0 candidates are attached to cards.",
+  "policy": "Portraits and historical depictions are mapped by stable author_id. Each asset retains its Wikimedia Commons source page and stated rights status. For non-US-origin works, candidates are attached only where the file page supports public-domain or CC0 use in the United States and source jurisdiction. Ancient authors may be represented by later artworks, busts or statues, not verified likenesses. Where no sufficiently verified Public Domain/CC0 asset was found, the site displays the author's initials.",
   "assets": [
     {
       "id": "HLA-AIMG-ARISTOTLE-001",
@@ -245,6 +245,50 @@
       "license": "CC0 1.0",
       "label": "Историческая фотография",
       "note": "Фотография Поля Рикёра 16 ноября 1999 года; автор Juerg Mueller / Scanpix; CC0 1.0; оригинал 1786×2500."
+    },
+    {
+      "id": "HLA-AIMG-CONFUCIUS-001",
+      "author_id": "confucius",
+      "type": "historical",
+      "title": "PSM V67 D531 Image of Confucius (1905)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:PSM_V67_D531_Image_of_confucius.png",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/PSM_V67_D531_Image_of_confucius.png",
+      "license": "Public Domain (US; published 1905)",
+      "label": "Историческое изображение",
+      "note": "Иллюстрация Конфуция из Popular Science Monthly, том 67 (1905); автор изображения не указан."
+    },
+    {
+      "id": "HLA-AIMG-MENCIUS-001",
+      "author_id": "mencius",
+      "type": "historical",
+      "title": "Mencius, illustration in Myths & Legends of China (1922)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mencius.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Mencius.jpg",
+      "license": "Public Domain Mark 1.0 (PD-Art; US reproduction status stated on file page)",
+      "label": "Историческое изображение",
+      "note": "Историческая иллюстрация Мэн-цзы из книги E. T. C. Werner, Myths & Legends of China (1922); не прижизненный портрет."
+    },
+    {
+      "id": "HLA-AIMG-NAGARJUNA-001",
+      "author_id": "nagarjuna",
+      "type": "historical",
+      "title": "Nagardjuna — statue at the monastery in Elista",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Nagardjuna.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Nagardjuna.jpg",
+      "license": "Public Domain (author-released worldwide)",
+      "label": "Историческое изображение",
+      "note": "Современная фотография статуи Нагарджуны в монастыре в Элисте; не исторический портрет."
+    },
+    {
+      "id": "HLA-AIMG-MARCUS-AURELIUS-001",
+      "author_id": "marcus-aurelius",
+      "type": "historical",
+      "title": "Bust of Marcus Aurelius, National Archaeological Museum, Tirana",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bust_of_Marcus_Aurelius,_Tirana.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bust_of_Marcus_Aurelius%2C_Tirana.jpg",
+      "license": "CC0 1.0",
+      "label": "Историческое изображение",
+      "note": "Фотография античного портретного бюста Марка Аврелия (II век н. э.), Национальный археологический музей, Тирана."
     }
   ]
 }

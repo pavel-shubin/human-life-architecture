@@ -1155,7 +1155,39 @@ const authorPortraits = {
     "label": "Историческая фотография",
     "source": "https://commons.wikimedia.org/wiki/File:Paul_Ricoeur_Balzan.png",
     "license": "CC0 1.0"
+  },,
+  "confucius": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/PSM_V67_D531_Image_of_confucius.png",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:PSM_V67_D531_Image_of_confucius.png",
+    "license": "Public Domain (US; published 1905)",
+    "description": "Иллюстрация Конфуция из Popular Science Monthly, том 67 (1905); автор изображения не указан."
   },
+  "mencius": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/af/Mencius.jpg",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:Mencius.jpg",
+    "license": "Public Domain Mark 1.0 (PD-Art; US reproduction status stated on file page)",
+    "description": "Историческая иллюстрация Мэн-цзы из книги E. T. C. Werner, Myths & Legends of China (1922); не прижизненный портрет."
+  },
+  "nagarjuna": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Nagardjuna.jpg",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:Nagardjuna.jpg",
+    "license": "Public Domain (author-released worldwide)",
+    "description": "Современная фотография статуи Нагарджуны в монастыре в Элисте; не исторический портрет."
+  },
+  "marcus-aurelius": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bust_of_Marcus_Aurelius%2C_Tirana.jpg",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:Bust_of_Marcus_Aurelius,_Tirana.jpg",
+    "license": "CC0 1.0",
+    "description": "Фотография античного портретного бюста Марка Аврелия (II век н. э.), Национальный археологический музей, Тирана."
+  }
 };
 authors.forEach((author) => {
   delete author.portrait;
