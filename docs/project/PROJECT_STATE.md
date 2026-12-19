@@ -910,3 +910,14 @@ GitHub Actions run 50424032703 completed successfully on the integrated P-07 clo
 P07-G04 and the audit register now reflect PR #25's 821/821 synthetic ACL Cartesian correctness assertions; the prior 19/19 smoke is narrower historical evidence. No approved representative workload, DB/search EXPLAIN, p50/p95/p99 benchmark or SLO exists. Package 5 remains Open pending owner-approved workload and environment inputs.
 
 Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.11 and review 1.2.35 remain NOT PASSED. No physical-model acceptance or production SQL/DDL/ORM/migrations/provisioning is authorized.
+
+
+## 31. Owner inputs and concrete decision batch 002 — 2026-12-19
+
+- Owner selected workload scale category **growing public platform** and directed that legal determinations remain explicit blockers while independent technical work continues.
+- Added `P07_OWNER_DECISION_BATCH_002.md` 0.1.0. It converts all 11 Package 2 rows classified Both into field-specific owner questions, accountable module domains and recommended fail-closed defaults; proposes a synthetic growth workload profile for explicit approval only; and records Package 6 factual/legal blockers and safe independent technical work.
+- Proposed Package 5 values are not approved or measured: 100k entities, 1m relations, 250k revisions, 100k search documents, 10k test actors, 100 sustained / 500 burst concurrency. They must not be used as SLOs or production capacity claims before owner approval and environment pinning.
+- Package 2: 11 rows still require module-owner source contracts; existing 136/136 run covers a different set of 12 rows using synthetic doubles. Production owner adapters remain 0 verified.
+- Package 6: legal/data-owner facts remain UNKNOWN/UNASSESSED; LDM-OPEN-011 and PM-AUD-010 remain Deferred/Open. No jurisdiction, legal basis, retention, erasure or legal-hold policy inferred.
+- Current PR head: `26d316c8bbac9d901ee323283473820c4add3e2e`; decision batch read-back verified. No CI runs were returned for this docs-only commit; previous exact-head CI results are not relabeled as checks on this commit.
+- Stage 3 remains In Progress; physical audit remains NOT PASSED; no P-07 gate closed, no G11 acceptance, no SQL/DDL/ORM/migrations/provisioning, no main merge or deployment.
