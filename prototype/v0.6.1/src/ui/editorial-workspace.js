@@ -3,6 +3,7 @@ import {
   ARTICLE_STATE_LABELS,
   createArticle,
   transitionArticle,
+  uniqueSlug,
   updateArticle,
 } from '../data/editorial-workflow.mjs';
 
@@ -235,6 +236,7 @@ export class EditorialWorkspace {
         });
         articles.unshift(article);
       }
+      article.slug = uniqueSlug(article.title, articles, article.id);
       if (intent === 'submit') {
         article = transitionArticle(article, ARTICLE_STATES.IN_REVIEW, now);
         const index = articles.findIndex((item) => item.id === article.id);
