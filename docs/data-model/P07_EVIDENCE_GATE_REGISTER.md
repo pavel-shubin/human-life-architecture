@@ -506,3 +506,12 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 
 - Mermaid validation run 50426818606 completed/success on exact PR #42 head `e92e99891c93455dd4c61cf91c6ebf3327724343`. The diagram/ER view validation and rendering workflow passed on this exact head.
 - Together with Package 2 run 50426818770 (136/136 assertions, 0 failures) on the same head, both Package 2 and Mermaid checks are green on the current integrated branch revision. These checks do not close P07-G09 or P07-G10.
+
+
+## Package 2 — product-owner approval of 11 synthetic policy defaults (2026-12-19)
+
+- The product owner approved all 11 recommended defaults in `P07_OWNER_DECISION_BATCH_002.md` for synthetic conformance tests only.
+- Added `p07-resolver/package02_owner_policy_defaults_probe.py` and integrated it into `.github/workflows/package-02-resolver-hardening.yml`.
+- The probe uses explicit synthetic fixture allowlists/registries where applicable. Those fixtures are not the authoritative HLA module-code, relation-type, importer-kind or 50-aggregate registries.
+- The workflow reports the 11 policy scenarios separately from the existing 12-field resolver-evidence probe. No production owner adapter or module-owner contract is verified by this test.
+- Production owner adapters verified: **0**; module-owner contracts verified: **0**. P07-G09 remains Open; P07-G10 remains NOT PASSED; P07-G11 is not prepared. No physical-model acceptance or production SQL/DDL/ORM/migration/provisioning is authorized.
