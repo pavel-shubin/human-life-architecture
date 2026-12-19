@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.61  
+**Версия:** 1.3.62  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `feature/article-pdf-download`
@@ -914,3 +914,6 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Спецификация владельца: прямая загрузка готового PDF без окна печати; единый читабельный A4-дизайн HLA; текстовый PDF с кириллицей; экспорт актуального DOM статьи, включая несохранённые локальные изменения редактора.
 - Реализация: PDFMake в браузере, общий HTML→PDF renderer, кнопка на обеих доступных страницах статей. Генерация запускает download синхронно в click handler; изображения встраиваются из data URL/same-origin canvas, при ограничениях используется alt-text.
 - До завершения: проверки PR #56 и визуальная проверка реальной загрузки/рендеринга; Pages deployment подтверждать только после merge и успешного workflow run. Не менять Stage 3 / physical model / audit / evidence-gate статусы.
+
+
+- Проверено: синтаксис трёх затронутых JS-модулей проходит; обе доступные статьи имеют кнопку PDF; PR #56 открыт как draft, текущая ветка clean/mergeable поверх main 62b3d346f35ca4287280400a9828cc6bb7eeffc2. Mermaid validation #50432233803 ещё выполняется. PDF в реальном браузере не запускался; merge/deployment не выполнены.
