@@ -1,0 +1,33 @@
+name: HLA Package 5 approved synthetic growth corpus
+
+on:
+  push:
+    branches: [stage-03/p07-integrated-closure-2026-12-19-v2]
+    paths:
+      - 'docs/data-model/p07-workload/growing_public_profile_generator.py'
+      - '.github/workflows/package-05-growth-corpus.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-growth-corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Generate approved synthetic growth corpus
+        run: python docs/data-model/p07-workload/growing_public_profile_generator.py --seed 20261219 --output-dir artifacts
+      - name: Upload corpus and machine manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: hla-growing-public-profile-001
+          path: |
+            artifacts/hla-growing-public-profile-001.jsonl.gz
+            artifacts/hla-growing-public-profile-001.manifest.json
+          if-no-files-found: error
+          retention-days: 14
