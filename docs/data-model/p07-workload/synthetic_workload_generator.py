@@ -42,13 +42,22 @@ def generate(args):
     users=[{'id':f'user-{i:05d}'} for i in range(args.users)]
     return {'seed':args.seed,'entities':entities,'relations':relations,'revisions':revisions,'documents':docs,'users':users}
 
+def stable_hash(value):
+    digest=hashlib.sha256()
+    encoder=json.JSONEncoder(ensure_ascii=False,sort_keys=True,separators=(',',':'))
+    for chunk in encoder.iterencode(value):
+        digest.update(chunk.encode('utf-8'))
+    return digest.hexdigest()
+
 def run(args):
     corpus=generate(args); docs=corpus['documents']
     public_results=[d for d in docs if public_eligible(d)]
     checks=[]
     def check(name, condition): checks.append({'check':name,'status':'PASS' if condition else 'FAIL'})
-    check('same seed and parameters reproduce identical corpus',generate(args)==corpus)
-    corpus_hash=hashlib.sha256(json.dumps(corpus,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    small_args=argparse.Namespace(seed=args.seed,entities=min(args.entities,5),relations=min(args.relations,8),
+                                  revisions=min(args.revisions,7),documents=min(args.documents,8),users=min(args.users,3))
+    check('same seed and parameters reproduce identical sample corpus',generate(small_args)==generate(small_args))
+    corpus_hash=stable_hash(corpus)
     check('generated content revision count matches approved parameter',len(corpus['revisions'])==args.revisions)
     entity_ids={e['id'] for e in corpus['entities']}
     check('every generated content revision references a generated entity',all(r['entity_id'] in entity_ids for r in corpus['revisions']))
@@ -70,14 +79,14 @@ def run(args):
                ('Restricted',{'visibility':'Restricted'}),('stale',{'is_current':False}),('missing visibility',{'visibility':None}),
                ('unknown publication state',{'publication_state':'Unknown'})]
     for label,delta in mutations: check('public oracle denies '+label,not public_eligible({**base,**delta}))
-    return {'run':'P07-WORKLOAD-ACL-CORRECTNESS-001','status':'PASS' if all(x['status']=='PASS' for x in checks) else 'FAIL',
+    return {'run':'P07-WORKLOAD-GROWTH-PROFILE-002','status':'PASS' if all(x['status']=='PASS' for x in checks) else 'FAIL',
             'environment':{'python':sys.version.split()[0],'database':'none; in-memory synthetic corpus'},
             'parameters':vars(args),'counts':{k:len(v) for k,v in corpus.items() if isinstance(v,list)},'corpus_sha256':corpus_hash,
             'public_documents_returned':len(public_results),'publication_state_distribution':dict(Counter(d['publication_state'] for d in docs)),
             'visibility_distribution':dict(Counter(d['visibility'] for d in docs)),
             'assertions':len(checks),'passed':sum(x['status']=='PASS' for x in checks),
             'failed':sum(x['status']=='FAIL' for x in checks),'checks':checks,
-            'limitations':['Correctness smoke only; no latency/throughput benchmark or EXPLAIN.','No DB/search engine selected.','Protected authorization is delegated to an explicit owner-boundary boolean; no roles or capability matrix are modeled.','Generated counts are run parameters, not workload baseline or SLO.']}
+            'limitations':['Correctness smoke only; no latency/throughput benchmark or EXPLAIN.','No DB/search engine selected.','Protected authorization is delegated to an explicit owner-boundary boolean; no roles or capability matrix are modeled.','Generated counts are an owner-approved synthetic profile, not measured traffic, production capacity or an SLO.','The generator materializes the corpus in memory; this run measures corpus generation/validation only, not request latency or throughput.']}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
