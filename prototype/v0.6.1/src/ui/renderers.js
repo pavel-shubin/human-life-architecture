@@ -760,7 +760,7 @@ function renderAuthorsPage(state) {
         <div class="author-grid${compact ? ' author-grid-compact' : ' author-grid-large'}">
           ${period.authors.map((author, index) => `
             <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
-              ${author.portrait?.src ? `<span class="author-portrait has-portrait"><img src="${escapeHtml(author.portrait.src)}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait.label || "портрет")}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="author-portrait author-portrait-placeholder" aria-hidden="true"><span>${escapeHtml(author.initials)}</span></span>`}
+              ${author.portrait?.src ? `<span class="author-portrait has-portrait"><img src="${escapeHtml(author.portrait.src)}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait.label || "портрет")}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="author-portrait author-portrait-placeholder" aria-hidden="true"><span class="author-placeholder-figure"></span></span>`}
               <span class="author-card-copy">
                 <strong>${escapeHtml(author.name)}</strong>
                 <span class="author-years">${escapeHtml(author.years)} · ${escapeHtml(author.field)}</span>
@@ -783,7 +783,7 @@ function renderAuthorPage(state) {
     ${pageHeader('СПРАВОЧНИК АВТОРОВ', author.name, `${author.years} · ${author.field} · ${author.tradition}`)}
     <button class="back-link" data-page="authors" type="button">← К справочнику авторов</button>
     <div class="author-profile">
-      <div class="author-profile-mark${author.portrait?.src ? ' has-portrait' : ''}">${author.portrait?.src ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label || 'портрет') + '" referrerpolicy="no-referrer">' : '<span>' + escapeHtml(author.initials) + '</span>'}</div>
+      <div class="author-profile-mark${author.portrait?.src ? ' has-portrait' : ' author-portrait-placeholder'}">${author.portrait?.src ? '<img src="' + escapeHtml(author.portrait.src) + '" alt="' + escapeHtml(author.name) + ' — ' + escapeHtml(author.portrait.label || 'портрет') + '" referrerpolicy="no-referrer">' : '<span class="author-placeholder-figure" aria-hidden="true"></span>'}</div>
       <div class="author-profile-main">
         <span class="page-kicker">ИНТЕЛЛЕКТУАЛЬНАЯ БИОГРАФИЯ</span>
         <p class="author-profile-bio">${escapeHtml(author.biography)}</p>
