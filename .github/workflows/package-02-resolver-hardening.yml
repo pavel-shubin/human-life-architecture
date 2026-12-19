@@ -1,0 +1,23 @@
+name: HLA Package 2 IAM deny and SoD hardening evidence
+on:
+  push:
+    branches: [stage-03/package-02-resolver-hardening-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iam-boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run bounded typed-reference and IAM test-double vectors
+        run: python docs/data-model/p07-resolver/typed_resolver_testdouble_probe.py
+      - name: Upload machine result
+        uses: actions/upload-artifact@v4
+        with:
+          name: hla-package-02-iam-${{ github.run_number }}
+          path: docs/data-model/p07-resolver/typed-resolver-run-002.json
+          if-no-files-found: error

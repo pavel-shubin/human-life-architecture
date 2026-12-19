@@ -1,0 +1,13 @@
+{
+  "run": "P07-ADR005-PARSER-SECURITY-001",
+  "python": "3.13.5",
+  "mistune": "3.2.1",
+  "pyyaml": "6.0.3",
+  "bleach": "4.1.0",
+  "scope": "parser grammar and sanitizer probes only; no A/B/C serializer round-trip or XSS certification",
+  "markdown_cases": 16,
+  "hostile_render_cases": 12,
+  "yaml_safe_loader_rejects_python_object_constructor": "PASS",
+  "passed": 29,
+  "failed": 0
+}

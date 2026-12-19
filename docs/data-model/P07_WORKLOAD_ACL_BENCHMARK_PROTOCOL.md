@@ -1,0 +1,97 @@
+# HLA — P-07 workload and ACL benchmark protocol
+
+**Version:** 0.1.2  
+**Date:** 2026-12-18  
+**Status:** Protocol draft only — no workload baseline, DB engine or search engine selected  
+**Related gates:** ADR-011, ADR-009, ADR-010, P07-G04, PM-AUD-008, NFR-009
+
+## 1. Purpose and evidence boundary
+
+This protocol turns the existing candidate index-to-query map into a reproducible benchmark plan. It does not claim measured performance, choose indexes, define numeric SLOs, or approve a search engine. Numeric dataset sizes, concurrency levels and latency thresholds remain unset until the owner confirms expected usage and the test environment is pinned.
+
+Authoritative query families are taken from PHYSICAL_ER_VIEWS.md §5. The current map is a candidate workload catalogue, not a measurement result.
+
+## 2. Workload families
+
+| Family | Query / operation | Expected shape | Primary correctness checks |
+|---|---|---|---|
+| Knowledge lookup | Public ID, alias, external identifier | Point read; collision/redirect cases | Stable identity, lifecycle, exact alias normalization |
+| Knowledge browse | Node type + lifecycle | Filtered list, pagination | No retired/hidden leakage; deterministic ordering |
+| Version/provenance | Entity and relation history | Ordered range read | Immutable history, pinned versions |
+| Content | Revision by locale; hierarchy siblings; nested element traversal | Point + recursive reads | Same-revision parent, order/nesting, visibility |
+| Media | Reverse asset references and current eligibility | Fan-out read | Rights/scan/lifecycle fail-closed behavior |
+| Science | Claim/evidence assessment history; argument components | Aggregate load | Version-pinned provenance and ordered components |
+| Graph | Outgoing/incoming adjacency and relation history | Bounded traversal | Endpoint eligibility, relation type/version, no cross-owner writes |
+| Editorial | Queue by state/time; assignment/review history | Queue and timeline | Assignment ACL, reviewer confidentiality, COI boundary |
+| Import | Recent jobs, staging dedupe, issue triage | Dashboard + idempotent write | Same-key retry, no replay of completed effects |
+| Search | Text retrieval with locale and visibility filters | Full-text + facets | ACL filtering, freshness, deindex and stale-result rejection |
+| Learning | User/path/step progress | User-scoped point and range reads | Private-by-default progress, no cross-user leakage |
+| AI | Job status and suggestions by target | Queue and filtered review | Owner authorization, no autonomous canonical writes |
+| Audit | Subject timeline and operation/actor lookup | Append + ordered reads | Restricted access, append-only behavior |
+| Operations | Health snapshots by component/time | Time-series range | No personal-data leakage, bounded retention policy remains open |
+
+## 3. ACL and visibility scenarios
+
+All cases must be run against the actual owner-module authorization boundary when it exists. The pure-function IAM probe is not a substitute.
+
+1. Public projection: only current published/visible state is served; draft/review records never leak.
+2. Authenticated but ungranted actor: protected resource denied.
+3. Global, module and resource scope: exact match succeeds only where the approved matrix permits; wrong or unknown scope fails closed.
+4. Exact version: stale role/permission/policy versions do not silently float to latest.
+5. Deny-overrides-allow: a matching deny wins regardless of priority.
+6. Revocation: next protected request denies immediately even if a projection/cache has not yet consumed an invalidation event.
+7. Account/session disablement and validity expiry: same synchronous deny property.
+8. Resource visibility/lifecycle change: serving/query paths re-check current owner eligibility; stale index results are filtered or rejected.
+9. Editorial confidentiality and COI: only explicitly assigned/eligible reviewers can read/review; conflict blocks the action.
+10. Learning progress: one learner cannot read another learner's private progress.
+11. AI context: retrieval uses the requesting actor's effective access; provider/tool context cannot widen it.
+12. Audit: only approved audit readers see restricted actor/subject details.
+
+Unresolved capability/role cells remain Open; no synthetic role assignment should be treated as normative.
+
+## 4. Dataset and environment parameters — intentionally unset
+
+Before performance runs, record and approve:
+- Candidate DB/search versions and configuration; CPU, RAM, storage type and filesystem.
+- Entity counts by node type/lifecycle; content revisions, locales, block counts and nesting depth.
+- Relation counts and degree distribution; hot/cold entity and adjacency skew.
+- Editorial queue sizes and assignment/review history depth.
+- Import batch sizes, staging rows and issue distributions.
+- Search corpus language mix, document length, tokenization, synonyms, query mix and update frequency.
+- Learner/progress cardinalities; AI job/suggestion queue sizes; audit events per subject/operation.
+- Public vs protected read proportions and ACL/visibility-change frequency.
+- Concurrency profiles, connection-pool limits, read/write mix and burst duration.
+
+No numeric volume or target is invented in this protocol.
+
+## 5. Measurement procedure
+
+For each candidate engine/search configuration:
+1. Pin hardware/runtime, DB/search versions, schema fixture version and generator seed.
+2. Generate deterministic synthetic data with declared distributions and no real personal data.
+3. Validate semantic correctness and ACL outcomes before measuring latency.
+4. Run cold-start and warm-cache phases separately.
+5. Execute point reads, list/filter, history, recursive traversal, search, queue, write/idempotency and revocation scenarios.
+6. Capture p50/p95/p99 latency, throughput, error rate, CPU/RAM, disk I/O, index size, cache hit rate, lock waits and connection utilization.
+7. Capture explain plans and relevant buffer/row estimates for each critical query family.
+8. Repeat runs and record variance; compare the same workload against each candidate.
+9. Inject ACL revocation/visibility changes during active cached/indexed reads and measure correctness first, propagation second.
+10. Retain raw machine results, environment manifest, scripts, seeds and query plans.
+
+## 6. Acceptance and open decisions
+
+- ADR-011 requires language relevance and ACL correctness as hard gates, not performance-only scoring.
+- ADR-009 engine selection requires integrity, concurrency, portability, operations and backup/restore evidence in addition to workload.
+- ADR-010 must supply an owner-approved action/capability/role/scope baseline before real ACL benchmarks can be interpreted.
+- Numeric SLO/p95/p99 thresholds and dataset scale require explicit owner decision after expected-use baseline.
+- PM-AUD-008 remains Partially Addressed; P07-G04 remains Open.
+- No benchmark was executed by this protocol; no index, engine, schema or numeric SLO is selected.
+
+
+## P-07.5 WS-5 workload/ACL correctness smoke — 2026-12-18
+
+- Added parameterized synthetic generator `p07-workload/synthetic_workload_generator.py`, machine result `workload-acl-run-001.json` and report `P07_WORKLOAD_ACL_CORRECTNESS_001.md`.
+- Executed with explicit smoke parameters: 40 entities, 50 relations, 100 search documents, 8 users, seed 20261218; Python 3.13.5; no DB/search engine.
+- Deterministic corpus SHA-256: `fdf059bc610fdbbd4bab483f9fd9f0b222be2099da5d77e4b492c90e6e8cee5b`.
+- ACL correctness: **19/19 Pass**. Public serving requires one of the five owner-approved source kinds plus current + Published + Public state. Draft/retracted/private/restricted/stale/unknown/malformed cases deny. Protected access requires explicit owner-boundary allow; no role/capability mapping is modeled.
+- This is a bounded correctness smoke only, not a representative workload baseline, benchmark, EXPLAIN or SLO. No engine selected; ADR-011 remains Open; PM-AUD-008 remains Partially Addressed.

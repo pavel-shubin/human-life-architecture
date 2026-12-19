@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "check": "deny by default without grant",
+      "status": "PASS"
+    },
+    {
+      "check": "Pending grant confers no access",
+      "status": "PASS"
+    },
+    {
+      "check": "exact pinned target version required",
+      "status": "PASS"
+    },
+    {
+      "check": "valid_from is inclusive",
+      "status": "PASS"
+    },
+    {
+      "check": "valid_until is exclusive",
+      "status": "PASS"
+    },
+    {
+      "check": "NULL valid_until has no scheduled end",
+      "status": "PASS"
+    },
+    {
+      "check": "deny overrides applicable allow",
+      "status": "PASS"
+    },
+    {
+      "check": "assignment without grant does not grant access",
+      "status": "PASS"
+    },
+    {
+      "check": "unknown scope kind fails closed",
+      "status": "PASS"
+    },
+    {
+      "check": "global scope requires NULL ref",
+      "status": "PASS"
+    },
+    {
+      "check": "module scope exact match",
+      "status": "PASS"
+    },
+    {
+      "check": "Retired policy denies existing pinned assignment",
+      "status": "PASS"
+    },
+    {
+      "check": "Superseded policy can still constrain existing assignment",
+      "status": "PASS"
+    },
+    {
+      "check": "inactive account denies despite active grant/cache",
+      "status": "PASS"
+    },
+    {
+      "check": "inactive session denies despite active grant/cache",
+      "status": "PASS"
+    },
+    {
+      "check": "evaluator failure fails closed",
+      "status": "PASS"
+    },
+    {
+      "check": "revoked grant denies despite cached prior allow",
+      "status": "PASS"
+    },
+    {
+      "check": "global scope matches module request only with NULL ref",
+      "status": "PASS"
+    },
+    {
+      "check": "global scope does not match arbitrary unknown request scope",
+      "status": "PASS"
+    },
+    {
+      "check": "self-grant is prohibited",
+      "status": "PASS"
+    },
+    {
+      "check": "self-approval is prohibited",
+      "status": "PASS"
+    },
+    {
+      "check": "Superseded policy cannot receive a new assignment",
+      "status": "PASS"
+    },
+    {
+      "check": "Active policy can receive a new assignment",
+      "status": "PASS"
+    }
+  ],
+  "passed": 23,
+  "failed": 0,
+  "scope": "accepted IAM-02 principles only; no roles/capabilities matrix",
+  "environment": {
+    "python": "3.13.5",
+    "database": "none; pure-function in-memory probe"
+  }
+}

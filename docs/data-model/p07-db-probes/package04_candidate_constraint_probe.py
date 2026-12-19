@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Package 4 disposable SQLite candidate-constraint probe.
+
+Only selected, already-documented invariants are represented. This is a
+synthetic test schema, not production DDL or validation of the full HLA model.
+"""
+import json, sqlite3, sys, hashlib
+from pathlib import Path
+
+db=sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys=ON")
+db.executescript("""
+CREATE TABLE content_item(id TEXT PRIMARY KEY);
+CREATE TABLE content_revision(id TEXT PRIMARY KEY, content_id TEXT NOT NULL,
+  UNIQUE(id, content_id),
+  FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT);
+CREATE TABLE content_element(id TEXT PRIMARY KEY, revision_id TEXT NOT NULL,
+  parent_element_id TEXT,
+  UNIQUE(id, revision_id),
+  FOREIGN KEY(revision_id) REFERENCES content_revision(id) ON DELETE RESTRICT,
+  FOREIGN KEY(parent_element_id, revision_id)
+    REFERENCES content_element(id, revision_id) ON DELETE RESTRICT);
+CREATE TABLE publication_hierarchy_node(id TEXT PRIMARY KEY, content_id TEXT NOT NULL,
+  parent_node_id TEXT,
+  UNIQUE(id, content_id),
+  FOREIGN KEY(content_id) REFERENCES content_item(id) ON DELETE RESTRICT,
+  FOREIGN KEY(parent_node_id, content_id)
+    REFERENCES publication_hierarchy_node(id, content_id) ON DELETE RESTRICT);
+CREATE TRIGGER prevent_hierarchy_cycle
+BEFORE UPDATE OF parent_node_id ON publication_hierarchy_node
+WHEN NEW.parent_node_id IS NOT NULL
+BEGIN
+  SELECT CASE WHEN EXISTS (
+    WITH RECURSIVE ancestors(id, parent_node_id) AS (
+      SELECT id, parent_node_id FROM publication_hierarchy_node
+      WHERE id=NEW.parent_node_id AND content_id=NEW.content_id
+      UNION ALL
+      SELECT n.id, n.parent_node_id FROM publication_hierarchy_node n
+      JOIN ancestors a ON n.id=a.parent_node_id
+      WHERE n.content_id=NEW.content_id
+    )
+    SELECT 1 FROM ancestors WHERE id=NEW.id
+  ) THEN RAISE(ABORT, 'hierarchy cycle') END;
+END;
+CREATE TABLE scientific_profile_slot(
+  knowledge_entity_ref TEXT PRIMARY KEY,
+  node_family TEXT NOT NULL CHECK(node_family IN ('K04','K08')),
+  profile_kind TEXT NOT NULL,
+  profile_id TEXT NOT NULL UNIQUE,
+  CHECK((node_family='K04' AND profile_kind IN ('Claim','Hypothesis')) OR
+        (node_family='K08' AND profile_kind IN ('Argument','Evidence')))
+);
+CREATE TABLE duplicate_candidate(
+  id TEXT PRIMARY KEY, entity_a_id TEXT NOT NULL, entity_b_id TEXT NOT NULL,
+  CHECK(entity_a_id <> entity_b_id)
+);
+CREATE TABLE evidence_record(id TEXT PRIMARY KEY);
+CREATE TABLE evidence_component(
+  id TEXT PRIMARY KEY, evidence_id TEXT NOT NULL,
+  UNIQUE(id,evidence_id),
+  FOREIGN KEY(evidence_id) REFERENCES evidence_record(id) ON DELETE RESTRICT
+);
+CREATE TABLE evidence_assessment(
+  id TEXT PRIMARY KEY, evidence_id TEXT NOT NULL,
+  scope_kind TEXT NOT NULL CHECK(scope_kind IN ('whole','component')),
+  component_id TEXT,
+  CHECK((scope_kind='whole' AND component_id IS NULL) OR
+        (scope_kind='component' AND component_id IS NOT NULL)),
+  FOREIGN KEY(evidence_id) REFERENCES evidence_record(id) ON DELETE RESTRICT,
+  FOREIGN KEY(component_id,evidence_id)
+    REFERENCES evidence_component(id,evidence_id) ON DELETE RESTRICT
+);
+""")
+checks=[]
+def expect(name, fn, should_pass=True):
+    try:
+        fn()
+        passed=True
+        detail="accepted"
+    except sqlite3.IntegrityError as e:
+        passed=False; detail=f"IntegrityError: {e}"
+    except sqlite3.DatabaseError as e:
+        passed=False; detail=f"DatabaseError: {e}"
+    ok=(passed==should_pass)
+    checks.append({"id":name,"status":"PASS" if ok else "FAIL","expected":"accept" if should_pass else "reject","observed":detail})
+    if not ok: raise AssertionError(f"{name}: expected pass={should_pass}, observed {detail}")
+
+def insert(sql, values): db.execute(sql,values)
+# Parent and revision fixtures.
+insert("INSERT INTO content_item VALUES (?)",("C1",))
+insert("INSERT INTO content_item VALUES (?)",("C2",))
+insert("INSERT INTO content_revision VALUES (?,?)",("R1","C1"))
+insert("INSERT INTO content_revision VALUES (?,?)",("R2","C2"))
+insert("INSERT INTO content_element VALUES (?,?,?)",("E1","R1",None))
+insert("INSERT INTO content_element VALUES (?,?,?)",("E2","R1","E1"))
+expect("CE-01 same-revision parent accepted",lambda: insert("INSERT INTO content_element VALUES (?,?,?)",("E3","R1","E2")))
+expect("CE-02 cross-revision parent rejected",lambda: insert("INSERT INTO content_element VALUES (?,?,?)",("E4","R2","E1")),False)
+expect("CE-03 missing parent rejected",lambda: insert("INSERT INTO content_element VALUES (?,?,?)",("E5","R1","MISSING")),False)
+expect("CE-04 referenced parent delete restricted",lambda: db.execute("DELETE FROM content_element WHERE id='E1'"),False)
+# Hierarchy: local parent scope, no cycles.
+insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N1","C1",None))
+insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N2","C1","N1"))
+insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N3","C1","N2"))
+expect("HIER-01 cross-content parent rejected",lambda: insert("INSERT INTO publication_hierarchy_node VALUES (?,?,?)",("N4","C2","N1")),False)
+expect("HIER-02 multi-level cycle rejected",lambda: db.execute("UPDATE publication_hierarchy_node SET parent_node_id='N3' WHERE id='N1'"),False)
+expect("HIER-03 valid reparent accepted",lambda: db.execute("UPDATE publication_hierarchy_node SET parent_node_id=NULL WHERE id='N3'"))
+# Candidate subtype slot: one primary slot per entity and family/kind XOR.
+expect("SUB-01 K04 Claim slot accepted",lambda: insert("INSERT INTO scientific_profile_slot VALUES (?,?,?,?)",("K1","K04","Claim","P1")))
+expect("SUB-02 second primary slot for same entity rejected",lambda: insert("INSERT INTO scientific_profile_slot VALUES (?,?,?,?)",("K1","K04","Hypothesis","P2")),False)
+expect("SUB-03 invalid K04/Evidence pairing rejected",lambda: insert("INSERT INTO scientific_profile_slot VALUES (?,?,?,?)",("K2","K04","Evidence","P3")),False)
+expect("SUB-04 valid K08/Argument pairing accepted",lambda: insert("INSERT INTO scientific_profile_slot VALUES (?,?,?,?)",("K3","K08","Argument","P4")))
+# Duplicate candidate cannot point both ends to same identity.
+expect("DUP-01 self-pair rejected",lambda: insert("INSERT INTO duplicate_candidate VALUES (?,?,?)",("D1","K1","K1")),False)
+expect("DUP-02 distinct pair accepted",lambda: insert("INSERT INTO duplicate_candidate VALUES (?,?,?)",("D2","K1","K2")))
+insert("INSERT INTO evidence_record VALUES (?)",("EV1",))
+insert("INSERT INTO evidence_record VALUES (?)",("EV2",))
+insert("INSERT INTO evidence_component VALUES (?,?)",("EC1","EV1"))
+insert("INSERT INTO evidence_component VALUES (?,?)",("EC2","EV2"))
+expect("EVAS-01 same-Evidence component accepted",lambda: insert("INSERT INTO evidence_assessment VALUES (?,?,?,?)",("EA1","EV1","component","EC1")))
+expect("EVAS-02 cross-Evidence component rejected",lambda: insert("INSERT INTO evidence_assessment VALUES (?,?,?,?)",("EA2","EV2","component","EC1")),False)
+expect("EVAS-03 missing component rejected",lambda: insert("INSERT INTO evidence_assessment VALUES (?,?,?,?)",("EA3","EV1","component","MISSING")),False)
+expect("EVAS-04 whole-Evidence NULL component accepted",lambda: insert("INSERT INTO evidence_assessment VALUES (?,?,?,?)",("EA4","EV1","whole",None)))
+expect("EVAS-05 referenced component delete restricted",lambda: db.execute("DELETE FROM evidence_component WHERE id='EC1'"),False)
+fk_errors=list(db.execute("PRAGMA foreign_key_check"))
+assert not fk_errors, fk_errors
+result={
+ "run":"HLA-PKG04-SQLITE-CANDIDATE-CONSTRAINT-002-FK030",
+ "scope":"disposable in-memory synthetic schema for selected documented constraints only",
+ "python":sys.version.split()[0],"sqlite":sqlite3.sqlite_version,
+ "foreign_keys_enabled":bool(db.execute("PRAGMA foreign_keys").fetchone()[0]),
+ "checks":checks,"passed":sum(x["status"]=="PASS" for x in checks),"failed":sum(x["status"]=="FAIL" for x in checks),
+ "foreign_key_check_rows":len(fk_errors),
+ "limitations":["Not the complete HLA candidate schema; only selected same-revision, same-content hierarchy, cycle, subtype-slot and duplicate-pair constraints.",
+ "SQLite behavior only; PostgreSQL and cross-engine semantics remain untested.",
+ "No production DDL, migration, ORM schema, or engine selection."]
+}
+out=Path(__file__).with_name("package04-sqlite-candidate-run.json")
+out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+print(json.dumps(result,ensure_ascii=False,indent=2))
