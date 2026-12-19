@@ -437,3 +437,13 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - Updated benchmark protocol to 0.1.3 and added `.github/workflows/package-05-growth-profile.yml`. It runs the current deterministic generator with 100k entities, 1m relations, 100k documents, 10k actors and seed 20261219, then uploads `workload-acl-run-002.json`.
 - Coverage limitation: the current generator does not instantiate 250k revision objects, run 100/500 concurrent requests, call production IAM owner adapters, connect to DB/search or capture EXPLAIN/latency. Those remain unverified and must not be inferred from a successful corpus run.
 - P07-G04 remains Open until the engine/search environment is pinned, full representative workload and concurrency harness are executed, real owner authorization boundaries are tested, and numeric acceptance thresholds are approved. Package 2 and Package 6 blockers remain unchanged.
+
+
+## P-07.5 Package 5 owner approval and execution — 2026-12-19
+
+- Product owner explicitly approved the first synthetic growth-profile baseline: 100,000 canonical entities; 1,000,000 relations; 250,000 content revisions; 100,000 search documents; 10,000 synthetic actors; 100 sustained / 500 burst concurrency; five repeats per cold/warm phase; p50/p95/p99, throughput, errors and resource reporting.
+- Updated `P07_OWNER_DECISION_BATCH_002.md` approval record and benchmark protocol to v0.2.0.
+- Added streaming generator `p07-workload/growing_public_profile_generator.py` and workflow `.github/workflows/package-05-growth-corpus.yml`. Generator writes a deterministic gzip JSONL corpus for all five approved datasets (1,460,000 rows total), computes logical SHA-256, reports counts/distributions/size and runs a small deterministic self-test.
+- GitHub Actions run 50426057069 is currently generating the full corpus on commit `35258d4814940d5d8379fc71ce2ec734a6ea6e06`; artifact upload and final outcome are pending read-back. Run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057069.
+- This is synthetic corpus generation, not a concurrent DB/search performance benchmark. No DB/search engine or environment selected; no EXPLAIN, p50/p95/p99 measurement, numeric SLO or production capacity claim. P07-G04 remains Open.
+- Package 2 owner contracts and Package 6 legal/data-owner blockers remain unchanged; no gate closes from corpus generation.
