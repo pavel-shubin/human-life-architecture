@@ -259,9 +259,9 @@ def main():
     conn=psycopg.connect(PG_DSN)
     # The official postgres image does not accept max_connections as an initdb flag.
     # Persist it with ALTER SYSTEM, then restart the disposable service before tests.
+    conn.autocommit=True
     with conn.cursor() as cur:
         cur.execute("ALTER SYSTEM SET max_connections = '600'")
-    conn.commit()
     conn.close()
     restart_services()
     conn=psycopg.connect(PG_DSN,connect_timeout=90)
