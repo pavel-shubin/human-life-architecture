@@ -1066,3 +1066,10 @@ Implemented on `fix/home-article-discovery-and-cover-link`: replaced the single 
 
 
 - CSS cascade follow-up: explicit `#popoverPortrait img` overrides guarantee `object-fit: contain` against the legacy ID selector, including the mobile layout; stylesheet cache key advanced to `20261219-32`.
+
+
+## 2026-12-19 — Homepage book-card cleanup
+
+- На главной странице устранён вызов `Array.map(bookCard)`, который передавал индекс и сам массив в параметры `bookCard`; массив воспринимался как `showStructure=true`, поэтому первые четыре карточки ошибочно показывали «5 частей · 25 глав».
+- Для первых четырёх карточек явно отключено отображение структуры. В библиотеке счётчики частей и глав сохранены. Обновлены cache-busting параметры приложения и renderer module.
+- Изменение ограничено представлением главной страницы; состав книг, описания, страницы книг и статусы Stage 3/evidence gates не менялись. Проверки и Pages deployment выполняются через PR.
