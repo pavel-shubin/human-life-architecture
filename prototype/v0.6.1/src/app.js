@@ -192,7 +192,9 @@ class ArchitectureApp {
   }
 
   handlePublicHash() {
-    const match = window.location.hash.match(/^#published\/([a-zа-я0-9-]+)$/i);
+    let decodedHash = window.location.hash;
+    try { decodedHash = decodeURIComponent(decodedHash); } catch { /* Ignore malformed fragments. */ }
+    const match = decodedHash.match(/^#published\/([a-zа-я0-9-]+)$/i);
     if (match) this.editorialWorkspace.showPublicArticle(match[1]);
     else if (this.content.querySelector('.editorial-public-article')) {
       document.title = 'Архитектура человеческой жизни';
