@@ -881,3 +881,11 @@ Implemented on `fix/home-article-discovery-and-cover-link`: replaced the single 
 - GitHub read-back feature branch перед merge подтвердил единственный блок статей, расположение перед `.hero-copy`, сохранение book art и bottomline; diff относительно main содержал только три указанных файла (13 additions, 4 deletions). Merge подтверждён GitHub; требуется read-back main и проверки workflow.
 - Визуальная проверка в браузере не выполнялась; live deployment не считается подтверждённым до проверки Actions и опубликованной страницы.
 - Эта локальная UI-корректировка не меняет общий статус Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или оставшиеся independent evidence gates.
+
+
+## 2026-12-19 — PR #39 merged: homepage hero book left, articles below, introduction right
+
+- По прямому разрешению владельца объединён PR #39 (https://github.com/shubinlabs/human-life-architecture/pull/39), squash merge commit fc5f617062b4f9c07a08956f859bb9cb55d8e353 (https://github.com/shubinlabs/human-life-architecture/commit/fc5f617062b4f9c07a08956f859bb9cb55d8e353).
+- В prototype/v0.6.1/src/ui/renderers.js порядок DOM-блоков hero изменён на: книга, доступные статьи, основной текст. В styles.css книга и статьи размещены в левой колонке (книга сверху, статьи ниже), заголовок/описание/кнопка — в правой колонке на высоту обеих левых секций. Нижняя строка сохранена; на узких экранах элементы складываются в одноколоночный поток. Cache key в index.html обновлён до 20261219-12.
+- PR изменил только три файла прототипа: renderers.js, styles.css, index.html; GitHub read-back feature branch подтвердил единственную секцию статей, порядок блоков и CSS placement. PR merge подтвердил GitHub. Browser visual verification не выполнялась; live Pages deployment и CI на merge SHA требуют отдельной проверки.
+- Эта UI-корректировка не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
