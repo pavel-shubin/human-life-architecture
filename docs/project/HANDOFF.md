@@ -767,5 +767,6 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - По прямому разрешению владельца объединён PR [#40](https://github.com/shubinlabs/human-life-architecture/pull/40), squash merge commit [18ec387d3c1ddc5337a337253083bb394d889224](https://github.com/shubinlabs/human-life-architecture/commit/18ec387d3c1ddc5337a337253083bb394d889224). GitHub подтвердил merged=true.
 - В `prototype/v0.6.1/styles.css` уменьшена ширина правого hero-copy с 700px до 660px, заголовок — до адаптивного clamp(40px, 4.7vw, 60px), описание — с 18px до 17px. Изменён только CSS; существующая композиция и мобильная раскладка не менялись. Cache key не обновлялся.
 - Read-back main после merge подтверждает наличие правил .hero-copy { max-width: 660px; }, .hero h1 { font-size: clamp(40px, 4.7vw, 60px); } и .hero-copy > p { font-size: 17px; }.
+- CSS cache key в index.html обновлён до `20261219-13`, чтобы браузер запросил новую таблицу стилей.
 - Browser visual verification не выполнялась. Статус GitHub Pages deployment и CI проверяется отдельно; до подтверждения workflow не заявлять о завершённой публикации.
 - Эта UI-корректировка не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
