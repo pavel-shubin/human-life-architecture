@@ -4,7 +4,7 @@
 **Status:** PASS — 136/136 synthetic assertions  
 **Environment:** CPython 3.13.5; in-memory synthetic owner-adapter doubles  
 **Scope:** 12 rows classified Resolver evidence in P07_TYPED_REFERENCE_GAP_MATRIX.md  
-**Execution boundary:** Local harness validation against the 12 source-derived matrix rows; not GitHub Actions CI and not production owner-resolver evidence.
+**Execution:** Local CPython 3.13.5 harness validation and GitHub Actions run 50423686243 on exact head 4f875bf0ef3f2fbf6fcc9787e89e0e840b330288 — completed/success on CPython 3.13.18. Machine artifact: 17282652865 (SHA-256 c7d5aaf6a7c84395691b1ed341d6baaf41dd81429926d6d7c7350146fd0c45d5). This remains synthetic test-double evidence, not production owner-resolver evidence.
 
 ## Results
 
