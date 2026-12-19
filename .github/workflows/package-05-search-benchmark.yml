@@ -1,0 +1,57 @@
+name: HLA Package 5 PostgreSQL FTS vs OpenSearch benchmark
+
+on:
+  push:
+    branches: [stage-03/p07-integrated-closure-2026-12-19-v2]
+    paths:
+      - 'docs/data-model/p07-workload/search_engine_benchmark.py'
+      - '.github/workflows/package-05-search-benchmark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disposable-search-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: benchmark
+          POSTGRES_PASSWORD: benchmark
+          POSTGRES_DB: hla_benchmark
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U benchmark -d hla_benchmark"
+          --health-interval 10s --health-timeout 5s --health-retries 12
+      opensearch:
+        image: opensearchproject/opensearch:2.19.1
+        env:
+          discovery.type: single-node
+          plugins.security.disabled: 'true'
+          OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
+        ports: ['9200:9200']
+        options: >-
+          --health-cmd "curl -fsS http://localhost:9200/_cluster/health"
+          --health-interval 15s --health-timeout 10s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install isolated benchmark clients
+        run: python -m pip install 'psycopg[binary]==3.2.9'
+      - name: Run disposable 100k-document comparison
+        env:
+          PG_DSN: postgresql://benchmark:benchmark@localhost:5432/hla_benchmark
+          OS_URL: http://localhost:9200
+        run: python docs/data-model/p07-workload/search_engine_benchmark.py
+      - name: Upload machine-readable benchmark result
+        uses: actions/upload-artifact@v4
+        with:
+          name: p07-search-engine-benchmark-001
+          path: artifacts/p07-search-benchmark-result.json
+          if-no-files-found: error
+          retention-days: 30
