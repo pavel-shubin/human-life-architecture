@@ -14,7 +14,7 @@ permissions:
 jobs:
   disposable-search-benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     services:
       postgres:
         image: postgres:17
@@ -22,6 +22,7 @@ jobs:
           POSTGRES_USER: benchmark
           POSTGRES_PASSWORD: benchmark
           POSTGRES_DB: hla_benchmark
+          POSTGRES_INITDB_ARGS: --max-connections=600
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U benchmark -d hla_benchmark"
@@ -44,7 +45,7 @@ jobs:
           python-version: '3.13'
       - name: Install isolated benchmark clients
         run: python -m pip install 'psycopg[binary]==3.2.9'
-      - name: Run disposable 100k-document comparison
+      - name: Run disposable 100k-document 100/500 concurrency benchmark
         env:
           PG_DSN: postgresql://benchmark:benchmark@localhost:5432/hla_benchmark
           OS_URL: http://localhost:9200
