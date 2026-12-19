@@ -1617,3 +1617,5 @@ body.reader-wide-layout .article-main {
 .reader-top-pager-link:not(.is-disabled):hover { border-color:var(--line-strong); background:var(--surface-soft); }
 .reader-top-pager-link.is-disabled { color:var(--muted); background:var(--surface-soft); cursor:default; opacity:.65; }
 @media (max-width:520px) { .reader-top-actions { align-items:flex-start; flex-direction:column; } }
+
+.author-image-attribution { color: var(--muted); font-size: 9px; line-height: 1.3; }

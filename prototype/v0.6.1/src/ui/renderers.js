@@ -739,6 +739,7 @@ function renderAuthorsPage(state) {
             <strong>${escapeHtml(author.name)}</strong>
             <span class="author-years">${escapeHtml(author.years)} · ${escapeHtml(author.field)}</span>
             ${author.portrait?.label ? `<span class="author-image-historical">${escapeHtml(author.portrait.label)}</span>` : ""}
+            ${author.portrait?.attribution ? `<span class="author-image-attribution">${escapeHtml(author.portrait.attribution)} · ${escapeHtml(author.portrait.license)}</span>` : ""}
             <span class="author-description">${escapeHtml(author.description)}</span>
             <span class="author-card-link">Открыть карточку <span aria-hidden="true">↗</span></span>
           </span>
