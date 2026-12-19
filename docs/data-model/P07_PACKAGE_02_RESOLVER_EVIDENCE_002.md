@@ -41,3 +41,8 @@ Vectors cover positive resolution and fail-closed rejection for wrong kind/owner
 - The K-04/K-08 candidate subtype set for scientific profile slots is checked, but the node_family-to-subtype mapping itself is not asserted because that mapping is not explicitly established in the evidence source.
 - No real module API, production resolver, complete IAM permission matrix, persistent store, concurrent execution, cache race, or runtime authorization was tested.
 - This run closes no P-07 gate and does not change ADR-010 or PM-AUD-002 to Passed.
+
+
+## Latest exact-head rerun
+
+GitHub Actions run 50424032703 completed/success on integrated branch head 7956eace9dc780e414b3a1423680b3b38176c2b1. Result: 136/136 assertions, 0 failures. Artifact: 17282153600. This rerun followed the merge synchronization with current main; no production owner adapters were verified.
