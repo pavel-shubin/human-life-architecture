@@ -779,3 +779,11 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - В `prototype/v0.6.1/index.html` обновлён stylesheet cache key до `20261219-14`.
 - Browser visual verification не выполнялась. GitHub Actions / Pages deployment status проверяется; до успешного workflow не считать live deployment подтверждённым.
 - Изменение относится только к UI и не меняет Stage 3 status, physical model, physical audit или independent evidence gates.
+
+
+## 2026-12-19 — Homepage hero: right-align introduction and move article links below
+
+- По запросу владельца композиция первого экрана изменена: обложка книги остаётся в левой колонке; вводный блок занимает верхнюю часть правой колонки и прижимается к её правому краю; блок доступных статей перемещён непосредственно под вводный блок в правой колонке. На мобильных экранах порядок: книга → вводный блок → доступные статьи.
+- Изменён только CSS layout в `prototype/v0.6.1/styles.css`; HTML-структура и содержимое карточек не менялись. CSS cache key повышен до `20261219-15` в `prototype/v0.6.1/index.html`.
+- PR #42; после merge проверить read-back файлов и GitHub Actions. Визуальная проверка браузера не выполнялась; публикацию считать подтверждённой только после успешного Pages deployment.
+- Изменение относится только к UI и не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
