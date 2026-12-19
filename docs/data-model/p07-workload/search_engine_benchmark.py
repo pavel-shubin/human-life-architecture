@@ -6,7 +6,7 @@ synthetic and exists only to exercise the two engines with identical documents.
 No HLA production schema, data, IAM adapter, or deployment is touched.
 """
 from __future__ import annotations
-import concurrent.futures, gzip, json, os, statistics, time, urllib.request, urllib.error
+import concurrent.futures, gzip, json, os, statistics, time, threading, urllib.request, urllib.error
 from pathlib import Path
 
 import psycopg
@@ -133,18 +133,26 @@ def main():
     pg_warm=timed(lambda l,t: pg_search(conn,l,t),100)
     os_warm=timed(os_search,100)
     # A bounded concurrent smoke, not the approved 100/500 target profile.
-    def run_concurrent(fn, workers, requests):
+    def run_concurrent(engine, workers, requests):
         t=time.perf_counter()
+        local = threading.local()
+        def call(i):
+            locale, term = QUERIES[i % len(QUERIES)]
+            if engine == "postgresql":
+                if not hasattr(local, "conn"):
+                    local.conn = psycopg.connect(PG_DSN)
+                return pg_search(local.conn, locale, term)
+            return os_search(locale, term)
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-            list(pool.map(lambda i: fn(*QUERIES[i%len(QUERIES)]),range(requests)))
+            list(pool.map(call,range(requests)))
         return round(time.perf_counter()-t,3)
     result={"run":"P07-SEARCH-ENGINE-BENCHMARK-001","status":"PASS",
       "profile":{"documents":len(docs),"synthetic_only":True,"locales":["en","ru","de"]},
       "correctness":{"acl_leakage":"0 observed for returned results","parity":"not asserted"},
       "latency":{"postgresql_fts_warm":pg_warm,"opensearch_warm":os_warm},
       "concurrency_smoke":{"workers":20,"requests":100,
-         "postgresql_seconds":run_concurrent(lambda l,t:pg_search(conn,l,t),20,100),
-         "opensearch_seconds":run_concurrent(os_search,20,100)},
+         "postgresql_seconds":run_concurrent("postgresql",20,100),
+         "opensearch_seconds":run_concurrent("opensearch",20,100)},
       "limitations":["This is a 100k-document synthetic smoke, not the approved 100 sustained/500 burst benchmark.",
         "PostgreSQL uses the simple configuration; Russian morphology/relevance is not evaluated.",
         "No production ACL adapter, real data, HLA schema, write/revocation propagation, EXPLAIN review or numeric SLO is tested.",
