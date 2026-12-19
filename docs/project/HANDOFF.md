@@ -1,6 +1,6 @@
 # HLA — передача контекста
 
-**Версия:** 1.3.63  
+**Версия:** 1.3.64  
 **Актуально на:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture · branch main
 **Активная рабочая ветка:** `stage-03/p07-next-evidence-gates`
@@ -946,3 +946,11 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - На главной странице устранён вызов `Array.map(bookCard)`, который передавал индекс и сам массив в параметры `bookCard`; массив воспринимался как `showStructure=true`, поэтому первые четыре карточки ошибочно показывали «5 частей · 25 глав».
 - Для первых четырёх карточек явно отключено отображение структуры. В библиотеке счётчики частей и глав сохранены. Обновлены cache-busting параметры приложения и renderer module.
 - Изменение ограничено представлением главной страницы; состав книг, описания, страницы книг и статусы Stage 3/evidence gates не менялись. Проверки и Pages deployment выполняются через PR.
+
+
+## 2026-12-19 — Homepage book-card cleanup: merged and published
+
+- PR #58 squash-merged в `main`; merge commit `be7000a721a18bb806497b2ae5cd1ece8e221a14`. Исправление скрывает счётчики «5 частей · 25 глав» у первых четырёх карточек на главной; счётчики полной библиотеки сохранены.
+- После merge подтверждены успешные GitHub Actions на том же commit: Mermaid validation run #50434514269 — SUCCESS; HLA evidence checks run #50434514193 — SUCCESS; GitHub Pages deployment run #50434514162 — SUCCESS.
+- Изменение затрагивает только отображение главной страницы. Состав книг, описания, страницы книг и статусы Stage 3 / physical model / physical audit / evidence gates не менялись.
+- PCS readback после merge и публикации выполнен для всех четырёх документов.
