@@ -428,3 +428,12 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - Package 5 proposed synthetic growth profile (pending explicit owner approval): 100k entities; 1m relations; 250k content revisions; 100k search documents; 10k test actors; 100 sustained / 500 burst concurrency. This is a proposed benchmark input only, not measured traffic, an SLO, forecast or production capacity claim. Environment/engine pinning and real IAM adapters remain prerequisites.
 - Package 6 legal/data-owner work remains Deferred/Open by owner direction. Keep all 108 domain/location pairs UNASSESSED until accountable owners provide source-backed facts and qualified counsel reviews applicable requirements. Continue only safe independent technical safeguards; do not infer jurisdiction, lawful basis, retention or erasure policy.
 - No gate closes from this checkpoint. P07-G04/G06/G09 remain Open/Deferred as applicable; P07-G10 NOT PASSED; G11 not prepared. Stage 3 In Progress; no production DDL/SQL/migrations or physical acceptance.
+
+
+## P-07.5 owner approval and synthetic growth-profile execution setup — 2026-12-19
+
+- Product owner explicitly approved the first synthetic growth-profile baseline for the growing public platform: 100,000 entities; 1,000,000 relations; 250,000 content revisions as target count; 100,000 search documents; 10,000 synthetic actors; 100 sustained / 500 burst concurrency; five cold + five warm repeats; p50/p95/p99, throughput, errors and resource reporting.
+- Approval is bounded to synthetic corpus generation and benchmark-harness preparation. It does not establish SLOs, production capacity, measured traffic, DB/search engine choice or engine-backed performance acceptance.
+- Updated benchmark protocol to 0.1.3 and added `.github/workflows/package-05-growth-profile.yml`. It runs the current deterministic generator with 100k entities, 1m relations, 100k documents, 10k actors and seed 20261219, then uploads `workload-acl-run-002.json`.
+- Coverage limitation: the current generator does not instantiate 250k revision objects, run 100/500 concurrent requests, call production IAM owner adapters, connect to DB/search or capture EXPLAIN/latency. Those remain unverified and must not be inferred from a successful corpus run.
+- P07-G04 remains Open until the engine/search environment is pinned, full representative workload and concurrency harness are executed, real owner authorization boundaries are tested, and numeric acceptance thresholds are approved. Package 2 and Package 6 blockers remain unchanged.
