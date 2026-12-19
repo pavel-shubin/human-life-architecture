@@ -1,11 +1,11 @@
 # HLA — отчёт повторного аудита физической модели
 
 **Документ:** HLA-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.34  
+**Версия:** 1.2.35  
 **Дата:** 2026-12-19  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.11.10; P07_EVIDENCE_GATE_REGISTER.md 0.6.12; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.9; P07_5_EXECUTION_CHECKPOINT_003.md; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.11.11; P07_EVIDENCE_GATE_REGISTER.md 0.6.13; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.9; P07_5_EXECUTION_CHECKPOINT_003.md; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
 
 ## 1. Итог аудита
 
@@ -385,3 +385,8 @@ The coordinated evidence update is reflected in PHYSICAL_MODEL_AUDIT.md 1.11.9, 
 GitHub Actions run 50424032703 completed with success on head 7956eace9dc780e414b3a1423680b3b38176c2b1. The new field-specific resolver probe passed 136/136 synthetic assertions; the existing bounded IAM/resolver probe also passed. Artifact 17282153600 is available from the workflow run.
 
 The result is synthetic-only. Eleven typed-reference fields still require owner-policy clarification, production owner adapters remain unverified, and complete IAM/runtime enforcement evidence is absent. No P-07 gate closes from this run. Overall review remains NOT PASSED.
+
+
+## 25. Package 5 gate-row reconciliation — 2026-12-19
+
+P07-G04 now records PR #25's 821/821 synthetic ACL Cartesian correctness assertions; the earlier 19/19 smoke is retained as narrower historical evidence. No approved representative workload or DB/search performance benchmark exists. P07-G04 and PM-AUD-008 remain Open/Partially Addressed as applicable; overall review remains NOT PASSED.
