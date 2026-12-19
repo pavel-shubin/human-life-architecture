@@ -13,8 +13,8 @@
   "production_owner_adapters_verified": 0,
   "ci_status": "SUCCESS",
   "gate_closed": false,
-  "ci_run_id": 50423686243,
-  "ci_head_sha": "4f875bf0ef3f2fbf6fcc9787e89e0e840b330288",
-  "ci_artifact_id": 17282652865,
-  "ci_artifact_sha256": "c7d5aaf6a7c84395691b1ed341d6baaf41dd81429926d6d7c7350146fd0c45d5"
+  "ci_run_id": 50424032703,
+  "ci_head_sha": "7956eace9dc780e414b3a1423680b3b38176c2b1",
+  "ci_artifact_id": 17282153600,
+  "ci_artifact_sha256": "eb3142d06ecf626a7262f5a5d48f6aa3466ce55010de82a1864e478e7295ab93"
 }
