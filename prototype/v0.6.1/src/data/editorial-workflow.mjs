@@ -22,6 +22,19 @@ export function slugify(value) {
     .slice(0, 72);
 }
 
+export function uniqueSlug(value, articles = [], exceptId = null) {
+  const base = slugify(value);
+  if (!base) return '';
+  const used = new Set(articles.filter((article) => article.id !== exceptId).map((article) => article.slug));
+  let candidate = base;
+  let suffix = 2;
+  while (used.has(candidate)) {
+    candidate = `${base}-${suffix}`;
+    suffix += 1;
+  }
+  return candidate;
+}
+
 export function createArticle({ id, title, summary = '', body, now = new Date().toISOString() }) {
   const cleanTitle = String(title ?? '').trim();
   const cleanBody = String(body ?? '').trim();
