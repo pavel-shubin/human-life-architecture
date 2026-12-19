@@ -500,3 +500,9 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 
 - Package 2 run 50426710594 completed/success on exact HLA PR #42 head `e4414c1a1aa3911f7b46f8e2e44d80e91777107d`; 12 resolver-evidence fields, **136/136 assertions passed, 0 failed**; 11 policy-clarification fields remain blocked; 0 production owner adapters verified.
 - This is synthetic test-double evidence; P07-G09 remains Open. No owner contract or production authorization is inferred.
+
+
+### P-07.5 exact-current-head Mermaid validation — 2026-12-19
+
+- Mermaid validation run 50426818606 completed/success on exact PR #42 head `e92e99891c93455dd4c61cf91c6ebf3327724343`. The diagram/ER view validation and rendering workflow passed on this exact head.
+- Together with Package 2 run 50426818770 (136/136 assertions, 0 failures) on the same head, both Package 2 and Mermaid checks are green on the current integrated branch revision. These checks do not close P07-G09 or P07-G10.
