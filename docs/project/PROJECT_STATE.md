@@ -931,3 +931,13 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 - The generator does not yet instantiate the 250,000 content revision target, execute 100/500 concurrent requests, exercise the real IAM module boundary, connect to DB/search, or capture EXPLAIN/latency. These remain explicit limitations and are not implied by corpus generation.
 - Package 5 CI execution is pending verification on the latest PR head. P07-G04 remains Open pending environment pinning, engine-backed measurements, owner adapters and numeric acceptance thresholds.
 - Package 2 11 module-owner contracts remain outstanding; Package 6 legal/data-owner blockers remain deferred/open. Stage 3 In Progress; physical audit NOT PASSED; no DDL/SQL/migrations, physical acceptance, main merge or deployment.
+
+
+## 33. Package 5 owner-approved synthetic growth corpus — 2026-12-19
+
+- Owner approved the first synthetic benchmark profile: 100k entities, 1m relations, 250k content revisions, 100k search documents, 10k synthetic actors; later engine test targets 100 sustained / 500 burst concurrency, five cold + five warm repeats and p50/p95/p99 + throughput/error/resource reporting.
+- Updated owner decision batch approval record and benchmark protocol to v0.2.0.
+- Added streaming corpus generator `docs/data-model/p07-workload/growing_public_profile_generator.py` and GitHub Actions workflow `.github/workflows/package-05-growth-corpus.yml`. It emits all five datasets (1.46m records) as deterministic gzip JSONL and a machine manifest with logical SHA-256, counts and distributions.
+- Run 50426057069 is in progress on HEAD `35258d4814940d5d8379fc71ce2ec734a6ea6e06`; final artifact and outcome must be read back before calling corpus generation complete.
+- This run does not measure database/search performance: no engine/environment, concurrency driver, EXPLAIN, latency or SLO thresholds are selected. P07-G04 remains Open.
+- Package 2 11 module-owner contracts remain outstanding; Package 6 legal/data-owner blockers remain Deferred/Open. Stage 3 In Progress; physical audit NOT PASSED; no production DDL/SQL/migrations, physical acceptance, main merge or deployment.
