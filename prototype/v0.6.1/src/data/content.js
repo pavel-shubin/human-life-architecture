@@ -1157,12 +1157,12 @@ const authorPortraits = {
     "license": "CC0 1.0"
   },
   "confucius": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/PSM_V67_D531_Image_of_confucius.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/55/Confucius_Sinarum_Philosophus_portrait.png",
     "type": "historical",
-    "label": "Историческое изображение",
-    "source": "https://commons.wikimedia.org/wiki/File:PSM_V67_D531_Image_of_confucius.png",
-    "license": "Public Domain (US; published 1905)",
-    "description": "Иллюстрация Конфуция из Popular Science Monthly, том 67 (1905); автор изображения не указан."
+    "label": "Историческая гравюра",
+    "source": "https://commons.wikimedia.org/wiki/File:Confucius_Sinarum_Philosophus_portrait.png",
+    "license": "Public Domain Mark 1.0 (US public domain; published 1687)",
+    "description": "Гравированный портрет Конфуция из издания Confucius Sinarum Philosophus (1687); автор гравюры не указан."
   },
   "mencius": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/a/af/Mencius.jpg",
