@@ -30,7 +30,7 @@ jobs:
         image: opensearchproject/opensearch:2.19.1
         env:
           discovery.type: single-node
-          plugins.security.disabled: 'true'
+          DISABLE_SECURITY_PLUGIN: 'true'
           OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
           OPENSEARCH_INITIAL_ADMIN_PASSWORD: BenchmarkOnly-Local-CI-2026!
         ports: ['9200:9200']
