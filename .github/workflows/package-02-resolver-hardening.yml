@@ -1,7 +1,7 @@
 name: HLA Package 2 IAM deny and SoD hardening evidence
 on:
   push:
-    branches: [stage-03/package-02-resolver-hardening-001]
+    branches: [stage-03/package-02-resolver-hardening-001, stage-03/p07-integrated-closure-2026-12-19]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,9 +15,14 @@ jobs:
           python-version: "3.13"
       - name: Run bounded typed-reference and IAM test-double vectors
         run: python docs/data-model/p07-resolver/typed_resolver_testdouble_probe.py
+      - name: Run field-specific Package 2 resolver evidence
+        if: github.ref == 'refs/heads/stage-03/p07-integrated-closure-2026-12-19'
+        run: python docs/data-model/p07-resolver/package02_remaining_resolver_probe.py
       - name: Upload machine result
         uses: actions/upload-artifact@v4
         with:
           name: hla-package-02-iam-${{ github.run_number }}
-          path: docs/data-model/p07-resolver/typed-resolver-run-002.json
+          path: |
+            docs/data-model/p07-resolver/typed-resolver-run-002.json
+            docs/data-model/p07-resolver/package02-resolver-evidence-run-002.json
           if-no-files-found: error
