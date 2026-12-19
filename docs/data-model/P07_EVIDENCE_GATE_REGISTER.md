@@ -447,3 +447,13 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - GitHub Actions run 50426057069 is currently generating the full corpus on commit `35258d4814940d5d8379fc71ce2ec734a6ea6e06`; artifact upload and final outcome are pending read-back. Run URL: https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057069.
 - This is synthetic corpus generation, not a concurrent DB/search performance benchmark. No DB/search engine or environment selected; no EXPLAIN, p50/p95/p99 measurement, numeric SLO or production capacity claim. P07-G04 remains Open.
 - Package 2 owner contracts and Package 6 legal/data-owner blockers remain unchanged; no gate closes from corpus generation.
+
+
+## P-07.5 Package 5 execution result — 2026-12-19
+
+- Owner-approved synthetic growth profile generated successfully: GitHub Actions [run 50426057069](https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057069), PASS on commit `35258d4814940d5d8379fc71ce2ec734a6ea6e06`.
+- `P07-SYNTHETIC-GROWTH-CORPUS-001`: 1,460,000 records across 100,000 entities, 1,000,000 relations, 250,000 content revisions, 100,000 search documents and 10,000 synthetic actors. Seed 20261219; Python 3.13.18; logical JSONL SHA-256 `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`; compressed corpus 16,278,224 bytes.
+- Determinism self-test passed. Artifact [17284425060](https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057069/artifacts/17284425060) uploaded; downloaded artifact read-back verified 1,460,000 decompressed rows and matching logical SHA-256.
+- Package 2 workflow run [50426057068](https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057068) also completed/success on the same generator commit; integrated resolver evidence 136/136 assertions and bounded IAM test-double vectors passed. These are synthetic test-double results, not production owner adapters.
+- Mermaid validation run 50426057009 was cancelled; no Mermaid success is claimed for this head.
+- P07-G04 remains Open: no DB/search engine/environment, concurrency driver, EXPLAIN, p50/p95/p99, throughput or SLO measurement. No gate closes from corpus generation.
