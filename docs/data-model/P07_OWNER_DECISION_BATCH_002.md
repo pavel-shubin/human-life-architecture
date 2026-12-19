@@ -8,13 +8,13 @@
 
 ## 1. Authority and decision boundary
 
-This batch converts the current evidence gaps into concrete, answerable decisions. It does not silently approve a module-owned API, legal conclusion, production workload, database/search engine, permission matrix, event schema or physical model. Recommendations below are proposed defaults for owner review. A recommendation becomes an owner decision only after explicit approval and source/authority are recorded.
+This batch converts the current evidence gaps into concrete, answerable decisions. It does not silently approve a module-owned API, legal conclusion, production workload, database/search engine, permission matrix, event schema or physical model. Recommendations below are proposed defaults for owner review. Product-owner approval may authorize their use in synthetic conformance tests only; it does not approve a module-owned API, resolver contract, permission matrix or production adapter. Module owners must still confirm the exact command/query contract and evidence source.
 
 Existing owner-approved constraints in `PHYSICAL_TYPED_REFERENCE_REGISTRY.md`, `MODULE_CONTRACTS.md` and the accepted IAM/merge decisions remain authoritative; this batch does not reopen them.
 
 ## 2. Package 2 — 11 fields classified “Both”
 
-The 11 rows below require owner-policy clarification and resolver-contract evidence. The recommended defaults preserve existing finite boundaries and fail-closed behavior; module owners must confirm the exact command/query contract and evidence source.
+The product owner approved all 11 recommended defaults on 2026-12-19 for synthetic conformance tests only. The defaults preserve existing finite boundaries and fail-closed behavior. Module-owner resolver contracts, exact command/query shapes and production evidence remain outstanding.
 
 | Matrix row | Owner domain | Concrete question / required input | Recommended default for approval |
 |---|---|---|---|
@@ -98,3 +98,18 @@ The owner-approved synthetic growth corpus was generated and independently read 
 - The synthetic generator now creates the approved 250,000 revision fixtures and validates their entity references, revision numbering and locale values.
 - Corpus hashing uses incremental JSON encoding; the determinism assertion uses a bounded sample rather than allocating a second full-size corpus.
 - This is synthetic fixture coverage only. It does not simulate concurrent requests, real ACL module adapters, DB/search queries, EXPLAIN plans or performance SLOs.
+
+
+## 8. Package 2 product-owner approval — synthetic conformance only (2026-12-19)
+
+The product owner explicitly approved all 11 recommended defaults in §2 for use as preliminary policy expectations in synthetic conformance tests.
+
+**Authority boundary:**
+- Approved: encode and test the 11 defaults as synthetic expected behavior, including narrow positive fixtures only where the test supplies an explicit synthetic allowlist/registry and the relevant preconditions.
+- Not approved: any module-owner API or resolver contract; production permission matrix; real IAM/visibility/lifecycle enforcement; production owner adapter; persistence or runtime integration.
+- Synthetic fixture allowlists, module codes and aggregate-root labels are test data only. They must not be represented as the authoritative HLA registries.
+- Production owner adapters verified: **0**. Module-owner contracts verified: **0**.
+- The 11 defaults do not close P07-G09. All module owners must still provide their own source-backed contracts and evidence.
+- P07-G10 remains NOT PASSED; P07-G11 remains not prepared. No SQL, DDL, ORM schema, migration, provisioning, physical-model acceptance, main merge or deployment is authorized by this approval.
+
+The approval is recorded as a product-owner decision for test scope, not as a substitute for the owner response required from each module domain.
