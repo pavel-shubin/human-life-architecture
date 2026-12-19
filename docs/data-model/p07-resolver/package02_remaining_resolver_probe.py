@@ -44,6 +44,8 @@ def resolve(field, response, expected):
     p=POLICIES[field]
     if response is None:
         return "ABSENT" if field in OPTIONAL else "DENY"
+    if response.get("ambiguous") is True:
+        return "DENY"
     if response.get("adapter_status")!="OK" or response.get("found") is not True:
         return "DENY"
     if response.get("owner")!=p["owner"] or response.get("kind")!=p["kind"]:
