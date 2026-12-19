@@ -42,6 +42,7 @@ export class SidebarController {
     const isMobile = this.mediaQuery.matches;
     document.body.classList.toggle('sidebar-open', isMobile && this.isOpen);
     document.body.classList.toggle('sidebar-collapsed', !isMobile && !this.isOpen);
+    document.body.classList.toggle('sidebar-visible', this.isOpen);
     this.backdrop.hidden = !(isMobile && this.isOpen);
     this.toggleButton.setAttribute('aria-expanded', String(this.isOpen));
     this.toggleButton.setAttribute(
