@@ -1538,7 +1538,7 @@ body.reader-wide-layout .article-main {
 
 
 /* Compact article navigation at the start of the reading view. */
-.reader-top-navigation { display:flex; flex-direction:column; gap:10px; margin:0 0 18px; padding:0 0 14px; border-bottom:1px solid var(--line); }
+.reader-top-navigation { display:flex; flex-direction:column; gap:10px; width:100%; margin:0 0 22px; padding:0 0 14px; border-bottom:1px solid var(--line); }
 .reader-breadcrumbs { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0; padding:0; list-style:none; color:var(--muted); font-size:11px; line-height:1.5; }
 .reader-breadcrumbs li + li::before { content:'›'; margin-right:6px; color:var(--muted); }
 .reader-breadcrumbs button { padding:0; border:0; background:none; color:var(--accent-strong); font:inherit; cursor:pointer; }
