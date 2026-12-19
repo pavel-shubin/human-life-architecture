@@ -194,3 +194,7 @@ The corrected smoke harness has been extended to implement the approved next mea
 - Corpus remains 100,000 synthetic search documents with the same query/filter contract. No production data, credentials, schema, ACL adapter, or deployment is used.
 - Caveats: container restarts do not purge the host page cache; PostgreSQL uses `simple` text configuration; no relevance judgments, Russian morphology, production IAM/ACL adapter, write/revocation freshness or numeric SLO is implied. Engine choice remains open.
 - The harness status reports PASS only when all concurrency requests complete without errors; PARTIAL reports observed load errors without inventing an SLO. P07-G04 remains open pending review of the actual artifact and remaining correctness/relevance work.
+
+### PostgreSQL connection-capacity implementation note
+
+PostgreSQL `initdb` does not support a `--max-connections` argument. The benchmark now sets `max_connections=600` with `ALTER SYSTEM` in autocommit mode, then restarts the disposable PostgreSQL service and waits for health before loading the benchmark corpus. This setting is CI-only and is not a production recommendation.
