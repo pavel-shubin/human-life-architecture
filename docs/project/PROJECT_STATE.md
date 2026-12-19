@@ -915,9 +915,19 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 ## 31. Owner inputs and concrete decision batch 002 — 2026-12-19
 
 - Owner selected workload scale category **growing public platform** and directed that legal determinations remain explicit blockers while independent technical work continues.
-- Added `P07_OWNER_DECISION_BATCH_002.md` 0.1.0. It converts all 11 Package 2 rows classified Both into field-specific owner questions, accountable module domains and recommended fail-closed defaults; proposes a synthetic growth workload profile for explicit approval only; and records Package 6 factual/legal blockers and safe independent technical work.
-- Proposed Package 5 values are not approved or measured: 100k entities, 1m relations, 250k revisions, 100k search documents, 10k test actors, 100 sustained / 500 burst concurrency. They must not be used as SLOs or production capacity claims before owner approval and environment pinning.
+- Added `P07_OWNER_DECISION_BATCH_002.md` (now 0.2.0). It converts all 11 Package 2 rows classified Both into field-specific owner questions, accountable module domains and recommended fail-closed defaults; records the owner-approved Package 5 synthetic growth profile; and records Package 6 factual/legal blockers and safe independent technical work.
+- Package 5 profile was explicitly approved by the owner on 2026-12-19 for first synthetic corpus generation and benchmark-harness preparation: 100k entities, 1m relations, 250k content revisions (target count; current generator does not instantiate revision objects), 100k search documents, 10k test actors, 100 sustained / 500 burst concurrency, five cold + five warm repeats, p50/p95/p99 and throughput/error/resource reporting. This is not a production SLO, measured traffic or capacity claim.
 - Package 2: 11 rows still require module-owner source contracts; existing 136/136 run covers a different set of 12 rows using synthetic doubles. Production owner adapters remain 0 verified.
 - Package 6: legal/data-owner facts remain UNKNOWN/UNASSESSED; LDM-OPEN-011 and PM-AUD-010 remain Deferred/Open. No jurisdiction, legal basis, retention, erasure or legal-hold policy inferred.
 - Current PR head: `26d316c8bbac9d901ee323283473820c4add3e2e`; decision batch read-back verified. No CI runs were returned for this docs-only commit; previous exact-head CI results are not relabeled as checks on this commit.
 - Stage 3 remains In Progress; physical audit remains NOT PASSED; no P-07 gate closed, no G11 acceptance, no SQL/DDL/ORM/migrations/provisioning, no main merge or deployment.
+
+
+## 32. Package 5 owner approval and synthetic execution setup — 2026-12-19
+
+- Product owner explicitly approved the growing-public-platform synthetic profile. Approval is limited to corpus generation and benchmark-harness preparation; it is not an SLO, production capacity claim or engine-backed performance acceptance.
+- Updated `P07_OWNER_DECISION_BATCH_002.md` to 0.2.0 with approval recorded; updated `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` to 0.1.3 with approved profile and explicit model-coverage limitations.
+- Added `.github/workflows/package-05-growth-profile.yml` to run the existing deterministic in-memory generator with 100,000 entities, 1,000,000 relations, 100,000 search documents, 10,000 synthetic actors and seed 20261219; upload `workload-acl-run-002.json` as an artifact.
+- The generator does not yet instantiate the 250,000 content revision target, execute 100/500 concurrent requests, exercise the real IAM module boundary, connect to DB/search, or capture EXPLAIN/latency. These remain explicit limitations and are not implied by corpus generation.
+- Package 5 CI execution is pending verification on the latest PR head. P07-G04 remains Open pending environment pinning, engine-backed measurements, owner adapters and numeric acceptance thresholds.
+- Package 2 11 module-owner contracts remain outstanding; Package 6 legal/data-owner blockers remain deferred/open. Stage 3 In Progress; physical audit NOT PASSED; no DDL/SQL/migrations, physical acceptance, main merge or deployment.
