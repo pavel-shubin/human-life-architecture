@@ -200,8 +200,6 @@ function renderArticlePagination(articleId) {
   const currentIndex = readableArticles.findIndex((article) => article.id === articleId);
   const previous = currentIndex > 0 ? readableArticles[currentIndex - 1] : null;
   const next = currentIndex >= 0 ? readableArticles[currentIndex + 1] : null;
-  const article = readableArticles[currentIndex];
-
   return `
     <nav class="reader-pagination" aria-label="Переход между статьями">
       <div class="reader-pagination-context">
@@ -246,7 +244,6 @@ function renderChapterPage(state) {
   const chapters = chapterGroups.flatMap((group) => group.chapters);
   const chapterIndex = Math.max(0, Math.min(Number(state.currentChapter) || 0, chapters.length - 1));
   const groupIndex = Math.floor(chapterIndex / 4);
-  const chapterInPart = (chapterIndex % 4) + 1;
   const chapterTitle = chapters[chapterIndex];
   const isFirstChapter = chapterIndex === 0;
   const chapterIntro = isFirstChapter
