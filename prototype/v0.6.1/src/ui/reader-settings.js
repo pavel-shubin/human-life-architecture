@@ -89,6 +89,11 @@ export class ReaderSettings {
   }
 
   handleClick(event) {
+    if (this.preferences.focusMode && !event.target.closest('.article-main')) {
+      this.closeFocusMode();
+      return;
+    }
+
     const panel = document.getElementById('readerSettingsPanel');
     const settingsToggle = event.target.closest('#readerSettingsToggle');
     if (panel && !panel.hidden && !event.target.closest('#readerSettingsPanel') && !settingsToggle) {
@@ -134,6 +139,11 @@ export class ReaderSettings {
 
   handleKeydown(event) {
     if (event.key === 'Escape') {
+      if (this.preferences.focusMode) {
+        this.closeFocusMode();
+        return;
+      }
+
       const panel = document.getElementById('readerSettingsPanel');
       const toggle = document.getElementById('readerSettingsToggle');
       if (panel && !panel.hidden) {
@@ -142,6 +152,15 @@ export class ReaderSettings {
         toggle?.focus();
       }
     }
+  }
+
+  closeFocusMode() {
+    if (!this.preferences.focusMode) return;
+    this.preferences.focusMode = false;
+    this.persist();
+    this.apply();
+    this.syncControls();
+    document.getElementById('readerFocusToggle')?.focus();
   }
 
   persist() {
