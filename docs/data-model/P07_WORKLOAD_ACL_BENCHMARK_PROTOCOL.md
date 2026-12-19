@@ -170,3 +170,14 @@ Next benchmark increments, conditional on the smoke passing:
 3. Expand to the approved 100 sustained / 500 burst profile, five cold + five warm repeats, with per-engine resource and error reporting.
 4. Add write/update/delete/rebuild and revocation/freshness scenarios; require zero ACL leakage as a hard correctness gate.
 5. Keep all measurements synthetic and disposable. No production DDL, migration, provisioning, physical-model acceptance or engine selection is authorized by this benchmark approval.
+
+### First verified PostgreSQL FTS + OpenSearch smoke — 2026-12-19
+
+- The first container-success run [50429510829](https://github.com/shubinlabs/human-life-architecture/actions/runs/50429510829) uploaded artifact 17284478872, but its initial synthetic generator coupled locale and publication state; its measurements are superseded and must not be used for comparative conclusions.
+- Corrected the generator to vary locale, publication state and visibility independently. Added fail-fast checks for OpenSearch bulk-item errors, exact 100,000-document counts in both engines, and non-empty eligible query results for all six queries across en/ru/de.
+- Corrected exact-head run [50433215982](https://github.com/shubinlabs/human-life-architecture/actions/runs/50433215982) completed/success on `34a5ba8c43504d28c8f432024790f83d737ffbb2`; both PostgreSQL 17 and OpenSearch 2.19.1 containers initialized successfully, benchmark and artifact upload steps passed.
+- Verified result artifact [p07-search-engine-benchmark-001 / 17286931994](https://github.com/shubinlabs/human-life-architecture/actions/runs/50433215982/artifacts/17286931994), 932 bytes; uploaded ZIP SHA-256 `d6ddaec6989954a6991fb1702d39a12e17c99d60fab7150c15998806ba5b20f1`.
+- Result: 100,000 documents loaded in each engine; all six locale/query cases returned 20 eligible hits from each engine; 0 observed public/current/Published filter leaks. Exact result-set parity is not asserted.
+- Warm 100-request latency (ms): PostgreSQL FTS p50 1.159 / p95 1.313 / p99 1.490; OpenSearch p50 5.377 / p95 9.119 / p99 11.078. 20-worker / 100-request concurrency smoke elapsed: PostgreSQL 0.134 s; OpenSearch 0.213 s.
+- This is a small, environment-specific synthetic smoke only. It does not test the approved 100 sustained / 500 burst profile, five cold + five warm repeats, representative relevance, Russian morphology, EXPLAIN/resource behavior, production ACL adapters, write/revocation freshness or SLOs; it does not select an engine.
+- P07-G04 remains OPEN. The next benchmark increment must build on this corrected baseline and add the remaining approved dimensions; no production SQL/DDL/migrations, physical-model acceptance, merge or deployment is authorized.
