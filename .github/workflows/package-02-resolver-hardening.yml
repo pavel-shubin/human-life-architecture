@@ -18,6 +18,9 @@ jobs:
       - name: Run integrated field-specific Package 2 resolver evidence
         if: github.ref == 'refs/heads/stage-03/p07-integrated-closure-2026-12-19-v2'
         run: python docs/data-model/p07-resolver/package02_remaining_resolver_probe.py
+      - name: Run product-owner-approved synthetic Package 2 policy defaults
+        if: github.ref == 'refs/heads/stage-03/p07-integrated-closure-2026-12-19-v2'
+        run: python docs/data-model/p07-resolver/package02_owner_policy_defaults_probe.py
       - name: Upload machine result
         if: always()
         uses: actions/upload-artifact@v4
@@ -26,4 +29,5 @@ jobs:
           path: |
             docs/data-model/p07-resolver/typed-resolver-run-002.json
             docs/data-model/p07-resolver/package02-resolver-evidence-run-002.json
+            docs/data-model/p07-resolver/package02-owner-policy-defaults-run-001.json
           if-no-files-found: error
