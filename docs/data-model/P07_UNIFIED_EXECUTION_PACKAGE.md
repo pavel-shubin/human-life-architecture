@@ -1,6 +1,6 @@
 # HLA — P-07.5 Unified Evidence Closure & Physical Model Re-Audit
 
-**Version:** 0.1.8  
+**Version:** 0.1.9  
 **Date:** 2026-12-19  
 **Status:** Prepared as one execution package; execution may proceed under the existing P-07 authorization  
 **Project:** Stage 3 — Physical Data Model  
@@ -308,3 +308,13 @@ The serializer-linked false-positive assertion and the import-time SystemExit in
 - Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
 - P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
 - PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## P-07.5 integrated Package 2/5/6 closure checkpoint — 2026-12-19
+
+The remaining Package 2, Package 5 and Package 6 work is coordinated through [P07_INTEGRATED_CLOSURE_PLAN.md](P07_INTEGRATED_CLOSURE_PLAN.md). This supplements, and does not replace, the independent workstream and gate criteria above.
+
+- Package 2: the 31-field registry remains reconciled. Historical test-double evidence covers 8/31 fields (100/100); new run HLA-PKG02-RESOLVER-EVIDENCE-002 adds 12/31 candidate-policy fields (136/136). Combined bounded synthetic coverage is 20/31; 11/31 still require owner-policy clarification. No production owner adapters are verified.
+- Package 5: PR #25 merged with 821/821 synthetic ACL correctness assertions. Representative workload, DB/search EXPLAIN, p50/p95/p99, SLO and real IAM integration remain unexecuted.
+- Package 6: PR #26 merged with 12 data domains × 9 candidate locations = 108 rows; all 108 remain UNASSESSED, with zero source-backed mappings and zero legal/retention decisions.
+- No P-07 gate closes from these results. Stage 3 remains In Progress; physical audit remains NOT PASSED; physical-model acceptance and production DDL remain prohibited.
