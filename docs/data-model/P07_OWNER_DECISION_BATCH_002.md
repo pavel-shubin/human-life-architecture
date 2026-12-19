@@ -1,8 +1,8 @@
 # HLA — P-07 concrete owner-decision batch 002
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-19  
-**Status:** Decision-ready recommendations — pending explicit owner approval and module-owner source contracts  
+**Status:** Package 5 growth-profile baseline approved by product owner; Package 2 module-owner contracts and Package 6 legal/data-owner inputs remain pending  
 **Scope:** Integrated Packages 2, 5 and 6 within PR #42  
 **Owner inputs recorded:** Platform scale = growing public platform; legal work = deferred as explicit blocker while independent technical work continues.
 
@@ -38,20 +38,20 @@ No positive test vector is added where a precondition remains undefined. Existin
 
 ## 3. Package 5 — growing public platform workload proposal
 
-The product owner has selected **growing public platform** as the scale category. The following is a proposed synthetic benchmark starting profile, not measured traffic, a forecast, an SLO or a production capacity claim.
+The product owner has selected **growing public platform** as the scale category. The owner explicitly approved the following as the first synthetic growth-profile benchmark baseline on 2026-12-19. This approval authorizes a deterministic synthetic corpus run only; it is not measured traffic, a forecast, an SLO, a capacity claim or production acceptance.
 
-| Dimension | Proposed starting profile | Owner approval needed |
+| Dimension | Owner-approved synthetic baseline | Execution / remaining confirmation |
 |---|---:|---|
-| Canonical entities | 100,000 | Confirm representative order of magnitude and distribution by K-kind |
-| Relations | 1,000,000 | Confirm degree distribution, hot nodes and relation-type mix |
-| Content revisions | 250,000 | Confirm locale, hierarchy depth, revision history and media references |
-| Search documents | 100,000 | Confirm corpus/language mix and indexing update frequency |
-| Registered test actors | 10,000 | Confirm public vs authenticated/protected scenario mix |
-| Concurrent request load | 100 sustained; 500 burst | Confirm normal/burst concurrency, burst duration and read/write mix |
-| Benchmark repeats | 5 per cold/warm phase | Confirm reproducibility requirement |
-| Latency reporting | p50/p95/p99, throughput, errors and resource use | Confirm numeric acceptance thresholds separately; none are set here |
+| Canonical entities | 100,000 | Execute deterministic synthetic corpus; distribution is generated, not owner-sourced |
+| Relations | 1,000,000 | Execute deterministic synthetic corpus; graph skew/hot-node distribution remains a later workload refinement |
+| Content revisions | 250,000 | Baseline count approved; current generator's documents are search fixtures, not a full content revision model |
+| Search documents | 100,000 | Execute deterministic synthetic corpus; locale is generated from fixture mix, not a production corpus |
+| Registered test actors | 10,000 | Execute deterministic synthetic corpus; actor distribution does not imply an approved role/capability matrix |
+| Concurrent request load | 100 sustained; 500 burst | Approved as a future load-driver profile; not executable against DB/search until engine/environment and owner adapters are pinned |
+| Benchmark repeats | 5 per cold/warm phase | Approved for later engine-backed runs; synthetic corpus CI verifies deterministic generation once per run |
+| Latency reporting | p50/p95/p99, throughput, errors and resource use | Metrics to collect after engine-backed tests; numeric acceptance thresholds remain unset |
 
-**Recommended decision:** approve this as a first synthetic growth-profile baseline for benchmark design only, or amend individual dimensions. Do not interpret approval as production SLO/capacity acceptance.
+**Owner decision: APPROVED (2026-12-19).** The profile is approved for synthetic corpus generation and benchmark-harness preparation. Concurrency, repeat counts and percentile reporting are approved as the intended later engine-backed test shape only. Do not interpret approval as production SLO/capacity acceptance.
 
 Before execution, still pin an approved DB/search engine and environment manifest (CPU, RAM, storage, exact versions/configuration, schema fixture, generator version/seed). ADR-009 and search-engine selection remain open. Real ACL benchmark interpretation additionally depends on the complete owner-approved IAM matrix and owner adapters. Until those dependencies exist, only deterministic synthetic corpus generation and engine-independent harness preparation are safe.
 
@@ -83,4 +83,6 @@ No legal conclusion, retention period, jurisdiction, consent model or erasure ex
 
 ## 6. Approval record
 
-Pending owner response. No recommendation in this document is marked APPROVED.
+- Package 5 synthetic growth-profile baseline: **APPROVED by product owner on 2026-12-19** (first synthetic benchmark only; not SLO/capacity acceptance).
+- Package 2 module-owner contracts: pending; no module-owner approval inferred.
+- Package 6 legal/data-owner inputs: deferred/open by owner direction; legal determinations remain blockers.
