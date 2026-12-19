@@ -1,0 +1,28 @@
+name: HLA integrated Package 2 resolver evidence
+on:
+  push:
+    branches: [stage-03/p07-integrated-closure-2026-12-19]
+    paths:
+      - 'docs/data-model/P07_TYPED_REFERENCE_GAP_MATRIX.md'
+      - 'docs/data-model/PHYSICAL_TYPED_REFERENCE_REGISTRY.md'
+      - 'docs/data-model/p07-resolver/package02_remaining_resolver_probe.py'
+      - '.github/workflows/package-02-integrated-resolver-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-02-resolver-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run field-specific synthetic owner-adapter probes
+        run: python docs/data-model/p07-resolver/package02_remaining_resolver_probe.py
+      - name: Upload machine-readable evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: hla-package-02-resolver-evidence-\${{ github.run_number }}
+          path: docs/data-model/p07-resolver/package02-resolver-evidence-run-002.json
+          if-no-files-found: error
