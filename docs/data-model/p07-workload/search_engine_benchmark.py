@@ -6,7 +6,8 @@ synthetic and exists only to exercise the two engines with identical documents.
 No HLA production schema, data, IAM adapter, or deployment is touched.
 """
 from __future__ import annotations
-import concurrent.futures, json, os, statistics, time, threading, urllib.request, urllib.error, subprocess
+import concurrent.futures, json, os, statistics, time, threading, urllib.request, urllib.error, subprocess, http.client, re
+from urllib.parse import urlsplit
 from pathlib import Path
 
 import psycopg
@@ -14,6 +15,10 @@ import psycopg
 PG_DSN = os.environ["PG_DSN"]
 OS_URL = os.environ.get("OS_URL", "http://localhost:9200").rstrip("/")
 INDEX = "hla-p07-benchmark"
+_OS_PARSED = urlsplit(OS_URL)
+_OS_HOST = _OS_PARSED.hostname or "localhost"
+_OS_PORT = _OS_PARSED.port or (443 if _OS_PARSED.scheme == "https" else 80)
+_os_http_local = threading.local()
 BATCH = 1000
 VOCAB = {
     "en": ["knowledge", "science", "learning", "evidence", "research", "history", "system", "content"],
@@ -107,7 +112,23 @@ def os_search(locale, term):
     q={"size":20,"query":{"bool":{"must":[{"match":{"body":term}}],
        "filter":[{"term":{"locale":locale}},{"term":{"publication_state":"Published"}},
                  {"term":{"visibility":"Public"}},{"term":{"is_current":True}}]}}}
-    return [x["_id"] for x in http("POST",f"/{INDEX}/_search",q)["hits"]["hits"]]
+    conn=getattr(_os_http_local,"conn",None)
+    if conn is None:
+        conn=http.client.HTTPConnection(_OS_HOST,_OS_PORT,timeout=60)
+        _os_http_local.conn=conn
+    try:
+        conn.request("POST",f"/{INDEX}/_search",body=json.dumps(q),
+                     headers={"Content-Type":"application/json"})
+        response=conn.getresponse()
+        raw=response.read()
+        if response.status>=400:
+            raise RuntimeError(f"OpenSearch HTTP {response.status}: {raw[:400]!r}")
+        return [x["_id"] for x in json.loads(raw)["hits"]["hits"]]
+    except Exception:
+        try: conn.close()
+        except Exception: pass
+        _os_http_local.conn=None
+        raise
 
 def summarize(values):
     values=sorted(values)
@@ -172,13 +193,21 @@ def resource_summary(samples):
     for item in samples:
         if "container" not in item: continue
         row=by_container.setdefault(item["container"],{"samples":0,"cpu_percent_max":0.0,
-                                                        "memory_percent_max":0.0,"memory_usage_peak":""})
+                                                        "memory_percent_max":0.0,"memory_bytes_max":0,
+                                                        "memory_usage_max":""})
         row["samples"]+=1
         try: row["cpu_percent_max"]=max(row["cpu_percent_max"],float(item["cpu_percent"].rstrip("%")))
         except Exception: pass
         try: row["memory_percent_max"]=max(row["memory_percent_max"],float(item["memory_percent"].rstrip("%")))
         except Exception: pass
-        row["memory_usage_peak"]=item["memory_usage"]
+        token=item["memory_usage"].split("/")[0].strip()
+        match=re.match(r"^([0-9.]+)(B|KiB|MiB|GiB|TiB)$",token)
+        if match:
+            factor={"B":1,"KiB":1024,"MiB":1024**2,"GiB":1024**3,"TiB":1024**4}[match.group(2)]
+            size=int(float(match.group(1))*factor)
+            if size>row["memory_bytes_max"]:
+                row["memory_bytes_max"]=size
+                row["memory_usage_max"]=token
     return {"sampling_interval_seconds":1,"containers":by_container,
             "sampling_errors":[x["sampling_error"] for x in samples if "sampling_error" in x]}
 
@@ -300,6 +329,11 @@ def main():
             restart_services()
             try: conn.close()
             except Exception: pass
+            stale_http=getattr(_os_http_local,"conn",None)
+            if stale_http is not None:
+                try: stale_http.close()
+                except Exception: pass
+                _os_http_local.conn=None
             conn=psycopg.connect(PG_DSN,connect_timeout=90)
             for locale,term in QUERIES:
                 t=time.perf_counter(); pg_search(conn,locale,term)
@@ -328,7 +362,7 @@ def main():
     errors=sum(concurrency[profile][engine]["errors"]
                for profile in concurrency for engine in concurrency[profile])
     result={
-      "run":"P07-SEARCH-ENGINE-BENCHMARK-002","status":"PASS" if errors==0 else "PARTIAL",
+      "run":"P07-SEARCH-ENGINE-BENCHMARK-003","status":"PASS" if errors==0 else "PARTIAL",
       "profile":{"documents":len(docs),"postgresql_indexed_documents":pg_count,
         "opensearch_indexed_documents":os_count,"synthetic_only":True,
         "locales":["en","ru","de"],"cold_repeats":5,"warm_repeats":5,
