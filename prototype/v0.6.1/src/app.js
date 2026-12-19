@@ -6,6 +6,7 @@ import { Toast } from './ui/toast.js';
 import { SidebarController } from './ui/sidebar-controller.js';
 import { ReaderSettings } from './ui/reader-settings.js';
 import { ArticleEditor } from './ui/article-editor.js';
+import { EditorialWorkspace } from './ui/editorial-workspace.js';
 
 const PAGE_IDS = new Set(Object.keys(pageTitles));
 const INTERACTIVE_SELECTOR = '[data-page], [data-book], [data-chapter], [data-article], [data-author], [data-toast]';
@@ -44,9 +45,20 @@ class ArchitectureApp {
       closeButton: this.getRequiredElement('sidebarClose'),
       backdrop: this.getRequiredElement('sidebarBackdrop'),
     });
+    this.editorialWorkspace = new EditorialWorkspace({
+      content: this.content,
+      breadcrumbs: this.breadcrumbs,
+      toast: (message) => this.toast.show(message),
+      onClose: () => {
+        document.title = 'Архитектура человеческой жизни';
+        this.render();
+      },
+    });
 
     this.bindEvents();
     this.render();
+    this.handlePublicHash();
+    window.addEventListener('hashchange', () => this.handlePublicHash());
   }
 
   getRequiredElement(id) {
@@ -62,7 +74,7 @@ class ArchitectureApp {
       this.handleSearch();
     });
     this.getRequiredElement('loginButton').addEventListener('click', () => {
-      this.toast.show('Личный кабинет появится на следующем этапе разработки.');
+      this.editorialWorkspace.open();
     });
 
     document.addEventListener('keydown', (event) => {
@@ -177,6 +189,15 @@ class ArchitectureApp {
       if (isActive) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     });
+  }
+
+  handlePublicHash() {
+    const match = window.location.hash.match(/^#published\/([a-zа-я0-9-]+)$/i);
+    if (match) this.editorialWorkspace.showPublicArticle(match[1]);
+    else if (this.content.querySelector('.editorial-public-article')) {
+      document.title = 'Архитектура человеческой жизни';
+      this.render();
+    }
   }
 
   handleSearch() {
