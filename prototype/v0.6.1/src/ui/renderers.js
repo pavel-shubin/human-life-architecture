@@ -745,7 +745,7 @@ function renderAuthorsPage(state) {
   return `
     ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Авторы и мыслители', 'Полный справочник мыслителей, философов, психологов и исследователей, представленных в HLA.')}
     <div class="library-toolbar author-library-toolbar">
-      <span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} авторов в справочнике</span>
+      <span class="library-count"><span class="status-dot"></span> ${authors.length} авторов в справочнике</span>
       <div class="author-view-switch" role="group" aria-label="Режим отображения каталога авторов">
         <button class="author-view-button${compact ? '' : ' is-active'}" data-author-view="large" type="button" aria-pressed="${compact ? 'false' : 'true'}" title="Крупные карточки"><span aria-hidden="true">▦</span><span>Крупно</span></button>
         <button class="author-view-button${compact ? ' is-active' : ''}" data-author-view="compact" type="button" aria-pressed="${compact ? 'true' : 'false'}" title="Компактные миниатюры"><span aria-hidden="true">▤</span><span>Миниатюры</span></button>
