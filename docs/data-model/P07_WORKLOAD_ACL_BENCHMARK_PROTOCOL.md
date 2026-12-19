@@ -181,3 +181,16 @@ Next benchmark increments, conditional on the smoke passing:
 - Warm 100-request latency (ms): PostgreSQL FTS p50 1.159 / p95 1.313 / p99 1.490; OpenSearch p50 5.377 / p95 9.119 / p99 11.078. 20-worker / 100-request concurrency smoke elapsed: PostgreSQL 0.134 s; OpenSearch 0.213 s.
 - This is a small, environment-specific synthetic smoke only. It does not test the approved 100 sustained / 500 burst profile, five cold + five warm repeats, representative relevance, Russian morphology, EXPLAIN/resource behavior, production ACL adapters, write/revocation freshness or SLOs; it does not select an engine.
 - P07-G04 remains OPEN. The next benchmark increment must build on this corrected baseline and add the remaining approved dimensions; no production SQL/DDL/migrations, physical-model acceptance, merge or deployment is authorized.
+
+### Expanded engine-backed benchmark harness — approved 100/500 profile
+
+The corrected smoke harness has been extended to implement the approved next measurement profile:
+- Five cold repeats: restart both disposable service containers before each repeat, wait for health checks, reconnect PostgreSQL, and record the first request latency for each of the six locale/query cases. This resets engine process caches but does not explicitly purge the host page cache; results must be labelled service-restart cold, not hardware-cold.
+- Five warm repeats: after each cold sample, execute 100 sequential requests per engine; report aggregate p50/p95/p99, mean, min and max across 500 requests per engine.
+- Sustained profile: 100 concurrent workers × 10 requests each (1,000 requests per engine).
+- Burst profile: 500 concurrent workers × 1 request each (500 requests per engine). PostgreSQL disposable CI service is initialized with capacity for 600 connections; the CI job timeout is extended to 90 minutes.
+- Per-profile metrics: successful requests, errors and representative error samples, elapsed time, throughput and p50/p95/p99 latency.
+- Additional diagnostics: PostgreSQL table/GIN index size and EXPLAIN ANALYZE BUFFERS plan; OpenSearch document/store/search/indexing counters and node JVM/CPU/thread-pool observations; one-second Docker CPU/memory sampling.
+- Corpus remains 100,000 synthetic search documents with the same query/filter contract. No production data, credentials, schema, ACL adapter, or deployment is used.
+- Caveats: container restarts do not purge the host page cache; PostgreSQL uses `simple` text configuration; no relevance judgments, Russian morphology, production IAM/ACL adapter, write/revocation freshness or numeric SLO is implied. Engine choice remains open.
+- The harness status reports PASS only when all concurrency requests complete without errors; PARTIAL reports observed load errors without inventing an SLO. P07-G04 remains open pending review of the actual artifact and remaining correctness/relevance work.
