@@ -1,4 +1,4 @@
-import { authors, books, chapterArticles, pageTitles } from './data/content.js';
+import { authors, books, chapterArticles, chapterGroups, pageTitles } from './data/content.js';
 import { AuthorPopover } from './ui/author-popover.js';
 import { renderPage, getBookTitle } from './ui/renderers.js';
 import { ThemeController } from './ui/theme-controller.js';
@@ -149,11 +149,14 @@ class ArchitectureApp {
   }
 
   updateBreadcrumbs() {
+    const chapterTitles = chapterGroups.flatMap((group) => group.chapters);
     const title = this.state.currentPage === 'book'
       ? getBookTitle(this.state.currentBook)
-      : this.state.currentPage === 'article'
-        ? (chapterArticles.find((article) => article.id === this.state.currentArticle)?.title ?? pageTitles.article)
-        : pageTitles[this.state.currentPage];
+      : this.state.currentPage === 'chapter'
+        ? (chapterTitles[this.state.currentChapter] ?? pageTitles.chapter)
+        : this.state.currentPage === 'article'
+          ? (chapterArticles.find((article) => article.id === this.state.currentArticle)?.title ?? pageTitles.article)
+          : pageTitles[this.state.currentPage];
 
     this.breadcrumbs.replaceChildren();
     const libraryLabel = document.createElement('span');
