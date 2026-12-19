@@ -112,7 +112,7 @@ A local harness validation was executed against the 12 rows classified Resolver 
 - Coverage: 12 field-specific candidate policies; 11 rows classified Both remain blocked.
 - Combined bounded synthetic test-double inventory: 20/31 fields (the historical 8-field / 100-assertion run plus this 12-field / 136-assertion run).
 - Production owner adapters verified: 0.
-- GitHub Actions CI for this integrated branch: NOT RUN; this local result must not be presented as a CI pass.
+- GitHub Actions run 50423686243 on exact head 4f875bf0ef3f2fbf6fcc9787e89e0e840b330288: completed/success on CPython 3.13.18; 136/136 assertions passed, 0 failed; artifact 17282652865. The local CPython 3.13.5 run also passed.
 - Gate disposition: no P-07 gate closed; ADR-010 remains Open and PM-AUD-002 remains Partially Addressed.
 
 Read-back artifacts:
@@ -120,4 +120,4 @@ Read-back artifacts:
 - p07-resolver/package02_remaining_resolver_probe.py
 - p07-resolver/package02-resolver-evidence-summary-002.json
 
-This is candidate-policy test-double evidence only. It does not approve owner contracts, fill the complete permission matrix, or replace runtime adapter verification.
+This is candidate-policy test-double evidence only. It does not approve owner contracts, fill the complete permission matrix, or replace runtime adapter verification. The first CI attempts exposed and corrected Markdown code-span normalization and an omitted explicit ambiguity guard; the final exact-head run above is green.
