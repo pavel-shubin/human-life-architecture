@@ -966,6 +966,10 @@ body.reading-focus-mode .article-body h3 {
 .utility-button:hover, .utility-button[aria-pressed="true"] { border-color: var(--line-strong); background: var(--surface-soft); color: var(--ink); }
 .utility-button > span:first-child { color: var(--accent-strong); font-weight: 700; }
 .editor-open-button { margin-left: auto; }
+.pdf-download-button { border-color: var(--accent); color: var(--accent-strong); font-weight: 650; }
+.pdf-download-button:hover:not(:disabled) { border-color: var(--accent-strong); background: var(--accent-soft); }
+.pdf-download-button:disabled { cursor: wait; opacity: .72; }
+.pdf-download-button[aria-busy="true"] { min-width: 148px; }
 .reader-settings-panel {
   position: absolute;
   top: calc(100% + 9px);
