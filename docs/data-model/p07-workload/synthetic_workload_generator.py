@@ -67,7 +67,7 @@ def run(args):
     check('no non-Public visibility is publicly served',all(d['visibility']=='Public' for d in public_results))
     check('no stale source version is publicly served',all(d['is_current'] is True for d in public_results))
     check('all public source kinds are in finite approved set',all(d['source_kind'] in ALLOWED_PUBLIC_SOURCES for d in public_results))
-    sample=docs[0] if docs else {'is_current':True}
+    sample={'is_current':True}  # isolate the authorization oracle from random document freshness
     check('protected request denies when owner authorization is absent',not protected_eligible(sample,None))
     check('protected request denies when owner authorization is false',not protected_eligible(sample,False))
     check('protected request denies when owner decision is unknown',not protected_eligible(sample,'unknown'))
