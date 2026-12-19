@@ -693,6 +693,30 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .author-profile-main ul { padding-left: 21px; color: var(--ink-soft); line-height: 1.75; }
 .back-link { margin: -12px 0 14px; padding: 5px 0; }
 
+.author-library-toolbar { align-items: center; }
+.author-view-switch { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+.author-view-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 5px 10px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 620; cursor: pointer; transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast); }
+.author-view-button:hover { color: var(--ink); }
+.author-view-button.is-active { border-color: var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-xs); }
+.author-grid-large { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.author-grid-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.author-grid-compact .author-card { min-height: 0; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; }
+.author-grid-compact .author-portrait { width: 46px; height: 52px; border-radius: 8px; }
+.author-grid-compact .author-card-copy { gap: 3px; }
+.author-grid-compact .author-card-copy strong { font-size: 12px; line-height: 1.3; }
+.author-grid-compact .author-years { font-size: 10px; line-height: 1.35; }
+.author-grid-compact .author-image-historical { display: none; }
+.author-grid-compact .author-description, .author-grid-compact .author-card-link { display: none; }
+@media (max-width: 1120px) { .author-grid-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .author-grid-large { grid-template-columns: minmax(0, 1fr); }
+  .author-grid-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .author-library-toolbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .author-grid-compact { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Карта знаний, маршруты, исследования */
 .knowledge-intro { display: flex; align-items: center; gap: 18px; max-width: 800px; margin: 0 0 26px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .knowledge-intro p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.65; }

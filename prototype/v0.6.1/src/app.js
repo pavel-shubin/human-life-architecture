@@ -8,7 +8,7 @@ import { ReaderSettings } from './ui/reader-settings.js';
 import { ArticleEditor } from './ui/article-editor.js';
 
 const PAGE_IDS = new Set(Object.keys(pageTitles));
-const INTERACTIVE_SELECTOR = '[data-page], [data-book], [data-chapter], [data-article], [data-author], [data-toast]';
+const INTERACTIVE_SELECTOR = '[data-page], [data-book], [data-chapter], [data-article], [data-author], [data-author-view], [data-toast]';
 
 /**
  * Application coordinator.
@@ -23,7 +23,16 @@ class ArchitectureApp {
     this.readerSettings = new ReaderSettings();
     this.articleEditor = null;
 
+    let authorViewMode = 'large';
+    try {
+      const savedAuthorView = localStorage.getItem('hla-author-view');
+      if (savedAuthorView === 'compact' || savedAuthorView === 'large') authorViewMode = savedAuthorView;
+    } catch {
+      // Storage can be unavailable in private or restricted browsing contexts.
+    }
+
     this.state = {
+      authorViewMode,
       currentPage: 'home',
       currentBook: '01',
       currentChapter: 0,
@@ -78,6 +87,20 @@ class ArchitectureApp {
     if (!control) return;
 
     if (this.articleEditor?.isEditing && control.closest('[data-editable-article]')) {
+      return;
+    }
+
+    if (control.hasAttribute('data-author-view')) {
+      const nextMode = control.dataset.authorView;
+      if (nextMode === 'compact' || nextMode === 'large') {
+        this.state.authorViewMode = nextMode;
+        try {
+          localStorage.setItem('hla-author-view', nextMode);
+        } catch {
+          // The current session still updates when persistent storage is unavailable.
+        }
+        this.render();
+      }
       return;
     }
 

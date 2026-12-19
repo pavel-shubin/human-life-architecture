@@ -719,12 +719,19 @@ function renderArticlePage(state) {
   `;
 }
 
-function renderAuthorsPage() {
+function renderAuthorsPage(state) {
   const libraryAuthors = authors;
+  const compact = state.authorViewMode === 'compact';
   return `
     ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Авторы и мыслители', 'Полный справочник мыслителей, философов, психологов и исследователей, представленных в HLA.')}
-    <div class="library-toolbar"><span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} авторов в справочнике</span><span>Полный состав справочника</span></div>
-    <div class="author-grid">
+    <div class="library-toolbar author-library-toolbar">
+      <span class="library-count"><span class="status-dot"></span> ${libraryAuthors.length} авторов в справочнике</span>
+      <div class="author-view-switch" role="group" aria-label="Режим отображения каталога авторов">
+        <button class="author-view-button${compact ? '' : ' is-active'}" data-author-view="large" type="button" aria-pressed="${compact ? 'false' : 'true'}" title="Крупные карточки"><span aria-hidden="true">▦</span><span>Крупно</span></button>
+        <button class="author-view-button${compact ? ' is-active' : ''}" data-author-view="compact" type="button" aria-pressed="${compact ? 'true' : 'false'}" title="Компактные миниатюры"><span aria-hidden="true">▤</span><span>Миниатюры</span></button>
+      </div>
+    </div>
+    <div class="author-grid${compact ? ' author-grid-compact' : ' author-grid-large'}">
       ${libraryAuthors.map((author, index) => `
         <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
           ${author.portrait?.src ? `<span class="author-portrait has-portrait"><img src="${escapeHtml(author.portrait.src)}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait.label || "портрет")}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="author-portrait author-portrait-placeholder" aria-hidden="true"><span>${escapeHtml(author.initials)}</span></span>`}

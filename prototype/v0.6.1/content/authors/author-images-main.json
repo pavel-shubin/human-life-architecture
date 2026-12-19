@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "generated_on": "2026-12-19",
   "purpose": "Verified open-use historical portrait assets mapped to HLA author records; only Public Domain or CC0 candidates are attached to cards.",
   "policy": "Portraits are mapped by stable author_id. Each asset retains its Wikimedia Commons source page and stated rights status. Rights claims are jurisdiction-specific; see each source page. Files with a conflicting or non-PD reuse license are excluded. Ancient authors are represented by later artistic depictions, not verified likenesses. Where no sufficiently verified Public Domain/CC0 portrait was found, the site displays the author's initials.",
@@ -212,6 +212,39 @@
       "license": "Public Domain Mark 1.0 (US and source-country public domain stated on file page)",
       "label": "Историческое изображение",
       "note": "Алтарный образ Carlo Crivelli, 1476; фотографическая репродукция картины, не современная фотография автора."
+    },
+    {
+      "id": "HLA-AIMG-BEAUVOIR-001",
+      "author_id": "beauvoir",
+      "type": "historical",
+      "title": "Simone de Beauvoir in Beijing 1955",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Simone_de_Beauvoir_in_Beijing_1955.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Simone_de_Beauvoir_in_Beijing_1955.jpg",
+      "license": "CC0 1.0",
+      "label": "Историческая фотография",
+      "note": "Фотография Симоны де Бовуар в Пекине, 1 октября 1955 года; автор Liu Dong'ao; CC0 1.0."
+    },
+    {
+      "id": "HLA-AIMG-IBN-RUSHD-001",
+      "author_id": "ibn-rushd",
+      "type": "historical",
+      "title": "Ibn rushd.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ibn_rushd.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Ibn_rushd.jpg",
+      "license": "Public Domain (author-released worldwide)",
+      "label": "Историческое изображение",
+      "note": "Небольшое изображение (323×326); автор файла Ferrari2012 прямо передал работу в общественное достояние по всему миру. Это не подтверждённый прижизненный портрет."
+    },
+    {
+      "id": "HLA-AIMG-RICOEUR-001",
+      "author_id": "ricoeur",
+      "type": "historical",
+      "title": "Paul Ricoeur Balzan",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Paul_Ricoeur_Balzan.png",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Paul_Ricoeur_Balzan.png",
+      "license": "CC0 1.0",
+      "label": "Историческая фотография",
+      "note": "Фотография Поля Рикёра 16 ноября 1999 года; автор Juerg Mueller / Scanpix; CC0 1.0; оригинал 1786×2500."
     }
   ]
 }

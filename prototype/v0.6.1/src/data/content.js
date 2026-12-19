@@ -1135,6 +1135,27 @@ const authorPortraits = {
     "source": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
     "license": "Public Domain Mark 1.0 (US and source-country public domain stated on file page)"
   }
+  "beauvoir": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Simone_de_Beauvoir_in_Beijing_1955.jpg",
+    "type": "historical",
+    "label": "Историческая фотография",
+    "source": "https://commons.wikimedia.org/wiki/File:Simone_de_Beauvoir_in_Beijing_1955.jpg",
+    "license": "CC0 1.0"
+  },
+  "ibn-rushd": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Ibn_rushd.jpg",
+    "type": "historical",
+    "label": "Историческое изображение",
+    "source": "https://commons.wikimedia.org/wiki/File:Ibn_rushd.jpg",
+    "license": "Public Domain (author-released worldwide)"
+  },
+  "ricoeur": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/67/Paul_Ricoeur_Balzan.png",
+    "type": "historical",
+    "label": "Историческая фотография",
+    "source": "https://commons.wikimedia.org/wiki/File:Paul_Ricoeur_Balzan.png",
+    "license": "CC0 1.0"
+  },
 };
 authors.forEach((author) => {
   delete author.portrait;
