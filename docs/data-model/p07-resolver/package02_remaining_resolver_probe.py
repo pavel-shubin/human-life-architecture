@@ -123,7 +123,7 @@ def main():
        "No P-07 gate is closed by this run."]}
     out=Path(__file__).with_name("package02-resolver-evidence-run-002.json")
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({k:result[k] for k in ["run","status","field_count","policy_clarification_fields_left_blocked","assertions","passed","failed","production_owner_adapters_verified"]},indent=2))
+    print(json.dumps({"summary":{k:result[k] for k in ["run","status","field_count","policy_clarification_fields_left_blocked","assertions","passed","failed","production_owner_adapters_verified"]},"failed_checks":[x for x in checks if x["status"]!="PASS"]},indent=2))
     return 0 if not failed else 1
 
 if __name__=="__main__":
