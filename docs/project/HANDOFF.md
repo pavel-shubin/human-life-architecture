@@ -811,3 +811,10 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - В начало обеих доступных статей добавлена компактная навигация: интерактивные хлебные крошки «Книга 01 → Глава 01 → Статья», отдельный возврат к содержанию главы и компактные переходы к предыдущей/следующей доступной статье. Внизу статьи сохранена прежняя навигация и кнопка возврата к главе.
 - Хлебные крошки используют существующие обработчики `data-book`, `data-chapter` и `data-article`; недоступные соседние статьи показаны неактивными. Добавлены адаптивные стили в рамках существующих цветовых переменных и компонентов.
 - CSS cache key обновлён до `20261219-18`. Изменение ограничено чтением статей; Stage 3 остаётся In Progress, physical model Draft, physical audit NOT PASSED, independent evidence gates без изменений.
+
+
+## 2026-12-19 — PR #46 merged: article top navigation and breadcrumbs
+
+- PR [#46](https://github.com/shubinlabs/human-life-architecture/pull/46) объединён в `main` squash commit `e39f5411fa71cbb850363f42166d3e5fb0d878a0`. Read-back `main` подтвердил новые хлебные крошки и компактную верхнюю навигацию в `renderers.js`, стили в `styles.css`, cache key `20261219-18` в `index.html`.
+- Обновлены и записаны PCS документы. На момент записи все три Actions workflow для merge SHA находились в очереди: Mermaid validation run `50425910563`, GitHub Pages deploy run `50425910639`, evidence checks run `50425910642`. Публикация ещё не подтверждена; дождаться завершения deploy и проверить deployment job.
+- Изменение UI не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
