@@ -1,6 +1,6 @@
 # HLA — P-07 evidence gate register
 
-**Версия:** 0.6.11  
+**Версия:** 0.6.12  
 **Дата:** 2026-12-19  
 **Статус:** Active — inventory and closure criteria; P07-G08 Passed, remaining gates open/deferred  
 **Пакет:** P-07 — комплексное закрытие независимых evidence gates  
@@ -415,7 +415,7 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 
 ## P-07.5 integrated Package 2/5/6 checkpoint — 2026-12-19
 
-- Package 2: HLA-PKG02-RESOLVER-EVIDENCE-002 executed in CPython 3.13.5 with in-memory synthetic owner-adapter doubles: 12 resolver-evidence-only fields, 136/136 assertions, 0 failures. Together with the prior 8-field / 100-assertion run, bounded test-double evidence now covers 20/31 fields. The 11 rows classified Both remain blocked pending owner-policy clarification. Production owner adapters verified: 0. ADR-010 remains Open; P07-G03/P07-G09 remain Open; PM-AUD-002 remains Partially Addressed.
+- Package 2: HLA-PKG02-RESOLVER-EVIDENCE-002 passed in GitHub Actions run 50424032703 on head 7956eace9dc780e414b3a1423680b3b38176c2b1 (artifact 17282153600): 12 resolver-evidence-only fields, 136/136 assertions, 0 failures; local CPython 3.13.5 validation also passed. Together with the prior 8-field / 100-assertion run, bounded test-double evidence now covers 20/31 fields. The 11 rows classified Both remain blocked pending owner-policy clarification. Production owner adapters verified: 0. ADR-010 remains Open; P07-G03/P07-G09 remain Open; PM-AUD-002 remains Partially Addressed.
 - Package 5: PR #25 merged; 821/821 synthetic ACL Cartesian assertions passed. No approved representative workload, DB/search query plan, p50/p95/p99 benchmark or SLO exists. ADR-011/P07-G04 remain Open; PM-AUD-008 remains Partially Addressed.
 - Package 6: PR #26 merged; 12 domains × 9 candidate processing locations = 108 crosswalk rows; all 108 UNASSESSED, zero source-backed domain/location mappings, zero legal decisions and zero retention periods. LDM-OPEN-011/P07-G06 remain Deferred/Open; PM-AUD-010 remains Deferred.
 - The three packages are coordinated in P07_INTEGRATED_CLOSURE_PLAN.md. No gate is closed by this checkpoint. P07-G10 remains NOT PASSED; P07-G11 is not prepared. No production SQL/DDL/ORM/migrations/provisioning or physical-model acceptance is authorized.
