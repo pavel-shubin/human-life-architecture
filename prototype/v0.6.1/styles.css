@@ -1293,10 +1293,49 @@ body.reader-wide-layout .article-main {
 
 
 
-/* Place available articles in their own left-hand slot above the hero copy. */
-.home-articles { grid-column: 1; grid-row: 1; margin-top: 0; }
-.hero-copy { grid-column: 1; grid-row: 2; }
-.hero-art { grid-column: 2; grid-row: 1 / span 2; }
+/* Homepage hero composition: book and articles left, hero message right. */
+.hero {
+  grid-template-columns: minmax(220px, .82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+}
+.hero-art {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  min-height: 270px;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+}
+.home-articles {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  min-width: 0;
+  margin-top: 0;
+}
+.hero-copy {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  min-width: 0;
+}
 @media (max-width: 680px) {
-  .home-articles, .hero-copy, .hero-art { grid-column: 1; grid-row: auto; }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hero-art, .home-articles, .hero-copy {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .hero-art {
+    height: 142px;
+    min-height: 142px;
+    margin: 0;
+  }
+  .home-articles { margin-top: 12px; }
+  .hero-copy { padding-bottom: 4px; }
 }
