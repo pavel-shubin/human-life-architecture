@@ -67,7 +67,7 @@ export class AuthorPopover {
       const image = document.createElement('img');
       image.src = author.portrait.src;
       image.referrerPolicy = 'no-referrer';
-      image.loading = 'lazy';
+      image.loading = 'eager';
       image.alt = `${author.name} — ${author.portrait.label || 'портрет'}`;
       portrait.append(image);
       const label = document.createElement('span');
@@ -92,31 +92,13 @@ export class AuthorPopover {
   }
 
   reposition() {
-    if (this.dialog.hidden || !this.lastTrigger) return;
+    if (this.dialog.hidden) return;
 
-    if (window.matchMedia('(max-width: 760px)').matches) {
-      this.dialog.style.left = '';
-      this.dialog.style.top = '';
-      this.dialog.style.transform = '';
-      return;
-    }
-
-    const triggerRect = this.lastTrigger.getBoundingClientRect();
-    const dialogRect = this.dialog.getBoundingClientRect();
-    const margin = 20;
-    const gap = 12;
-    const left = Math.min(
-      Math.max(margin, triggerRect.left),
-      window.innerWidth - dialogRect.width - margin,
-    );
-    const roomBelow = window.innerHeight - triggerRect.bottom;
-    const top = roomBelow >= dialogRect.height + gap
-      ? triggerRect.bottom + gap
-      : Math.max(margin, triggerRect.top - dialogRect.height - gap);
-
-    this.dialog.style.left = `${left}px`;
-    this.dialog.style.top = `${top}px`;
-    this.dialog.style.transform = 'none';
+    // The expanded author dialog is centered in the viewport rather than
+    // anchored to its trigger, leaving enough room for the complete portrait.
+    this.dialog.style.left = '50%';
+    this.dialog.style.top = '50%';
+    this.dialog.style.transform = 'translate(-50%, -50%)';
   }
 
   openDetails() {
