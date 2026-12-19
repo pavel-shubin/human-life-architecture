@@ -109,7 +109,7 @@ function renderHomePage() {
         </div>
         <button class="section-link" data-page="library" type="button">Все книги <span aria-hidden="true">→</span></button>
       </div>
-      <div class="book-grid home-book-grid">${books.slice(0, 4).map(bookCard).join('')}</div>
+      <div class="book-grid home-book-grid">${books.slice(0, 4).map((book, index) => bookCard(book, index, false)).join('')}</div>
     </section>
 
     <section class="principles-panel">
