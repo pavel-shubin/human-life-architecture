@@ -1134,7 +1134,7 @@ const authorPortraits = {
     "label": "Историческое изображение",
     "source": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
     "license": "Public Domain Mark 1.0 (US and source-country public domain stated on file page)"
-  }
+  },
   "beauvoir": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Simone_de_Beauvoir_in_Beijing_1955.jpg",
     "type": "historical",
