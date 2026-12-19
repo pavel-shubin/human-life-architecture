@@ -720,8 +720,28 @@ function renderArticlePage(state) {
 }
 
 function renderAuthorsPage(state) {
-  const libraryAuthors = authors;
   const compact = state.authorViewMode === 'compact';
+  const birthYear = (author) => {
+    if (author.id === 'laozi') return -600;
+    if (author.id === 'nagarjuna') return 150;
+    const bce = author.years.match(/(\d+)\s*до н\. э\./);
+    if (bce) return -Number(bce[1]);
+    const match = author.years.match(/(\d{2,4})/);
+    return match ? Number(match[1]) : 9999;
+  };
+  const chronologicalPeriods = [
+    { id: 'ancient', title: 'Античность', test: (year) => year < 500 },
+    { id: 'medieval', title: 'Средние века', test: (year) => year >= 500 && year < 1500 },
+    { id: 'early-modern', title: 'Раннее Новое время', test: (year) => year >= 1500 && year < 1800 },
+    { id: 'modern', title: 'XIX век', test: (year) => year >= 1800 && year < 1900 },
+    { id: 'contemporary', title: 'XX–XXI века', test: (year) => year >= 1900 },
+  ];
+  const authorPeriods = chronologicalPeriods.map((period) => ({
+    ...period,
+    authors: authors
+      .filter((author) => period.test(birthYear(author)))
+      .sort((a, b) => Number(!a.portrait?.src) - Number(!b.portrait?.src) || birthYear(a) - birthYear(b)),
+  })).filter((period) => period.authors.length);
   return `
     ${pageHeader('БИБЛИОТЕКА АВТОРОВ', 'Авторы и мыслители', 'Полный справочник мыслителей, философов, психологов и исследователей, представленных в HLA.')}
     <div class="library-toolbar author-library-toolbar">
@@ -731,21 +751,29 @@ function renderAuthorsPage(state) {
         <button class="author-view-button${compact ? ' is-active' : ''}" data-author-view="compact" type="button" aria-pressed="${compact ? 'true' : 'false'}" title="Компактные миниатюры"><span aria-hidden="true">▤</span><span>Миниатюры</span></button>
       </div>
     </div>
-    <div class="author-grid${compact ? ' author-grid-compact' : ' author-grid-large'}">
-      ${libraryAuthors.map((author, index) => `
-        <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
-          ${author.portrait?.src ? `<span class="author-portrait has-portrait"><img src="${escapeHtml(author.portrait.src)}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait.label || "портрет")}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="author-portrait author-portrait-placeholder" aria-hidden="true"><span>${escapeHtml(author.initials)}</span></span>`}
-          <span class="author-card-copy">
-            <strong>${escapeHtml(author.name)}</strong>
-            <span class="author-years">${escapeHtml(author.years)} · ${escapeHtml(author.field)}</span>
-            ${author.portrait?.label ? `<span class="author-image-historical">${escapeHtml(author.portrait.label)}</span>` : ""}
-            ${author.portrait?.attribution ? `<span class="author-image-attribution">${escapeHtml(author.portrait.attribution)} · ${escapeHtml(author.portrait.license)}</span>` : ""}
-            <span class="author-description">${escapeHtml(author.description)}</span>
-            <span class="author-card-link">Открыть карточку <span aria-hidden="true">↗</span></span>
-          </span>
-        </button>
-      `).join('')}
-    </div>
+    ${authorPeriods.map((period) => `
+      <section class="author-period" aria-labelledby="author-period-${period.id}">
+        <div class="author-period-heading">
+          <h2 id="author-period-${period.id}">${escapeHtml(period.title)}</h2>
+          <span>${period.authors.length} авторов</span>
+        </div>
+        <div class="author-grid${compact ? ' author-grid-compact' : ' author-grid-large'}">
+          ${period.authors.map((author, index) => `
+            <button class="author-card author-tone-${(index % 4) + 1}" data-author="${author.id}" aria-haspopup="dialog" aria-controls="authorPopover" type="button">
+              ${author.portrait?.src ? `<span class="author-portrait has-portrait"><img src="${escapeHtml(author.portrait.src)}" alt="${escapeHtml(author.name)} — ${escapeHtml(author.portrait.label || "портрет")}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="author-portrait author-portrait-placeholder" aria-hidden="true"><span>${escapeHtml(author.initials)}</span></span>`}
+              <span class="author-card-copy">
+                <strong>${escapeHtml(author.name)}</strong>
+                <span class="author-years">${escapeHtml(author.years)} · ${escapeHtml(author.field)}</span>
+                ${author.portrait?.label ? `<span class="author-image-historical">${escapeHtml(author.portrait.label)}</span>` : ""}
+                ${author.portrait?.attribution ? `<span class="author-image-attribution">${escapeHtml(author.portrait.attribution)} · ${escapeHtml(author.portrait.license)}</span>` : ""}
+                <span class="author-description">${escapeHtml(author.description)}</span>
+                <span class="author-card-link">Открыть карточку <span aria-hidden="true">↗</span></span>
+              </span>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+    `).join('')}
   `;
 }
 
