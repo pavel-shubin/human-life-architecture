@@ -1063,3 +1063,6 @@ Implemented on `fix/home-article-discovery-and-cover-link`: replaced the single 
 - Окно подробной информации об авторе расширено до 1120 px на широких экранах и перестроено в две колонки: крупное изображение слева, биография, идеи и труды справа. Изображение отображается целиком через `object-fit: contain`, без обрезки; высота окна адаптируется к экрану.
 - На мобильных устройствах содержимое складывается в одну колонку, портрет сохраняет пропорции и полностью помещается в доступную область. Окно центрируется в viewport, а не привязывается к карточке-триггеру.
 - Изменены `styles.css`, `src/ui/author-popover.js`, cache-busting версии CSS/модуля в `index.html`. Публикация выполняется напрямую в `main` по явному разрешению пользователя; проверить CI и Pages deployment после commit.
+
+
+- CSS cascade follow-up: explicit `#popoverPortrait img` overrides guarantee `object-fit: contain` against the legacy ID selector, including the mobile layout; stylesheet cache key advanced to `20261219-32`.

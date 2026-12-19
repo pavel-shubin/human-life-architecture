@@ -1745,3 +1745,9 @@ body.reader-wide-layout .article-main {
   .author-popover { padding: 17px; }
   .author-popover .popover-head .author-portrait { padding: 9px; }
 }
+
+/* Ensure the source image is never cropped (ID selector overrides legacy portrait rule). */
+#popoverPortrait img { object-fit: contain; }
+@media (max-width: 760px) {
+  #popoverPortrait img { width: 100%; height: auto; max-height: 49vh; object-fit: contain; }
+}
