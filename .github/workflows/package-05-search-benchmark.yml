@@ -52,7 +52,7 @@ jobs:
       - name: Upload machine-readable benchmark result
         uses: actions/upload-artifact@v4
         with:
-          name: p07-search-engine-benchmark-004
+          name: p07-search-engine-benchmark-005
           path: artifacts/p07-search-benchmark-result.json
           if-no-files-found: error
           retention-days: 30
