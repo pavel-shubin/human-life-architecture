@@ -928,7 +928,7 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 - Product owner explicitly approved the growing-public-platform synthetic profile. Approval is limited to corpus generation and benchmark-harness preparation; it is not an SLO, production capacity claim or engine-backed performance acceptance.
 - Updated `P07_OWNER_DECISION_BATCH_002.md` to 0.2.0 with approval recorded; updated `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` to 0.1.3 with approved profile and explicit model-coverage limitations.
 - Added `.github/workflows/package-05-growth-profile.yml` to run the existing deterministic in-memory generator with 100,000 entities, 1,000,000 relations, 100,000 search documents, 10,000 synthetic actors and seed 20261219; upload `workload-acl-run-002.json` as an artifact.
-- The generator does not yet instantiate the 250,000 content revision target, execute 100/500 concurrent requests, exercise the real IAM module boundary, connect to DB/search, or capture EXPLAIN/latency. These remain explicit limitations and are not implied by corpus generation.
+- The generator now instantiates 250,000 synthetic revision records linked to canonical entities and validates their referential integrity, revision numbering and locales. It still does not execute 100/500 concurrent requests, exercise real IAM module adapters, connect to DB/search, or capture EXPLAIN/latency. These remain explicit limitations and are not implied by corpus generation.
 - Package 5 CI execution is pending verification on the latest PR head. P07-G04 remains Open pending environment pinning, engine-backed measurements, owner adapters and numeric acceptance thresholds.
 - Package 2 11 module-owner contracts remain outstanding; Package 6 legal/data-owner blockers remain deferred/open. Stage 3 In Progress; physical audit NOT PASSED; no DDL/SQL/migrations, physical acceptance, main merge or deployment.
 
@@ -951,3 +951,11 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 - Package 2 CI run 50426057068 completed/success on the same commit; resolver probe 136/136 and bounded IAM synthetic vectors passed. No production owner adapters verified.
 - Mermaid run 50426057009 was cancelled; do not claim Mermaid validation for this head.
 - Package 5 evidence is corpus generation only, not DB/search performance: engine/environment, 100/500 concurrent request driver, EXPLAIN, latency/throughput, and numeric SLO remain outstanding. P07-G04 Open; Stage 3 In Progress; physical audit NOT PASSED; no DDL/SQL/migrations, physical acceptance, merge or deployment.
+
+
+## 33. Package 5 synthetic generator hardening — 2026-12-19
+
+- Extended `synthetic_workload_generator.py` to generate all 250,000 approved content revision fixtures in addition to 100,000 entities, 1,000,000 relations, 100,000 search documents and 10,000 synthetic actors.
+- Added revision-count, entity-reference, positive revision-number and locale assertions. Updated the benchmark workflow to pass the revision count. Large-corpus SHA-256 calculation now streams JSON encoder chunks; deterministic regeneration assertion uses a bounded sample to avoid allocating a second full corpus.
+- Two earlier growth-profile CI attempts failed at the corpus-generation step (runs 50426126068 and 50426133010). Their detailed step logs were not available through the current connector, so the failure cause is not asserted. The implementation was hardened and a fresh run is pending on the latest branch head.
+- P07-G04 remains Open pending successful reproducible CI, environment/engine pinning, concurrent DB/search benchmark, real IAM owner adapters and numeric acceptance thresholds. No gate closes from corpus generation alone.
