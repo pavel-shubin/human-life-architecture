@@ -913,7 +913,7 @@ body.reading-focus-mode .main-area { margin-left: 0; }
 body.reading-focus-mode .article-reading-layout { gap: 0; }
 body.reading-focus-mode .article-main {
   position: fixed;
-  inset: 10vh 10vw;
+  inset: 2vh 10vw;
   z-index: 1001;
   width: auto;
   max-width: none;
@@ -929,17 +929,17 @@ body.reading-focus-mode .article-main {
   box-shadow: 0 22px 80px rgba(0, 0, 0, .28);
 }
 body.reading-focus-mode .article-body {
-  font-size: calc(var(--reader-font-size) * 1.25);
+  font-size: calc(var(--reader-font-size) * 1.5);
   line-height: 1.78;
 }
 body.reading-focus-mode .article-body .article-lead-paragraph {
-  font-size: calc((var(--reader-font-size) + 5px) * 1.25);
+  font-size: calc((var(--reader-font-size) + 5px) * 1.5);
 }
 body.reading-focus-mode .article-body h2 {
-  font-size: clamp(34px, calc((var(--reader-font-size) + 12px) * 1.25), 52px);
+  font-size: clamp(40px, calc((var(--reader-font-size) + 12px) * 1.5), 64px);
 }
 body.reading-focus-mode .article-body h3 {
-  font-size: calc((var(--reader-font-size) + 6px) * 1.25);
+  font-size: calc((var(--reader-font-size) + 6px) * 1.5);
 }
 
 .article-tools { position: relative; margin: 0 0 20px; }
