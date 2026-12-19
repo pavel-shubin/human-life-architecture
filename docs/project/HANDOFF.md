@@ -818,3 +818,13 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - PR [#46](https://github.com/shubinlabs/human-life-architecture/pull/46) объединён в `main` squash commit `e39f5411fa71cbb850363f42166d3e5fb0d878a0`. Read-back `main` подтвердил новые хлебные крошки и компактную верхнюю навигацию в `renderers.js`, стили в `styles.css`, cache key `20261219-18` в `index.html`.
 - Обновлены и записаны PCS документы. На момент записи все три Actions workflow для merge SHA находились в очереди: Mermaid validation run `50425910563`, GitHub Pages deploy run `50425910639`, evidence checks run `50425910642`. Публикация ещё не подтверждена; дождаться завершения deploy и проверить deployment job.
 - Изменение UI не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
+
+
+## 2026-12-19 — Author catalogue view modes and open portrait additions
+
+- Каталог авторов получил переключатель между крупным режимом (по умолчанию, прежний текущий вид) и компактными миниатюрами. Выбор сохраняется в localStorage под ключом hla-author-view; при недоступности хранилища переключение работает в текущей сессии.
+- Компактный режим: более плотная адаптивная сетка, уменьшенные изображения, скрыты расширенные описания и подписи; крупный режим сохраняет прежнюю компоновку. Кнопки имеют aria-pressed и работают через общую делегированную обработку кликов.
+- Коллекция увеличена с 19 до 22 портретов. Добавлены Симона де Бовуар (CC0 1.0, 1955), Ибн Рушд (авторская передача в Public Domain worldwide, 323×326) и Поль Рикёр (CC0 1.0, 1999, 1786×2500). Manifest version 1.3.0; все 22 asset mappings согласованы с runtime-данными.
+- Михаил Бахтин не добавлен из-за территориально ограниченного PD Russia статуса без подтверждения для США. Ошибочно найденное фото таблички Fonds Ricœur не использовано как портрет.
+- Проверки на commit 6976dd8684eac33a1b3c1bb8e577f333ff5f6268: 43 автора / 43 уникальных ID; 22 портрета; 22 записи манифеста; 0 mismatch; app.js и content.js syntax PASS; оба режима рендерят по 43 карточки; CSS brace balance 0. GitHub Actions: Mermaid validation run 50428013706 pending, evidence checks 50428013645 queued, Pages deploy 50428013719 queued (на момент фиксации PCS).
+- Изменение ограничено библиотекой авторов; Stage 3, physical model, audit status и evidence gates не менялись.
