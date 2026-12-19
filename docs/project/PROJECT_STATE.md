@@ -881,11 +881,19 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 - Изменение относится только к UI и не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
 
 
+## 2026-12-19 — Library book cards: stronger editorial hierarchy
+
+- По запросу владельца обновлено отображение карточек книг только на вкладке «Библиотека», без перестройки страницы и без изменения общей дизайн-системы HLA. Сохранены существующие карточки, сетка, цветовые переменные, скругления и hover-поведение; усилены внутренние отступы и визуальная иерархия, номер книги оформлен как крупный сдержанный графический акцент, названия стали выразительнее, описания получили больше воздуха, внизу добавлена структурная строка с количеством частей и глав.
+- На главной странице превью-карточки не получают дополнительную строку метаданных: параметр включён только для библиотеки. Добавлены адаптивные размеры для планшетов и мобильных экранов. Обновлён CSS cache key в index.html до 20261219-16.
+- PR и merge выполняются по прямому разрешению владельца; после merge обязательны read-back файлов, GitHub Actions и проверка фактического Pages deployment. Визуальная проверка в браузере не заявляется.
+- Изменение ограничено UI библиотеки и не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
+
+
 ## 28. Integrated P-07 Package 2/5/6 checkpoint — 2026-12-19
 
 The remaining Package 2, Package 5 and Package 6 work is coordinated under P07_INTEGRATED_CLOSURE_PLAN.md and P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.9.
 
-- Package 2: 31/31 typed-reference rows inventoried; 20/31 have bounded synthetic test-double evidence (historical 8/31: 100/100; new 12/31 run: 136/136); 11/31 require owner-policy clarification; 0 production owner adapters verified. Exact-head GitHub Actions run 50423824522 passed.
+- Package 2: 31/31 typed-reference rows inventoried; 20/31 have bounded synthetic test-double evidence (historical 8/31: 100/100; new 12/31 run: 136/136); 11/31 require owner-policy clarification; 0 production owner adapters verified. Latest GitHub Actions run 50424142254 passed.
 - Package 5: PR #25 merged; 821/821 synthetic ACL Cartesian correctness assertions passed. Approved representative workload, DB/search EXPLAIN, p50/p95/p99 and SLO remain absent.
 - Package 6: PR #26 merged; 108 candidate domain/location pairs remain UNASSESSED; no source-backed flow mapping, qualified legal review or owner-approved retention/erasure policy.
 - P07-G03/G04/G06/G09 remain Open/Deferred as applicable; P07-G05 and P07-G02/G07 remain dependent on owner decisions and runtime evidence. P07-G08 remains Passed at bounded documentation/render scope only.
@@ -895,8 +903,6 @@ The remaining Package 2, Package 5 and Package 6 work is coordinated under P07_I
 ## 29. Exact-head Package 2 CI confirmation — 2026-12-19
 
 GitHub Actions run 50424032703 completed successfully on the integrated P-07 closure branch; new field-specific resolver probe: 136/136 synthetic assertions, 0 failures; existing bounded IAM/resolver probe also passed. Artifact: 17282153600. This is test-double evidence only and does not verify production owner adapters or close any P-07 gate.
-
-Stage 3 remains In Progress; physical model remains Draft; physical audit and review remain NOT PASSED; no physical-model acceptance or production SQL/DDL/ORM/migrations/provisioning is authorized.
 
 
 ## 30. Package 5 evidence reconciliation — 2026-12-19

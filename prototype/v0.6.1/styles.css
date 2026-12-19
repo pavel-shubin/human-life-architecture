@@ -1356,3 +1356,97 @@ body.reader-wide-layout .article-main {
     margin-top: 12px;
   }
 }
+
+
+/* Library book cards: more substantial editorial hierarchy within the existing HLA design system. */
+.library-book-grid { gap: 18px; }
+.library-book-grid .book-card {
+  min-height: 264px;
+  padding: 25px 25px 20px;
+  border-radius: 17px;
+  box-shadow: var(--shadow-sm);
+}
+.library-book-grid .book-card::after {
+  right: -34px;
+  bottom: -54px;
+  width: 156px;
+  height: 156px;
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.library-book-grid .book-card-top {
+  position: relative;
+  z-index: 1;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+.library-book-grid .book-no {
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 72%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+.library-book-grid .book-symbol {
+  position: absolute;
+  top: -13px;
+  right: 0;
+  color: var(--accent);
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 520;
+  letter-spacing: -.06em;
+  opacity: .28;
+}
+.library-book-grid .book-title {
+  position: relative;
+  z-index: 1;
+  max-width: 92%;
+  font-size: clamp(21px, 1.8vw, 25px);
+  line-height: 1.22;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+.library-book-grid .book-desc {
+  position: relative;
+  z-index: 1;
+  max-width: 94%;
+  margin-top: 11px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.library-book-grid .book-card-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 15px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: .015em;
+}
+.library-book-grid .book-meta-separator { color: var(--accent-strong); }
+.library-book-grid .book-card-arrow { right: 20px; bottom: 17px; }
+.library-book-grid .book-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 900px) {
+  .library-book-grid { gap: 14px; }
+  .library-book-grid .book-card { min-height: 250px; padding: 21px 20px 18px; }
+  .library-book-grid .book-title { font-size: 20px; }
+}
+@media (max-width: 680px) {
+  .library-book-grid { gap: 10px; }
+  .library-book-grid .book-card { min-height: 218px; padding: 16px 15px 15px; }
+  .library-book-grid .book-card-top { margin-bottom: 23px; }
+  .library-book-grid .book-symbol { top: -8px; font-size: 34px; }
+  .library-book-grid .book-title { font-size: 17px; line-height: 1.25; }
+  .library-book-grid .book-desc { margin-top: 8px; font-size: 11px; line-height: 1.45; }
+  .library-book-grid .book-card-meta { gap: 6px; padding-top: 12px; font-size: 10px; }
+  .library-book-grid .book-card-arrow { right: 12px; bottom: 12px; }
+}
