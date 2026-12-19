@@ -1,11 +1,11 @@
 # HLA — отчёт повторного аудита физической модели
 
 **Документ:** HLA-PHYSICAL-MODEL-REVIEW-REPORT  
-**Версия:** 1.2.32  
+**Версия:** 1.2.33  
 **Дата:** 2026-12-19  
 **Статус:** Review updated — NOT PASSED; owner acceptance package not issued  
 **Проверяемая модель:** PHYSICAL_DATA_MODEL.md 0.18.9  
-**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.11.8; P07_EVIDENCE_GATE_REGISTER.md 0.6.10; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.8; P07_5_EXECUTION_CHECKPOINT_003.md; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
+**Связанные документы:** PHYSICAL_DATA_DICTIONARY.md 0.13.7; PHYSICAL_CORRECTIVE_DESIGN.md 0.7.3 — CD-OPEN-001..010 Accepted; PHYSICAL_INTEGRITY_MATRIX.md 0.5.0; PHYSICAL_ENFORCEMENT_DESIGN.md 0.1.3; PHYSICAL_TRACEABILITY.md 0.1.0; PHYSICAL_ER_VIEWS.md 0.3.0; PHYSICAL_ER_REGISTRY.md 0.4.2; PHYSICAL_ER_COVERAGE.md 0.4.1 (historical coverage snapshot); PHYSICAL_MODEL_AUDIT.md 1.11.9; P07_EVIDENCE_GATE_REGISTER.md 0.6.11; P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.9; P07_5_EXECUTION_CHECKPOINT_003.md; PHYSICAL_LIFECYCLE_CROSSWALK_AND_TEST_MATRIX.md 0.11.10; IAM_ACCESS_CONTROL_MODEL.md 0.3.3; IAM_CREDENTIAL_ROTATION_MODEL.md 0.2.0; ADR-017/018.
 
 ## 1. Итог аудита
 
@@ -31,13 +31,13 @@
 | Finding | Severity | Current disposition | Gate to close |
 |---|---|---|---|
 | PM-AUD-001 | High | Partially addressed | После ADR-009 — executable cross-table constraint/trigger design, race-safe DB test; ensure slot/profile lifecycle semantics |
-| PM-AUD-002 | High | Partially addressed | Owner-approved test-double coverage now 100/100 for 8/31 fields and resolver policy boundary 88/88; remaining 23 fields, production owner adapters, full authorization/visibility enforcement and runtime matrix remain open. |
+| PM-AUD-002 | High | Partially addressed | 31/31 registry fields reconciled; bounded synthetic test doubles cover 20/31 fields (historical 8-field run: 100/100; run 002: 12 fields, 136/136); 11/31 still require owner-policy clarification; no production owner adapters, complete permission matrix or runtime visibility enforcement. |
 | PM-AUD-003 | High | Partially addressed | Final root sibling uniqueness strategy, composite FK and cycle/concurrency strategy; DB-specific verification |
 | PM-AUD-004 | High | Addressed at mapping level | 101/101 Entity Catalog IDs map in PHYSICAL_DATA_DICTIONARY.md 0.13.5; re-open if catalog changes. |
 | PM-AUD-005 | High | Partially addressed | 104/104 table IDs and 14/14 corrective fields reconcile; 50/50 aggregate kinds and 296 transition edges are cross-checked. Five transition-code ambiguities, per-code field profiles, per-aggregate provenance, typed-reference and event gates remain. |
 | PM-AUD-006 | Medium | Addressed at static/documentary level | PHYSICAL_FK_COLUMN_RECONCILIATION.md 0.1.1 proves exact 60-column inventory-to-matrix equality; DB-engine behavior and FK action/deferrability execution tests remain |
 | PM-AUD-007 | Medium | Addressed at documentary mapping level | 25/25 FR and 20/20 NFR mapped; runtime verification belongs to later implementation/testing stages |
-| PM-AUD-008 | Medium | Partially addressed | Synthetic workload/ACL correctness 19/19 passed; representative volume/concurrency baseline, DB/search EXPLAIN, ranking, p50/p95/p99 and SLO evidence remain outstanding. |
+| PM-AUD-008 | Medium | Partially addressed | Package 5 PR #25: 821/821 synthetic ACL Cartesian assertions passed; representative volume/concurrency baseline, DB/search EXPLAIN, p50/p95/p99 and SLO evidence remain outstanding. |
 | PM-AUD-009 | Medium | Partially addressed | 31 candidate event names and 141 candidate consumer assignments inventoried; EVT-OPEN-001..008 remain for exact schemas/edges, durable audit and transport/replay. Event/outbox is opt-in only. |
 | PM-AUD-010 | Medium | Deferred gate | Privacy/legal policy and workload baseline before retention, erasure, partitioning and TTL decisions |
 | PM-AUD-011 | Medium | Partially addressed | Corpus 15/15 / 51 assertions, component 420/420, parser/security 29/29 and serializer-linked 87/87 passed on synthetic F-02..F-06; F-01, property/fuzz, migration/backward-compatibility, editorial ergonomics and owner format choice remain open. |
@@ -368,3 +368,13 @@ Disposition changes are evidentiary only: PM-AUD-002, PM-AUD-008 and PM-AUD-011 
 - Static edge crosswalk: 60 local-FK constraint rows / 58 unique parent-child table pairs; six conceptual typed-reference associations are explicitly distinguished from FKs; nine unique FK pairs are intentionally not drawn in the compact views and are listed in PHYSICAL_ER_VIEWS.md / PHYSICAL_ER_COVERAGE.md.
 - P07-G08 Passed at documentation/render scope; PM-AUD-012 Passed at bounded documentary/render scope. This does not validate database constraints or production relationships.
 - PostgreSQL/DDL/runtime referential-integrity validation remains unrun; ADR-009 remains Open. Overall physical audit remains NOT PASSED; other independent evidence gates remain open/deferred. No SQL/DDL/migrations or physical-model acceptance.
+
+
+## 23. Integrated Package 2/5/6 evidence review — 2026-12-19
+
+The coordinated evidence update is reflected in PHYSICAL_MODEL_AUDIT.md 1.11.9, P07_EVIDENCE_GATE_REGISTER.md 0.6.11 and P07_INTEGRATED_CLOSURE_PLAN.md.
+
+- Package 2: 12 additional candidate-policy resolver fields passed 136/136 synthetic assertions. Combined bounded test-double coverage is 20/31 fields; 11/31 remain blocked pending owner-policy clarification. This is not production owner-adapter or complete IAM evidence.
+- Package 5: 821/821 synthetic ACL correctness assertions passed in PR #25. No representative workload or performance benchmark was executed.
+- Package 6: all 108 domain/location crosswalk pairs remain UNASSESSED. No source-backed processing map, legal review or retention/erasure decision exists.
+- The independent gates remain open/deferred as applicable. Overall review remains **NOT PASSED**; no owner acceptance package is issued; no DDL or production migration is authorized.
