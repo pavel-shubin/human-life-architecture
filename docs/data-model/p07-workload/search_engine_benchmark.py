@@ -6,7 +6,8 @@ synthetic and exists only to exercise the two engines with identical documents.
 No HLA production schema, data, IAM adapter, or deployment is touched.
 """
 from __future__ import annotations
-import concurrent.futures, json, os, statistics, time, threading, urllib.request, urllib.error, subprocess, http.client, re
+import concurrent.futures, json, os, statistics, time, threading, urllib.request, urllib.error, subprocess, re
+from http.client import HTTPConnection
 from urllib.parse import urlsplit
 from pathlib import Path
 
@@ -114,7 +115,7 @@ def os_search(locale, term):
                  {"term":{"visibility":"Public"}},{"term":{"is_current":True}}]}}}
     conn=getattr(_os_http_local,"conn",None)
     if conn is None:
-        conn=http.client.HTTPConnection(_OS_HOST,_OS_PORT,timeout=60)
+        conn=HTTPConnection(_OS_HOST,_OS_PORT,timeout=60)
         _os_http_local.conn=conn
     try:
         conn.request("POST",f"/{INDEX}/_search",body=json.dumps(q),
@@ -362,7 +363,7 @@ def main():
     errors=sum(concurrency[profile][engine]["errors"]
                for profile in concurrency for engine in concurrency[profile])
     result={
-      "run":"P07-SEARCH-ENGINE-BENCHMARK-003","status":"PASS" if errors==0 else "PARTIAL",
+      "run":"P07-SEARCH-ENGINE-BENCHMARK-004","status":"PASS" if errors==0 else "PARTIAL",
       "profile":{"documents":len(docs),"postgresql_indexed_documents":pg_count,
         "opensearch_indexed_documents":os_count,"synthetic_only":True,
         "locales":["en","ru","de"],"cold_repeats":5,"warm_repeats":5,
