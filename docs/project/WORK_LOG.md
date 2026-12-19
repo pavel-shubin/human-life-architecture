@@ -889,3 +889,12 @@ Implemented on `fix/home-article-discovery-and-cover-link`: replaced the single 
 - В prototype/v0.6.1/src/ui/renderers.js порядок DOM-блоков hero изменён на: книга, доступные статьи, основной текст. В styles.css книга и статьи размещены в левой колонке (книга сверху, статьи ниже), заголовок/описание/кнопка — в правой колонке на высоту обеих левых секций. Нижняя строка сохранена; на узких экранах элементы складываются в одноколоночный поток. Cache key в index.html обновлён до 20261219-12.
 - PR изменил только три файла прототипа: renderers.js, styles.css, index.html; GitHub read-back feature branch подтвердил единственную секцию статей, порядок блоков и CSS placement. PR merge подтвердил GitHub. Browser visual verification не выполнялась; live Pages deployment и CI на merge SHA требуют отдельной проверки.
 - Эта UI-корректировка не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
+
+
+## 2026-12-19 — PR #40 merged: slightly reduce homepage hero right column
+
+- По прямому разрешению владельца объединён PR [#40](https://github.com/shubinlabs/human-life-architecture/pull/40), squash merge commit [18ec387d3c1ddc5337a337253083bb394d889224](https://github.com/shubinlabs/human-life-architecture/commit/18ec387d3c1ddc5337a337253083bb394d889224). GitHub подтвердил merged=true.
+- В `prototype/v0.6.1/styles.css` уменьшена ширина правого hero-copy с 700px до 660px, заголовок — до адаптивного clamp(40px, 4.7vw, 60px), описание — с 18px до 17px. Изменён только CSS; существующая композиция и мобильная раскладка не менялись. Cache key не обновлялся.
+- Read-back main после merge подтверждает наличие правил .hero-copy { max-width: 660px; }, .hero h1 { font-size: clamp(40px, 4.7vw, 60px); } и .hero-copy > p { font-size: 17px; }.
+- Browser visual verification не выполнялась. Статус GitHub Pages deployment и CI проверяется отдельно; до подтверждения workflow не заявлять о завершённой публикации.
+- Эта UI-корректировка не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
