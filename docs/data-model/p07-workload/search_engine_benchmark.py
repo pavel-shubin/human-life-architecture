@@ -133,7 +133,7 @@ def main():
     pg_warm=timed(lambda l,t: pg_search(conn,l,t),100)
     os_warm=timed(os_search,100)
     # A bounded concurrent smoke, not the approved 100/500 target profile.
-    def concurrent(fn, workers, requests):
+    def run_concurrent(fn, workers, requests):
         t=time.perf_counter()
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
             list(pool.map(lambda i: fn(*QUERIES[i%len(QUERIES)]),range(requests)))
@@ -143,8 +143,8 @@ def main():
       "correctness":{"acl_leakage":"0 observed for returned results","parity":"not asserted"},
       "latency":{"postgresql_fts_warm":pg_warm,"opensearch_warm":os_warm},
       "concurrency_smoke":{"workers":20,"requests":100,
-         "postgresql_seconds":concurrent(lambda l,t:pg_search(conn,l,t),20,100),
-         "opensearch_seconds":concurrent(os_search,20,100)},
+         "postgresql_seconds":run_concurrent(lambda l,t:pg_search(conn,l,t),20,100),
+         "opensearch_seconds":run_concurrent(os_search,20,100)},
       "limitations":["This is a 100k-document synthetic smoke, not the approved 100 sustained/500 burst benchmark.",
         "PostgreSQL uses the simple configuration; Russian morphology/relevance is not evaluated.",
         "No production ACL adapter, real data, HLA schema, write/revocation propagation, EXPLAIN review or numeric SLO is tested.",
