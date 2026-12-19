@@ -100,3 +100,24 @@ The final execution report will separate:
 7. explicit statement on whether physical-model acceptance and production implementation are authorized.
 
 **Current overall disposition:** PARTIAL / BLOCKED BY EXTERNAL OWNER AND LEGAL INPUTS. Stage 3 remains In Progress; physical model remains Draft; physical audit remains NOT PASSED.
+
+
+## 7. Package 2 execution checkpoint — resolver evidence run 002
+
+A local harness validation was executed against the 12 rows classified Resolver evidence in the current gap matrix.
+
+- Run: HLA-PKG02-RESOLVER-EVIDENCE-002.
+- Environment: CPython 3.13.5; in-memory synthetic owner-adapter doubles.
+- Result: **136/136 assertions passed; 0 failed**.
+- Coverage: 12 field-specific candidate policies; 11 rows classified Both remain blocked.
+- Combined bounded synthetic test-double inventory: 20/31 fields (the historical 8-field / 100-assertion run plus this 12-field / 136-assertion run).
+- Production owner adapters verified: 0.
+- GitHub Actions CI for this integrated branch: NOT RUN; this local result must not be presented as a CI pass.
+- Gate disposition: no P-07 gate closed; ADR-010 remains Open and PM-AUD-002 remains Partially Addressed.
+
+Read-back artifacts:
+- P07_PACKAGE_02_RESOLVER_EVIDENCE_002.md
+- p07-resolver/package02_remaining_resolver_probe.py
+- p07-resolver/package02-resolver-evidence-summary-002.json
+
+This is candidate-policy test-double evidence only. It does not approve owner contracts, fill the complete permission matrix, or replace runtime adapter verification.
