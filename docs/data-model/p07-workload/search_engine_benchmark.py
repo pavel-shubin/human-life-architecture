@@ -290,6 +290,9 @@ def main():
         # process caches while retaining the already indexed synthetic corpus.
         for repeat in range(5):
             restart_services()
+            try: conn.close()
+            except Exception: pass
+            conn=psycopg.connect(PG_DSN,connect_timeout=90)
             for locale,term in QUERIES:
                 t=time.perf_counter(); pg_search(conn,locale,term)
                 cold["postgresql"].append((time.perf_counter()-t)*1000)
