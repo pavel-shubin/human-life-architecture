@@ -419,3 +419,12 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - Package 5: PR #25 merged; 821/821 synthetic ACL Cartesian assertions passed. No approved representative workload, DB/search query plan, p50/p95/p99 benchmark or SLO exists. ADR-011/P07-G04 remain Open; PM-AUD-008 remains Partially Addressed.
 - Package 6: PR #26 merged; 12 domains × 9 candidate processing locations = 108 crosswalk rows; all 108 UNASSESSED, zero source-backed domain/location mappings, zero legal decisions and zero retention periods. LDM-OPEN-011/P07-G06 remain Deferred/Open; PM-AUD-010 remains Deferred.
 - The three packages are coordinated in P07_INTEGRATED_CLOSURE_PLAN.md. No gate is closed by this checkpoint. P07-G10 remains NOT PASSED; P07-G11 is not prepared. No production SQL/DDL/ORM/migrations/provisioning or physical-model acceptance is authorized.
+
+
+## P-07.5 owner-input checkpoint 002 — 2026-12-19
+
+- Owner-approved product scale category: **growing public platform**. Owner instruction: keep legal questions as blockers and continue independent technical work.
+- Decision-ready record: `P07_OWNER_DECISION_BATCH_002.md` 0.1.0. All 11 Package 2 “Both” rows have exact owner questions and recommended defaults; none is marked approved. Existing finite target boundaries remain authoritative; owner module contracts and resolver evidence are still required.
+- Package 5 proposed synthetic growth profile (pending explicit owner approval): 100k entities; 1m relations; 250k content revisions; 100k search documents; 10k test actors; 100 sustained / 500 burst concurrency. This is a proposed benchmark input only, not measured traffic, an SLO, forecast or production capacity claim. Environment/engine pinning and real IAM adapters remain prerequisites.
+- Package 6 legal/data-owner work remains Deferred/Open by owner direction. Keep all 108 domain/location pairs UNASSESSED until accountable owners provide source-backed facts and qualified counsel reviews applicable requirements. Continue only safe independent technical safeguards; do not infer jurisdiction, lawful basis, retention or erasure policy.
+- No gate closes from this checkpoint. P07-G04/G06/G09 remain Open/Deferred as applicable; P07-G10 NOT PASSED; G11 not prepared. Stage 3 In Progress; no production DDL/SQL/migrations or physical acceptance.
