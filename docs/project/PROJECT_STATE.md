@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.79  
+**Версия документа:** 1.1.82  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (HLA) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8 (50 aggregate kinds/306 normalized transition codes); crosswalk 0.11.10; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.7 NOT PASSED; review report 1.2.31 NOT PASSED; P-07.5 unified execution package 0.1.8 active; P-07 evidence register 0.6.8 — six coordinated workstreams; independent gates remain open |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.11 NOT PASSED; review report 1.2.35 NOT PASSED; P-07.5 unified package 0.1.9 active; evidence register 0.6.13; Package 2 bounded test-double coverage 20/31 (11 owner-policy gaps; latest CI 136/136); Package 5 821/821 synthetic ACL correctness only; Package 6 108 domain/location rows UNASSESSED; external owner/legal inputs remain |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitHub | shubinlabs/human-life-architecture; main; документы обновляются с read-back |
@@ -887,3 +887,26 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 - На главной странице превью-карточки не получают дополнительную строку метаданных: параметр включён только для библиотеки. Добавлены адаптивные размеры для планшетов и мобильных экранов. Обновлён CSS cache key в index.html до 20261219-16.
 - PR и merge выполняются по прямому разрешению владельца; после merge обязательны read-back файлов, GitHub Actions и проверка фактического Pages deployment. Визуальная проверка в браузере не заявляется.
 - Изменение ограничено UI библиотеки и не меняет Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или independent evidence gates.
+
+
+## 28. Integrated P-07 Package 2/5/6 checkpoint — 2026-12-19
+
+The remaining Package 2, Package 5 and Package 6 work is coordinated under P07_INTEGRATED_CLOSURE_PLAN.md and P07_UNIFIED_EXECUTION_PACKAGE.md 0.1.9.
+
+- Package 2: 31/31 typed-reference rows inventoried; 20/31 have bounded synthetic test-double evidence (historical 8/31: 100/100; new 12/31 run: 136/136); 11/31 require owner-policy clarification; 0 production owner adapters verified. Latest GitHub Actions run 50424142254 passed.
+- Package 5: PR #25 merged; 821/821 synthetic ACL Cartesian correctness assertions passed. Approved representative workload, DB/search EXPLAIN, p50/p95/p99 and SLO remain absent.
+- Package 6: PR #26 merged; 108 candidate domain/location pairs remain UNASSESSED; no source-backed flow mapping, qualified legal review or owner-approved retention/erasure policy.
+- P07-G03/G04/G06/G09 remain Open/Deferred as applicable; P07-G05 and P07-G02/G07 remain dependent on owner decisions and runtime evidence. P07-G08 remains Passed at bounded documentation/render scope only.
+- P07-G10 physical audit remains NOT PASSED; P07-G11 acceptance is not prepared. Stage 3 remains In Progress; physical model remains Draft; production SQL/DDL/ORM/migrations/provisioning remain prohibited.
+
+
+## 29. Exact-head Package 2 CI confirmation — 2026-12-19
+
+GitHub Actions run 50424032703 completed successfully on the integrated P-07 closure branch; new field-specific resolver probe: 136/136 synthetic assertions, 0 failures; existing bounded IAM/resolver probe also passed. Artifact: 17282153600. This is test-double evidence only and does not verify production owner adapters or close any P-07 gate.
+
+
+## 30. Package 5 evidence reconciliation — 2026-12-19
+
+P07-G04 and the audit register now reflect PR #25's 821/821 synthetic ACL Cartesian correctness assertions; the prior 19/19 smoke is narrower historical evidence. No approved representative workload, DB/search EXPLAIN, p50/p95/p99 benchmark or SLO exists. Package 5 remains Open pending owner-approved workload and environment inputs.
+
+Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.11 and review 1.2.35 remain NOT PASSED. No physical-model acceptance or production SQL/DDL/ORM/migrations/provisioning is authorized.

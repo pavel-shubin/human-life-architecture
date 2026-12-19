@@ -1,0 +1,20 @@
+{
+  "run": "HLA-PKG02-RESOLVER-EVIDENCE-002",
+  "status": "PASS",
+  "environment": {
+    "python": "3.13.5",
+    "runtime": "in-memory synthetic owner-adapter doubles"
+  },
+  "source_rows": 12,
+  "assertions": 136,
+  "passed": 136,
+  "failed": 0,
+  "policy_clarification_fields_left_blocked": 11,
+  "production_owner_adapters_verified": 0,
+  "ci_status": "SUCCESS",
+  "gate_closed": false,
+  "ci_run_id": 50424032703,
+  "ci_head_sha": "7956eace9dc780e414b3a1423680b3b38176c2b1",
+  "ci_artifact_id": 17282153600,
+  "ci_artifact_sha256": "eb3142d06ecf626a7262f5a5d48f6aa3466ce55010de82a1864e478e7295ab93"
+}
