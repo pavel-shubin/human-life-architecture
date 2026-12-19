@@ -195,6 +195,22 @@ function renderBookPage(state) {
 }
 
 
+function renderArticleTopNavigation(articleId) {
+  const readableArticles = chapterArticles.filter((article) => ['01-01', '01-02'].includes(article.id));
+  const currentIndex = readableArticles.findIndex((article) => article.id === articleId);
+  const previous = currentIndex > 0 ? readableArticles[currentIndex - 1] : null;
+  const next = currentIndex >= 0 ? readableArticles[currentIndex + 1] : null;
+  const articleNumber = articleId.replace('-', '.');
+  return '<nav class="reader-top-navigation" aria-label="Навигация по статье">' +
+    '<ol class="reader-breadcrumbs"><li><button data-book="01" type="button">Книга 01</button></li>' +
+    '<li><button data-chapter="0" type="button">Глава 01</button></li>' +
+    '<li aria-current="page">Статья ' + articleNumber + '</li></ol>' +
+    '<div class="reader-top-actions"><button class="reader-chapter-return" data-chapter="0" type="button">← К содержанию главы</button>' +
+    '<div class="reader-top-pager">' +
+    (previous ? '<button class="reader-top-pager-link" data-article="' + previous.id + '" type="button">← ' + previous.id.replace('-', '.') + '</button>' : '<span class="reader-top-pager-link is-disabled" aria-disabled="true">← Предыдущая</span>') +
+    (next ? '<button class="reader-top-pager-link" data-article="' + next.id + '" type="button">' + next.id.replace('-', '.') + ' →</button>' : '<span class="reader-top-pager-link is-disabled" aria-disabled="true">Следующая →</span>') +
+    '</div></div></nav>';
+}
 function renderArticlePagination(articleId) {
   const readableArticles = chapterArticles.filter((article) => ['01-01', '01-02'].includes(article.id));
   const currentIndex = readableArticles.findIndex((article) => article.id === articleId);
@@ -299,6 +315,7 @@ function renderArticle02Page() {
     ${pageHeader('КНИГА 01 · ЧАСТЬ I · ГЛАВА 01 · СТАТЬЯ 1.2', 'Человек в системе научного и философского знания', 'Как разные науки и философские подходы исследуют человека, что каждый из них объясняет и где проходят его границы.')}
     <div class="reading-layout article-reading-layout">
       <article class="reading-main article-main">
+        ${renderArticleTopNavigation('01-02')}
         <div class="article-meta"><span>Междисциплинарный обзор</span><span>Экспериментальная редакция 0.2.0</span><span>Время чтения: около 18 минут</span></div>
         <div class="article-tools" aria-label="Инструменты чтения"><div class="article-tools-main">
           <button class="utility-button" id="readerSettingsToggle" type="button" aria-expanded="false" aria-controls="readerSettingsPanel"><span aria-hidden="true">Аа</span> Настройки чтения</button>
@@ -331,6 +348,7 @@ function renderArticlePage(state) {
     ${pageHeader('КНИГА 01 · ГЛАВА 01 · СТАТЬЯ 01', 'Понятие человека', 'Чтобы понять человека, важно увидеть его с разных сторон: как живое существо, личность, участника культуры и субъекта собственной жизни.')}
     <div class="reading-layout article-reading-layout">
       <article class="reading-main article-main">
+        ${renderArticleTopNavigation('01-01')}
         <div class="article-meta">
           <span>Философско-антропологическая статья</span>
           <span>Расширенная редакция 0.3</span>
