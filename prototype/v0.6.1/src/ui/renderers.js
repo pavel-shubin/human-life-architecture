@@ -46,13 +46,6 @@ function renderHomePage() {
   return `
     <section class="hero">
       <div class="hero-atmosphere" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <span class="hero-kicker"><span class="status-dot"></span> ОТКРЫТАЯ СИСТЕМА ЗНАНИЙ</span>
-        <h1>Человек.<br><em>Знание. Развитие.</em></h1>
-        <p>Открытая библиотека, которая помогает лучше понимать человека, осмыслять собственную жизнь и видеть связи между личным и общим.</p>
-        <div class="hero-actions">
-          <button class="primary-button" data-page="library" type="button">Перейти к книгам <span aria-hidden="true">→</span></button>
-        </div>
         <section class="home-articles" aria-labelledby="homeArticlesTitle">
           <div class="home-articles-heading">
             <span class="page-kicker" id="homeArticlesTitle">ДОСТУПНЫЕ СТАТЬИ</span>
@@ -69,6 +62,13 @@ function renderHomePage() {
             `).join('')}
           </div>
         </section>
+      <div class="hero-copy">
+        <span class="hero-kicker"><span class="status-dot"></span> ОТКРЫТАЯ СИСТЕМА ЗНАНИЙ</span>
+        <h1>Человек.<br><em>Знание. Развитие.</em></h1>
+        <p>Открытая библиотека, которая помогает лучше понимать человека, осмыслять собственную жизнь и видеть связи между личным и общим.</p>
+        <div class="hero-actions">
+          <button class="primary-button" data-page="library" type="button">Перейти к книгам <span aria-hidden="true">→</span></button>
+        </div>
       </div>
       <div class="hero-art">
         <div class="hero-art-orbit hero-art-orbit-one" aria-hidden="true"></div>
