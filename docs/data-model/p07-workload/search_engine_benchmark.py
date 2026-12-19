@@ -113,23 +113,24 @@ def os_search(locale, term):
     q={"size":20,"query":{"bool":{"must":[{"match":{"body":term}}],
        "filter":[{"term":{"locale":locale}},{"term":{"publication_state":"Published"}},
                  {"term":{"visibility":"Public"}},{"term":{"is_current":True}}]}}}
-    conn=getattr(_os_http_local,"conn",None)
-    if conn is None:
-        conn=HTTPConnection(_OS_HOST,_OS_PORT,timeout=60)
-        _os_http_local.conn=conn
-    try:
-        conn.request("POST",f"/{INDEX}/_search",body=json.dumps(q),
-                     headers={"Content-Type":"application/json"})
-        response=conn.getresponse()
-        raw=response.read()
-        if response.status>=400:
-            raise RuntimeError(f"OpenSearch HTTP {response.status}: {raw[:400]!r}")
-        return [x["_id"] for x in json.loads(raw)["hits"]["hits"]]
-    except Exception:
-        try: conn.close()
-        except Exception: pass
-        _os_http_local.conn=None
-        raise
+    for attempt in range(2):
+        conn=getattr(_os_http_local,"conn",None)
+        if conn is None:
+            conn=HTTPConnection(_OS_HOST,_OS_PORT,timeout=60)
+            _os_http_local.conn=conn
+        try:
+            conn.request("POST",f"/{INDEX}/_search",body=json.dumps(q),
+                         headers={"Content-Type":"application/json"})
+            response=conn.getresponse()
+            raw=response.read()
+            if response.status>=400:
+                raise RuntimeError(f"OpenSearch HTTP {response.status}: {raw[:400]!r}")
+            return [x["_id"] for x in json.loads(raw)["hits"]["hits"]]
+        except OSError:
+            try: conn.close()
+            except Exception: pass
+            _os_http_local.conn=None
+            if attempt==1: raise
 
 def summarize(values):
     values=sorted(values)
@@ -363,7 +364,7 @@ def main():
     errors=sum(concurrency[profile][engine]["errors"]
                for profile in concurrency for engine in concurrency[profile])
     result={
-      "run":"P07-SEARCH-ENGINE-BENCHMARK-004","status":"PASS" if errors==0 else "PARTIAL",
+      "run":"P07-SEARCH-ENGINE-BENCHMARK-005","status":"PASS" if errors==0 else "PARTIAL",
       "profile":{"documents":len(docs),"postgresql_indexed_documents":pg_count,
         "opensearch_indexed_documents":os_count,"synthetic_only":True,
         "locales":["en","ru","de"],"cold_repeats":5,"warm_repeats":5,
