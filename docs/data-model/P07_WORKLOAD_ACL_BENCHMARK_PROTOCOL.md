@@ -129,3 +129,14 @@ For each candidate engine/search configuration:
 - The streaming generator writes a deterministic gzip-compressed JSONL corpus without retaining the 1.46 million records in memory; it records the logical uncompressed SHA-256, counts, seed, Python version and output size. A miniature same-seed determinism self-test runs before the full corpus.
 - GitHub Actions validates exact dataset counts, executes the miniature determinism self-test, then uploads the corpus and machine manifest as an artifact. Entity/relation/search-document references are generated from bounded index ranges by construction.
 - This run is data-generation/readiness evidence only. No DB/search engine, EXPLAIN plan, concurrent request benchmark, latency result or production capacity claim is implied.
+
+
+## 8. First approved synthetic growth-corpus execution — 2026-12-19
+
+- GitHub Actions: [run 50426057069](https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057069) — completed / success on commit `35258d4814940d5d8379fc71ce2ec734a6ea6e06`.
+- Result: `P07-SYNTHETIC-GROWTH-CORPUS-001`, PASS; seed `20261219`; Python `3.13.18`; 1,460,000 records: 100,000 entities; 1,000,000 relations; 250,000 content revisions; 100,000 search documents; 10,000 synthetic actors.
+- Logical uncompressed JSONL SHA-256: `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`. Compressed corpus size: 16,278,224 bytes.
+- Determinism self-test: PASS; same-seed miniature fixture SHA-256 `f1b3f8e27f91fb4c68681110826e334aeb306b79aeec744ec2f74a6beb6a802c`.
+- Artifact: [hla-growing-public-profile-001](https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057069/artifacts/17284425060), ID `17284425060`, ZIP SHA-256 `f7bff83c77fae84bfca20f5d2feae9e363fc060758d391cca77a0f48686e6f46`, 15,440,657 bytes, retained until 2027-01-02.
+- Artifact read-back: downloaded ZIP contained the gzip corpus and JSON manifest; decompression yielded exactly 1,460,000 JSONL rows and independently recomputed logical SHA-256 matched the manifest.
+- This is corpus generation and artifact integrity evidence only. No DB/search engine, concurrency driver, EXPLAIN, latency/throughput measurement, production IAM authorization or SLO acceptance was exercised. P07-G04 remains Open.
