@@ -828,3 +828,6 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Михаил Бахтин не добавлен из-за территориально ограниченного PD Russia статуса без подтверждения для США. Ошибочно найденное фото таблички Fonds Ricœur не использовано как портрет.
 - Проверки на commit 6976dd8684eac33a1b3c1bb8e577f333ff5f6268: 43 автора / 43 уникальных ID; 22 портрета; 22 записи манифеста; 0 mismatch; app.js и content.js syntax PASS; оба режима рендерят по 43 карточки; CSS brace balance 0. GitHub Actions: Mermaid validation run 50428013706 pending, evidence checks 50428013645 queued, Pages deploy 50428013719 queued (на момент фиксации PCS).
 - Изменение ограничено библиотекой авторов; Stage 3, physical model, audit status и evidence gates не менялись.
+
+
+- Follow-up integrity correction: the PCS documentation commit initially used a stale base tree and reverted the comma separating new portrait map entries. The syntax issue was corrected in commit 4d46d05e338f3c6416e96476251e66b9c144a960. Final read-back confirms content.js parses; 43 unique author IDs, 22 portrait records, 0 manifest/runtime mismatches, both display modes render 43 cards, app.js syntax passes, CSS brace balance is 0. Fresh Actions runs for the final code commit: evidence 50428121640, Pages deploy 50428121670, Mermaid validation 50428121620 (queued/pending at the time of this note).
