@@ -1,0 +1,31 @@
+name: MVP editorial workflow tests
+
+on:
+  pull_request:
+    paths:
+      - "prototype/v0.6.1/**"
+      - ".github/workflows/mvp-editorial-tests.yml"
+  push:
+    branches:
+      - "stage-05/mvp-editorial-workflow"
+    paths:
+      - "prototype/v0.6.1/**"
+      - ".github/workflows/mvp-editorial-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  editorial-workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check workflow module syntax
+        run: node --check prototype/v0.6.1/src/data/editorial-workflow.mjs
+      - name: Run editorial workflow tests
+        run: node --test prototype/v0.6.1/tests/editorial-workflow.test.mjs
