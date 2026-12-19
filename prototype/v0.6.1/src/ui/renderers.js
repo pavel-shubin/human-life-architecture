@@ -344,6 +344,7 @@ function renderArticle02Page() {
         <div class="article-tools" aria-label="Инструменты чтения"><div class="article-tools-main">
           <button class="utility-button" id="readerSettingsToggle" type="button" aria-expanded="false" aria-controls="readerSettingsPanel"><span aria-hidden="true">Аа</span> Настройки чтения</button>
           <button class="utility-button" id="readerFocusToggle" type="button" aria-pressed="false"><span aria-hidden="true">◉</span> Сосредоточиться</button>
+          <button class="utility-button pdf-download-button" type="button" data-download-pdf><span aria-hidden="true">↓</span> Скачать PDF</button>
         </div>
         <section class="reader-settings-panel" id="readerSettingsPanel" aria-label="Настройки чтения" hidden>
           <div class="settings-panel-heading"><strong>Настройки чтения</strong><span>Изменения сохраняются в этом браузере</span></div>
@@ -382,6 +383,7 @@ function renderArticlePage(state) {
           <div class="article-tools-main">
             <button class="utility-button" id="readerSettingsToggle" type="button" aria-expanded="false" aria-controls="readerSettingsPanel"><span aria-hidden="true">Аа</span> Настройки чтения</button>
             <button class="utility-button" id="readerFocusToggle" type="button" aria-pressed="false"><span aria-hidden="true">◉</span> Сосредоточиться</button>
+          <button class="utility-button pdf-download-button" type="button" data-download-pdf><span aria-hidden="true">↓</span> Скачать PDF</button>
             <button class="utility-button editor-open-button" id="articleEditToggle" type="button"><span aria-hidden="true">✎</span> Редактировать</button>
           </div>
           <section class="reader-settings-panel" id="readerSettingsPanel" aria-label="Настройки чтения" hidden>

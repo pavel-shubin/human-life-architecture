@@ -6,9 +6,10 @@ import { Toast } from './ui/toast.js';
 import { SidebarController } from './ui/sidebar-controller.js';
 import { ReaderSettings } from './ui/reader-settings.js';
 import { ArticleEditor } from './ui/article-editor.js';
+import { downloadArticlePdf } from './ui/article-pdf.js';
 
 const PAGE_IDS = new Set(Object.keys(pageTitles));
-const INTERACTIVE_SELECTOR = '[data-page], [data-book], [data-chapter], [data-article], [data-author], [data-author-view], [data-toast]';
+const INTERACTIVE_SELECTOR = '[data-page], [data-book], [data-chapter], [data-article], [data-author], [data-author-view], [data-toast], [data-download-pdf]';
 
 /**
  * Application coordinator.
@@ -134,11 +135,30 @@ class ArchitectureApp {
       return;
     }
 
+    if (control.hasAttribute('data-download-pdf')) {
+      event.preventDefault();
+      this.handleArticlePdfDownload();
+      return;
+    }
+
     if (control.hasAttribute('data-toast')) {
       this.toast.show(control.dataset.toast);
     }
   }
 
+  async handleArticlePdfDownload() {
+    const article = this.content.querySelector('.article-main');
+    const body = article?.querySelector('.article-body');
+    const title = this.content.querySelector('.page-intro .page-title')?.textContent?.trim();
+    const lead = this.content.querySelector('.page-intro .page-lead')?.textContent?.trim() || '';
+    const meta = [...(article?.querySelector('.article-meta')?.children || [])].map((item) => item.textContent.trim()).filter(Boolean).join(' · ');
+    if (!body || !title) { this.toast.show('Не удалось подготовить содержимое статьи для PDF.'); return; }
+    const button = this.content.querySelector('[data-download-pdf]');
+    if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); button.dataset.originalLabel = button.innerHTML; button.innerHTML = '<span aria-hidden="true">…</span> Подготовка PDF'; }
+    try { await downloadArticlePdf({ title, lead, meta, articleElement: body }); this.toast.show('PDF-файл статьи подготовлен и загружается.'); }
+    catch (error) { console.error('Не удалось сформировать PDF статьи:', error); this.toast.show('Не удалось сформировать PDF. Проверьте подключение и повторите попытку.'); }
+    finally { if (button) { button.disabled = false; button.removeAttribute('aria-busy'); button.innerHTML = button.dataset.originalLabel || '<span aria-hidden="true">↓</span> Скачать PDF'; delete button.dataset.originalLabel; } }
+  }
   navigate(pageId) {
     if (!PAGE_IDS.has(pageId)) return;
 
