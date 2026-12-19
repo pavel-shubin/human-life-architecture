@@ -37,7 +37,7 @@ def resolver_only_fields():
             continue
         cells=[x.strip() for x in line.strip().strip("|").split("|")]
         if len(cells)==5 and cells[0].isdigit() and cells[4]=="Resolver evidence":
-            found.add(cells[1])
+            found.add(cells[1].strip("`"))
     return found
 
 def resolve(field, response, expected):
