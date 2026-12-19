@@ -44,7 +44,7 @@ The product owner has selected **growing public platform** as the scale category
 |---|---:|---|
 | Canonical entities | 100,000 | Execute deterministic synthetic corpus; distribution is generated, not owner-sourced |
 | Relations | 1,000,000 | Execute deterministic synthetic corpus; graph skew/hot-node distribution remains a later workload refinement |
-| Content revisions | 250,000 | Baseline count approved; current generator's documents are search fixtures, not a full content revision model |
+| Content revisions | 250,000 | Baseline count approved; generator's revision records are synthetic fixtures, not a full production revision model |
 | Search documents | 100,000 | Execute deterministic synthetic corpus; locale is generated from fixture mix, not a production corpus |
 | Registered test actors | 10,000 | Execute deterministic synthetic corpus; actor distribution does not imply an approved role/capability matrix |
 | Concurrent request load | 100 sustained; 500 burst | Approved as a future load-driver profile; not executable against DB/search until engine/environment and owner adapters are pinned |
@@ -91,3 +91,10 @@ No legal conclusion, retention period, jurisdiction, consent model or erasure ex
 ## 7. Package 5 execution evidence
 
 The owner-approved synthetic growth corpus was generated and independently read back successfully. GitHub Actions run 50426057069 completed/success; artifact 17284425060 contains 1,460,000 rows and its logical SHA-256 was independently verified as `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`. This does not close P07-G04: no DB/search engine, concurrency driver, EXPLAIN, latency/throughput measurement or SLO was exercised.
+
+
+### Package 5 generator implementation update — 2026-12-19
+
+- The synthetic generator now creates the approved 250,000 revision fixtures and validates their entity references, revision numbering and locale values.
+- Corpus hashing uses incremental JSON encoding; the determinism assertion uses a bounded sample rather than allocating a second full-size corpus.
+- This is synthetic fixture coverage only. It does not simulate concurrent requests, real ACL module adapters, DB/search queries, EXPLAIN plans or performance SLOs.
