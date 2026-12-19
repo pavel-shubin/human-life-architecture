@@ -929,6 +929,9 @@ PR #23 успешно влит в `main` (merge commit `57621322530b1bea239667e2
 
 - По прямому решению пользователя изменения внесены сразу через GitHub, без локального этапа. PR [#49](https://github.com/shubinlabs/human-life-architecture/pull/49) squash-merged в `main`; merge commit `7ba0c43f29386a9bd645cd8f41648437c372fcf7`.
 - В `prototype/v0.6.1/styles.css` режим `reading-focus-mode` раскрывает `.article-main` поверх интерфейса на 90% viewport (inset 5vh/5vw), затемняет и размывает фон, блокирует прокрутку страницы и увеличивает типографику. Текущая настройка базового размера шрифта сохраняется.
-- В `prototype/v0.6.1/src/ui/reader-settings.js` добавлен выход по Escape и клику вне `.article-main`; Escape сначала закрывает Focus Mode, затем сохраняется прежнее поведение закрытия панели настроек. Выход сохраняет настройки и возвращает фокус кнопке режима. В `index.html` обновлён CSS cache key до `20261219-22`.
+- В `prototype/v0.6.1/src/ui/reader-settings.js` добавлен выход по Escape и клику вне `.article-main`; Escape сначала закрывает открытую панель настроек, а при следующем нажатии выходит из Focus Mode. Выход сохраняет настройки и возвращает фокус кнопке режима. В `index.html` обновлён CSS cache key до `20261219-22`.
 - Read-back из `main` подтвердил все три файла и их содержимое. На merge SHA запущены GitHub Actions: Mermaid validation run `50429047870`, evidence checks run `50429047890`, GitHub Pages deploy run `50429047946`; на момент записи все выполнялись. Публикация не считается подтверждённой до успешного завершения Pages deployment.
 - Браузерная визуальная проверка пользователем ещё не выполнена. Изменение ограничено режимом чтения; Stage 3 остаётся In Progress, physical model Draft, physical audit NOT PASSED, independent evidence gates без изменений.
+
+
+- Follow-up: PR [#50](https://github.com/shubinlabs/human-life-architecture/pull/50) squash-merged в `main`, commit `2bcec017d8d1948bbdc7b30584d548f1ebae4c6c`. Уточнён приоритет Escape: сначала закрывается открытая панель настроек чтения, затем следующее нажатие закрывает Focus Mode. Read-back кода и PCS выполнен; deployment после этого follow-up merge отдельно проверяется.
