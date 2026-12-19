@@ -1,13 +1,13 @@
 # HLA — P-07 workload and ACL benchmark protocol
 
-**Version:** 0.1.2  
-**Date:** 2026-12-18  
-**Status:** Protocol draft only — no workload baseline, DB engine or search engine selected  
+**Version:** 0.1.3  
+**Date:** 2026-12-19  
+**Status:** Owner-approved synthetic growth-profile baseline; engine-backed performance benchmark remains blocked pending DB/search and environment selection  
 **Related gates:** ADR-011, ADR-009, ADR-010, P07-G04, PM-AUD-008, NFR-009
 
 ## 1. Purpose and evidence boundary
 
-This protocol turns the existing candidate index-to-query map into a reproducible benchmark plan. It does not claim measured performance, choose indexes, define numeric SLOs, or approve a search engine. Numeric dataset sizes, concurrency levels and latency thresholds remain unset until the owner confirms expected usage and the test environment is pinned.
+This protocol turns the existing candidate index-to-query map into a reproducible benchmark plan. It does not claim measured performance, choose indexes, define numeric SLOs, or approve a search engine. The product owner approved the first synthetic growth-profile baseline on 2026-12-19. This does not select a DB/search engine, pin an execution environment, establish numeric SLOs or authorize production capacity claims.
 
 Authoritative query families are taken from PHYSICAL_ER_VIEWS.md §5. The current map is a candidate workload catalogue, not a measurement result.
 
@@ -49,7 +49,26 @@ All cases must be run against the actual owner-module authorization boundary whe
 
 Unresolved capability/role cells remain Open; no synthetic role assignment should be treated as normative.
 
-## 4. Dataset and environment parameters — intentionally unset
+## 4. Owner-approved synthetic growth-profile baseline and environment parameters
+
+Owner decision (2026-12-19): growing public platform; approve this first synthetic profile:
+
+| Dataset / load parameter | Approved value | Evidence boundary |
+|---|---:|---|
+| Canonical entities | 100,000 | Synthetic corpus fixture |
+| Relations | 1,000,000 | Synthetic corpus fixture |
+| Content revisions | 250,000 | Approved target count; not yet represented as full revision objects by current generator |
+| Search documents | 100,000 | Synthetic corpus fixture |
+| Registered test actors | 10,000 | Synthetic actors only; no real IAM role matrix |
+| Concurrent requests | 100 sustained / 500 burst | Approved target for later engine-backed load-driver runs |
+| Repeats | 5 cold + 5 warm | Approved later run protocol |
+| Reported metrics | p50/p95/p99, throughput, errors, CPU/RAM/I/O and query plans | Numeric acceptance thresholds remain unset |
+
+A deterministic in-memory corpus generation run is now authorized. The existing generator models entities, relations, search documents and actors; it does not yet model all 250,000 content revisions, the approved read/write mix, relation skew, or concurrent request execution. Those are explicit harness extensions, not assumed coverage.
+
+Before any DB/search performance run, still pin engine versions/configuration, CPU/RAM/storage, schema fixture, search analyzer/index configuration and run seed. ADR-009 and search-engine selection remain open.
+
+## 4A. Additional dataset and environment parameters still requiring evidence
 
 Before performance runs, record and approve:
 - Candidate DB/search versions and configuration; CPU, RAM, storage type and filesystem.
@@ -83,7 +102,7 @@ For each candidate engine/search configuration:
 - ADR-011 requires language relevance and ACL correctness as hard gates, not performance-only scoring.
 - ADR-009 engine selection requires integrity, concurrency, portability, operations and backup/restore evidence in addition to workload.
 - ADR-010 must supply an owner-approved action/capability/role/scope baseline before real ACL benchmarks can be interpreted.
-- Numeric SLO/p95/p99 thresholds and dataset scale require explicit owner decision after expected-use baseline.
+- Dataset scale is owner-approved for the first synthetic profile. Numeric SLO/p95/p99 acceptance thresholds still require explicit owner decision after measured engine-backed runs.
 - PM-AUD-008 remains Partially Addressed; P07-G04 remains Open.
 - No benchmark was executed by this protocol; no index, engine, schema or numeric SLO is selected.
 
@@ -95,3 +114,10 @@ For each candidate engine/search configuration:
 - Deterministic corpus SHA-256: `fdf059bc610fdbbd4bab483f9fd9f0b222be2099da5d77e4b492c90e6e8cee5b`.
 - ACL correctness: **19/19 Pass**. Public serving requires one of the five owner-approved source kinds plus current + Published + Public state. Draft/retracted/private/restricted/stale/unknown/malformed cases deny. Protected access requires explicit owner-boundary allow; no role/capability mapping is modeled.
 - This is a bounded correctness smoke only, not a representative workload baseline, benchmark, EXPLAIN or SLO. No engine selected; ADR-011 remains Open; PM-AUD-008 remains Partially Addressed.
+
+
+## P-07.5 WS-5 owner-approved growth profile checkpoint — 2026-12-19
+
+- Owner explicitly approved the growing-public-platform synthetic baseline: 100,000 entities; 1,000,000 relations; 250,000 content revisions (target count); 100,000 search documents; 10,000 test actors; 100 sustained / 500 burst concurrency; five cold and five warm repeats; p50/p95/p99, throughput, errors and resource reporting.
+- This approval authorizes deterministic synthetic corpus generation and harness preparation. It does not establish SLOs, measured traffic, production capacity, DB/search selection or engine-backed performance evidence.
+- Existing generator currently materializes entities, relations, documents and actors. Content revisions, realistic skew, concurrency driver, DB/search execution and EXPLAIN capture are not represented by this corpus generator and remain follow-up implementation/dependency items.
