@@ -18,6 +18,9 @@ permissions:
 jobs:
   editorial-workflow:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototype/v0.6.1
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -25,7 +28,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check workflow module syntax
-        run: node --check prototype/v0.6.1/src/data/editorial-workflow.mjs
+      - name: Check JavaScript syntax
+        run: npm run check
       - name: Run editorial workflow tests
-        run: node --test prototype/v0.6.1/tests/editorial-workflow.test.mjs
+        run: npm test
