@@ -46,6 +46,16 @@ function renderHomePage() {
   return `
     <section class="hero">
       <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-art">
+        <div class="hero-art-orbit hero-art-orbit-one" aria-hidden="true"></div>
+        <div class="hero-art-orbit hero-art-orbit-two" aria-hidden="true"></div>
+        <button class="hero-art-card hero-art-link" data-book="01" type="button" aria-label="Открыть содержание книги 01 «Философия человеческой жизни»">
+          <span class="art-card-index">КНИГА · 01</span>
+          <span class="art-card-glyph" aria-hidden="true">А</span>
+          <span class="art-card-caption">ЧЕЛОВЕК<br>ЖИЗНЬ · ОБЩЕСТВО</span>
+          <span class="hero-art-hint">Содержание книги <span aria-hidden="true">↗</span></span>
+        </button>
+      </div>
       <section class="home-articles" aria-labelledby="homeArticlesTitle">
           <div class="home-articles-heading">
             <span class="page-kicker" id="homeArticlesTitle">ДОСТУПНЫЕ СТАТЬИ</span>
@@ -69,16 +79,6 @@ function renderHomePage() {
         <div class="hero-actions">
           <button class="primary-button" data-page="library" type="button">Перейти к книгам <span aria-hidden="true">→</span></button>
         </div>
-      </div>
-      <div class="hero-art">
-        <div class="hero-art-orbit hero-art-orbit-one" aria-hidden="true"></div>
-        <div class="hero-art-orbit hero-art-orbit-two" aria-hidden="true"></div>
-        <button class="hero-art-card hero-art-link" data-book="01" type="button" aria-label="Открыть содержание книги 01 «Философия человеческой жизни»">
-          <span class="art-card-index">КНИГА · 01</span>
-          <span class="art-card-glyph" aria-hidden="true">А</span>
-          <span class="art-card-caption">ЧЕЛОВЕК<br>ЖИЗНЬ · ОБЩЕСТВО</span>
-          <span class="hero-art-hint">Содержание книги <span aria-hidden="true">↗</span></span>
-        </button>
       </div>
       <div class="hero-bottomline"><span>Понимать человека</span><span>Осмыслять жизнь</span><span>Создавать будущее</span></div>
     </section>
