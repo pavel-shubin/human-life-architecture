@@ -1,0 +1,46 @@
+name: HLA Package 5 approved synthetic growth profile
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/data-model/p07-workload/**"
+      - "docs/data-model/P07_OWNER_DECISION_BATCH_002.md"
+      - "docs/data-model/P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md"
+      - ".github/workflows/package-05-growth-profile.yml"
+  push:
+    branches: [stage-03/p07-integrated-closure-2026-12-19-v2]
+    paths:
+      - "docs/data-model/p07-workload/**"
+      - "docs/data-model/P07_OWNER_DECISION_BATCH_002.md"
+      - "docs/data-model/P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md"
+      - ".github/workflows/package-05-growth-profile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-growth-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Generate and validate approved synthetic corpus
+        run: |
+          python docs/data-model/p07-workload/synthetic_workload_generator.py \
+            --entities 100000 \
+            --relations 1000000 \
+            --documents 100000 \
+            --users 10000 \
+            --seed 20261219
+      - name: Upload deterministic run evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: hla-p07-approved-growth-profile-${{ github.run_number }}
+          path: docs/data-model/p07-workload/workload-acl-run-002.json
+          if-no-files-found: error
+          retention-days: 30
