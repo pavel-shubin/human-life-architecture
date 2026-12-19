@@ -1291,3 +1291,12 @@ body.reader-wide-layout .article-main {
   .hero-art-orbit-two { width: 132px; height: 170px; }
 }
 
+
+
+/* Place available articles in their own left-hand slot above the hero copy. */
+.home-articles { grid-column: 1; grid-row: 1; margin-top: 0; }
+.hero-copy { grid-column: 1; grid-row: 2; }
+.hero-art { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 680px) {
+  .home-articles, .hero-copy, .hero-art { grid-column: 1; grid-row: auto; }
+}
