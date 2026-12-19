@@ -25,7 +25,7 @@ function renderList(list,ordered){const items=[...list.children].filter(child=>c
 function renderTable(table){
  const body=[...table.rows].map(row=>[...row.cells].map(cell=>({text:inlineRuns(cell),bold:cell.tagName==='TH',fillColor:cell.tagName==='TH'?'#f0eee7':undefined,margin:[6,5,6,5]})));
  if(!body.length)return null;const count=Math.max(...body.map(row=>row.length));body.forEach(row=>{while(row.length<count)row.push({text:''});});
- return {table:{headerRows:table.querySelector('thead')?1:0,widths:Array(count).fill('*'),body},layout:{hLineColor:()=> '#d9d7cf',vLineColor:()=> '#e5e2da',paddingLeft:()=>4,paddingRight:()=>4,paddingTop:()=>3,paddingBottom:()=>3},fontSize:9,margin:[0,5,0,12]};
+ return {table:{headerRows:table.querySelector('thead')||[...table.rows[0]?.cells||[]].some(cell=>cell.tagName==='TH')?1:0,widths:Array(count).fill('*'),body},layout:{hLineColor:()=> '#d9d7cf',vLineColor:()=> '#e5e2da',paddingLeft:()=>4,paddingRight:()=>4,paddingTop:()=>3,paddingBottom:()=>3},fontSize:9,margin:[0,5,0,12]};
 }
 function renderBlock(node){
  if(node.nodeType!==Node.ELEMENT_NODE||IGNORED_TAGS.has(node.tagName)||node.hidden)return [];
@@ -48,7 +48,7 @@ export function downloadArticlePdf({title,lead='',meta='',articleElement}){
  const definition={
   pageSize:'A4',pageMargins:[58,64,58,58],info:{title,subject:'Статья из открытой библиотеки HLA',author:'Архитектура человеческой жизни',creator:'HLA'},
   defaultStyle:{font:'Roboto',fontSize:11,color:'#292b25',lineHeight:1.42},
-  styles:{brand:{fontSize:9,bold:true,color:'#6c8173',characterSpacing:1.1},kicker:{fontSize:8,color:'#777a70',characterSpacing:0.7},title:{fontSize:25,bold:true,color:'#292b25',lineHeight:1.16},lead:{fontSize:12,color:'#50534a',lineHeight:1.42},sectionHeading:{fontSize:17,bold:true,color:'#292b25',lineHeight:1.2},subHeading:{fontSize:13,bold:true,color:'#52695b'},minorHeading:{fontSize:11,bold:true},paragraph:{fontSize:11,lineHeight:1.42},quote:{fontSize:10.5,italics:true,color:'#50534a',fillColor:'#f4f2ec',margin:[12,7,8,9]}},
+  styles:{brand:{fontSize:9,bold:true,color:'#6c8173',characterSpacing:1.1},kicker:{fontSize:8,color:'#777a70',characterSpacing:0.7},title:{fontSize:25,bold:true,color:'#292b25',lineHeight:1.16},lead:{fontSize:12,color:'#50534a',lineHeight:1.42},sectionHeading:{fontSize:17,bold:true,color:'#292b25',lineHeight:1.2},subHeading:{fontSize:13,bold:true,color:'#52695b'},minorHeading:{fontSize:11,bold:true},paragraph:{fontSize:11,lineHeight:1.42},quote:{fontSize:10.5,italics:true,color:'#50534a',background:'#f4f2ec',margin:[12,7,8,9]}},
   header:page=>page===1?null:({text:'АРХИТЕКТУРА ЧЕЛОВЕЧЕСКОЙ ЖИЗНИ  ·  '+title,margin:[58,25,58,0],fontSize:7,color:'#96988e'}),
   footer:(page,pages)=>({columns:[{text:'HLA · ОТКРЫТАЯ БИБЛИОТЕКА',alignment:'left',fontSize:7,color:'#96988e'},{text:page+' / '+pages,alignment:'right',fontSize:8,color:'#777a70'}],margin:[58,0,58,22]}),
   content:[{text:'АРХИТЕКТУРА ЧЕЛОВЕЧЕСКОЙ ЖИЗНИ',style:'brand',margin:[0,0,0,20]},{text:meta||'ОТКРЫТАЯ БИБЛИОТЕКА · СТАТЬЯ',style:'kicker',margin:[0,0,0,10]},{text:title,style:'title',margin:[0,0,0,12]},...(lead?[{text:lead,style:'lead',margin:[0,0,0,12]}]:[]),{canvas:[{type:'line',x1:0,y1:0,x2:479,y2:0,lineWidth:0.7,lineColor:'#d8d5cc'}],margin:[0,0,0,18]},...blocks]
