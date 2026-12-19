@@ -488,3 +488,9 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - Package 2 workflow run 50426551587 completed/success on this exact head; 12 resolver-evidence fields, 136/136 assertions passed, 0 failed; 11 policy-clarification fields remain blocked; 0 production owner adapters verified. Artifact uploaded by the workflow.
 - Mermaid validation run 50426551547 on this exact head remained in progress at the time of this entry.
 - PR comparison with main: 65 ahead / 6 behind; mergeable=false. No merge synchronization performed.
+
+
+### P-07.5 exact-current-head CI read-back — 2026-12-19
+
+- Package 2 run 50426639694 completed/success on exact head `d8a6eb2368c31acd4cdb921d32c40c048dafc89e`; bounded Package 2 harness completed successfully, including 136/136 field-specific resolver assertions, 0 failures, 11 policy-clarification rows still blocked and 0 production owner adapters verified.
+- Mermaid validation run 50426639740 on the same exact head was in progress at the time of this checkpoint.
