@@ -831,3 +831,12 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 
 
 - Follow-up integrity correction: the PCS documentation commit initially used a stale base tree and reverted the comma separating new portrait map entries. The syntax issue was corrected in commit 4d46d05e338f3c6416e96476251e66b9c144a960. Final read-back confirms content.js parses; 43 unique author IDs, 22 portrait records, 0 manifest/runtime mismatches, both display modes render 43 cards, app.js syntax passes, CSS brace balance is 0. Fresh Actions runs for the final code commit: evidence 50428121640, Pages deploy 50428121670, Mermaid validation 50428121620 (queued/pending at the time of this note).
+
+
+## 2026-12-19 — Focus Mode immersive reading zoom (PR #49)
+
+- По прямому решению пользователя изменения внесены сразу через GitHub, без локального этапа. PR [#49](https://github.com/shubinlabs/human-life-architecture/pull/49) squash-merged в `main`; merge commit `7ba0c43f29386a9bd645cd8f41648437c372fcf7`.
+- В `prototype/v0.6.1/styles.css` режим `reading-focus-mode` раскрывает `.article-main` поверх интерфейса на 90% viewport (inset 5vh/5vw), затемняет и размывает фон, блокирует прокрутку страницы и увеличивает типографику. Текущая настройка базового размера шрифта сохраняется.
+- В `prototype/v0.6.1/src/ui/reader-settings.js` добавлен выход по Escape и клику вне `.article-main`; Escape сначала закрывает Focus Mode, затем сохраняется прежнее поведение закрытия панели настроек. Выход сохраняет настройки и возвращает фокус кнопке режима. В `index.html` обновлён CSS cache key до `20261219-22`.
+- Read-back из `main` подтвердил все три файла и их содержимое. На merge SHA запущены GitHub Actions: Mermaid validation run `50429047870`, evidence checks run `50429047890`, GitHub Pages deploy run `50429047946`; на момент записи все выполнялись. Публикация не считается подтверждённой до успешного завершения Pages deployment.
+- Браузерная визуальная проверка пользователем ещё не выполнена. Изменение ограничено режимом чтения; Stage 3 остаётся In Progress, physical model Draft, physical audit NOT PASSED, independent evidence gates без изменений.
