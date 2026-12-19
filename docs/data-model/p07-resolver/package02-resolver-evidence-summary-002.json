@@ -1,0 +1,16 @@
+{
+  "run": "HLA-PKG02-RESOLVER-EVIDENCE-002",
+  "status": "PASS",
+  "environment": {
+    "python": "3.13.5",
+    "runtime": "in-memory synthetic owner-adapter doubles"
+  },
+  "source_rows": 12,
+  "assertions": 136,
+  "passed": 136,
+  "failed": 0,
+  "policy_clarification_fields_left_blocked": 11,
+  "production_owner_adapters_verified": 0,
+  "ci_status": "NOT_RUN",
+  "gate_closed": false
+}
