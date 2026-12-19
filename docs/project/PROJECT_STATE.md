@@ -941,3 +941,13 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 - Run 50426057069 is in progress on HEAD `35258d4814940d5d8379fc71ce2ec734a6ea6e06`; final artifact and outcome must be read back before calling corpus generation complete.
 - This run does not measure database/search performance: no engine/environment, concurrency driver, EXPLAIN, latency or SLO thresholds are selected. P07-G04 remains Open.
 - Package 2 11 module-owner contracts remain outstanding; Package 6 legal/data-owner blockers remain Deferred/Open. Stage 3 In Progress; physical audit NOT PASSED; no production DDL/SQL/migrations, physical acceptance, main merge or deployment.
+
+
+## 34. Package 5 first synthetic corpus run — verified 2026-12-19
+
+- GitHub Actions run 50426057069 completed/success on commit `35258d4814940d5d8379fc71ce2ec734a6ea6e06`; generated 1,460,000 synthetic records for the owner-approved profile: 100k entities, 1m relations, 250k content revisions, 100k search docs, 10k synthetic actors.
+- Manifest: seed 20261219; Python 3.13.18; logical JSONL SHA-256 `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`; compressed corpus 16,278,224 bytes; determinism self-test PASS.
+- Artifact 17284425060 uploaded. Download/read-back independently verified 1,460,000 JSONL records and matching logical SHA-256.
+- Package 2 CI run 50426057068 completed/success on the same commit; resolver probe 136/136 and bounded IAM synthetic vectors passed. No production owner adapters verified.
+- Mermaid run 50426057009 was cancelled; do not claim Mermaid validation for this head.
+- Package 5 evidence is corpus generation only, not DB/search performance: engine/environment, 100/500 concurrent request driver, EXPLAIN, latency/throughput, and numeric SLO remain outstanding. P07-G04 Open; Stage 3 In Progress; physical audit NOT PASSED; no DDL/SQL/migrations, physical acceptance, merge or deployment.
