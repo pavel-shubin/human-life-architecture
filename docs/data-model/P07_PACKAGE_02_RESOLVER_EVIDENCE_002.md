@@ -38,5 +38,6 @@ Vectors cover positive resolution and fail-closed rejection for wrong kind/owner
 - The 136/136 result applies only to synthetic test doubles for the 12 matrix rows classified Resolver evidence.
 - The 11 rows classified Both remain blocked pending exact owner-policy clarification.
 - The existing 8/31 fields and their historical 100/100 test-double assertions remain separate evidence; the combined synthetic test-double inventory is now 20/31 fields, not production adapter coverage.
+- The K-04/K-08 candidate subtype set for scientific profile slots is checked, but the node_family-to-subtype mapping itself is not asserted because that mapping is not explicitly established in the evidence source.
 - No real module API, production resolver, complete IAM permission matrix, persistent store, concurrent execution, cache race, or runtime authorization was tested.
 - This run closes no P-07 gate and does not change ADR-010 or PM-AUD-002 to Passed.
