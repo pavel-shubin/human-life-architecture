@@ -99,7 +99,7 @@ def main():
             ("owner timeout denies",{"adapter_status":"TIMEOUT"}),
         ]:
             check(field,label,resolve(field,{**r,**delta},e),"DENY")
-        check(field,"ambiguous owner result denies",resolve(field,{**r,"found":False,"ambiguous":True},e),"DENY")
+        check(field,"ambiguous owner result denies",resolve(field,{**r,"ambiguous":True},e),"DENY")
         if POLICIES[field]["mode"] in {"exact","frozen","event","path"}:
             check(field,"stale version denies",resolve(field,{**r,"version":"stale-v6"},e),"DENY")
         if POLICIES[field]["mode"]=="frozen":
