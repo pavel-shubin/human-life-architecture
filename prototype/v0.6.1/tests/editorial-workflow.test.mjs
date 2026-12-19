@@ -5,6 +5,7 @@ import {
   createArticle,
   slugify,
   transitionArticle,
+  uniqueSlug,
   updateArticle,
 } from '../src/data/editorial-workflow.mjs';
 
@@ -53,4 +54,10 @@ test('invalid workflow transitions are rejected', () => {
     now,
   );
   assert.throws(() => updateArticle(published, { title: 'Нельзя менять' }, now), /только в статусе/);
+});
+
+test('duplicate article titles receive unique public slugs', () => {
+  const existing = [{ id: 'a1', slug: 'одна-статья' }];
+  assert.equal(uniqueSlug('Одна статья', existing), 'одна-статья-2');
+  assert.equal(uniqueSlug('Одна статья', existing, 'a1'), 'одна-статья');
 });
