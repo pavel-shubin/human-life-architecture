@@ -64,7 +64,7 @@ Owner decision (2026-12-19): growing public platform; approve this first synthet
 | Repeats | 5 cold + 5 warm | Approved later run protocol |
 | Reported metrics | p50/p95/p99, throughput, errors, CPU/RAM/I/O and query plans | Numeric acceptance thresholds remain unset |
 
-A deterministic in-memory corpus generation run is now authorized. The existing generator models entities, relations, search documents and actors; it does not yet model all 250,000 content revisions, the approved read/write mix, relation skew, or concurrent request execution. Those are explicit harness extensions, not assumed coverage.
+A deterministic in-memory corpus generation run is now authorized. The generator now materializes entities, relations, 250,000 content revision records, search documents and synthetic actors. It validates revision counts, entity references and revision numbering/locales. It still does not model a representative read/write mix, realistic relation skew, or execute concurrent request traffic. Those remain explicit harness extensions, not assumed coverage.
 
 Before any DB/search performance run, still pin engine versions/configuration, CPU/RAM/storage, schema fixture, search analyzer/index configuration and run seed. ADR-009 and search-engine selection remain open.
 
@@ -140,3 +140,10 @@ For each candidate engine/search configuration:
 - Artifact: [hla-growing-public-profile-001](https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057069/artifacts/17284425060), ID `17284425060`, ZIP SHA-256 `f7bff83c77fae84bfca20f5d2feae9e363fc060758d391cca77a0f48686e6f46`, 15,440,657 bytes, retained until 2027-01-02.
 - Artifact read-back: downloaded ZIP contained the gzip corpus and JSON manifest; decompression yielded exactly 1,460,000 JSONL rows and independently recomputed logical SHA-256 matched the manifest.
 - This is corpus generation and artifact integrity evidence only. No DB/search engine, concurrency driver, EXPLAIN, latency/throughput measurement, production IAM authorization or SLO acceptance was exercised. P07-G04 remains Open.
+
+
+## P-07.5 WS-5 generator coverage update — 2026-12-19
+
+- Generator revision adds the approved 250,000 content revision records, each linked to a generated canonical entity and carrying deterministic revision number, locale and state fields.
+- Added assertions for revision count, referential integrity and supported revision numbering/locale. Large-corpus hashing now uses incremental JSON encoding, and determinism is checked on a bounded sample to avoid duplicating the full approved corpus in memory.
+- No claim is made that this in-memory generator simulates real DB/search request latency, concurrency, hot-key skew, query plans or production IAM authorization.
