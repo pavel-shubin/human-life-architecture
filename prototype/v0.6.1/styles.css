@@ -929,17 +929,17 @@ body.reading-focus-mode .article-main {
   box-shadow: 0 22px 80px rgba(0, 0, 0, .28);
 }
 body.reading-focus-mode .article-body {
-  font-size: calc(var(--reader-font-size) * 2);
+  font-size: calc(var(--reader-font-size) * 1.75);
   line-height: 1.78;
 }
 body.reading-focus-mode .article-body .article-lead-paragraph {
-  font-size: calc((var(--reader-font-size) + 5px) * 2);
+  font-size: calc((var(--reader-font-size) + 5px) * 1.75);
 }
 body.reading-focus-mode .article-body h2 {
-  font-size: clamp(53px, calc((var(--reader-font-size) + 12px) * 2), 85px);
+  font-size: clamp(47px, calc((var(--reader-font-size) + 12px) * 1.75), 75px);
 }
 body.reading-focus-mode .article-body h3 {
-  font-size: calc((var(--reader-font-size) + 6px) * 2);
+  font-size: calc((var(--reader-font-size) + 6px) * 1.75);
 }
 
 .article-tools { position: relative; margin: 0 0 20px; }
