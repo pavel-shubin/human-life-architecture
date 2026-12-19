@@ -743,3 +743,12 @@ Next action: complete the migrated GitHub Actions P-07.5 evidence workflow, insp
 - Read-back трёх файлов main подтверждён: override-блок отсутствует; исходное правило grid 1.35fr / .65fr присутствует; articles section находится внутри .hero-copy; stylesheet URL использует 20261219-10.
 - Визуальная проверка в браузере не выполнялась. Для merge commit запущены GitHub Actions: HLA Mermaid validation #421, HLA evidence checks #138 и Deploy HLA to GitHub Pages #139; при последней проверке все три были queued, успешное завершение и обновлённая публикация ещё не подтверждены. После завершения deploy требуется hard refresh и визуальная приёмка владельца.
 - Корректировка hero не меняет общий статус Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или оставшиеся independent evidence gates.
+
+
+## 2026-12-19 — PR #38 merged: move available articles to the left side of the homepage hero
+
+- По явному разрешению владельца объединён corrective PR [#38](https://github.com/shubinlabs/human-life-architecture/pull/38), squash merge commit [011bb0391bf49d4491d3426061a4efaa3250e824](https://github.com/shubinlabs/human-life-architecture/commit/011bb0391bf49d4491d3426061a4efaa3250e824). PR изменил только `prototype/v0.6.1/src/ui/renderers.js`, `prototype/v0.6.1/styles.css` и `prototype/v0.6.1/index.html`.
+- Секция `home-articles` вынесена из `.hero-copy` в отдельный grid slot слева над основным текстом; `.hero-copy` остаётся в левой колонке ниже, `.hero-art` занимает правую колонку на высоту двух строк, `.hero-bottomline` не изменён. Для мобильной ширины сохранён естественный одноколоночный порядок. CSS cache key обновлён до `20261219-11`.
+- GitHub read-back feature branch перед merge подтвердил единственный блок статей, расположение перед `.hero-copy`, сохранение book art и bottomline; diff относительно main содержал только три указанных файла (13 additions, 4 deletions). Merge подтверждён GitHub; требуется read-back main и проверки workflow.
+- Визуальная проверка в браузере не выполнялась; live deployment не считается подтверждённым до проверки Actions и опубликованной страницы.
+- Эта локальная UI-корректировка не меняет общий статус Stage 3 (In Progress), physical model (Draft), physical audit (NOT PASSED) или оставшиеся independent evidence gates.
