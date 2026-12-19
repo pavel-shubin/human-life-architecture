@@ -997,3 +997,10 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 
 - Package 2 run 50426710594 completed/success on exact PR #42 head `e4414c1a1aa3911f7b46f8e2e44d80e91777107d`; 136/136 assertions passed, 0 failed; 11 policy-clarification rows remain blocked; production owner adapters verified: 0.
 - This remains synthetic resolver/test-double evidence only. P07-G09 remains Open pending the 11 module-owner contracts, complete IAM matrix and production adapter verification.
+
+
+## 39. Exact-current-head integrated CI — 2026-12-19
+
+- Package 2 run 50426818770 completed/success on exact head `e92e99891c93455dd4c61cf91c6ebf3327724343`: 136/136 assertions, 0 failures; 11 policy-clarification rows remain blocked; 0 production owner adapters verified.
+- Mermaid validation run 50426818606 completed/success on the same exact head.
+- Both checks are green on the integrated branch revision. This does not close P07-G09 or P07-G10 and does not imply physical-model acceptance.
