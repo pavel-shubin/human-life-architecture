@@ -46,6 +46,7 @@ function renderHomePage() {
   return `
     <section class="hero">
       <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-copy">
         <section class="home-articles" aria-labelledby="homeArticlesTitle">
           <div class="home-articles-heading">
             <span class="page-kicker" id="homeArticlesTitle">ДОСТУПНЫЕ СТАТЬИ</span>
@@ -62,7 +63,6 @@ function renderHomePage() {
             `).join('')}
           </div>
         </section>
-      <div class="hero-copy">
         <span class="hero-kicker"><span class="status-dot"></span> ОТКРЫТАЯ СИСТЕМА ЗНАНИЙ</span>
         <h1>Человек.<br><em>Знание. Развитие.</em></h1>
         <p>Открытая библиотека, которая помогает лучше понимать человека, осмыслять собственную жизнь и видеть связи между личным и общим.</p>
