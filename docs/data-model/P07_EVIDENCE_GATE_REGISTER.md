@@ -457,3 +457,11 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - Package 2 workflow run [50426057068](https://github.com/shubinlabs/human-life-architecture/actions/runs/50426057068) also completed/success on the same generator commit; integrated resolver evidence 136/136 assertions and bounded IAM test-double vectors passed. These are synthetic test-double results, not production owner adapters.
 - Mermaid validation run 50426057009 was cancelled; no Mermaid success is claimed for this head.
 - P07-G04 remains Open: no DB/search engine/environment, concurrency driver, EXPLAIN, p50/p95/p99, throughput or SLO measurement. No gate closes from corpus generation.
+
+
+### P-07.5 WS-5 synthetic generator implementation update — 2026-12-19
+
+- Generator now materializes all 250,000 approved content revision fixtures, linked to generated canonical entities; added count, referential-integrity, positive revision-number and locale assertions.
+- Updated CI workflow to pass `--revisions 250000`. Large-corpus hashing now incrementally encodes JSON; deterministic regeneration assertion is bounded to a small sample to avoid allocating a second full corpus.
+- Earlier growth-profile runs 50426126068 and 50426133010 failed at the generation step. The connector did not expose step logs, so root cause is not asserted. A fresh run is pending on the latest branch head.
+- Even a successful corpus run is not a DB/search benchmark: no concurrent request driver, real IAM adapters, EXPLAIN plans, latency or numeric SLOs. P07-G04 remains Open.
