@@ -1293,6 +1293,11 @@ body.reader-wide-layout .article-main {
 
 
 
+/* Slightly reduce the right-side hero content while preserving its layout. */
+.hero-copy { max-width: 660px; }
+.hero h1 { font-size: clamp(40px, 4.7vw, 60px); }
+.hero-copy > p { font-size: 17px; }
+
 /* Homepage hero composition: book and articles left, hero message right. */
 .hero {
   grid-template-columns: minmax(220px, .82fr) minmax(0, 1.18fr);
