@@ -1298,14 +1298,15 @@ body.reader-wide-layout .article-main {
 .hero h1 { font-size: clamp(38px, 4.2vw, 54px); }
 .hero-copy > p { font-size: 16px; }
 
-/* Homepage hero composition: book and articles left, hero message right. */
+/* Homepage hero: right-align the introduction; place article links directly below it. */
 .hero {
   grid-template-columns: minmax(220px, .82fr) minmax(0, 1.18fr);
+  grid-template-rows: auto auto;
   align-items: stretch;
 }
 .hero-art {
   grid-column: 1;
-  grid-row: 1;
+  grid-row: 1 / span 2;
   align-self: center;
   justify-self: center;
   width: 100%;
@@ -1314,33 +1315,44 @@ body.reader-wide-layout .article-main {
   opacity: 1;
   transform: none;
 }
-.home-articles {
-  grid-column: 1;
-  grid-row: 2;
+.hero-copy {
+  grid-column: 2;
+  grid-row: 1;
   align-self: start;
+  justify-self: end;
   min-width: 0;
   margin-top: 0;
 }
-.hero-copy {
+.home-articles {
   grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
+  grid-row: 2;
+  align-self: start;
+  justify-self: stretch;
   min-width: 0;
+  margin-top: 24px;
 }
 @media (max-width: 680px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
     gap: 10px;
   }
   .hero-art, .home-articles, .hero-copy {
     grid-column: 1;
-    grid-row: auto;
   }
   .hero-art {
+    grid-row: 1;
     height: 142px;
     min-height: 142px;
     margin: 0;
   }
-  .home-articles { margin-top: 12px; }
-  .hero-copy { padding-bottom: 4px; }
+  .hero-copy {
+    grid-row: 2;
+    justify-self: stretch;
+    padding-bottom: 4px;
+  }
+  .home-articles {
+    grid-row: 3;
+    margin-top: 12px;
+  }
 }
