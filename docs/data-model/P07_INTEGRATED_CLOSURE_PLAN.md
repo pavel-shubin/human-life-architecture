@@ -121,3 +121,8 @@ Read-back artifacts:
 - p07-resolver/package02-resolver-evidence-summary-002.json
 
 This is candidate-policy test-double evidence only. It does not approve owner contracts, fill the complete permission matrix, or replace runtime adapter verification. The first CI attempts exposed and corrected Markdown code-span normalization and an omitted explicit ambiguity guard; the final exact-head run above is green.
+
+
+### Latest exact-head CI rerun
+
+GitHub Actions run 50424032703 on head 7956eace9dc780e414b3a1423680b3b38176c2b1 completed successfully; 136/136 new Package 2 assertions passed, 0 failed; artifact 17282153600. This is synthetic-only evidence. Subsequent merge synchronization preserved the main-branch homepage change and the integrated P-07 files.
