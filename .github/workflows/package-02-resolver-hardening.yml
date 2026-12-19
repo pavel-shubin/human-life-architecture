@@ -19,6 +19,7 @@ jobs:
         if: github.ref == 'refs/heads/stage-03/p07-integrated-closure-2026-12-19-v2'
         run: python docs/data-model/p07-resolver/package02_remaining_resolver_probe.py
       - name: Upload machine result
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: hla-package-02-iam-${{ github.run_number }}
