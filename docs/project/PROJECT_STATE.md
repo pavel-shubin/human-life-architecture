@@ -969,3 +969,10 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 - Added `P07_WORKLOAD_GROWTH_PROFILE_001.md` and synchronized the Evidence Gate Register.
 - Scope remains synthetic generation and bounded ACL oracle correctness. No DB/search engine, concurrent requests, EXPLAIN, latency/throughput/SLO or production owner adapter tested. P07-G04 remains Open.
 - Package 2's 11 module-owner contracts and Package 6 legal/data-owner blockers remain outstanding. Stage 3 In Progress; physical audit NOT PASSED; no physical-model acceptance, production DDL/SQL/migrations, main merge or deployment.
+
+
+## 35. Package 2 exact-current-head CI verification — 2026-12-19
+
+- Package 2 workflow run 50426466390 completed/success on exact PR head `0a082534b8fa540b3dc26c3a2beed3f5121df79f`; 136/136 resolver assertions passed, 0 failed; 11 policy-clarification rows remain blocked; 0 production owner adapters verified.
+- Artifact 17283088950 uploaded successfully. This remains bounded synthetic test-double evidence and does not close P07-G09.
+- Mermaid validation run 50426466391 on the same head was in progress at the time of this entry.
