@@ -1,6 +1,6 @@
 # HLA — P-07 concrete owner-decision batch 002
 
-**Version:** 0.2.0  
+**Version:** 0.2.1  
 **Date:** 2026-12-19  
 **Status:** Package 5 growth-profile baseline approved by product owner; Package 2 module-owner contracts and Package 6 legal/data-owner inputs remain pending  
 **Scope:** Integrated Packages 2, 5 and 6 within PR #42  
@@ -86,3 +86,8 @@ No legal conclusion, retention period, jurisdiction, consent model or erasure ex
 - Package 5 synthetic growth-profile baseline: **APPROVED by product owner on 2026-12-19** (first synthetic benchmark only; not SLO/capacity acceptance).
 - Package 2 module-owner contracts: pending; no module-owner approval inferred.
 - Package 6 legal/data-owner inputs: deferred/open by owner direction; legal determinations remain blockers.
+
+
+## 7. Package 5 execution evidence
+
+The owner-approved synthetic growth corpus was generated and independently read back successfully. GitHub Actions run 50426057069 completed/success; artifact 17284425060 contains 1,460,000 rows and its logical SHA-256 was independently verified as `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`. This does not close P07-G04: no DB/search engine, concurrency driver, EXPLAIN, latency/throughput measurement or SLO was exercised.
