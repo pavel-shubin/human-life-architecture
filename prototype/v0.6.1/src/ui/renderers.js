@@ -194,38 +194,102 @@ function renderBookPage(state) {
   `;
 }
 
-function renderChapterPage() {
+
+function renderArticlePagination(articleId) {
+  const readableArticles = chapterArticles.filter((article) => ['01-01', '01-02'].includes(article.id));
+  const currentIndex = readableArticles.findIndex((article) => article.id === articleId);
+  const previous = currentIndex > 0 ? readableArticles[currentIndex - 1] : null;
+  const next = currentIndex >= 0 ? readableArticles[currentIndex + 1] : null;
+  const article = readableArticles[currentIndex];
+
   return `
-    ${pageHeader('КНИГА 01 · ЧАСТЬ I · ГЛАВА 01', 'Человек как предмет познания', 'Что мы называем человеком и каким образом можно изучать человеческую природу?')}
+    <nav class="reader-pagination" aria-label="Переход между статьями">
+      <div class="reader-pagination-context">
+        <span>КНИГА 01 · ЧАСТЬ I · ГЛАВА 01</span>
+        <button class="reader-chapter-return" data-chapter="0" type="button">← К содержанию главы</button>
+      </div>
+      <div class="reader-pagination-links">
+        ${previous
+          ? `<button class="reader-pagination-card is-previous" data-article="${previous.id}" type="button"><span>← Предыдущая статья</span><strong>${previous.id.replace('-', '.') } · ${escapeHtml(previous.title)}</strong></button>`
+          : `<span class="reader-pagination-card is-disabled"><span>← Предыдущая статья</span><strong>Это первая доступная статья</strong></span>`}
+        ${next
+          ? `<button class="reader-pagination-card is-next" data-article="${next.id}" type="button"><span>Следующая статья →</span><strong>${next.id.replace('-', '.') } · ${escapeHtml(next.title)}</strong></button>`
+          : `<span class="reader-pagination-card is-disabled"><span>Следующая статья →</span><strong>Следующая статья готовится</strong></span>`}
+      </div>
+    </nav>
+  `;
+}
+
+function renderChapterPagination(chapterIndex) {
+  const chapters = chapterGroups.flatMap((group) => group.chapters);
+  const previous = chapterIndex > 0 ? { index: chapterIndex - 1, title: chapters[chapterIndex - 1] } : null;
+  const next = chapterIndex < chapters.length - 1 ? { index: chapterIndex + 1, title: chapters[chapterIndex + 1] } : null;
+  return `
+    <nav class="reader-pagination chapter-pagination" aria-label="Переход между главами">
+      <div class="reader-pagination-context">
+        <span>КНИГА 01 · ОГЛАВЛЕНИЕ</span>
+        <button class="reader-chapter-return" data-book="01" type="button">← К содержанию книги</button>
+      </div>
+      <div class="reader-pagination-links">
+        ${previous
+          ? `<button class="reader-pagination-card is-previous" data-chapter="${previous.index}" type="button"><span>← Предыдущая глава</span><strong>Глава ${String(previous.index + 1).padStart(2, '0')} · ${escapeHtml(previous.title)}</strong></button>`
+          : `<span class="reader-pagination-card is-disabled"><span>← Предыдущая глава</span><strong>Это первая глава книги</strong></span>`}
+        ${next
+          ? `<button class="reader-pagination-card is-next" data-chapter="${next.index}" type="button"><span>Следующая глава →</span><strong>Глава ${String(next.index + 1).padStart(2, '0')} · ${escapeHtml(next.title)}</strong></button>`
+          : `<span class="reader-pagination-card is-disabled"><span>Следующая глава →</span><strong>Это последняя глава книги</strong></span>`}
+      </div>
+    </nav>
+  `;
+}
+
+function renderChapterPage(state) {
+  const chapters = chapterGroups.flatMap((group) => group.chapters);
+  const chapterIndex = Math.max(0, Math.min(Number(state.currentChapter) || 0, chapters.length - 1));
+  const groupIndex = Math.floor(chapterIndex / 4);
+  const chapterInPart = (chapterIndex % 4) + 1;
+  const chapterTitle = chapters[chapterIndex];
+  const isFirstChapter = chapterIndex === 0;
+  const chapterIntro = isFirstChapter
+    ? 'Глава рассматривает человека как биологическое, психическое, социальное и культурное существо. Разные области знания раскрывают отдельные стороны человеческой жизни, но ни одна из них не исчерпывает её полностью.'
+    : 'Материалы этой главы будут добавляться по мере исследования и редакционной подготовки. Вы можете перейти к соседним главам или вернуться к оглавлению книги.';
+
+  return `
+    ${pageHeader(`КНИГА 01 · ЧАСТЬ ${String(groupIndex + 1).padStart(2, '0')} · ГЛАВА ${String(chapterIndex + 1).padStart(2, '0')}`, chapterTitle, chapterIntro)}
     <div class="reading-layout">
       <div class="reading-main">
-        <div class="article-callout">
-          <span class="callout-label">О ГЛАВЕ</span>
-          <p>Глава рассматривает человека как биологическое, психическое, социальное и культурное существо. Разные области знания раскрывают отдельные стороны человеческой жизни, но ни одна из них не исчерпывает её полностью.</p>
-        </div>
-        <div class="chapter-article-list">
-          ${chapterArticles.map((article, index) => {
-            const isReadable = ['01-01', '01-02'].includes(article.id);
-            return `
-              <button class="chapter-article-row${isReadable ? '' : ' is-unavailable'}" data-article="${article.id}" type="button" ${isReadable ? '' : 'disabled aria-disabled="true"'}>
-                <span class="chapter-article-number">${String(index + 1).padStart(2, '0')}</span>
-                <span class="chapter-article-copy">
-                  <strong>${escapeHtml(article.title)}</strong>
-                  <span>${escapeHtml(article.description)}</span>
-                  <small>${escapeHtml(article.status)}</small>
-                </span>
-                <span class="row-arrow" aria-hidden="true">↗</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
+        ${isFirstChapter ? `
+          <div class="chapter-article-list">
+            ${chapterArticles.map((article, index) => {
+              const isReadable = ['01-01', '01-02'].includes(article.id);
+              return `
+                <button class="chapter-article-row${isReadable ? '' : ' is-unavailable'}" data-article="${article.id}" type="button" ${isReadable ? '' : 'disabled aria-disabled="true"'}>
+                  <span class="chapter-article-number">${String(index + 1).padStart(2, '0')}</span>
+                  <span class="chapter-article-copy">
+                    <strong>${escapeHtml(article.title)}</strong>
+                    <span>${escapeHtml(article.description)}</span>
+                    <small>${escapeHtml(article.status)}</small>
+                  </span>
+                  <span class="row-arrow" aria-hidden="true">↗</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        ` : `
+          <div class="development-note">
+            <span class="development-note-mark">В РАЗРАБОТКЕ</span>
+            <strong>Материалы главы пока готовятся.</strong>
+            <p>Структура книги уже позволяет перемещаться между главами. Статьи будут открываться по мере их подготовки.</p>
+          </div>
+        `}
+        ${renderChapterPagination(chapterIndex)}
       </div>
       <aside class="reading-aside">
         <div class="aside-card">
-          <span class="aside-title">В ЭТОЙ ГЛАВЕ</span>
-          ${chapterArticles.map((article, index) => {
-            const isReadable = ['01-01', '01-02'].includes(article.id);
-            return `<button class="aside-link" data-article="${article.id}" type="button" ${isReadable ? '' : 'disabled aria-disabled="true"'}>${String(index + 1).padStart(2, '0')} · ${escapeHtml(article.title)}</button>`;
+          <span class="aside-title">ЧАСТЬ ${String(groupIndex + 1).padStart(2, '0')}</span>
+          <p class="chapter-part-title">${escapeHtml(chapterGroups[groupIndex].title)}</p>
+          ${chapterGroups[groupIndex].chapters.map((title, index) => {
+            const itemIndex = groupIndex * 4 + index;
+            return `<button class="aside-link${itemIndex === chapterIndex ? ' is-current' : ''}" data-chapter="${itemIndex}" type="button">${String(itemIndex + 1).padStart(2, '0')} · ${escapeHtml(title)}</button>`;
           }).join('')}
         </div>
       </aside>
@@ -253,6 +317,7 @@ function renderArticle02Page() {
         <div class="draft-status"><strong>Экспериментальная редакция · В разработке</strong><p>Статья открыта для чтения. Она проходит научную и редакционную проверку; формулировки и библиография могут уточняться.</p></div>
         <div class="article-body">${article02Html}</div>
         <div class="article-callout"><span class="callout-label">СВЯЗАННЫЕ МАТЕРИАЛЫ</span><p><button class="text-button" data-article="01-01" type="button">01.1 · Понятие человека</button> <span class="toolbar-separator">·</span> <span>01.3 · Основные подходы к пониманию человека — готовится</span></p></div>
+      ${renderArticlePagination('01-02')}
       </article>
       <aside class="reading-aside article-aside"><div class="aside-card sticky-card">
         <span class="aside-title">СОДЕРЖАНИЕ</span>
@@ -588,6 +653,7 @@ function renderArticlePage(state) {
           </ol>
           <p class="source-note">Библиография расширяемая. Перед публикацией редакция проверит использованные издания, переводчиков, выходные данные и конкретные страницы. Перечень произведений не означает, что все они поддерживают рабочее определение статьи: часть источников предлагает конкурирующие и несовместимые концепции, которые необходимо представлять раздельно.</p>
         </section>
+      ${renderArticlePagination('01-01')}
       </article>
       <aside class="reading-aside article-aside">
         <div class="aside-card sticky-card">
