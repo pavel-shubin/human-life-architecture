@@ -147,3 +147,26 @@ For each candidate engine/search configuration:
 - Generator revision adds the approved 250,000 content revision records, each linked to a generated canonical entity and carrying deterministic revision number, locale and state fields.
 - Added assertions for revision count, referential integrity and supported revision numbering/locale. Large-corpus hashing now uses incremental JSON encoding, and determinism is checked on a bounded sample to avoid duplicating the full approved corpus in memory.
 - No claim is made that this in-memory generator simulates real DB/search request latency, concurrency, hot-key skew, query plans or production IAM authorization.
+
+
+## 9. Owner-approved two-engine benchmark scope — 2026-12-19
+
+The product owner approved a controlled comparison of **PostgreSQL FTS + OpenSearch**. This approves the benchmark candidates only; it does not select an engine, approve ADR-009/ADR-011 implementation details, or close P07-G04.
+
+Implementation added on the integrated PR #42 branch:
+- `p07-workload/search_engine_benchmark.py`: disposable synthetic search workload with 100,000 documents, identical locale/query catalogue for both candidates, PostgreSQL GIN-backed FTS and OpenSearch index, public/current/Published filtering checks, warm latency samples and a bounded concurrency smoke using independent PostgreSQL connections.
+- `.github/workflows/package-05-search-benchmark.yml`: isolated GitHub Actions services (PostgreSQL 17 and OpenSearch 2.19.1), synthetic-only data, machine-readable result artifact. No production database, credentials, HLA physical schema or real user data are used.
+- Initial workflow run: [50429297662](https://github.com/shubinlabs/human-life-architecture/actions/runs/50429297662), exact head `cebe3ccc9d9028cea775aae00c00d018da67d0e4`. Outcome and artifact must be read back before any measurements are treated as evidence.
+
+Initial harness boundary:
+- This first execution is a 100k-document adapter/operability smoke with 100 sequential warm samples and 100 requests across 20 workers. It is deliberately below the approved later target of 100 sustained / 500 burst concurrency and five cold + five warm repetitions.
+- Synthetic search text is generated deterministically and is not representative editorial/scientific content. The PostgreSQL configuration is `simple`; Russian morphology, language relevance, synonyms, typo tolerance and production ranking quality are not evaluated.
+- ACL checks verify the harness's explicit public/current filters only. They do not exercise the real owner-module authorization boundary, revocation propagation, or production IAM adapters.
+- Numeric SLOs remain unset. Results are environment-specific and cannot by themselves select an engine.
+
+Next benchmark increments, conditional on the smoke passing:
+1. Preserve the same corpus/query catalogue and capture full run metadata, explain plans, index sizes and resource observations.
+2. Add representative multilingual relevance fixtures and owner-approved relevance judgments before scoring language quality.
+3. Expand to the approved 100 sustained / 500 burst profile, five cold + five warm repeats, with per-engine resource and error reporting.
+4. Add write/update/delete/rebuild and revocation/freshness scenarios; require zero ACL leakage as a hard correctness gate.
+5. Keep all measurements synthetic and disposable. No production DDL, migration, provisioning, physical-model acceptance or engine selection is authorized by this benchmark approval.
