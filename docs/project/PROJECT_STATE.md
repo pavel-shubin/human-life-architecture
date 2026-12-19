@@ -1004,3 +1004,13 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 - Package 2 run 50426818770 completed/success on exact head `e92e99891c93455dd4c61cf91c6ebf3327724343`: 136/136 assertions, 0 failures; 11 policy-clarification rows remain blocked; 0 production owner adapters verified.
 - Mermaid validation run 50426818606 completed/success on the same exact head.
 - Both checks are green on the integrated branch revision. This does not close P07-G09 or P07-G10 and does not imply physical-model acceptance.
+
+
+## 40. Package 2 product-owner approval — synthetic defaults only (2026-12-19)
+
+- Owner explicitly approved all 11 Package 2 recommended defaults as preliminary policy expectations for synthetic conformance tests only.
+- Added `docs/data-model/p07-resolver/package02_owner_policy_defaults_probe.py`; the Package 2 workflow now executes it on the integrated PR #42 branch and uploads its machine result.
+- The synthetic oracle exercises stable identity/revision pinning, deny-by-default relation pairs, separate editorial submission/publication allowlists and snapshots, Learning target/version checks, global/module/resource IAM scope semantics, opaque AI result references, public route eligibility, importer receipt/fingerprint binding, the 50-root audit boundary, and owner-delegated governance mutations.
+- Synthetic allowlists and registry labels are fixtures, not authoritative production registries. This is not a module-owner contract or production resolver test.
+- Production owner adapters verified: **0**; module-owner contracts verified: **0**. P07-G09 remains Open; Package 5 P07-G04 remains Open; Package 6 P07-G06 remains Deferred/Open.
+- Stage 3 remains In Progress; P07-G10 remains NOT PASSED; P07-G11 is not prepared. No SQL/DDL/ORM/migrations/provisioning, physical-model acceptance, main merge or deployment.
