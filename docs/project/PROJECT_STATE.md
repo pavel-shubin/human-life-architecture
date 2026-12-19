@@ -957,5 +957,15 @@ Stage 3 remains In Progress; physical model remains Draft; physical audit 1.11.1
 
 - Extended `synthetic_workload_generator.py` to generate all 250,000 approved content revision fixtures in addition to 100,000 entities, 1,000,000 relations, 100,000 search documents and 10,000 synthetic actors.
 - Added revision-count, entity-reference, positive revision-number and locale assertions. Updated the benchmark workflow to pass the revision count. Large-corpus SHA-256 calculation now streams JSON encoder chunks; deterministic regeneration assertion uses a bounded sample to avoid allocating a second full corpus.
-- Two earlier growth-profile CI attempts failed at the corpus-generation step (runs 50426126068 and 50426133010). Their detailed step logs were not available through the current connector, so the failure cause is not asserted. The implementation was hardened and a fresh run is pending on the latest branch head.
+- Earlier growth-profile runs failed because the protected-allow test reused a random document fixture that could be stale, making the positive-allow case nondeterministically fail. The test now uses a dedicated current snapshot, isolating authorization from freshness. Corrected run 50426314265 passed 22/22 assertions.
 - P07-G04 remains Open pending successful reproducible CI, environment/engine pinning, concurrent DB/search benchmark, real IAM owner adapters and numeric acceptance thresholds. No gate closes from corpus generation alone.
+
+
+## 34. Package 5 synthetic profile execution — PASS (2026-12-19)
+
+- Streaming corpus workflow 50426057069 completed/success on exact head `35258d4814940d5d8379fc71ce2ec734a6ea6e06`; generated 1,460,000 records: 100k entities, 1m relations, 250k content revisions, 100k search documents and 10k actors. Determinism self-test passed. Logical JSONL SHA-256: `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`; artifact 17284425060.
+- ACL correctness workflow 50426314265 completed/success on exact head `86ce3a5afeb058e503b1e1603fe23565a36f48a8`; 22/22 assertions passed, 0 failed. Corpus SHA-256: `c3288afe4eede9c5160a75350f0d02db7a5b7ff8f6728876722fb1c26e733aec`; artifact 17284315710.
+- Corrected a fixture-isolation defect in the protected-allow assertion: it now uses a dedicated current record rather than a randomly selected search document whose freshness could be false. The latest exact-head ACL workflow passed.
+- Added `P07_WORKLOAD_GROWTH_PROFILE_001.md` and synchronized the Evidence Gate Register.
+- Scope remains synthetic generation and bounded ACL oracle correctness. No DB/search engine, concurrent requests, EXPLAIN, latency/throughput/SLO or production owner adapter tested. P07-G04 remains Open.
+- Package 2's 11 module-owner contracts and Package 6 legal/data-owner blockers remain outstanding. Stage 3 In Progress; physical audit NOT PASSED; no physical-model acceptance, production DDL/SQL/migrations, main merge or deployment.
