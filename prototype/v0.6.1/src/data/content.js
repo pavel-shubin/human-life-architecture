@@ -1188,6 +1188,10 @@ const authorPortraits = {
     "license": "CC0 1.0",
     "description": "Фотография античного портретного бюста Марка Аврелия (II век н. э.), Национальный археологический музей, Тирана."
   }
+  "taylor": {"src":"https://upload.wikimedia.org/wikipedia/commons/4/44/Charles_Taylor_%282019%29.jpg","type":"portrait","label":"Фотография автора","source":"https://commons.wikimedia.org/wiki/File:Charles_Taylor_(2019).jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","attribution":"Lëa-Kim Châteauneuf","description":"Фотография Чарльза Тейлора, 5 мая 2019 года."},
+  "merleau-ponty": {"src":"https://upload.wikimedia.org/wikipedia/commons/9/98/Maurice_Merleau-Ponty.jpg","type":"portrait","label":"Историческая фотография","source":"https://commons.wikimedia.org/wiki/File:Maurice_Merleau-Ponty.jpg","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","attribution":"Périg Gouanvic","description":"Фотография Мориса Мерло-Понти; авторство указано на странице файла Wikimedia Commons."},
+  "tomasello": {"src":"https://upload.wikimedia.org/wikipedia/commons/7/78/2009_Michael_Thomassello_%28cropped%29.jpg","type":"portrait","label":"Фотография автора","source":"https://commons.wikimedia.org/wiki/File:2009_Michael_Thomassello_(cropped).jpg","license":"CC BY-SA 3.0 Germany","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/de/","attribution":"Karl-Heinz Schalk; кадрирование: Gamusito (Wikimedia Commons)","description":"Фотография Майкла Томаселло на церемонии вручения премии Oswald-Külpe-Preis в 2009 году; кадрирование исходной групповой фотографии."},
+  "alfarabi": {"src":"https://media.snl.no/media/203070/standard_compressed_Al_Farabi_2.jpg","type":"historical","label":"Изображение памятника","source":"https://snl.no/al-Farabi","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","attribution":"Ayana Sergebayeva","description":"Фотография памятника аль-Фараби у Казахского национального университета; это скульптурное изображение, не прижизненный портрет."}
 };
 authors.forEach((author) => {
   delete author.portrait;

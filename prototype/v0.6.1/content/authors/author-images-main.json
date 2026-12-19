@@ -1,8 +1,8 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "generated_on": "2026-12-19",
-  "purpose": "Verified open-use historical portrait and depiction assets mapped to HLA author records; only Public Domain or CC0 candidates are attached to cards.",
-  "policy": "Portraits and historical depictions are mapped by stable author_id. Each asset retains its Wikimedia Commons source page and stated rights status. For non-US-origin works, candidates are attached only where the file page supports public-domain or CC0 use in the United States and source jurisdiction. Ancient authors may be represented by later artworks, busts or statues, not verified likenesses. Where no sufficiently verified Public Domain/CC0 asset was found, the site displays the author's initials.",
+  "purpose": "Openly reusable author portraits and historical depictions mapped to HLA author records, with explicit source, license and attribution metadata.",
+  "policy": "Assets may be Public Domain, CC0, CC BY or CC BY-SA. CC BY and CC BY-SA assets require visible attribution with creator, source page and exact license link. ShareAlike obligations apply to adaptations of the image itself. Ancient authors may be represented by later artworks, busts or statues, not verified likenesses. Where no sufficiently verified reusable asset was found, the site displays the author's initials.",
   "assets": [
     {
       "id": "HLA-AIMG-ARISTOTLE-001",
@@ -289,6 +289,58 @@
       "license": "CC0 1.0",
       "label": "Историческое изображение",
       "note": "Фотография античного портретного бюста Марка Аврелия (II век н. э.), Национальный археологический музей, Тирана."
+    },
+    {
+      "id": "HLA-AIMG-TAYLOR-001",
+      "author_id": "taylor",
+      "type": "portrait",
+      "title": "Charles Taylor (2019)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Charles_Taylor_(2019).jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Charles_Taylor_%282019%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Lëa-Kim Châteauneuf",
+      "label": "Фотография автора",
+      "note": "Фотография Чарльза Тейлора, 5 мая 2019 года."
+    },
+    {
+      "id": "HLA-AIMG-MERLEAU-PONTY-001",
+      "author_id": "merleau-ponty",
+      "type": "portrait",
+      "title": "Maurice Merleau-Ponty",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Maurice_Merleau-Ponty.jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Maurice_Merleau-Ponty.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Périg Gouanvic",
+      "label": "Историческая фотография",
+      "note": "Фотография Мориса Мерло-Понти; авторство указано на странице файла Wikimedia Commons."
+    },
+    {
+      "id": "HLA-AIMG-TOMASELLO-001",
+      "author_id": "tomasello",
+      "type": "portrait",
+      "title": "2009 Michael Thomassello (cropped)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2009_Michael_Thomassello_(cropped).jpg",
+      "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/2009_Michael_Thomassello_%28cropped%29.jpg",
+      "license": "CC BY-SA 3.0 Germany",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+      "attribution": "Karl-Heinz Schalk; crop by Gamusito (Wikimedia Commons)",
+      "label": "Фотография автора",
+      "note": "Фотография Майкла Томаселло в 2009 году; кадрирование из исходной групповой фотографии. Wikimedia VRT permission ticket confirms free-use publication."
+    },
+    {
+      "id": "HLA-AIMG-ALFARABI-001",
+      "author_id": "alfarabi",
+      "type": "historical",
+      "title": "Al-Farabi statue, Al-Farabi Kazakh National University",
+      "source_page": "https://snl.no/al-Farabi",
+      "asset_url": "https://media.snl.no/media/203070/standard_compressed_Al_Farabi_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Ayana Sergebayeva",
+      "label": "Изображение памятника",
+      "note": "Фотография памятника аль-Фараби у Казахского национального университета; скульптурное изображение, не прижизненный портрет."
     }
   ]
 }

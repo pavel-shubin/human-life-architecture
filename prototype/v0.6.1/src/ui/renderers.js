@@ -758,6 +758,7 @@ function renderAuthorPage(state) {
       <div class="author-profile-main">
         <span class="page-kicker">ИНТЕЛЛЕКТУАЛЬНАЯ БИОГРАФИЯ</span>
         <p class="author-profile-bio">${escapeHtml(author.biography)}</p>
+        ${author.portrait?.attribution ? `<p class="author-image-credit">Изображение: ${escapeHtml(author.portrait.attribution)} · <a href="${escapeHtml(author.portrait.source)}" target="_blank" rel="noopener noreferrer">Источник</a> · <a href="${escapeHtml(author.portrait.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(author.portrait.license)}</a></p>` : ""}
         <h2>Основные идеи</h2>
         <ul>${author.ideas.map((idea) => `<li>${escapeHtml(idea)}</li>`).join('')}</ul>
         <h2>Основные произведения</h2>
