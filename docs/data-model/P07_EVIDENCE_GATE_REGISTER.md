@@ -473,3 +473,10 @@ Evidence artifacts are retained in the corresponding GitHub Actions runs. Packag
 - Streaming corpus run 50426057069 completed/success on exact head `35258d4814940d5d8379fc71ce2ec734a6ea6e06`: 1,460,000 records (100k entities, 1m relations, 250k content revisions, 100k search documents, 10k actors); deterministic self-test PASS; logical JSONL SHA-256 `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`; artifact 17284425060.
 - ACL correctness run 50426314265 completed/success on exact head `86ce3a5afeb058e503b1e1603fe23565a36f48a8`: 22/22 assertions, 0 failures; all approved fixture counts; corpus SHA-256 `c3288afe4eede9c5160a75350f0d02db7a5b7ff8f6728876722fb1c26e733aec`; artifact 17284315710.
 - Evidence is synthetic corpus generation and bounded ACL-oracle correctness only. No DB/search, concurrency, EXPLAIN, latency, throughput, SLO or production owner adapter was tested. P07-G04 remains Open.
+
+
+### P-07.5 Package 2 current-head verification — 2026-12-19
+
+- Package 2 workflow run 50426466390 completed/success on exact PR head `0a082534b8fa540b3dc26c3a2beed3f5121df79f`; 12 resolver-evidence fields, **136/136 assertions passed, 0 failed**; 11 policy-clarification fields remain blocked; production owner adapters verified: 0.
+- Artifact: 17283088950. This is synthetic resolver/test-double evidence only; it does not close P07-G09 or replace module-owner contracts and runtime adapters.
+- Mermaid validation run 50426466391 on the same head was still in progress at this checkpoint.
