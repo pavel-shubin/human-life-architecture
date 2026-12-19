@@ -109,6 +109,7 @@ export class EditorialWorkspace {
   }
 
   renderDashboard() {
+    this.updateBreadcrumb('Материалы');
     const articles = this.readAll().sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     const counts = Object.fromEntries(Object.keys(ARTICLE_STATE_LABELS).map((state) => [
       state,
