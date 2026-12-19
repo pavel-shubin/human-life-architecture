@@ -312,10 +312,10 @@ function renderChapterPage(state) {
 
 function renderArticle02Page() {
   return `
+    ${renderArticleTopNavigation('01-02')}
     ${pageHeader('КНИГА 01 · ЧАСТЬ I · ГЛАВА 01 · СТАТЬЯ 1.2', 'Человек в системе научного и философского знания', 'Как разные науки и философские подходы исследуют человека, что каждый из них объясняет и где проходят его границы.')}
     <div class="reading-layout article-reading-layout">
       <article class="reading-main article-main">
-        ${renderArticleTopNavigation('01-02')}
         <div class="article-meta"><span>Междисциплинарный обзор</span><span>Экспериментальная редакция 0.2.0</span><span>Время чтения: около 18 минут</span></div>
         <div class="article-tools" aria-label="Инструменты чтения"><div class="article-tools-main">
           <button class="utility-button" id="readerSettingsToggle" type="button" aria-expanded="false" aria-controls="readerSettingsPanel"><span aria-hidden="true">Аа</span> Настройки чтения</button>
@@ -345,10 +345,10 @@ function renderArticle02Page() {
 function renderArticlePage(state) {
   if (state.currentArticle === '01-02') return renderArticle02Page();
   return `
+    ${renderArticleTopNavigation('01-01')}
     ${pageHeader('КНИГА 01 · ГЛАВА 01 · СТАТЬЯ 01', 'Понятие человека', 'Чтобы понять человека, важно увидеть его с разных сторон: как живое существо, личность, участника культуры и субъекта собственной жизни.')}
     <div class="reading-layout article-reading-layout">
       <article class="reading-main article-main">
-        ${renderArticleTopNavigation('01-01')}
         <div class="article-meta">
           <span>Философско-антропологическая статья</span>
           <span>Расширенная редакция 0.3</span>
