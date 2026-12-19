@@ -121,3 +121,11 @@ For each candidate engine/search configuration:
 - Owner explicitly approved the growing-public-platform synthetic baseline: 100,000 entities; 1,000,000 relations; 250,000 content revisions (target count); 100,000 search documents; 10,000 test actors; 100 sustained / 500 burst concurrency; five cold and five warm repeats; p50/p95/p99, throughput, errors and resource reporting.
 - This approval authorizes deterministic synthetic corpus generation and harness preparation. It does not establish SLOs, measured traffic, production capacity, DB/search selection or engine-backed performance evidence.
 - Existing generator currently materializes entities, relations, documents and actors. Content revisions, realistic skew, concurrency driver, DB/search execution and EXPLAIN capture are not represented by this corpus generator and remain follow-up implementation/dependency items.
+
+
+## 7. Owner-approved growth-profile corpus generation — 2026-12-19
+
+- The owner approved the six numerical dimensions listed in §4 for the first synthetic benchmark.
+- The streaming generator writes a deterministic gzip-compressed JSONL corpus without retaining the 1.46 million records in memory; it records the logical uncompressed SHA-256, counts, seed, generator revision and output size.
+- GitHub Actions validates record counts, reference bounds, deterministic output and synthetic-only fields, then uploads the corpus and machine manifest as an artifact.
+- This run is data-generation/readiness evidence only. No DB/search engine, EXPLAIN plan, concurrent request benchmark, latency result or production capacity claim is implied.
