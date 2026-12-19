@@ -1,6 +1,6 @@
 # HLA — текущее состояние проекта
 
-**Версия документа:** 1.1.80  
+**Версия документа:** 1.1.81  
 **Дата актуализации:** 2026-12-19  
 **Репозиторий:** shubinlabs/human-life-architecture  
 **Ветка:** main
@@ -12,7 +12,7 @@
 | Проект | Архитектура человеческой жизни (HLA) |
 | Этап 1 — аудит проекта | Accepted 2026-12-17; findings прототипа сохранены |
 | Этап 2 — архитектурная спецификация | Accepted 2026-12-17; явная приёмка владельца получена |
-| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.9 NOT PASSED; review report 1.2.33 NOT PASSED; P-07.5 unified package 0.1.9 active; evidence register 0.6.11; Package 2 bounded test-double coverage 20/31 (11 owner-policy gaps); Package 5 821/821 synthetic ACL correctness only; Package 6 108 domain/location rows UNASSESSED; external owner/legal inputs remain |
+| Этап 3 — модель данных | In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft (PostgreSQL candidate only); dictionary 0.13.7; lifecycle state machines 0.10.8; P-01..P-06 owner decisions accepted at design level; physical audit 1.11.10 NOT PASSED; review report 1.2.34 NOT PASSED; P-07.5 unified package 0.1.9 active; evidence register 0.6.12; Package 2 bounded test-double coverage 20/31 (11 owner-policy gaps; latest CI 136/136); Package 5 821/821 synthetic ACL correctness only; Package 6 108 domain/location rows UNASSESSED; external owner/legal inputs remain |
 | Этапы 4–16 | Planned |
 | Целевая production-система | Не реализована; программирование не начиналось |
 | GitHub | shubinlabs/human-life-architecture; main; документы обновляются с read-back |
@@ -890,3 +890,10 @@ The remaining Package 2, Package 5 and Package 6 work is coordinated under P07_I
 - Package 6: PR #26 merged; 108 candidate domain/location pairs remain UNASSESSED; no source-backed flow mapping, qualified legal review or owner-approved retention/erasure policy.
 - P07-G03/G04/G06/G09 remain Open/Deferred as applicable; P07-G05 and P07-G02/G07 remain dependent on owner decisions and runtime evidence. P07-G08 remains Passed at bounded documentation/render scope only.
 - P07-G10 physical audit remains NOT PASSED; P07-G11 acceptance is not prepared. Stage 3 remains In Progress; physical model remains Draft; production SQL/DDL/ORM/migrations/provisioning remain prohibited.
+
+
+## 29. Exact-head Package 2 CI confirmation — 2026-12-19
+
+GitHub Actions run 50424032703 completed successfully on the integrated P-07 closure branch; new field-specific resolver probe: 136/136 synthetic assertions, 0 failures; existing bounded IAM/resolver probe also passed. Artifact: 17282153600. This is test-double evidence only and does not verify production owner adapters or close any P-07 gate.
+
+Stage 3 remains In Progress; physical model remains Draft; physical audit and review remain NOT PASSED; no physical-model acceptance or production SQL/DDL/ORM/migrations/provisioning is authorized.
