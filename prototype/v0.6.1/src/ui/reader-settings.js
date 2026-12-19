@@ -139,18 +139,16 @@ export class ReaderSettings {
 
   handleKeydown(event) {
     if (event.key === 'Escape') {
-      if (this.preferences.focusMode) {
-        this.closeFocusMode();
-        return;
-      }
-
       const panel = document.getElementById('readerSettingsPanel');
       const toggle = document.getElementById('readerSettingsToggle');
       if (panel && !panel.hidden) {
         panel.hidden = true;
         toggle?.setAttribute('aria-expanded', 'false');
         toggle?.focus();
+        return;
       }
+
+      if (this.preferences.focusMode) this.closeFocusMode();
     }
   }
 
